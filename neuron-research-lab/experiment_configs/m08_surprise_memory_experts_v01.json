@@ -1,0 +1,50 @@
+{
+  "experiment_id": "M08-SURPRISE-MEMORY-EXPERTS-V01",
+  "research_goal": "Test calibrated event-triggered relational memory branches as a compact alternative to a single shared posterior and a full event-likelihood memory bank.",
+  "calibration_seeds": [46101,46103,46107,46109,46111],
+  "calibration_episodes_per_seed": 2,
+  "evaluation_seeds": [46201,46203,46207,46209,46211,46213,46217,46219,46221,46223],
+  "evaluation_episodes_per_seed_condition": 3,
+  "phase_updates": 1024,
+  "checkpoint_updates": [1024,1152,1280,1536,2048,2176,2304,2560,3072],
+  "checkpoints": [1024,1152,1280,1536,2048,2176,2304,2560,3072],
+  "subjects": 64,
+  "values": 16,
+  "key_sampling": [
+    {"name":"uniform","distribution":"uniform"},
+    {"name":"zipf_alpha_1_5","distribution":"zipf","alpha":1.5}
+  ],
+  "profiles": [
+    {"name":"noise_off_grid","initial_revision":0.10,"initial_noise":0.15,"rates":[[0.10,0.15],[0.10,0.42],[0.10,0.15]]},
+    {"name":"revision_off_grid","initial_revision":0.10,"initial_noise":0.20,"rates":[[0.10,0.20],[0.32,0.20],[0.10,0.20]]},
+    {"name":"joint_off_grid","initial_revision":0.10,"initial_noise":0.15,"rates":[[0.10,0.15],[0.27,0.42],[0.10,0.15]]}
+  ],
+  "candidate_revision_rates": [0.05,0.10,0.20,0.30,0.35,0.40,0.50],
+  "candidate_noise_rates": [0.05,0.15,0.20,0.30,0.40,0.45,0.55],
+  "prior_rate_sd": 0.15,
+  "evidence_decay": 0.995,
+  "active_switch_log_margin": 0.35,
+  "active_hypotheses": [6],
+  "expert_rate_evidence_decay": 0.995,
+  "branch_rate_evidence_decay": 0.97,
+  "expert_evidence_decay": 0.999,
+  "expert_query_temperature": 0.03,
+  "trigger_window": 128,
+  "trigger_cooldown": 256,
+  "expert_min_dwell": 256,
+  "calibrated_trigger_quantile": 0.95,
+  "branch_log_prior_penalty": 2.302585092994046,
+  "expert_counts": [1,2,4],
+  "window_refresh_sweep": [{"window":512,"interval":128}],
+  "bocpd": {"chunk_size":128,"hazard":0.125,"max_run_chunks":16,"initial_prior_strength":30.0,"reset_prior_alpha":1.0},
+  "methods": ["last_write","brn_online_noise","top2_frozen","top2_phase_oracle","top2_window_512_128","top2_bocpd","full_exact_bank_995","top2_pruned_6","collapsed_bank_995","surprise_experts_1","surprise_experts_2","surprise_experts_4"],
+  "predeclared_criteria": {
+    "primary_method":"surprise_experts_2",
+    "checkpoint_updates_after_shift":512,
+    "min_conditions_gain_1pp_over_collapsed":4,
+    "min_conditions_within_3pp_full_bank":4,
+    "max_state_multiple_of_frozen_top2":5.0,
+    "max_episode_time_multiple_of_window":1.5,
+    "max_mean_pre_shift_branches_per_episode":0.25
+  }
+}

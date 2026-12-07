@@ -1,0 +1,78 @@
+# M01-FAST-WEIGHT-ROBUSTNESS-V2
+
+- Config: `{"experiment_id": "M01-FAST-WEIGHT-ROBUSTNESS-V2", "seeds": [401, 503, 607], "binding_counts": [8, 32, 128], "key_dim": 32, "value_dim": 16, "etas": {"FWM-HEBBIAN-V1": null, "FWM-DELTA-V1": 1.0, "FWM-DELTA-V2-ETA01": 0.1}, "query_noise_std": [0.0, 0.1, 0.2], "orders": ["forward", "reverse"]}`
+- Research question: do fresh-seed recall results persist under reversed update order and noisy queries?
+- Hypothesis: Hebbian memory is order-invariant; delta updates are order-sensitive; damping may help under interference.
+- Dataset: fresh random keys/values per seed and capacity; same episodes for each memory rule. Exact lookup stores every key and label.
+- Comparison costs: fast-weight state fixed at value_dim×key_dim scalars; exact lookup stores N×key_dim + N scalars; time is measured per episode/query batch.
+
+## Mean ± sample SD across fresh seeds
+
+- FWM-HEBBIAN-V1 | N=8 | order=forward | noise=0.0: 1.0000 ± 0.0000
+- FWM-HEBBIAN-V1 | N=8 | order=forward | noise=0.1: 1.0000 ± 0.0000
+- FWM-HEBBIAN-V1 | N=8 | order=forward | noise=0.2: 1.0000 ± 0.0000
+- FWM-DELTA-V1 | N=8 | order=forward | noise=0.0: 1.0000 ± 0.0000
+- FWM-DELTA-V1 | N=8 | order=forward | noise=0.1: 1.0000 ± 0.0000
+- FWM-DELTA-V1 | N=8 | order=forward | noise=0.2: 0.9167 ± 0.0722
+- FWM-DELTA-V2-ETA01 | N=8 | order=forward | noise=0.0: 1.0000 ± 0.0000
+- FWM-DELTA-V2-ETA01 | N=8 | order=forward | noise=0.1: 1.0000 ± 0.0000
+- FWM-DELTA-V2-ETA01 | N=8 | order=forward | noise=0.2: 1.0000 ± 0.0000
+- EXACT-KEY-LOOKUP | N=8 | order=order_invariant | noise=0.0: 1.0000 ± 0.0000
+- EXACT-KEY-LOOKUP | N=8 | order=order_invariant | noise=0.1: 1.0000 ± 0.0000
+- EXACT-KEY-LOOKUP | N=8 | order=order_invariant | noise=0.2: 1.0000 ± 0.0000
+- FWM-HEBBIAN-V1 | N=8 | order=reverse | noise=0.0: 1.0000 ± 0.0000
+- FWM-HEBBIAN-V1 | N=8 | order=reverse | noise=0.1: 1.0000 ± 0.0000
+- FWM-HEBBIAN-V1 | N=8 | order=reverse | noise=0.2: 1.0000 ± 0.0000
+- FWM-DELTA-V1 | N=8 | order=reverse | noise=0.0: 1.0000 ± 0.0000
+- FWM-DELTA-V1 | N=8 | order=reverse | noise=0.1: 1.0000 ± 0.0000
+- FWM-DELTA-V1 | N=8 | order=reverse | noise=0.2: 1.0000 ± 0.0000
+- FWM-DELTA-V2-ETA01 | N=8 | order=reverse | noise=0.0: 1.0000 ± 0.0000
+- FWM-DELTA-V2-ETA01 | N=8 | order=reverse | noise=0.1: 1.0000 ± 0.0000
+- FWM-DELTA-V2-ETA01 | N=8 | order=reverse | noise=0.2: 1.0000 ± 0.0000
+- FWM-HEBBIAN-V1 | N=32 | order=forward | noise=0.0: 0.9479 ± 0.0180
+- FWM-HEBBIAN-V1 | N=32 | order=forward | noise=0.1: 0.8958 ± 0.0361
+- FWM-HEBBIAN-V1 | N=32 | order=forward | noise=0.2: 0.7917 ± 0.0786
+- FWM-DELTA-V1 | N=32 | order=forward | noise=0.0: 0.8229 ± 0.0722
+- FWM-DELTA-V1 | N=32 | order=forward | noise=0.1: 0.7708 ± 0.1097
+- FWM-DELTA-V1 | N=32 | order=forward | noise=0.2: 0.5938 ± 0.0827
+- FWM-DELTA-V2-ETA01 | N=32 | order=forward | noise=0.0: 0.9375 ± 0.0000
+- FWM-DELTA-V2-ETA01 | N=32 | order=forward | noise=0.1: 0.8958 ± 0.0180
+- FWM-DELTA-V2-ETA01 | N=32 | order=forward | noise=0.2: 0.7917 ± 0.0651
+- EXACT-KEY-LOOKUP | N=32 | order=order_invariant | noise=0.0: 1.0000 ± 0.0000
+- EXACT-KEY-LOOKUP | N=32 | order=order_invariant | noise=0.1: 1.0000 ± 0.0000
+- EXACT-KEY-LOOKUP | N=32 | order=order_invariant | noise=0.2: 0.9896 ± 0.0161
+- FWM-HEBBIAN-V1 | N=32 | order=reverse | noise=0.0: 0.9479 ± 0.0180
+- FWM-HEBBIAN-V1 | N=32 | order=reverse | noise=0.1: 0.8958 ± 0.0361
+- FWM-HEBBIAN-V1 | N=32 | order=reverse | noise=0.2: 0.7917 ± 0.0786
+- FWM-DELTA-V1 | N=32 | order=reverse | noise=0.0: 0.7708 ± 0.0361
+- FWM-DELTA-V1 | N=32 | order=reverse | noise=0.1: 0.7708 ± 0.0180
+- FWM-DELTA-V1 | N=32 | order=reverse | noise=0.2: 0.6250 ± 0.0827
+- FWM-DELTA-V2-ETA01 | N=32 | order=reverse | noise=0.0: 0.9583 ± 0.0180
+- FWM-DELTA-V2-ETA01 | N=32 | order=reverse | noise=0.1: 0.9062 ± 0.0312
+- FWM-DELTA-V2-ETA01 | N=32 | order=reverse | noise=0.2: 0.8021 ± 0.0180
+- FWM-HEBBIAN-V1 | N=128 | order=forward | noise=0.0: 0.6458 ± 0.0239
+- FWM-HEBBIAN-V1 | N=128 | order=forward | noise=0.1: 0.5391 ± 0.0406
+- FWM-HEBBIAN-V1 | N=128 | order=forward | noise=0.2: 0.3932 ± 0.0393
+- FWM-DELTA-V1 | N=128 | order=forward | noise=0.0: 0.3438 ± 0.0406
+- FWM-DELTA-V1 | N=128 | order=forward | noise=0.1: 0.3281 ± 0.0547
+- FWM-DELTA-V1 | N=128 | order=forward | noise=0.2: 0.2344 ± 0.0488
+- FWM-DELTA-V2-ETA01 | N=128 | order=forward | noise=0.0: 0.6250 ± 0.0391
+- FWM-DELTA-V2-ETA01 | N=128 | order=forward | noise=0.1: 0.5391 ± 0.0563
+- FWM-DELTA-V2-ETA01 | N=128 | order=forward | noise=0.2: 0.3984 ± 0.0234
+- EXACT-KEY-LOOKUP | N=128 | order=order_invariant | noise=0.0: 1.0000 ± 0.0000
+- EXACT-KEY-LOOKUP | N=128 | order=order_invariant | noise=0.1: 1.0000 ± 0.0000
+- EXACT-KEY-LOOKUP | N=128 | order=order_invariant | noise=0.2: 0.9740 ± 0.0161
+- FWM-HEBBIAN-V1 | N=128 | order=reverse | noise=0.0: 0.6458 ± 0.0239
+- FWM-HEBBIAN-V1 | N=128 | order=reverse | noise=0.1: 0.5391 ± 0.0406
+- FWM-HEBBIAN-V1 | N=128 | order=reverse | noise=0.2: 0.3932 ± 0.0393
+- FWM-DELTA-V1 | N=128 | order=reverse | noise=0.0: 0.3073 ± 0.0163
+- FWM-DELTA-V1 | N=128 | order=reverse | noise=0.1: 0.2812 ± 0.0282
+- FWM-DELTA-V1 | N=128 | order=reverse | noise=0.2: 0.2396 ± 0.0119
+- FWM-DELTA-V2-ETA01 | N=128 | order=reverse | noise=0.0: 0.6536 ± 0.0369
+- FWM-DELTA-V2-ETA01 | N=128 | order=reverse | noise=0.1: 0.5104 ± 0.0631
+- FWM-DELTA-V2-ETA01 | N=128 | order=reverse | noise=0.2: 0.3932 ± 0.0502
+
+- Limitations: 3 seeds; synthetic random associations only; label collisions make exact key lookup's key recovery imperfect at high N; no neural network baseline on this benchmark.
+- Decision: assess robustness and update-order sensitivity; not a language or continual-learning claim.
+- Raw runs: per-seed metrics and timing in raw JSON.
+- Raw record: `results\raw\M01-FAST-WEIGHT-ROBUSTNESS-V2_20261202_182200.json`

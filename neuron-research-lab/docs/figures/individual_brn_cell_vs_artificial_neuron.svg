@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="920" viewBox="0 0 1500 920" role="img" aria-labelledby="title desc">
+  <title id="title">One BRN relational memory cell compared with one traditional artificial neuron</title>
+  <desc id="desc">A standard feedforward neuron multiplies numeric inputs by learned weights, sums them with a bias, and applies an activation. One logical BRN cell is addressed by a relation key, stores two candidate value probabilities and residual mass, updates that belief online, and answers a value query. The noise estimate is shared across the BRN bank.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#607080"/></marker>
+    <marker id="greenArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#17836b"/></marker>
+    <style>
+      .title{font:700 30px Arial,sans-serif;fill:#182632}.sub{font:16px Arial,sans-serif;fill:#566572}
+      .head{font:700 21px Arial,sans-serif;fill:#182632}.label{font:700 16px Arial,sans-serif;fill:#263947}
+      .body{font:15px Arial,sans-serif;fill:#344957}.small{font:13px Arial,sans-serif;fill:#566572}
+      .mono{font:14px Consolas,monospace;fill:#263947}
+    </style>
+  </defs>
+  <rect width="1500" height="920" fill="#f5f4f0"/>
+  <text x="750" y="50" text-anchor="middle" class="title">What does one "neuron" look like in our method?</text>
+  <text x="750" y="80" text-anchor="middle" class="sub">BRN v0.11 is structurally different from a standard feedforward neuron in a Transformer MLP.</text>
+
+  <!-- Traditional neuron -->
+  <rect x="45" y="120" width="690" height="535" rx="18" fill="#fff" stroke="#c4ced7" stroke-width="2"/>
+  <rect x="45" y="120" width="690" height="62" rx="18" fill="#e9edf4"/>
+  <path d="M45 160 L45 182 L735 182 L735 160" fill="#e9edf4"/>
+  <text x="80" y="159" class="head">Traditional feedforward neuron</text>
+  <text x="80" y="207" class="small">One channel in a Transformer feedforward layer</text>
+
+  <text x="105" y="269" class="mono">x1</text><text x="105" y="327" class="mono">x2</text><text x="105" y="385" class="mono">x3</text>
+  <circle cx="205" cy="264" r="15" fill="#dce5ef" stroke="#8fa2b6"/><circle cx="205" cy="322" r="15" fill="#dce5ef" stroke="#8fa2b6"/><circle cx="205" cy="380" r="15" fill="#dce5ef" stroke="#8fa2b6"/>
+  <text x="205" y="269" text-anchor="middle" class="small">*</text><text x="205" y="327" text-anchor="middle" class="small">*</text><text x="205" y="385" text-anchor="middle" class="small">*</text>
+  <line x1="120" y1="264" x2="189" y2="264" stroke="#607080"/><line x1="120" y1="322" x2="189" y2="322" stroke="#607080"/><line x1="120" y1="380" x2="189" y2="380" stroke="#607080"/>
+  <text x="205" y="239" text-anchor="middle" class="small">w1</text><text x="205" y="355" text-anchor="middle" class="small">w2</text><text x="205" y="413" text-anchor="middle" class="small">w3</text>
+  <path d="M220 264 L310 322 M220 322 L310 322 M220 380 L310 322" fill="none" stroke="#607080" stroke-width="2"/>
+  <circle cx="326" cy="322" r="25" fill="#f1eef8" stroke="#b9a9d4" stroke-width="2"/>
+  <text x="326" y="328" text-anchor="middle" class="label">Σ</text>
+  <line x1="351" y1="322" x2="420" y2="322" stroke="#607080" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="429" y="287" width="130" height="70" rx="12" fill="#fff2df" stroke="#dfbd84" stroke-width="2"/>
+  <text x="494" y="316" text-anchor="middle" class="label">Activation</text><text x="494" y="339" text-anchor="middle" class="mono">φ(z)</text>
+  <line x1="559" y1="322" x2="626" y2="322" stroke="#607080" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="642" y="316" class="mono">y</text><text x="642" y="340" class="small">number</text>
+  <text x="382" y="399" text-anchor="middle" class="mono">y = φ(w1x1 + w2x2 + w3x3 + b)</text>
+
+  <rect x="80" y="455" width="620" height="145" rx="13" fill="#f3f6f9" stroke="#d3dce4"/>
+  <text x="108" y="486" class="label">What is stored?</text>
+  <text x="108" y="515" class="body">Learned weights and bias define how the neuron transforms inputs.</text>
+  <text x="108" y="543" class="body">Output is a numeric activation passed to the next layer.</text>
+  <text x="108" y="575" class="small">During ordinary inference, the weights are fixed; activations are computed for each input.</text>
+
+  <!-- BRN cell -->
+  <rect x="765" y="120" width="690" height="535" rx="18" fill="#fff" stroke="#a9cfc2" stroke-width="2"/>
+  <rect x="765" y="120" width="690" height="62" rx="18" fill="#e4f2ed"/>
+  <path d="M765 160 L765 182 L1455 182 L1455 160" fill="#e4f2ed"/>
+  <text x="800" y="159" class="head">One logical BRN v0.11 cell</text>
+  <text x="800" y="207" class="small">One preallocated relation key, e.g. (person, works_at)</text>
+
+  <rect x="800" y="236" width="184" height="83" rx="12" fill="#f0f5f7" stroke="#c9d6dc"/>
+  <text x="892" y="267" text-anchor="middle" class="label">Observation</text>
+  <text x="892" y="292" text-anchor="middle" class="mono">company = Acme</text>
+  <path d="M892 319 L892 349 L1003 349 L1003 385" fill="none" stroke="#607080" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="1029" y="226" width="390" height="104" rx="14" fill="#eaf5f1" stroke="#8bbbad" stroke-width="2"/>
+  <text x="1224" y="253" text-anchor="middle" class="label">Belief state for this key</text>
+  <rect x="1053" y="270" width="104" height="43" rx="8" fill="#fff" stroke="#c9d6dc"/><text x="1105" y="288" text-anchor="middle" class="small">top 1</text><text x="1105" y="305" text-anchor="middle" class="mono">Acme, p1</text>
+  <rect x="1172" y="270" width="104" height="43" rx="8" fill="#fff" stroke="#c9d6dc"/><text x="1224" y="288" text-anchor="middle" class="small">top 2</text><text x="1224" y="305" text-anchor="middle" class="mono">Globex, p2</text>
+  <rect x="1291" y="270" width="104" height="43" rx="8" fill="#fff" stroke="#c9d6dc"/><text x="1343" y="288" text-anchor="middle" class="small">all others</text><text x="1343" y="305" text-anchor="middle" class="mono">residual R</text>
+
+  <rect x="849" y="385" width="308" height="88" rx="12" fill="#fff2df" stroke="#dfbd84" stroke-width="2"/>
+  <text x="1003" y="416" text-anchor="middle" class="label">Evidence update</text>
+  <text x="1003" y="444" text-anchor="middle" class="mono">revise probabilities online</text>
+  <path d="M1157 385 C1157 356 1175 348 1224 330" fill="none" stroke="#17836b" stroke-width="2" marker-end="url(#greenArrow)"/>
+  <text x="989" y="499" text-anchor="middle" class="small">Only this relation slot's belief changes</text>
+
+  <rect x="1203" y="385" width="216" height="88" rx="12" fill="#f1eef8" stroke="#c5b7dc" stroke-width="2"/>
+  <text x="1311" y="416" text-anchor="middle" class="label">Query</text>
+  <text x="1311" y="444" text-anchor="middle" class="mono">return best value</text>
+  <line x1="1311" y1="330" x2="1311" y2="385" stroke="#607080" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="800" y="525" width="619" height="100" rx="12" fill="#f3f8f5" stroke="#c8ded6"/>
+  <text x="827" y="553" class="label">Shared model-level noise estimate</text>
+  <text x="827" y="580" class="body">One scalar n guides evidence updates across every relation cell.</text>
+  <text x="827" y="606" class="small">The relation-specific belief remains separate in each cell.</text>
+  <line x1="1003" y1="525" x2="1003" y2="473" stroke="#7b6ba0" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+
+  <!-- Differences -->
+  <rect x="45" y="700" width="1410" height="165" rx="18" fill="#fffdf7" stroke="#d8c98d" stroke-width="2"/>
+  <text x="750" y="739" text-anchor="middle" class="head">So: traditional or different?</text>
+  <line x1="515" y1="760" x2="515" y2="835" stroke="#ded8c7"/><line x1="985" y1="760" x2="985" y2="835" stroke="#ded8c7"/>
+  <text x="280" y="779" text-anchor="middle" class="label">Representation</text><text x="280" y="810" text-anchor="middle" class="body">weights + numeric activation</text>
+  <text x="750" y="779" text-anchor="middle" class="label">Learning / update</text><text x="750" y="810" text-anchor="middle" class="body">backprop trains weights</text>
+  <text x="1220" y="779" text-anchor="middle" class="label">Output</text><text x="1220" y="810" text-anchor="middle" class="body">continuous numeric signal</text>
+  <text x="280" y="838" text-anchor="middle" class="small">BRN: explicit value beliefs</text><text x="750" y="838" text-anchor="middle" class="small">BRN: online Bayesian-style state edit</text><text x="1220" y="838" text-anchor="middle" class="small">BRN: discrete value prediction</text>
+  <text x="750" y="897" text-anchor="middle" class="small">Implementation note: Python stores many logical BRN cells in packed arrays; it does not allocate one Python object per key.</text>
+</svg>

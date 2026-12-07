@@ -1,0 +1,29 @@
+{
+  "experiment_id": "M08-TOP2-ZIPF-CONFIRM-V01",
+  "research_goal": "Test whether top-2 V0.3 retains its matched-budget accuracy gain when keys have Zipf-skewed access.",
+  "seeds": [37103,37109,37113,37119,37127,37133,37139,37147,37151,37159],
+  "episodes_per_seed_profile": 30,
+  "timing_repeats": 3,
+  "contexts": 1,
+  "subjects": 64,
+  "relations": 1,
+  "values": 16,
+  "updates_per_episode": 512,
+  "key_sampling": {"distribution":"zipf","alpha":1.1},
+  "profiles": [
+    {"name":"high_noise_slow_revision","revision_probability":0.10,"noise_probability":0.40},
+    {"name":"high_noise_balanced_revision","revision_probability":0.25,"noise_probability":0.40}
+  ],
+  "methods": ["last_write","brn_known_rate_v10","brn_online_rate_v11","event_confirm_threshold_2","exact_event_posterior_v01","fast_v03_top2","fast_v03_top4"],
+  "predeclared_criterion": {
+    "primary_profile":"high_noise_slow_revision",
+    "candidate":"fast_v03_top2",
+    "baseline":"brn_known_rate_v10",
+    "min_mean_accuracy_gain":0.01,
+    "min_positive_seeds":8,
+    "guard_profile":"high_noise_balanced_revision",
+    "max_guard_regression":0.01,
+    "max_state_bytes":1500,
+    "max_median_runtime_ratio_to_baseline":1.15
+  }
+}

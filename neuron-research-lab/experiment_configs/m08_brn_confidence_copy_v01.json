@@ -1,0 +1,52 @@
+{
+  "experiment_id": "M08-BRN-CONFIDENCE-COPY-V01",
+  "research_goal": "Test whether confidence-conditioned BRN copy strength closes the decoder-use gap and beats fixed-copy BRN plus last-write copy on the same synthetic delayed-relational-recall benchmark.",
+  "primary_success_criterion": "Confidence-copy BRN exceeds fixed-copy BRN by at least 2 percentage points on average and has positive paired improvement on at least 8 of 10 seeds; it also exceeds last-write plus fixed copy by at least 2 points on average with positive differences on at least 7 of 10 seeds.",
+  "seeds": [
+    30103,
+    30109,
+    30127,
+    30133,
+    30139,
+    31103,
+    31109,
+    31127,
+    31133,
+    31139
+  ],
+  "train_episodes": 128,
+  "validation_episodes": 16,
+  "test_episodes": 12,
+  "train_queries_per_episode": 12,
+  "test_queries_per_episode": 24,
+  "epochs": 8,
+  "batch_size": 32,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "contexts": 1,
+  "subjects": 12,
+  "relations": 3,
+  "values": 32,
+  "updates_per_episode": 96,
+  "revision_probability": 0.25,
+  "noise_rates": [
+    0.15,
+    0.4
+  ],
+  "switch_fraction": 0.5,
+  "initial_noise_rate": 0.275,
+  "rate_step": 0.002,
+  "hidden_size": 32,
+  "heads": 4,
+  "layers": 1,
+  "max_sequence_length": 112,
+  "torch_threads": 4,
+  "confidence_interface": "Pass the BRN top-value posterior confidence as an explicit scalar feature. The learned gate outputs copy strength alpha(c)=softplus(w0+w1*logit(c)); train w0,w1 jointly. Compare with a learned global scalar copy path (the replicated V03 baseline), a plain BRN decoder, last-write with its own learned global scalar, and direct decoding.",
+  "success_document": "Report as an achievement only if the predeclared comparisons pass and the result is confirmed on a new seed block.",
+  "copy_path": "The global-scalar BRN and last-write controls use the exact V03 parameterization: unconstrained trainable alpha initialized to 0 and added to the retrieved-value logit. Confidence BRN uses alpha(c)=softplus(w0+w1*logit(c)); w0 is initialized so alpha(0.6) approximately matches the V03 learned copy scale, and w1 starts at 0.",
+  "criterion": {
+    "min_mean_gain": 0.02,
+    "min_wins_vs_global": 8,
+    "min_wins_vs_last_write": 7
+  }
+}

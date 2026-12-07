@@ -1,0 +1,174 @@
+{
+  "experiment_id": "M08-PER-KEY-RELATION-HMM-COMPRESSION-V02",
+  "research_goal": "Test whether the full per-key Bayesian relation posterior can be compressed without losing its known-rate shift-tracking gain.",
+  "calibration_seeds": [
+    50101,
+    50103,
+    50107,
+    50109,
+    50111
+  ],
+  "calibration_episodes_per_seed": 2,
+  "evaluation_seeds": [
+    50201,
+    50203,
+    50207,
+    50209,
+    50211,
+    50213,
+    50217,
+    50219,
+    50221,
+    50223
+  ],
+  "evaluation_episodes_per_seed_condition": 3,
+  "phase_updates": 1024,
+  "checkpoint_updates": [
+    1024,
+    1152,
+    1280,
+    1536,
+    2048,
+    2176,
+    2304,
+    2560,
+    3072
+  ],
+  "checkpoints": [
+    1024,
+    1152,
+    1280,
+    1536,
+    2048,
+    2176,
+    2304,
+    2560,
+    3072
+  ],
+  "subjects": 64,
+  "values": 16,
+  "key_sampling": [
+    {
+      "name": "uniform",
+      "distribution": "uniform"
+    },
+    {
+      "name": "zipf_alpha_1_5",
+      "distribution": "zipf",
+      "alpha": 1.5
+    }
+  ],
+  "profiles": [
+    {
+      "name": "noise_off_grid",
+      "initial_revision": 0.1,
+      "initial_noise": 0.15,
+      "rates": [
+        [
+          0.1,
+          0.15
+        ],
+        [
+          0.1,
+          0.42
+        ],
+        [
+          0.1,
+          0.15
+        ]
+      ]
+    },
+    {
+      "name": "revision_off_grid",
+      "initial_revision": 0.1,
+      "initial_noise": 0.2,
+      "rates": [
+        [
+          0.1,
+          0.2
+        ],
+        [
+          0.32,
+          0.2
+        ],
+        [
+          0.1,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "joint_off_grid",
+      "initial_revision": 0.1,
+      "initial_noise": 0.15,
+      "rates": [
+        [
+          0.1,
+          0.15
+        ],
+        [
+          0.27,
+          0.42
+        ],
+        [
+          0.1,
+          0.15
+        ]
+      ]
+    }
+  ],
+  "candidate_revision_rates": [
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.35,
+    0.4,
+    0.5
+  ],
+  "candidate_noise_rates": [
+    0.05,
+    0.15,
+    0.2,
+    0.3,
+    0.4,
+    0.45,
+    0.55
+  ],
+  "prior_rate_sd": 0.15,
+  "evidence_decay": 0.995,
+  "active_switch_log_margin": 0.35,
+  "active_hypotheses": [
+    6
+  ],
+  "pending_timeout": 8,
+  "confirmation_counts": [
+    2,
+    3
+  ],
+  "window_refresh_sweep": [
+    {
+      "window": 512,
+      "interval": 128
+    }
+  ],
+  "bocpd": {
+    "chunk_size": 128,
+    "hazard": 0.125,
+    "max_run_chunks": 16,
+    "initial_prior_strength": 30.0,
+    "reset_prior_alpha": 1.0
+  },
+  "methods": [
+    "top2_phase_oracle",
+    "top2_exactbank_995",
+    "hmm_fp32_known",
+    "hmm_fp16_known",
+    "hmm_top8_known",
+    "hmm_top4_known"
+  ],
+  "predeclared_criteria": {
+    "diagnostic": "Compression under known phase rates, not a deployable online-learning score. Compare accuracy drop, state, and update runtime to float32 HMM."
+  },
+  "provisional_evidence_decay": 0.9
+}

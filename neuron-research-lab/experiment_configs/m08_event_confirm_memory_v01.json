@@ -1,0 +1,25 @@
+{
+  "experiment_id": "M08-EVENT-CONFIRM-MEMORY-V01",
+  "research_goal": "Test whether stable-plus-provisional event memory can retain persistent revisions while rejecting transient corruption on an independent associative-recall task.",
+  "primary_hypothesis": "With repeated evidence per key, support-threshold memory will approach last-write accuracy on persistent revisions while outperforming last-write when the final event is transient corruption.",
+  "primary_success_criterion": "At high noise with revision probability 0.25, threshold-2 event memory improves at least 5 percentage points over last-write on final-key accuracy across five seed means, with positive paired gain on at least 4/5 seeds; on clean settings it remains within 5 points of last-write.",
+  "criterion": {"high_noise_min_gain":0.05,"high_noise_min_positive_seeds":4,"low_noise_min_gain":-0.05},
+  "seeds": [34103,34109,34117,34123,34129],
+  "episodes_per_seed_profile": 40,
+  "contexts": 1,
+  "subjects": 64,
+  "relations": 1,
+  "values": 16,
+  "updates_per_episode": 512,
+  "profiles": [
+    {"name":"low_noise_balanced_revision","revision_probability":0.25,"noise_probability":0.05},
+    {"name":"moderate_noise_balanced_revision","revision_probability":0.25,"noise_probability":0.20},
+    {"name":"high_noise_balanced_revision","revision_probability":0.25,"noise_probability":0.40},
+    {"name":"high_noise_slow_revision","revision_probability":0.10,"noise_probability":0.40},
+    {"name":"low_noise_frequent_revision","revision_probability":0.40,"noise_probability":0.05}
+  ],
+  "methods": ["last_write","brn_sparse_v11","event_confirm_threshold_2","event_confirm_threshold_3","adaptive_event_v09"],
+  "event_memory": {"evidence_window":512,"adaptive_revision_prior":0.35,"forgetting":0.02},
+  "software": "Python and PyTorch project environment; memory-rule updates are CPU-side online operations.",
+  "success_document": "Document a reader-facing achievement only if the predeclared high-noise and clean-retention criteria pass. Otherwise preserve the profile-wise tradeoff and diagnose it."
+}

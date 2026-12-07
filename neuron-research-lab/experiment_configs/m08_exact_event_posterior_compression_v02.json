@@ -1,0 +1,18 @@
+{
+  "experiment_id": "M08-EXACT-POSTERIOR-CONFIRM-COMPRESS-V02",
+  "research_goal": "Fresh-seed confirm exact filtering under slow revisions and test whether top-K plus residual compression retains its accuracy advantage at lower state cost.",
+  "seeds": [35141, 35147, 35153, 35159, 35171],
+  "episodes_per_seed_profile": 40,
+  "contexts": 1,
+  "subjects": 64,
+  "relations": 1,
+  "values": 16,
+  "updates_per_episode": 512,
+  "profiles": [
+    {"name":"high_noise_slow_revision","revision_probability":0.10,"noise_probability":0.40},
+    {"name":"high_noise_balanced_revision","revision_probability":0.25,"noise_probability":0.40}
+  ],
+  "methods": ["last_write", "brn_known_rate_v10", "brn_online_rate_v11", "event_confirm_threshold_2", "exact_event_posterior_v01", "compressed_posterior_top2_v02", "compressed_posterior_top4_v02"],
+  "primary_success_criterion": "On fresh high-noise/slow-revision streams, exact posterior exceeds known-rate sparse BRN by at least 2 pp on average and is positive on 4/5 paired seeds. Compression is useful if top-2 is within 1 pp of exact and beats BRN while using less than half the exact state.",
+  "criterion": {"profile":"high_noise_slow_revision","candidate":"exact_event_posterior_v01","baseline":"brn_known_rate_v10","min_gain":0.02,"min_positive_seeds":4,"compression":"compressed_posterior_top2_v02","max_compression_gap_to_exact":0.01}
+}

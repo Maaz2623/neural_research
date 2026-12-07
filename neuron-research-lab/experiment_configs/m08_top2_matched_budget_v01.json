@@ -1,0 +1,28 @@
+{
+  "experiment_id": "M08-TOP2-MATCHED-BUDGET-V01",
+  "research_goal": "Fresh matched-budget test of top-2 compressed posterior against relational memory baselines.",
+  "seeds": [36101,36107,36113,36119,36127,36131,36137,36151,36157,36161],
+  "episodes_per_seed_profile": 30,
+  "timing_repeats": 3,
+  "profiles": [
+    {"name":"high_noise_slow_revision","revision_probability":0.10,"noise_probability":0.40},
+    {"name":"high_noise_balanced_revision","revision_probability":0.25,"noise_probability":0.40}
+  ],
+  "contexts": 1,
+  "subjects": 64,
+  "relations": 1,
+  "values": 16,
+  "updates_per_episode": 512,
+  "methods": ["last_write","brn_known_rate_v10","brn_online_rate_v11","event_confirm_threshold_2","exact_event_posterior_v01","fast_v03_top2","fast_v03_top4"],
+  "predeclared_criterion": {
+    "primary_profile":"high_noise_slow_revision",
+    "candidate":"fast_v03_top2",
+    "baseline":"brn_known_rate_v10",
+    "min_mean_accuracy_gain":0.01,
+    "min_positive_seeds":8,
+    "guard_profile":"high_noise_balanced_revision",
+    "max_guard_regression":0.01,
+    "max_state_bytes":1500,
+    "max_median_runtime_ratio_to_baseline":1.15
+  }
+}

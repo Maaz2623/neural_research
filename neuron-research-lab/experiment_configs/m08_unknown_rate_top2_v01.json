@@ -1,0 +1,30 @@
+{
+  "experiment_id": "M08-UNKNOWN-RATE-TOP2-V01",
+  "research_goal": "Estimate revision and corruption rates from independent unlabeled streams, then evaluate frozen-rate top-2 memory under new held-out streams.",
+  "calibration_seeds": [38101,38107,38113,38119,38123],
+  "calibration_episodes_per_seed": 8,
+  "evaluation_seeds": [38201,38203,38207,38209,38213,38219,38221,38231,38233,38239],
+  "evaluation_episodes_per_seed": 20,
+  "timing_repeats": 3,
+  "contexts": 1,
+  "subjects": 64,
+  "relations": 1,
+  "values": 16,
+  "updates_per_episode": 512,
+  "key_sampling": [
+    {"name":"uniform","distribution":"uniform"},
+    {"name":"zipf_alpha_1_1","distribution":"zipf","alpha":1.1}
+  ],
+  "profiles": [
+    {"name":"high_noise_slow_revision","revision_probability":0.10,"noise_probability":0.40},
+    {"name":"high_noise_balanced_revision","revision_probability":0.25,"noise_probability":0.40}
+  ],
+  "methods": ["last_write","event_confirm_threshold_2","brn_known_rate_v10","brn_estimated_rate_v10","brn_online_estimated_rate_v11","exact_oracle_v01","top2_oracle_v03","top2_estimated_v03"],
+  "predeclared_criteria": {
+    "max_revision_rate_absolute_error":0.05,
+    "max_noise_rate_absolute_error":0.05,
+    "estimated_top2_max_accuracy_gap_to_oracle":0.02,
+    "max_state_bytes":1500,
+    "max_runtime_ratio_to_known_brn":1.20
+  }
+}

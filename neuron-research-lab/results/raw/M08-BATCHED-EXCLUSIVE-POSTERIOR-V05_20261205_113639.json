@@ -1,0 +1,331 @@
+{
+  "config": {
+    "experiment_id": "M08-BATCHED-EXCLUSIVE-POSTERIOR-V05",
+    "research_goal": "Measure whether batching independent per-key exact posterior updates improves CPU throughput at larger key/value scales without changing predictions.",
+    "seeds": [
+      61001
+    ],
+    "scales": [
+      {
+        "name": "small_K64_V16",
+        "subjects": 64,
+        "values": 16,
+        "events_per_phase": 3072
+      }
+    ],
+    "profiles": [
+      {
+        "name": "noise_shift",
+        "rates": [
+          [
+            0.08,
+            0.12
+          ],
+          [
+            0.08,
+            0.38
+          ],
+          [
+            0.08,
+            0.12
+          ]
+        ]
+      }
+    ],
+    "methods": [
+      "dense_serial_f32",
+      "dense_batch_f32",
+      "dense_batch_f16",
+      "sparse_top4_direct",
+      "top2_phase_oracle"
+    ],
+    "checkpoint_first_shift_plus_updates": 512
+  },
+  "validation": {
+    "serial_batch_equivalence": {
+      "events": 3900,
+      "max_posterior_error_vs_serial": 0.0,
+      "query_mismatches": 0,
+      "passed": true
+    },
+    "sparse_topm_equivalence": {
+      "steps": 1600,
+      "sparse_max_posterior_error_vs_topm_reference": 2.980232238769531e-07,
+      "query_mismatches": 0,
+      "passed": true
+    },
+    "exclusive_formula": {
+      "brute_force_posterior_max_error": 2.4758852412709587e-08,
+      "passed": true,
+      "expected": [
+        0.023076923076923075,
+        0.5846153846153846,
+        0.23076923076923075,
+        0.11538461538461538,
+        0.04615384615384615
+      ],
+      "actual": [
+        0.023076923564076424,
+        0.5846154093742371,
+        0.23076923191547394,
+        0.11538461595773697,
+        0.04615384712815285
+      ]
+    }
+  },
+  "environment": {
+    "python": "3.13.4 (tags/v3.13.4:8a526ec, Jun  3 2025, 17:46:04) [MSC v.1943 64 bit (AMD64)]",
+    "numpy": "2.3.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "logical_cpus": 8,
+    "execution": "CPU only"
+  },
+  "results": {
+    "small_K64_V16": {
+      "noise_shift": {
+        "dense_serial_f32": {
+          "first_shift_plus512": {
+            "mean": 0.8125,
+            "sd": 0.0,
+            "values": [
+              0.8125
+            ]
+          },
+          "final": {
+            "mean": 0.890625,
+            "sd": 0.0,
+            "values": [
+              0.890625
+            ]
+          },
+          "seconds": {
+            "mean": 0.07545630000004167,
+            "sd": 0.0,
+            "values": [
+              0.07545630000004167
+            ]
+          },
+          "state_bytes": {
+            "mean": 4265,
+            "sd": 0.0,
+            "values": [
+              4265
+            ]
+          },
+          "events_per_second": {
+            "mean": 122136.91898482846,
+            "sd": 0.0,
+            "values": [
+              122136.91898482846
+            ]
+          },
+          "per_seed": [
+            {
+              "seed": 61001,
+              "first_shift_plus512": 0.8125,
+              "final": 0.890625,
+              "seconds": 0.07545630000004167,
+              "state_bytes": 4265,
+              "events": 9216,
+              "events_per_second": 122136.91898482846
+            }
+          ]
+        },
+        "dense_batch_f32": {
+          "first_shift_plus512": {
+            "mean": 0.8125,
+            "sd": 0.0,
+            "values": [
+              0.8125
+            ]
+          },
+          "final": {
+            "mean": 0.890625,
+            "sd": 0.0,
+            "values": [
+              0.890625
+            ]
+          },
+          "seconds": {
+            "mean": 0.01647600000001148,
+            "sd": 0.0,
+            "values": [
+              0.01647600000001148
+            ]
+          },
+          "state_bytes": {
+            "mean": 4265,
+            "sd": 0.0,
+            "values": [
+              4265
+            ]
+          },
+          "events_per_second": {
+            "mean": 559359.0677344974,
+            "sd": 0.0,
+            "values": [
+              559359.0677344974
+            ]
+          },
+          "per_seed": [
+            {
+              "seed": 61001,
+              "first_shift_plus512": 0.8125,
+              "final": 0.890625,
+              "seconds": 0.01647600000001148,
+              "state_bytes": 4265,
+              "events": 9216,
+              "events_per_second": 559359.0677344974
+            }
+          ]
+        },
+        "dense_batch_f16": {
+          "first_shift_plus512": {
+            "mean": 0.8125,
+            "sd": 0.0,
+            "values": [
+              0.8125
+            ]
+          },
+          "final": {
+            "mean": 0.890625,
+            "sd": 0.0,
+            "values": [
+              0.890625
+            ]
+          },
+          "seconds": {
+            "mean": 0.018397599999843806,
+            "sd": 0.0,
+            "values": [
+              0.018397599999843806
+            ]
+          },
+          "state_bytes": {
+            "mean": 2217,
+            "sd": 0.0,
+            "values": [
+              2217
+            ]
+          },
+          "events_per_second": {
+            "mean": 500934.90455702064,
+            "sd": 0.0,
+            "values": [
+              500934.90455702064
+            ]
+          },
+          "per_seed": [
+            {
+              "seed": 61001,
+              "first_shift_plus512": 0.8125,
+              "final": 0.890625,
+              "seconds": 0.018397599999843806,
+              "state_bytes": 2217,
+              "events": 9216,
+              "events_per_second": 500934.90455702064
+            }
+          ]
+        },
+        "sparse_top4_direct": {
+          "first_shift_plus512": {
+            "mean": 0.8125,
+            "sd": 0.0,
+            "values": [
+              0.8125
+            ]
+          },
+          "final": {
+            "mean": 0.890625,
+            "sd": 0.0,
+            "values": [
+              0.890625
+            ]
+          },
+          "seconds": {
+            "mean": 0.43648480000001655,
+            "sd": 0.0,
+            "values": [
+              0.43648480000001655
+            ]
+          },
+          "state_bytes": {
+            "mean": 1817,
+            "sd": 0.0,
+            "values": [
+              1817
+            ]
+          },
+          "events_per_second": {
+            "mean": 21114.13730787338,
+            "sd": 0.0,
+            "values": [
+              21114.13730787338
+            ]
+          },
+          "per_seed": [
+            {
+              "seed": 61001,
+              "first_shift_plus512": 0.8125,
+              "final": 0.890625,
+              "seconds": 0.43648480000001655,
+              "state_bytes": 1817,
+              "events": 9216,
+              "events_per_second": 21114.13730787338
+            }
+          ]
+        },
+        "top2_phase_oracle": {
+          "first_shift_plus512": {
+            "mean": 0.8125,
+            "sd": 0.0,
+            "values": [
+              0.8125
+            ]
+          },
+          "final": {
+            "mean": 0.890625,
+            "sd": 0.0,
+            "values": [
+              0.890625
+            ]
+          },
+          "seconds": {
+            "mean": 0.05245009999998729,
+            "sd": 0.0,
+            "values": [
+              0.05245009999998729
+            ]
+          },
+          "state_bytes": {
+            "mean": 1234,
+            "sd": 0.0,
+            "values": [
+              1234
+            ]
+          },
+          "events_per_second": {
+            "mean": 175709.86518619096,
+            "sd": 0.0,
+            "values": [
+              175709.86518619096
+            ]
+          },
+          "per_seed": [
+            {
+              "seed": 61001,
+              "first_shift_plus512": 0.8125,
+              "final": 0.890625,
+              "seconds": 0.05245009999998729,
+              "state_bytes": 1234,
+              "events": 9216,
+              "events_per_second": 175709.86518619096
+            }
+          ]
+        }
+      }
+    }
+  },
+  "completed_utc": "2026-12-05T06:06:39Z"
+}

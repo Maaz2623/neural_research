@@ -1,0 +1,38 @@
+{
+  "experiment_id": "M08-REPEATED-SHIFT-ADAPTATION-V01",
+  "research_goal": "Measure window/refresh tradeoffs and compare rolling moment refits with a Bayesian online change-point detector under repeated rate shifts.",
+  "calibration_seeds": [42101,42103,42107,42109,42111],
+  "calibration_episodes_per_seed": 2,
+  "evaluation_seeds": [42201,42203,42207,42209,42211,42213,42217,42219,42221,42223],
+  "evaluation_episodes_per_seed_condition": 4,
+  "phase_updates": 1024,
+  "checkpoint_updates": [1024,1152,1280,1536,2048,2176,2304,2560,3072],
+  "subjects": 64,
+  "values": 16,
+  "key_sampling": [
+    {"name":"uniform","distribution":"uniform"},
+    {"name":"zipf_alpha_1_5","distribution":"zipf","alpha":1.5}
+  ],
+  "profiles": [
+    {"name":"noise_cycle","initial_revision":0.10,"initial_noise":0.15,"rates":[[0.10,0.15],[0.10,0.45],[0.10,0.15]]},
+    {"name":"revision_cycle","initial_revision":0.10,"initial_noise":0.20,"rates":[[0.10,0.20],[0.35,0.20],[0.10,0.20]]}
+  ],
+  "window_refresh_sweep": [
+    {"window":256,"interval":128},
+    {"window":512,"interval":64},
+    {"window":512,"interval":128},
+    {"window":512,"interval":256},
+    {"window":1024,"interval":128}
+  ],
+  "bocpd": {"chunk_size":128,"hazard":0.125,"max_run_chunks":16,"initial_prior_strength":30.0,"reset_prior_alpha":1.0},
+  "methods": ["last_write","brn_online_noise","top2_frozen","top2_phase_oracle","top2_window_256_128","top2_window_512_64","top2_window_512_128","top2_window_512_256","top2_window_1024_128","top2_bocpd"],
+  "predeclared_criteria": {
+    "target_checkpoint_after_each_shift": 512,
+    "rate_tolerance": 0.05,
+    "primary_detector": "top2_bocpd",
+    "min_conditions_rate_recovered": 3,
+    "accuracy_gap_to_phase_oracle_pp": 2.0,
+    "min_conditions_accuracy_within_gap": 3,
+    "max_estimator_state_multiple_of_top2": 10.0
+  }
+}

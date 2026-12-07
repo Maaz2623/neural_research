@@ -1,0 +1,2200 @@
+{
+  "config": {
+    "experiment_id": "M08-ADDRESSABLE-MEMORY-V01",
+    "research_goal": "Test whether learned relation-addressable recurrent state improves delayed relational recall over a conventional GRU when the data streams, supervised query labels, optimizer, training episodes, epochs, validation protocol, and final evaluation are matched.",
+    "primary_success_criterion": "Across the three paired seeds, addressable memory exceeds GRU by at least 10 percentage points in mean exact-answer accuracy, with positive addressable-minus-GRU differences on all three seeds and no test-label or test-stream tuning.",
+    "seeds": [
+      26101,
+      26117,
+      26129
+    ],
+    "train_episodes": 96,
+    "validation_episodes": 12,
+    "test_episodes": 12,
+    "epochs": 8,
+    "batch_size": 4,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "contexts": 4,
+    "subjects": 12,
+    "relations": 3,
+    "values": 64,
+    "updates_per_episode": 720,
+    "revision_probability": 0.25,
+    "noise_rates": [
+      0.15,
+      0.4
+    ],
+    "switch_fraction": 0.5,
+    "probe_fractions": [
+      1.0
+    ],
+    "training_queries_per_episode": 96,
+    "validation_queries_per_episode": 24,
+    "test_queries_per_episode": 24,
+    "gru_hidden_size": 96,
+    "embedding_size": 32,
+    "addressable_slot_size": 32,
+    "torch_threads": 4,
+    "test_streams_match": "M08-RECURRENT-PROBE-CURRICULUM-V02 split: train seed offset 0, validation +100000, test +200000"
+  },
+  "started_utc": "2026-12-03T10:59:07.393379+00:00",
+  "environment": {
+    "python": "3.13.4 (tags/v3.13.4:8a526ec, Jun  3 2025, 17:46:04) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.3.0",
+    "device": "cpu",
+    "logical_cpus": 8
+  },
+  "training": [
+    {
+      "seed": 26101,
+      "system": "gru",
+      "parameters": 71904,
+      "training_seconds": 81.28706040000179,
+      "state_bytes": 384,
+      "history": [
+        {
+          "train_loss": 4.172596414883931,
+          "validation_accuracy": 0.017361111111111112
+        },
+        {
+          "train_loss": 4.134317934513092,
+          "validation_accuracy": 0.013888888888888888
+        },
+        {
+          "train_loss": 4.108093440532684,
+          "validation_accuracy": 0.013888888888888888
+        },
+        {
+          "train_loss": 4.082720100879669,
+          "validation_accuracy": 0.010416666666666666
+        },
+        {
+          "train_loss": 4.056532720724742,
+          "validation_accuracy": 0.006944444444444444
+        },
+        {
+          "train_loss": 4.029811720053355,
+          "validation_accuracy": 0.010416666666666666
+        },
+        {
+          "train_loss": 4.002303610245387,
+          "validation_accuracy": 0.013888888888888888
+        },
+        {
+          "train_loss": 3.9774317840735116,
+          "validation_accuracy": 0.017361111111111112
+        }
+      ]
+    },
+    {
+      "seed": 26101,
+      "system": "addressable",
+      "parameters": 11552,
+      "training_seconds": 119.90251420000277,
+      "state_bytes": 18432,
+      "history": [
+        {
+          "train_loss": 4.084020098050435,
+          "validation_accuracy": 0.1527777777777778
+        },
+        {
+          "train_loss": 3.8804262280464172,
+          "validation_accuracy": 0.3194444444444444
+        },
+        {
+          "train_loss": 3.599708835283915,
+          "validation_accuracy": 0.3819444444444444
+        },
+        {
+          "train_loss": 3.273592710494995,
+          "validation_accuracy": 0.4548611111111111
+        },
+        {
+          "train_loss": 2.9550840258598328,
+          "validation_accuracy": 0.5173611111111112
+        },
+        {
+          "train_loss": 2.672841509183248,
+          "validation_accuracy": 0.5381944444444444
+        },
+        {
+          "train_loss": 2.432645469903946,
+          "validation_accuracy": 0.5729166666666666
+        },
+        {
+          "train_loss": 2.2353738049666085,
+          "validation_accuracy": 0.5763888888888888
+        }
+      ]
+    },
+    {
+      "seed": 26117,
+      "system": "gru",
+      "parameters": 71904,
+      "training_seconds": 80.34393409999757,
+      "state_bytes": 384,
+      "history": [
+        {
+          "train_loss": 4.17568161090215,
+          "validation_accuracy": 0.010416666666666666
+        },
+        {
+          "train_loss": 4.1351297696431475,
+          "validation_accuracy": 0.006944444444444444
+        },
+        {
+          "train_loss": 4.10668271780014,
+          "validation_accuracy": 0.006944444444444444
+        },
+        {
+          "train_loss": 4.079872628053029,
+          "validation_accuracy": 0.003472222222222222
+        },
+        {
+          "train_loss": 4.0533404151598615,
+          "validation_accuracy": 0.003472222222222222
+        },
+        {
+          "train_loss": 4.025738835334778,
+          "validation_accuracy": 0.003472222222222222
+        },
+        {
+          "train_loss": 3.9986343483130136,
+          "validation_accuracy": 0.003472222222222222
+        },
+        {
+          "train_loss": 3.970459590355555,
+          "validation_accuracy": 0.006944444444444444
+        }
+      ]
+    },
+    {
+      "seed": 26117,
+      "system": "addressable",
+      "parameters": 11552,
+      "training_seconds": 120.00789420000001,
+      "state_bytes": 18432,
+      "history": [
+        {
+          "train_loss": 4.070255974928538,
+          "validation_accuracy": 0.1111111111111111
+        },
+        {
+          "train_loss": 3.8553562263647714,
+          "validation_accuracy": 0.2569444444444444
+        },
+        {
+          "train_loss": 3.5671911935011544,
+          "validation_accuracy": 0.3506944444444444
+        },
+        {
+          "train_loss": 3.2390746076901755,
+          "validation_accuracy": 0.4305555555555556
+        },
+        {
+          "train_loss": 2.9277422726154327,
+          "validation_accuracy": 0.5208333333333334
+        },
+        {
+          "train_loss": 2.65338134765625,
+          "validation_accuracy": 0.5520833333333334
+        },
+        {
+          "train_loss": 2.42208531498909,
+          "validation_accuracy": 0.5625
+        },
+        {
+          "train_loss": 2.2311095197995505,
+          "validation_accuracy": 0.5763888888888888
+        }
+      ]
+    },
+    {
+      "seed": 26129,
+      "system": "gru",
+      "parameters": 71904,
+      "training_seconds": 80.41245329999947,
+      "state_bytes": 384,
+      "history": [
+        {
+          "train_loss": 4.174085438251495,
+          "validation_accuracy": 0.03819444444444445
+        },
+        {
+          "train_loss": 4.137063761552175,
+          "validation_accuracy": 0.034722222222222224
+        },
+        {
+          "train_loss": 4.111623565355937,
+          "validation_accuracy": 0.024305555555555556
+        },
+        {
+          "train_loss": 4.08761324485143,
+          "validation_accuracy": 0.020833333333333332
+        },
+        {
+          "train_loss": 4.062814017136891,
+          "validation_accuracy": 0.024305555555555556
+        },
+        {
+          "train_loss": 4.035953631003697,
+          "validation_accuracy": 0.020833333333333332
+        },
+        {
+          "train_loss": 4.009079396724701,
+          "validation_accuracy": 0.017361111111111112
+        },
+        {
+          "train_loss": 3.9819484452406564,
+          "validation_accuracy": 0.013888888888888888
+        }
+      ]
+    },
+    {
+      "seed": 26129,
+      "system": "addressable",
+      "parameters": 11552,
+      "training_seconds": 118.61453869999968,
+      "state_bytes": 18432,
+      "history": [
+        {
+          "train_loss": 4.086611072222392,
+          "validation_accuracy": 0.14930555555555555
+        },
+        {
+          "train_loss": 3.8819481829802194,
+          "validation_accuracy": 0.2847222222222222
+        },
+        {
+          "train_loss": 3.6025991638501487,
+          "validation_accuracy": 0.3958333333333333
+        },
+        {
+          "train_loss": 3.274572571118673,
+          "validation_accuracy": 0.4652777777777778
+        },
+        {
+          "train_loss": 2.956819534301758,
+          "validation_accuracy": 0.5347222222222222
+        },
+        {
+          "train_loss": 2.6773745516935983,
+          "validation_accuracy": 0.5833333333333334
+        },
+        {
+          "train_loss": 2.439416060845057,
+          "validation_accuracy": 0.6006944444444444
+        },
+        {
+          "train_loss": 2.2399470706780753,
+          "validation_accuracy": 0.6006944444444444
+        }
+      ]
+    }
+  ],
+  "episodes": [
+    {
+      "seed": 26101,
+      "episode": 0,
+      "system": "gru",
+      "accuracy": 0.041666666666666664,
+      "inference_seconds": 0.03726060000190046,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 81.28706040000179
+    },
+    {
+      "seed": 26101,
+      "episode": 0,
+      "system": "addressable",
+      "accuracy": 0.5416666666666666,
+      "inference_seconds": 0.20319500000186963,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 119.90251420000277
+    },
+    {
+      "seed": 26101,
+      "episode": 0,
+      "system": "last_write",
+      "accuracy": 0.5833333333333334,
+      "inference_seconds": 0.0005145000031916425,
+      "parameters": 0,
+      "state_bytes": 17752,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 0,
+      "system": "sparse_brn",
+      "accuracy": 0.5833333333333334,
+      "inference_seconds": 0.004700599998614052,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 0,
+      "system": "score_online",
+      "accuracy": 0.5833333333333334,
+      "inference_seconds": 0.015039899997645989,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 1,
+      "system": "gru",
+      "accuracy": 0.0,
+      "inference_seconds": 0.04620209999848157,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 81.28706040000179
+    },
+    {
+      "seed": 26101,
+      "episode": 1,
+      "system": "addressable",
+      "accuracy": 0.4583333333333333,
+      "inference_seconds": 0.19402610000179266,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 119.90251420000277
+    },
+    {
+      "seed": 26101,
+      "episode": 1,
+      "system": "last_write",
+      "accuracy": 0.4583333333333333,
+      "inference_seconds": 0.000781399998231791,
+      "parameters": 0,
+      "state_bytes": 17752,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 1,
+      "system": "sparse_brn",
+      "accuracy": 0.5,
+      "inference_seconds": 0.007321500001125969,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 1,
+      "system": "score_online",
+      "accuracy": 0.5,
+      "inference_seconds": 0.022166300001117634,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 2,
+      "system": "gru",
+      "accuracy": 0.041666666666666664,
+      "inference_seconds": 0.03414180000254419,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 81.28706040000179
+    },
+    {
+      "seed": 26101,
+      "episode": 2,
+      "system": "addressable",
+      "accuracy": 0.5833333333333334,
+      "inference_seconds": 0.16972189999796683,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 119.90251420000277
+    },
+    {
+      "seed": 26101,
+      "episode": 2,
+      "system": "last_write",
+      "accuracy": 0.625,
+      "inference_seconds": 0.0005051999978604726,
+      "parameters": 0,
+      "state_bytes": 17752,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 2,
+      "system": "sparse_brn",
+      "accuracy": 0.6666666666666666,
+      "inference_seconds": 0.005813399999169633,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 2,
+      "system": "score_online",
+      "accuracy": 0.6666666666666666,
+      "inference_seconds": 0.02143939999950817,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 3,
+      "system": "gru",
+      "accuracy": 0.0,
+      "inference_seconds": 0.04627769999933662,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 81.28706040000179
+    },
+    {
+      "seed": 26101,
+      "episode": 3,
+      "system": "addressable",
+      "accuracy": 0.5,
+      "inference_seconds": 0.19969850000052247,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 119.90251420000277
+    },
+    {
+      "seed": 26101,
+      "episode": 3,
+      "system": "last_write",
+      "accuracy": 0.5416666666666666,
+      "inference_seconds": 0.0007468000003427733,
+      "parameters": 0,
+      "state_bytes": 17936,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 3,
+      "system": "sparse_brn",
+      "accuracy": 0.5416666666666666,
+      "inference_seconds": 0.006940399998711655,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 3,
+      "system": "score_online",
+      "accuracy": 0.625,
+      "inference_seconds": 0.0220365999994101,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 4,
+      "system": "gru",
+      "accuracy": 0.0,
+      "inference_seconds": 0.045974000000569504,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 81.28706040000179
+    },
+    {
+      "seed": 26101,
+      "episode": 4,
+      "system": "addressable",
+      "accuracy": 0.5833333333333334,
+      "inference_seconds": 0.18574440000156756,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 119.90251420000277
+    },
+    {
+      "seed": 26101,
+      "episode": 4,
+      "system": "last_write",
+      "accuracy": 0.75,
+      "inference_seconds": 0.0007210000003396999,
+      "parameters": 0,
+      "state_bytes": 17752,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 4,
+      "system": "sparse_brn",
+      "accuracy": 0.6666666666666666,
+      "inference_seconds": 0.0067739000005531125,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 4,
+      "system": "score_online",
+      "accuracy": 0.6666666666666666,
+      "inference_seconds": 0.017960299999685958,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 5,
+      "system": "gru",
+      "accuracy": 0.041666666666666664,
+      "inference_seconds": 0.03794710000147461,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 81.28706040000179
+    },
+    {
+      "seed": 26101,
+      "episode": 5,
+      "system": "addressable",
+      "accuracy": 0.4583333333333333,
+      "inference_seconds": 0.19175819999873056,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 119.90251420000277
+    },
+    {
+      "seed": 26101,
+      "episode": 5,
+      "system": "last_write",
+      "accuracy": 0.4166666666666667,
+      "inference_seconds": 0.0007554000003437977,
+      "parameters": 0,
+      "state_bytes": 17844,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 5,
+      "system": "sparse_brn",
+      "accuracy": 0.6666666666666666,
+      "inference_seconds": 0.007411400001728907,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 5,
+      "system": "score_online",
+      "accuracy": 0.6666666666666666,
+      "inference_seconds": 0.022057299996959046,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 6,
+      "system": "gru",
+      "accuracy": 0.0,
+      "inference_seconds": 0.0470616999991762,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 81.28706040000179
+    },
+    {
+      "seed": 26101,
+      "episode": 6,
+      "system": "addressable",
+      "accuracy": 0.375,
+      "inference_seconds": 0.19002939999700175,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 119.90251420000277
+    },
+    {
+      "seed": 26101,
+      "episode": 6,
+      "system": "last_write",
+      "accuracy": 0.625,
+      "inference_seconds": 0.00047709999853395857,
+      "parameters": 0,
+      "state_bytes": 17936,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 6,
+      "system": "sparse_brn",
+      "accuracy": 0.5833333333333334,
+      "inference_seconds": 0.00462629999674391,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 6,
+      "system": "score_online",
+      "accuracy": 0.625,
+      "inference_seconds": 0.01882810000097379,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 7,
+      "system": "gru",
+      "accuracy": 0.0,
+      "inference_seconds": 0.042792300002474803,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 81.28706040000179
+    },
+    {
+      "seed": 26101,
+      "episode": 7,
+      "system": "addressable",
+      "accuracy": 0.625,
+      "inference_seconds": 0.20587589999922784,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 119.90251420000277
+    },
+    {
+      "seed": 26101,
+      "episode": 7,
+      "system": "last_write",
+      "accuracy": 0.6666666666666666,
+      "inference_seconds": 0.0008128000008582603,
+      "parameters": 0,
+      "state_bytes": 17844,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 7,
+      "system": "sparse_brn",
+      "accuracy": 0.6666666666666666,
+      "inference_seconds": 0.008027100000617793,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 7,
+      "system": "score_online",
+      "accuracy": 0.6666666666666666,
+      "inference_seconds": 0.024985100000776583,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 8,
+      "system": "gru",
+      "accuracy": 0.0,
+      "inference_seconds": 0.04809139999997569,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 81.28706040000179
+    },
+    {
+      "seed": 26101,
+      "episode": 8,
+      "system": "addressable",
+      "accuracy": 0.375,
+      "inference_seconds": 0.19989340000029188,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 119.90251420000277
+    },
+    {
+      "seed": 26101,
+      "episode": 8,
+      "system": "last_write",
+      "accuracy": 0.3333333333333333,
+      "inference_seconds": 0.00083710000035353,
+      "parameters": 0,
+      "state_bytes": 17936,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 8,
+      "system": "sparse_brn",
+      "accuracy": 0.5416666666666666,
+      "inference_seconds": 0.0074075000011362135,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 8,
+      "system": "score_online",
+      "accuracy": 0.5416666666666666,
+      "inference_seconds": 0.02377620000333991,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 9,
+      "system": "gru",
+      "accuracy": 0.041666666666666664,
+      "inference_seconds": 0.035093100002995925,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 81.28706040000179
+    },
+    {
+      "seed": 26101,
+      "episode": 9,
+      "system": "addressable",
+      "accuracy": 0.625,
+      "inference_seconds": 0.1832725999993272,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 119.90251420000277
+    },
+    {
+      "seed": 26101,
+      "episode": 9,
+      "system": "last_write",
+      "accuracy": 0.5416666666666666,
+      "inference_seconds": 0.0004936000004818197,
+      "parameters": 0,
+      "state_bytes": 17936,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 9,
+      "system": "sparse_brn",
+      "accuracy": 0.5833333333333334,
+      "inference_seconds": 0.004682499999034917,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 9,
+      "system": "score_online",
+      "accuracy": 0.5833333333333334,
+      "inference_seconds": 0.014749500001926208,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 10,
+      "system": "gru",
+      "accuracy": 0.0,
+      "inference_seconds": 0.03282430000035674,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 81.28706040000179
+    },
+    {
+      "seed": 26101,
+      "episode": 10,
+      "system": "addressable",
+      "accuracy": 0.625,
+      "inference_seconds": 0.18982099999993807,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 119.90251420000277
+    },
+    {
+      "seed": 26101,
+      "episode": 10,
+      "system": "last_write",
+      "accuracy": 0.5416666666666666,
+      "inference_seconds": 0.0007635000001755543,
+      "parameters": 0,
+      "state_bytes": 17844,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 10,
+      "system": "sparse_brn",
+      "accuracy": 0.7083333333333334,
+      "inference_seconds": 0.006947700003365753,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 10,
+      "system": "score_online",
+      "accuracy": 0.7083333333333334,
+      "inference_seconds": 0.021846399999049027,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 11,
+      "system": "gru",
+      "accuracy": 0.041666666666666664,
+      "inference_seconds": 0.04394589999719756,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 81.28706040000179
+    },
+    {
+      "seed": 26101,
+      "episode": 11,
+      "system": "addressable",
+      "accuracy": 0.5833333333333334,
+      "inference_seconds": 0.19823180000093998,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 119.90251420000277
+    },
+    {
+      "seed": 26101,
+      "episode": 11,
+      "system": "last_write",
+      "accuracy": 0.6666666666666666,
+      "inference_seconds": 0.0007775000012770761,
+      "parameters": 0,
+      "state_bytes": 17936,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 11,
+      "system": "sparse_brn",
+      "accuracy": 0.5,
+      "inference_seconds": 0.007106599998223828,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26101,
+      "episode": 11,
+      "system": "score_online",
+      "accuracy": 0.5,
+      "inference_seconds": 0.021263799997541355,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 0,
+      "system": "gru",
+      "accuracy": 0.041666666666666664,
+      "inference_seconds": 0.036160499999823514,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 80.34393409999757
+    },
+    {
+      "seed": 26117,
+      "episode": 0,
+      "system": "addressable",
+      "accuracy": 0.625,
+      "inference_seconds": 0.2569403000015882,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 120.00789420000001
+    },
+    {
+      "seed": 26117,
+      "episode": 0,
+      "system": "last_write",
+      "accuracy": 0.6666666666666666,
+      "inference_seconds": 0.0009228000017174054,
+      "parameters": 0,
+      "state_bytes": 17936,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 0,
+      "system": "sparse_brn",
+      "accuracy": 0.75,
+      "inference_seconds": 0.008672100000694627,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 0,
+      "system": "score_online",
+      "accuracy": 0.75,
+      "inference_seconds": 0.02598040000157198,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 1,
+      "system": "gru",
+      "accuracy": 0.08333333333333333,
+      "inference_seconds": 0.04295049999927869,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 80.34393409999757
+    },
+    {
+      "seed": 26117,
+      "episode": 1,
+      "system": "addressable",
+      "accuracy": 0.5833333333333334,
+      "inference_seconds": 0.21452480000152718,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 120.00789420000001
+    },
+    {
+      "seed": 26117,
+      "episode": 1,
+      "system": "last_write",
+      "accuracy": 0.625,
+      "inference_seconds": 0.0005280000004859176,
+      "parameters": 0,
+      "state_bytes": 17844,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 1,
+      "system": "sparse_brn",
+      "accuracy": 0.625,
+      "inference_seconds": 0.00467199999911827,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 1,
+      "system": "score_online",
+      "accuracy": 0.625,
+      "inference_seconds": 0.022120300000096904,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 2,
+      "system": "gru",
+      "accuracy": 0.041666666666666664,
+      "inference_seconds": 0.03588970000055269,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 80.34393409999757
+    },
+    {
+      "seed": 26117,
+      "episode": 2,
+      "system": "addressable",
+      "accuracy": 0.5833333333333334,
+      "inference_seconds": 0.18039850000059232,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 120.00789420000001
+    },
+    {
+      "seed": 26117,
+      "episode": 2,
+      "system": "last_write",
+      "accuracy": 0.5416666666666666,
+      "inference_seconds": 0.0008445999992545694,
+      "parameters": 0,
+      "state_bytes": 17844,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 2,
+      "system": "sparse_brn",
+      "accuracy": 0.6666666666666666,
+      "inference_seconds": 0.005078100002720021,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 2,
+      "system": "score_online",
+      "accuracy": 0.6666666666666666,
+      "inference_seconds": 0.015981299999111798,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 3,
+      "system": "gru",
+      "accuracy": 0.0,
+      "inference_seconds": 0.032674199999746634,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 80.34393409999757
+    },
+    {
+      "seed": 26117,
+      "episode": 3,
+      "system": "addressable",
+      "accuracy": 0.5416666666666666,
+      "inference_seconds": 0.20226349999938975,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 120.00789420000001
+    },
+    {
+      "seed": 26117,
+      "episode": 3,
+      "system": "last_write",
+      "accuracy": 0.7083333333333334,
+      "inference_seconds": 0.0004948999994667247,
+      "parameters": 0,
+      "state_bytes": 17844,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 3,
+      "system": "sparse_brn",
+      "accuracy": 0.5833333333333334,
+      "inference_seconds": 0.004856100000324659,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 3,
+      "system": "score_online",
+      "accuracy": 0.5833333333333334,
+      "inference_seconds": 0.015396299997519236,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 4,
+      "system": "gru",
+      "accuracy": 0.041666666666666664,
+      "inference_seconds": 0.04349250000086613,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 80.34393409999757
+    },
+    {
+      "seed": 26117,
+      "episode": 4,
+      "system": "addressable",
+      "accuracy": 0.5833333333333334,
+      "inference_seconds": 0.1737396999997145,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 120.00789420000001
+    },
+    {
+      "seed": 26117,
+      "episode": 4,
+      "system": "last_write",
+      "accuracy": 0.6666666666666666,
+      "inference_seconds": 0.0007889000007708091,
+      "parameters": 0,
+      "state_bytes": 17844,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 4,
+      "system": "sparse_brn",
+      "accuracy": 0.6666666666666666,
+      "inference_seconds": 0.00649870000052033,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 4,
+      "system": "score_online",
+      "accuracy": 0.6666666666666666,
+      "inference_seconds": 0.015425600002345163,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 5,
+      "system": "gru",
+      "accuracy": 0.0,
+      "inference_seconds": 0.03911810000136029,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 80.34393409999757
+    },
+    {
+      "seed": 26117,
+      "episode": 5,
+      "system": "addressable",
+      "accuracy": 0.5416666666666666,
+      "inference_seconds": 0.17018340000140597,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 120.00789420000001
+    },
+    {
+      "seed": 26117,
+      "episode": 5,
+      "system": "last_write",
+      "accuracy": 0.625,
+      "inference_seconds": 0.0007937000009405892,
+      "parameters": 0,
+      "state_bytes": 17844,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 5,
+      "system": "sparse_brn",
+      "accuracy": 0.7083333333333334,
+      "inference_seconds": 0.007076099998812424,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 5,
+      "system": "score_online",
+      "accuracy": 0.7083333333333334,
+      "inference_seconds": 0.022686600001179613,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 6,
+      "system": "gru",
+      "accuracy": 0.08333333333333333,
+      "inference_seconds": 0.0479297999991104,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 80.34393409999757
+    },
+    {
+      "seed": 26117,
+      "episode": 6,
+      "system": "addressable",
+      "accuracy": 0.625,
+      "inference_seconds": 0.1804764000007708,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 120.00789420000001
+    },
+    {
+      "seed": 26117,
+      "episode": 6,
+      "system": "last_write",
+      "accuracy": 0.625,
+      "inference_seconds": 0.0007814999989932403,
+      "parameters": 0,
+      "state_bytes": 17844,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 6,
+      "system": "sparse_brn",
+      "accuracy": 0.625,
+      "inference_seconds": 0.007151300000259653,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 6,
+      "system": "score_online",
+      "accuracy": 0.625,
+      "inference_seconds": 0.0209597000030044,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 7,
+      "system": "gru",
+      "accuracy": 0.0,
+      "inference_seconds": 0.03125500000169268,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 80.34393409999757
+    },
+    {
+      "seed": 26117,
+      "episode": 7,
+      "system": "addressable",
+      "accuracy": 0.6666666666666666,
+      "inference_seconds": 0.1973059000010835,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 120.00789420000001
+    },
+    {
+      "seed": 26117,
+      "episode": 7,
+      "system": "last_write",
+      "accuracy": 0.75,
+      "inference_seconds": 0.000506899999891175,
+      "parameters": 0,
+      "state_bytes": 17752,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 7,
+      "system": "sparse_brn",
+      "accuracy": 0.7083333333333334,
+      "inference_seconds": 0.004997100000764476,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 7,
+      "system": "score_online",
+      "accuracy": 0.7083333333333334,
+      "inference_seconds": 0.020138700001552934,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 8,
+      "system": "gru",
+      "accuracy": 0.0,
+      "inference_seconds": 0.03779249999934109,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 80.34393409999757
+    },
+    {
+      "seed": 26117,
+      "episode": 8,
+      "system": "addressable",
+      "accuracy": 0.5416666666666666,
+      "inference_seconds": 0.1872799999982817,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 120.00789420000001
+    },
+    {
+      "seed": 26117,
+      "episode": 8,
+      "system": "last_write",
+      "accuracy": 0.4583333333333333,
+      "inference_seconds": 0.0008095999983197544,
+      "parameters": 0,
+      "state_bytes": 17936,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 8,
+      "system": "sparse_brn",
+      "accuracy": 0.5416666666666666,
+      "inference_seconds": 0.0072166999998444226,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 8,
+      "system": "score_online",
+      "accuracy": 0.5416666666666666,
+      "inference_seconds": 0.022441600001911866,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 9,
+      "system": "gru",
+      "accuracy": 0.041666666666666664,
+      "inference_seconds": 0.04317369999989751,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 80.34393409999757
+    },
+    {
+      "seed": 26117,
+      "episode": 9,
+      "system": "addressable",
+      "accuracy": 0.6666666666666666,
+      "inference_seconds": 0.1969094000014593,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 120.00789420000001
+    },
+    {
+      "seed": 26117,
+      "episode": 9,
+      "system": "last_write",
+      "accuracy": 0.75,
+      "inference_seconds": 0.0008189000000129454,
+      "parameters": 0,
+      "state_bytes": 17568,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 9,
+      "system": "sparse_brn",
+      "accuracy": 0.5833333333333334,
+      "inference_seconds": 0.006856399999378482,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 9,
+      "system": "score_online",
+      "accuracy": 0.5833333333333334,
+      "inference_seconds": 0.01611620000039693,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 10,
+      "system": "gru",
+      "accuracy": 0.0,
+      "inference_seconds": 0.04043480000109412,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 80.34393409999757
+    },
+    {
+      "seed": 26117,
+      "episode": 10,
+      "system": "addressable",
+      "accuracy": 0.5416666666666666,
+      "inference_seconds": 0.19861579999997048,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 120.00789420000001
+    },
+    {
+      "seed": 26117,
+      "episode": 10,
+      "system": "last_write",
+      "accuracy": 0.625,
+      "inference_seconds": 0.0006018999993102625,
+      "parameters": 0,
+      "state_bytes": 17844,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 10,
+      "system": "sparse_brn",
+      "accuracy": 0.5416666666666666,
+      "inference_seconds": 0.004988600001524901,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 10,
+      "system": "score_online",
+      "accuracy": 0.5833333333333334,
+      "inference_seconds": 0.021665400003257673,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 11,
+      "system": "gru",
+      "accuracy": 0.0,
+      "inference_seconds": 0.03595099999802187,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 80.34393409999757
+    },
+    {
+      "seed": 26117,
+      "episode": 11,
+      "system": "addressable",
+      "accuracy": 0.5416666666666666,
+      "inference_seconds": 0.18867880000107107,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 120.00789420000001
+    },
+    {
+      "seed": 26117,
+      "episode": 11,
+      "system": "last_write",
+      "accuracy": 0.5833333333333334,
+      "inference_seconds": 0.000509600002260413,
+      "parameters": 0,
+      "state_bytes": 17936,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 11,
+      "system": "sparse_brn",
+      "accuracy": 0.6666666666666666,
+      "inference_seconds": 0.004460399999516085,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26117,
+      "episode": 11,
+      "system": "score_online",
+      "accuracy": 0.6666666666666666,
+      "inference_seconds": 0.016893600000912556,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 0,
+      "system": "gru",
+      "accuracy": 0.0,
+      "inference_seconds": 0.04988429999866639,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 80.41245329999947
+    },
+    {
+      "seed": 26129,
+      "episode": 0,
+      "system": "addressable",
+      "accuracy": 0.5833333333333334,
+      "inference_seconds": 0.23065800000040326,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 118.61453869999968
+    },
+    {
+      "seed": 26129,
+      "episode": 0,
+      "system": "last_write",
+      "accuracy": 0.5416666666666666,
+      "inference_seconds": 0.0005854000010003801,
+      "parameters": 0,
+      "state_bytes": 17752,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 0,
+      "system": "sparse_brn",
+      "accuracy": 0.75,
+      "inference_seconds": 0.005099300000438234,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 0,
+      "system": "score_online",
+      "accuracy": 0.7083333333333334,
+      "inference_seconds": 0.01836399999956484,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 1,
+      "system": "gru",
+      "accuracy": 0.041666666666666664,
+      "inference_seconds": 0.03811330000098678,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 80.41245329999947
+    },
+    {
+      "seed": 26129,
+      "episode": 1,
+      "system": "addressable",
+      "accuracy": 0.7083333333333334,
+      "inference_seconds": 0.19886359999873093,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 118.61453869999968
+    },
+    {
+      "seed": 26129,
+      "episode": 1,
+      "system": "last_write",
+      "accuracy": 0.7083333333333334,
+      "inference_seconds": 0.0005530999987968244,
+      "parameters": 0,
+      "state_bytes": 17844,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 1,
+      "system": "sparse_brn",
+      "accuracy": 0.7083333333333334,
+      "inference_seconds": 0.007980599999427795,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 1,
+      "system": "score_online",
+      "accuracy": 0.7083333333333334,
+      "inference_seconds": 0.022695700001349906,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 2,
+      "system": "gru",
+      "accuracy": 0.041666666666666664,
+      "inference_seconds": 0.04186870000194176,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 80.41245329999947
+    },
+    {
+      "seed": 26129,
+      "episode": 2,
+      "system": "addressable",
+      "accuracy": 0.5833333333333334,
+      "inference_seconds": 0.20418439999775728,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 118.61453869999968
+    },
+    {
+      "seed": 26129,
+      "episode": 2,
+      "system": "last_write",
+      "accuracy": 0.7083333333333334,
+      "inference_seconds": 0.0005461000000650529,
+      "parameters": 0,
+      "state_bytes": 17752,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 2,
+      "system": "sparse_brn",
+      "accuracy": 0.625,
+      "inference_seconds": 0.005300400000123773,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 2,
+      "system": "score_online",
+      "accuracy": 0.5833333333333334,
+      "inference_seconds": 0.018090900000970578,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 3,
+      "system": "gru",
+      "accuracy": 0.0,
+      "inference_seconds": 0.052136400001472794,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 80.41245329999947
+    },
+    {
+      "seed": 26129,
+      "episode": 3,
+      "system": "addressable",
+      "accuracy": 0.5,
+      "inference_seconds": 0.17997059999834164,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 118.61453869999968
+    },
+    {
+      "seed": 26129,
+      "episode": 3,
+      "system": "last_write",
+      "accuracy": 0.5,
+      "inference_seconds": 0.0005036000002291985,
+      "parameters": 0,
+      "state_bytes": 17752,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 3,
+      "system": "sparse_brn",
+      "accuracy": 0.7083333333333334,
+      "inference_seconds": 0.0045792999990226235,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 3,
+      "system": "score_online",
+      "accuracy": 0.6666666666666666,
+      "inference_seconds": 0.018993400000908878,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 4,
+      "system": "gru",
+      "accuracy": 0.041666666666666664,
+      "inference_seconds": 0.03896979999990435,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 80.41245329999947
+    },
+    {
+      "seed": 26129,
+      "episode": 4,
+      "system": "addressable",
+      "accuracy": 0.5833333333333334,
+      "inference_seconds": 0.18912120000095456,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 118.61453869999968
+    },
+    {
+      "seed": 26129,
+      "episode": 4,
+      "system": "last_write",
+      "accuracy": 0.6666666666666666,
+      "inference_seconds": 0.0007786000023770612,
+      "parameters": 0,
+      "state_bytes": 17844,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 4,
+      "system": "sparse_brn",
+      "accuracy": 0.7916666666666666,
+      "inference_seconds": 0.007609899999806657,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 4,
+      "system": "score_online",
+      "accuracy": 0.7916666666666666,
+      "inference_seconds": 0.01820660000157659,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 5,
+      "system": "gru",
+      "accuracy": 0.0,
+      "inference_seconds": 0.032894299998588394,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 80.41245329999947
+    },
+    {
+      "seed": 26129,
+      "episode": 5,
+      "system": "addressable",
+      "accuracy": 0.5416666666666666,
+      "inference_seconds": 0.18524649999744724,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 118.61453869999968
+    },
+    {
+      "seed": 26129,
+      "episode": 5,
+      "system": "last_write",
+      "accuracy": 0.5,
+      "inference_seconds": 0.0005225999993854202,
+      "parameters": 0,
+      "state_bytes": 17936,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 5,
+      "system": "sparse_brn",
+      "accuracy": 0.5833333333333334,
+      "inference_seconds": 0.0049242999994021375,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 5,
+      "system": "score_online",
+      "accuracy": 0.5833333333333334,
+      "inference_seconds": 0.019540400000551017,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 6,
+      "system": "gru",
+      "accuracy": 0.041666666666666664,
+      "inference_seconds": 0.03894679999939399,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 80.41245329999947
+    },
+    {
+      "seed": 26129,
+      "episode": 6,
+      "system": "addressable",
+      "accuracy": 0.7083333333333334,
+      "inference_seconds": 0.20879229999991367,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 118.61453869999968
+    },
+    {
+      "seed": 26129,
+      "episode": 6,
+      "system": "last_write",
+      "accuracy": 0.6666666666666666,
+      "inference_seconds": 0.0007871999987401068,
+      "parameters": 0,
+      "state_bytes": 17844,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 6,
+      "system": "sparse_brn",
+      "accuracy": 0.7083333333333334,
+      "inference_seconds": 0.00491649999821675,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 6,
+      "system": "score_online",
+      "accuracy": 0.7083333333333334,
+      "inference_seconds": 0.017581199997948715,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 7,
+      "system": "gru",
+      "accuracy": 0.0,
+      "inference_seconds": 0.04485919999933685,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 80.41245329999947
+    },
+    {
+      "seed": 26129,
+      "episode": 7,
+      "system": "addressable",
+      "accuracy": 0.7083333333333334,
+      "inference_seconds": 0.17870620000030613,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 118.61453869999968
+    },
+    {
+      "seed": 26129,
+      "episode": 7,
+      "system": "last_write",
+      "accuracy": 0.625,
+      "inference_seconds": 0.0007804999986547045,
+      "parameters": 0,
+      "state_bytes": 17752,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 7,
+      "system": "sparse_brn",
+      "accuracy": 0.625,
+      "inference_seconds": 0.007163100002799183,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 7,
+      "system": "score_online",
+      "accuracy": 0.625,
+      "inference_seconds": 0.016439000002719695,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 8,
+      "system": "gru",
+      "accuracy": 0.0,
+      "inference_seconds": 0.04036160000032396,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 80.41245329999947
+    },
+    {
+      "seed": 26129,
+      "episode": 8,
+      "system": "addressable",
+      "accuracy": 0.3333333333333333,
+      "inference_seconds": 0.1799096999966423,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 118.61453869999968
+    },
+    {
+      "seed": 26129,
+      "episode": 8,
+      "system": "last_write",
+      "accuracy": 0.5833333333333334,
+      "inference_seconds": 0.0007780999985698145,
+      "parameters": 0,
+      "state_bytes": 17936,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 8,
+      "system": "sparse_brn",
+      "accuracy": 0.5,
+      "inference_seconds": 0.007376499997917563,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 8,
+      "system": "score_online",
+      "accuracy": 0.5,
+      "inference_seconds": 0.022655000000668224,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 9,
+      "system": "gru",
+      "accuracy": 0.0,
+      "inference_seconds": 0.04406080000262591,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 80.41245329999947
+    },
+    {
+      "seed": 26129,
+      "episode": 9,
+      "system": "addressable",
+      "accuracy": 0.625,
+      "inference_seconds": 0.1985443999983545,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 118.61453869999968
+    },
+    {
+      "seed": 26129,
+      "episode": 9,
+      "system": "last_write",
+      "accuracy": 0.7916666666666666,
+      "inference_seconds": 0.00047679999988758937,
+      "parameters": 0,
+      "state_bytes": 17936,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 9,
+      "system": "sparse_brn",
+      "accuracy": 0.7916666666666666,
+      "inference_seconds": 0.004372099996544421,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 9,
+      "system": "score_online",
+      "accuracy": 0.7916666666666666,
+      "inference_seconds": 0.014089499996771337,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 10,
+      "system": "gru",
+      "accuracy": 0.0,
+      "inference_seconds": 0.043975500000669854,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 80.41245329999947
+    },
+    {
+      "seed": 26129,
+      "episode": 10,
+      "system": "addressable",
+      "accuracy": 0.5833333333333334,
+      "inference_seconds": 0.17386780000015278,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 118.61453869999968
+    },
+    {
+      "seed": 26129,
+      "episode": 10,
+      "system": "last_write",
+      "accuracy": 0.625,
+      "inference_seconds": 0.0007599000018672086,
+      "parameters": 0,
+      "state_bytes": 17844,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 10,
+      "system": "sparse_brn",
+      "accuracy": 0.5833333333333334,
+      "inference_seconds": 0.005131099998834543,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 10,
+      "system": "score_online",
+      "accuracy": 0.5833333333333334,
+      "inference_seconds": 0.015067199998156866,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 11,
+      "system": "gru",
+      "accuracy": 0.0,
+      "inference_seconds": 0.039061300001776544,
+      "parameters": 71904,
+      "state_bytes": 384,
+      "training_seconds": 80.41245329999947
+    },
+    {
+      "seed": 26129,
+      "episode": 11,
+      "system": "addressable",
+      "accuracy": 0.75,
+      "inference_seconds": 0.1954160999994201,
+      "parameters": 11552,
+      "state_bytes": 18432,
+      "training_seconds": 118.61453869999968
+    },
+    {
+      "seed": 26129,
+      "episode": 11,
+      "system": "last_write",
+      "accuracy": 0.6666666666666666,
+      "inference_seconds": 0.000743799999327166,
+      "parameters": 0,
+      "state_bytes": 17844,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 11,
+      "system": "sparse_brn",
+      "accuracy": 0.7083333333333334,
+      "inference_seconds": 0.006505200002720812,
+      "parameters": 0,
+      "state_bytes": 2370,
+      "training_seconds": 0
+    },
+    {
+      "seed": 26129,
+      "episode": 11,
+      "system": "score_online",
+      "accuracy": 0.7083333333333334,
+      "inference_seconds": 0.014405999998416519,
+      "parameters": 0,
+      "state_bytes": 37217,
+      "training_seconds": 0
+    }
+  ],
+  "seed_pairs": [
+    {
+      "seed": 26101,
+      "addressable_minus_gru": 0.5104166666666666,
+      "gru": 0.01736111111111111,
+      "addressable": 0.5277777777777778
+    },
+    {
+      "seed": 26117,
+      "addressable_minus_gru": 0.5590277777777779,
+      "gru": 0.027777777777777776,
+      "addressable": 0.5868055555555557
+    },
+    {
+      "seed": 26129,
+      "addressable_minus_gru": 0.5868055555555556,
+      "gru": 0.013888888888888888,
+      "addressable": 0.6006944444444444
+    }
+  ],
+  "summary": {
+    "gru": {
+      "mean": 0.019675925925925923,
+      "sd": 0.0072280069425907385,
+      "per_seed": [
+        0.01736111111111111,
+        0.027777777777777776,
+        0.013888888888888888
+      ],
+      "parameters": 71904,
+      "training_seconds_mean": 80.68114926666628,
+      "state_bytes_mean": 384.0,
+      "inference_seconds_mean": 0.04082128611147103
+    },
+    "addressable": {
+      "mean": 0.5717592592592593,
+      "sd": 0.03871696454555031,
+      "per_seed": [
+        0.5277777777777778,
+        0.5868055555555557,
+        0.6006944444444444
+      ],
+      "parameters": 11552,
+      "training_seconds_mean": 119.50831570000082,
+      "state_bytes_mean": 18432.0,
+      "inference_seconds_mean": 0.19394070833317933
+    },
+    "last_write": {
+      "mean": 0.6099537037037036,
+      "sd": 0.041132767694251976,
+      "per_seed": [
+        0.5625,
+        0.6354166666666666,
+        0.6319444444444444
+      ],
+      "parameters": 0,
+      "training_seconds_mean": 0,
+      "state_bytes_mean": 17841.444444444445,
+      "inference_seconds_mean": 0.0006778583333976308
+    },
+    "sparse_brn": {
+      "mean": 0.6377314814814815,
+      "sd": 0.03647210939025173,
+      "per_seed": [
+        0.6006944444444444,
+        0.638888888888889,
+        0.6736111111111112
+      ],
+      "parameters": 0,
+      "training_seconds_mean": 0,
+      "state_bytes_mean": 2370.0,
+      "inference_seconds_mean": 0.006145577777715516
+    },
+    "score_online": {
+      "mean": 0.638888888888889,
+      "sd": 0.026214702900245683,
+      "per_seed": [
+        0.611111111111111,
+        0.6423611111111112,
+        0.6631944444444444
+      ],
+      "parameters": 0,
+      "training_seconds_mean": 0,
+      "state_bytes_mean": 37217.0,
+      "inference_seconds_mean": 0.019391208333622165
+    }
+  },
+  "paired": {
+    "addressable": {
+      "mean": 0.5520833333333334,
+      "sd": 0.03866503029743075,
+      "per_seed": [
+        0.5104166666666666,
+        0.5590277777777779,
+        0.5868055555555556
+      ]
+    }
+  },
+  "primary_criterion_met": true,
+  "completed_utc": "2026-12-03T11:09:19.948017+00:00"
+}

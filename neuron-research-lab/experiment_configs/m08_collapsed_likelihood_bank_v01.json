@@ -1,0 +1,42 @@
+{
+  "experiment_id": "M08-COLLAPSED-LIKELIHOOD-BANK-V01",
+  "research_goal": "Test a shared-state Bayesian candidate-rate bank for off-grid repeated shifts, collapsing per-hypothesis memories to reduce state and update cost.",
+  "calibration_seeds": [45101,45103,45107,45109,45111],
+  "calibration_episodes_per_seed": 2,
+  "evaluation_seeds": [45201,45203,45207,45209,45211,45213,45217,45219,45221,45223],
+  "evaluation_episodes_per_seed_condition": 3,
+  "phase_updates": 1024,
+  "checkpoint_updates": [1024,1152,1280,1536,2048,2176,2304,2560,3072],
+  "checkpoints": [1024,1152,1280,1536,2048,2176,2304,2560,3072],
+  "subjects": 64,
+  "values": 16,
+  "key_sampling": [
+    {"name":"uniform","distribution":"uniform"},
+    {"name":"zipf_alpha_1_5","distribution":"zipf","alpha":1.5}
+  ],
+  "profiles": [
+    {"name":"noise_off_grid","initial_revision":0.10,"initial_noise":0.15,"rates":[[0.10,0.15],[0.10,0.42],[0.10,0.15]]},
+    {"name":"revision_off_grid","initial_revision":0.10,"initial_noise":0.20,"rates":[[0.10,0.20],[0.32,0.20],[0.10,0.20]]},
+    {"name":"joint_off_grid","initial_revision":0.10,"initial_noise":0.15,"rates":[[0.10,0.15],[0.27,0.42],[0.10,0.15]]}
+  ],
+  "candidate_revision_rates": [0.05,0.10,0.20,0.30,0.35,0.40,0.50],
+  "candidate_noise_rates": [0.05,0.15,0.20,0.30,0.40,0.45,0.55],
+  "prior_rate_sd": 0.15,
+  "evidence_decay": 0.995,
+  "evidence_decay_sweep": [0.995,0.999,0.9995],
+  "primary_decay": 0.995,
+  "active_switch_log_margin": 0.35,
+  "active_hypotheses": [6],
+  "window_refresh_sweep": [{"window":512,"interval":128}],
+  "bocpd": {"chunk_size":128,"hazard":0.125,"max_run_chunks":16,"initial_prior_strength":30.0,"reset_prior_alpha":1.0},
+  "methods": ["last_write","brn_online_noise","top2_frozen","top2_phase_oracle","top2_window_512_128","top2_bocpd","full_exact_bank_995","top2_pruned_6","collapsed_bank_995","collapsed_bank_999","collapsed_bank_9995"],
+  "predeclared_criteria": {
+    "primary_method": "collapsed_bank_995",
+    "first_shift_plus_updates": 512,
+    "accuracy_gap_to_full_bank_pp": 3.0,
+    "min_conditions_within_full_bank_gap": 5,
+    "min_conditions_gain_1pp_over_window": 4,
+    "max_state_multiple_of_single_top2": 5.0,
+    "max_episode_time_multiple_of_window": 1.0
+  }
+}

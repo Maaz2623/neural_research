@@ -1,0 +1,921 @@
+{
+  "experiment_id": "M03-BRN-CONTINUAL-DOCUMENTS-V01-PILOT",
+  "timestamp": "20261207_131400",
+  "config": {
+    "experiment_id": "M03-BRN-CONTINUAL-DOCUMENTS-V01",
+    "research_question": "Across a sequence of noisy relational documents, can sparse BRN maintain unchanged facts while updating confirmed revisions, and does online noise adaptation help over a fixed Bayesian memory?",
+    "hypothesis": "The adaptive-noise BRN V0.11 will improve late-document exact recall over fixed-noise BRN V0.10 when documents contain 10% one-off contradictory observations and 20% confirmed fact revisions, without reducing retention of facts that remain unchanged.",
+    "primary_success_criterion": "Across five paired fresh seeds, mean end-to-end query accuracy over documents 4-5 is at least 3 percentage points higher for BRN V0.11 than BRN V0.10, positive on at least 4/5 seeds, with mean observation parser field accuracy of at least 95%.",
+    "success_thresholds": {
+      "min_late_gain_over_static_brn": 0.03,
+      "min_positive_seeds": 4,
+      "min_parser_accuracy": 0.95
+    },
+    "seeds": [
+      63001
+    ],
+    "domain_spec": "experiment_configs/m09_brn_domain_b.json",
+    "documents": 5,
+    "revision_fraction_per_document": 0.2,
+    "one_off_noise_fraction_per_document": 0.1,
+    "parser_train_examples": 256,
+    "parser_epochs": 1,
+    "parser_batch_size": 128,
+    "parser_learning_rate": 0.002,
+    "revision_probability_model": 0.2,
+    "noise_probability_model": 0.1,
+    "adaptive_noise_initial": 0.1,
+    "adaptive_noise_rate_step": 0.001,
+    "edrn_support_threshold": 2,
+    "edrn_evidence_window": 24,
+    "torch_threads": 4,
+    "notes": "Every condition receives identical generated document text and parser predictions. Only predicted tuples reach memories; gold entities, relations, values, revisions and query answers are used only for scoring. Each true revision is preceded by the previous value and followed by two adjacent confirmations of the new value. Noise is one isolated contradictory statement per selected key/document.",
+    "contexts": 4,
+    "subjects": 12,
+    "relations": 3,
+    "values": 48
+  },
+  "pilot_only": true,
+  "environment": {
+    "python": "3.11.18 (main, Oct 26 2026, 14:08:50) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.15.0+cpu",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "torch_threads": 4,
+    "device": "cpu"
+  },
+  "parser_runs": [
+    {
+      "seed": 63001,
+      "parser_training_seconds": 0.04290909999963333,
+      "parser_parameters": 39235,
+      "observation_parser_accuracy": 0.320343137254902,
+      "observation_count": 1020,
+      "losses": [
+        8.860341548919678
+      ]
+    }
+  ],
+  "parser_accuracy": {
+    "mean": 0.320343137254902,
+    "sd": 0.0,
+    "per_seed": [
+      0.320343137254902
+    ]
+  },
+  "runs": [
+    {
+      "seed": 63001,
+      "document": 1,
+      "model": "last_write",
+      "query_accuracy": 0.020833333333333332,
+      "stable_since_start_accuracy": 0.020833333333333332,
+      "stable_key_count": 144,
+      "revised_key_accuracy": null,
+      "revised_key_count": 0,
+      "accuracy_given_correct_query_parse": 0.0,
+      "query_parser_accuracy": 0.034722222222222224,
+      "observation_parser_accuracy": 0.3300653594771242,
+      "cumulative_observation_parser_accuracy": 0.3300653594771242,
+      "state_bytes": 3468,
+      "update_seconds": 8.629999865661375e-05,
+      "read_seconds": 0.00014170000031299423,
+      "parser_seconds": 0.02129259999946953,
+      "writes": 153,
+      "noise_estimate": null
+    },
+    {
+      "seed": 63001,
+      "document": 1,
+      "model": "brn_static_v10",
+      "query_accuracy": 0.020833333333333332,
+      "stable_since_start_accuracy": 0.020833333333333332,
+      "stable_key_count": 144,
+      "revised_key_accuracy": null,
+      "revised_key_count": 0,
+      "accuracy_given_correct_query_parse": 0.0,
+      "query_parser_accuracy": 0.034722222222222224,
+      "observation_parser_accuracy": 0.3300653594771242,
+      "cumulative_observation_parser_accuracy": 0.3300653594771242,
+      "state_bytes": 2370,
+      "update_seconds": 0.0008105000006253249,
+      "read_seconds": 0.00026729999990493525,
+      "parser_seconds": 0.02129259999946953,
+      "writes": 153,
+      "noise_estimate": 0.1
+    },
+    {
+      "seed": 63001,
+      "document": 1,
+      "model": "brn_adaptive_v11",
+      "query_accuracy": 0.020833333333333332,
+      "stable_since_start_accuracy": 0.020833333333333332,
+      "stable_key_count": 144,
+      "revised_key_accuracy": null,
+      "revised_key_count": 0,
+      "accuracy_given_correct_query_parse": 0.0,
+      "query_parser_accuracy": 0.034722222222222224,
+      "observation_parser_accuracy": 0.3300653594771242,
+      "cumulative_observation_parser_accuracy": 0.3300653594771242,
+      "state_bytes": 2370,
+      "update_seconds": 0.0011070999980802299,
+      "read_seconds": 0.00028169999950478086,
+      "parser_seconds": 0.02129259999946953,
+      "writes": 153,
+      "noise_estimate": 0.09482702999177402
+    },
+    {
+      "seed": 63001,
+      "document": 1,
+      "model": "edrn_v03",
+      "query_accuracy": 0.020833333333333332,
+      "stable_since_start_accuracy": 0.020833333333333332,
+      "stable_key_count": 144,
+      "revised_key_accuracy": null,
+      "revised_key_count": 0,
+      "accuracy_given_correct_query_parse": 0.0,
+      "query_parser_accuracy": 0.034722222222222224,
+      "observation_parser_accuracy": 0.3300653594771242,
+      "cumulative_observation_parser_accuracy": 0.3300653594771242,
+      "state_bytes": 4332,
+      "update_seconds": 0.00015919999441393884,
+      "read_seconds": 0.00013240000043879263,
+      "parser_seconds": 0.02129259999946953,
+      "writes": 39,
+      "noise_estimate": null
+    },
+    {
+      "seed": 63001,
+      "document": 1,
+      "model": "edrn_v04_packed",
+      "query_accuracy": 0.020833333333333332,
+      "stable_since_start_accuracy": 0.020833333333333332,
+      "stable_key_count": 144,
+      "revised_key_accuracy": null,
+      "revised_key_count": 0,
+      "accuracy_given_correct_query_parse": 0.0,
+      "query_parser_accuracy": 0.034722222222222224,
+      "observation_parser_accuracy": 0.3300653594771242,
+      "cumulative_observation_parser_accuracy": 0.3300653594771242,
+      "state_bytes": 1426,
+      "update_seconds": 0.00017600000228412682,
+      "read_seconds": 0.0001461000001654611,
+      "parser_seconds": 0.02129259999946953,
+      "writes": 39,
+      "noise_estimate": null
+    },
+    {
+      "seed": 63001,
+      "document": 2,
+      "model": "last_write",
+      "query_accuracy": 0.041666666666666664,
+      "stable_since_start_accuracy": 0.043478260869565216,
+      "stable_key_count": 115,
+      "revised_key_accuracy": 0.034482758620689655,
+      "revised_key_count": 29,
+      "accuracy_given_correct_query_parse": 0.0,
+      "query_parser_accuracy": 0.020833333333333332,
+      "observation_parser_accuracy": 0.3267123287671233,
+      "cumulative_observation_parser_accuracy": 0.3267123287671233,
+      "state_bytes": 4480,
+      "update_seconds": 0.00012399999741319334,
+      "read_seconds": 0.0002524999999877764,
+      "parser_seconds": 0.025086699999519624,
+      "writes": 365,
+      "noise_estimate": null
+    },
+    {
+      "seed": 63001,
+      "document": 2,
+      "model": "brn_static_v10",
+      "query_accuracy": 0.041666666666666664,
+      "stable_since_start_accuracy": 0.043478260869565216,
+      "stable_key_count": 115,
+      "revised_key_accuracy": 0.034482758620689655,
+      "revised_key_count": 29,
+      "accuracy_given_correct_query_parse": 0.0,
+      "query_parser_accuracy": 0.020833333333333332,
+      "observation_parser_accuracy": 0.3267123287671233,
+      "cumulative_observation_parser_accuracy": 0.3267123287671233,
+      "state_bytes": 2370,
+      "update_seconds": 0.001426199994966737,
+      "read_seconds": 0.00044800000068789814,
+      "parser_seconds": 0.025086699999519624,
+      "writes": 365,
+      "noise_estimate": 0.1
+    },
+    {
+      "seed": 63001,
+      "document": 2,
+      "model": "brn_adaptive_v11",
+      "query_accuracy": 0.041666666666666664,
+      "stable_since_start_accuracy": 0.043478260869565216,
+      "stable_key_count": 115,
+      "revised_key_accuracy": 0.034482758620689655,
+      "revised_key_count": 29,
+      "accuracy_given_correct_query_parse": 0.0,
+      "query_parser_accuracy": 0.020833333333333332,
+      "observation_parser_accuracy": 0.3267123287671233,
+      "cumulative_observation_parser_accuracy": 0.3267123287671233,
+      "state_bytes": 2370,
+      "update_seconds": 0.0019445999987510731,
+      "read_seconds": 0.0005006000001230859,
+      "parser_seconds": 0.025086699999519624,
+      "writes": 365,
+      "noise_estimate": 0.08578808741683618
+    },
+    {
+      "seed": 63001,
+      "document": 2,
+      "model": "edrn_v03",
+      "query_accuracy": 0.04861111111111111,
+      "stable_since_start_accuracy": 0.034782608695652174,
+      "stable_key_count": 115,
+      "revised_key_accuracy": 0.10344827586206896,
+      "revised_key_count": 29,
+      "accuracy_given_correct_query_parse": 0.3333333333333333,
+      "query_parser_accuracy": 0.020833333333333332,
+      "observation_parser_accuracy": 0.3267123287671233,
+      "cumulative_observation_parser_accuracy": 0.3267123287671233,
+      "state_bytes": 6008,
+      "update_seconds": 0.0002637999887156184,
+      "read_seconds": 0.00022600000011152588,
+      "parser_seconds": 0.025086699999519624,
+      "writes": 69,
+      "noise_estimate": null
+    },
+    {
+      "seed": 63001,
+      "document": 2,
+      "model": "edrn_v04_packed",
+      "query_accuracy": 0.04861111111111111,
+      "stable_since_start_accuracy": 0.034782608695652174,
+      "stable_key_count": 115,
+      "revised_key_accuracy": 0.10344827586206896,
+      "revised_key_count": 29,
+      "accuracy_given_correct_query_parse": 0.3333333333333333,
+      "query_parser_accuracy": 0.020833333333333332,
+      "observation_parser_accuracy": 0.3267123287671233,
+      "cumulative_observation_parser_accuracy": 0.3267123287671233,
+      "state_bytes": 1426,
+      "update_seconds": 0.0002756999901976087,
+      "read_seconds": 0.00025209999967046315,
+      "parser_seconds": 0.025086699999519624,
+      "writes": 69,
+      "noise_estimate": null
+    },
+    {
+      "seed": 63001,
+      "document": 3,
+      "model": "last_write",
+      "query_accuracy": 0.04861111111111111,
+      "stable_since_start_accuracy": 0.05555555555555555,
+      "stable_key_count": 90,
+      "revised_key_accuracy": 0.034482758620689655,
+      "revised_key_count": 29,
+      "accuracy_given_correct_query_parse": 0.0,
+      "query_parser_accuracy": 0.034722222222222224,
+      "observation_parser_accuracy": 0.3223458904109589,
+      "cumulative_observation_parser_accuracy": 0.3223458904109589,
+      "state_bytes": 6220,
+      "update_seconds": 0.00015300000268325675,
+      "read_seconds": 0.00020510000013018725,
+      "parser_seconds": 0.032679900000402995,
+      "writes": 584,
+      "noise_estimate": null
+    },
+    {
+      "seed": 63001,
+      "document": 3,
+      "model": "brn_static_v10",
+      "query_accuracy": 0.04861111111111111,
+      "stable_since_start_accuracy": 0.05555555555555555,
+      "stable_key_count": 90,
+      "revised_key_accuracy": 0.034482758620689655,
+      "revised_key_count": 29,
+      "accuracy_given_correct_query_parse": 0.0,
+      "query_parser_accuracy": 0.034722222222222224,
+      "observation_parser_accuracy": 0.3223458904109589,
+      "cumulative_observation_parser_accuracy": 0.3223458904109589,
+      "state_bytes": 2370,
+      "update_seconds": 0.001676100004260661,
+      "read_seconds": 0.00039480000032199314,
+      "parser_seconds": 0.032679900000402995,
+      "writes": 584,
+      "noise_estimate": 0.1
+    },
+    {
+      "seed": 63001,
+      "document": 3,
+      "model": "brn_adaptive_v11",
+      "query_accuracy": 0.04861111111111111,
+      "stable_since_start_accuracy": 0.05555555555555555,
+      "stable_key_count": 90,
+      "revised_key_accuracy": 0.034482758620689655,
+      "revised_key_count": 29,
+      "accuracy_given_correct_query_parse": 0.0,
+      "query_parser_accuracy": 0.034722222222222224,
+      "observation_parser_accuracy": 0.3223458904109589,
+      "cumulative_observation_parser_accuracy": 0.3223458904109589,
+      "state_bytes": 2370,
+      "update_seconds": 0.0022356999979820102,
+      "read_seconds": 0.00045879999925091397,
+      "parser_seconds": 0.032679900000402995,
+      "writes": 584,
+      "noise_estimate": 0.06334717848636981
+    },
+    {
+      "seed": 63001,
+      "document": 3,
+      "model": "edrn_v03",
+      "query_accuracy": 0.04861111111111111,
+      "stable_since_start_accuracy": 0.044444444444444446,
+      "stable_key_count": 90,
+      "revised_key_accuracy": 0.034482758620689655,
+      "revised_key_count": 29,
+      "accuracy_given_correct_query_parse": 0.0,
+      "query_parser_accuracy": 0.034722222222222224,
+      "observation_parser_accuracy": 0.3223458904109589,
+      "cumulative_observation_parser_accuracy": 0.3223458904109589,
+      "state_bytes": 7748,
+      "update_seconds": 0.0002880000047298381,
+      "read_seconds": 0.00021210000068094814,
+      "parser_seconds": 0.032679900000402995,
+      "writes": 97,
+      "noise_estimate": null
+    },
+    {
+      "seed": 63001,
+      "document": 3,
+      "model": "edrn_v04_packed",
+      "query_accuracy": 0.04861111111111111,
+      "stable_since_start_accuracy": 0.044444444444444446,
+      "stable_key_count": 90,
+      "revised_key_accuracy": 0.034482758620689655,
+      "revised_key_count": 29,
+      "accuracy_given_correct_query_parse": 0.0,
+      "query_parser_accuracy": 0.034722222222222224,
+      "observation_parser_accuracy": 0.3223458904109589,
+      "cumulative_observation_parser_accuracy": 0.3223458904109589,
+      "state_bytes": 1426,
+      "update_seconds": 0.00031090000538824825,
+      "read_seconds": 0.00023700000019744039,
+      "parser_seconds": 0.032679900000402995,
+      "writes": 97,
+      "noise_estimate": null
+    },
+    {
+      "seed": 63001,
+      "document": 4,
+      "model": "last_write",
+      "query_accuracy": 0.0625,
+      "stable_since_start_accuracy": 0.056338028169014086,
+      "stable_key_count": 71,
+      "revised_key_accuracy": 0.13793103448275862,
+      "revised_key_count": 29,
+      "accuracy_given_correct_query_parse": 0.0,
+      "query_parser_accuracy": 0.020833333333333332,
+      "observation_parser_accuracy": 0.3224502487562189,
+      "cumulative_observation_parser_accuracy": 0.3224502487562189,
+      "state_bytes": 6496,
+      "update_seconds": 0.0001435999956811429,
+      "read_seconds": 0.00020180000046821078,
+      "parser_seconds": 0.028336200000012468,
+      "writes": 804,
+      "noise_estimate": null
+    },
+    {
+      "seed": 63001,
+      "document": 4,
+      "model": "brn_static_v10",
+      "query_accuracy": 0.0625,
+      "stable_since_start_accuracy": 0.056338028169014086,
+      "stable_key_count": 71,
+      "revised_key_accuracy": 0.13793103448275862,
+      "revised_key_count": 29,
+      "accuracy_given_correct_query_parse": 0.0,
+      "query_parser_accuracy": 0.020833333333333332,
+      "observation_parser_accuracy": 0.3224502487562189,
+      "cumulative_observation_parser_accuracy": 0.3224502487562189,
+      "state_bytes": 2370,
+      "update_seconds": 0.0016862000029504998,
+      "read_seconds": 0.0004031999997096136,
+      "parser_seconds": 0.028336200000012468,
+      "writes": 804,
+      "noise_estimate": 0.1
+    },
+    {
+      "seed": 63001,
+      "document": 4,
+      "model": "brn_adaptive_v11",
+      "query_accuracy": 0.0625,
+      "stable_since_start_accuracy": 0.056338028169014086,
+      "stable_key_count": 71,
+      "revised_key_accuracy": 0.13793103448275862,
+      "revised_key_count": 29,
+      "accuracy_given_correct_query_parse": 0.0,
+      "query_parser_accuracy": 0.020833333333333332,
+      "observation_parser_accuracy": 0.3224502487562189,
+      "cumulative_observation_parser_accuracy": 0.3224502487562189,
+      "state_bytes": 2370,
+      "update_seconds": 0.0022406000061891973,
+      "read_seconds": 0.0004565999997794279,
+      "parser_seconds": 0.028336200000012468,
+      "writes": 804,
+      "noise_estimate": 0.03352952496464118
+    },
+    {
+      "seed": 63001,
+      "document": 4,
+      "model": "edrn_v03",
+      "query_accuracy": 0.0625,
+      "stable_since_start_accuracy": 0.056338028169014086,
+      "stable_key_count": 71,
+      "revised_key_accuracy": 0.13793103448275862,
+      "revised_key_count": 29,
+      "accuracy_given_correct_query_parse": 0.0,
+      "query_parser_accuracy": 0.020833333333333332,
+      "observation_parser_accuracy": 0.3224502487562189,
+      "cumulative_observation_parser_accuracy": 0.3224502487562189,
+      "state_bytes": 8024,
+      "update_seconds": 0.0002784999896903173,
+      "read_seconds": 0.00023989999954210361,
+      "parser_seconds": 0.028336200000012468,
+      "writes": 117,
+      "noise_estimate": null
+    },
+    {
+      "seed": 63001,
+      "document": 4,
+      "model": "edrn_v04_packed",
+      "query_accuracy": 0.0625,
+      "stable_since_start_accuracy": 0.056338028169014086,
+      "stable_key_count": 71,
+      "revised_key_accuracy": 0.13793103448275862,
+      "revised_key_count": 29,
+      "accuracy_given_correct_query_parse": 0.0,
+      "query_parser_accuracy": 0.020833333333333332,
+      "observation_parser_accuracy": 0.3224502487562189,
+      "cumulative_observation_parser_accuracy": 0.3224502487562189,
+      "state_bytes": 1426,
+      "update_seconds": 0.00031939999826136045,
+      "read_seconds": 0.0002334000000701053,
+      "parser_seconds": 0.028336200000012468,
+      "writes": 117,
+      "noise_estimate": null
+    },
+    {
+      "seed": 63001,
+      "document": 5,
+      "model": "last_write",
+      "query_accuracy": 0.027777777777777776,
+      "stable_since_start_accuracy": 0.018518518518518517,
+      "stable_key_count": 54,
+      "revised_key_accuracy": 0.0,
+      "revised_key_count": 29,
+      "accuracy_given_correct_query_parse": 0.0,
+      "query_parser_accuracy": 0.013888888888888888,
+      "observation_parser_accuracy": 0.320343137254902,
+      "cumulative_observation_parser_accuracy": 0.320343137254902,
+      "state_bytes": 6588,
+      "update_seconds": 0.00015260000418493291,
+      "read_seconds": 0.0002912999998443411,
+      "parser_seconds": 0.0333517999997639,
+      "writes": 1020,
+      "noise_estimate": null
+    },
+    {
+      "seed": 63001,
+      "document": 5,
+      "model": "brn_static_v10",
+      "query_accuracy": 0.027777777777777776,
+      "stable_since_start_accuracy": 0.018518518518518517,
+      "stable_key_count": 54,
+      "revised_key_accuracy": 0.0,
+      "revised_key_count": 29,
+      "accuracy_given_correct_query_parse": 0.0,
+      "query_parser_accuracy": 0.013888888888888888,
+      "observation_parser_accuracy": 0.320343137254902,
+      "cumulative_observation_parser_accuracy": 0.320343137254902,
+      "state_bytes": 2370,
+      "update_seconds": 0.0017103000000133761,
+      "read_seconds": 0.0004891999997198582,
+      "parser_seconds": 0.0333517999997639,
+      "writes": 1020,
+      "noise_estimate": 0.1
+    },
+    {
+      "seed": 63001,
+      "document": 5,
+      "model": "brn_adaptive_v11",
+      "query_accuracy": 0.027777777777777776,
+      "stable_since_start_accuracy": 0.018518518518518517,
+      "stable_key_count": 54,
+      "revised_key_accuracy": 0.0,
+      "revised_key_count": 29,
+      "accuracy_given_correct_query_parse": 0.0,
+      "query_parser_accuracy": 0.013888888888888888,
+      "observation_parser_accuracy": 0.320343137254902,
+      "cumulative_observation_parser_accuracy": 0.320343137254902,
+      "state_bytes": 2370,
+      "update_seconds": 0.002456000002894143,
+      "read_seconds": 0.0005362000001696288,
+      "parser_seconds": 0.0333517999997639,
+      "writes": 1020,
+      "noise_estimate": 0.05659616722717965
+    },
+    {
+      "seed": 63001,
+      "document": 5,
+      "model": "edrn_v03",
+      "query_accuracy": 0.04861111111111111,
+      "stable_since_start_accuracy": 0.037037037037037035,
+      "stable_key_count": 54,
+      "revised_key_accuracy": 0.0,
+      "revised_key_count": 29,
+      "accuracy_given_correct_query_parse": 0.0,
+      "query_parser_accuracy": 0.013888888888888888,
+      "observation_parser_accuracy": 0.320343137254902,
+      "cumulative_observation_parser_accuracy": 0.320343137254902,
+      "state_bytes": 8756,
+      "update_seconds": 0.00033320000056846766,
+      "read_seconds": 0.00016729999970266363,
+      "parser_seconds": 0.0333517999997639,
+      "writes": 137,
+      "noise_estimate": null
+    },
+    {
+      "seed": 63001,
+      "document": 5,
+      "model": "edrn_v04_packed",
+      "query_accuracy": 0.04861111111111111,
+      "stable_since_start_accuracy": 0.037037037037037035,
+      "stable_key_count": 54,
+      "revised_key_accuracy": 0.0,
+      "revised_key_count": 29,
+      "accuracy_given_correct_query_parse": 0.0,
+      "query_parser_accuracy": 0.013888888888888888,
+      "observation_parser_accuracy": 0.320343137254902,
+      "cumulative_observation_parser_accuracy": 0.320343137254902,
+      "state_bytes": 1426,
+      "update_seconds": 0.000321800002893724,
+      "read_seconds": 0.00019299999985378236,
+      "parser_seconds": 0.0333517999997639,
+      "writes": 137,
+      "noise_estimate": null
+    }
+  ],
+  "paired_late_accuracy": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "per_seed": [
+      0.0
+    ]
+  },
+  "paired": [
+    {
+      "seed": 63001,
+      "brn_adaptive_v11": 0.04513888888888889,
+      "brn_static_v10": 0.04513888888888889,
+      "edrn_v03": 0.05555555555555555,
+      "edrn_v04_packed": 0.05555555555555555,
+      "last_write": 0.04513888888888889,
+      "adaptive_minus_static": 0.0
+    }
+  ],
+  "summary": {
+    "brn_adaptive_v11": {
+      "late_accuracy": {
+        "mean": 0.04513888888888889,
+        "sd": 0.0,
+        "per_seed": [
+          0.04513888888888889
+        ]
+      },
+      "stable_retention": {
+        "mean": 0.03894473928919734,
+        "sd": 0.0,
+        "per_seed": [
+          0.03894473928919734
+        ]
+      },
+      "revision_accuracy": {
+        "mean": 0.05172413793103448,
+        "sd": 0.0,
+        "per_seed": [
+          0.05172413793103448
+        ]
+      },
+      "state_bytes": {
+        "mean": 2370.0,
+        "sd": 0.0,
+        "per_seed": [
+          2370.0
+        ]
+      },
+      "update_seconds": {
+        "mean": 0.0019968000007793306,
+        "sd": 0.0,
+        "per_seed": [
+          0.0019968000007793306
+        ]
+      },
+      "read_seconds": {
+        "mean": 0.0004467799997655675,
+        "sd": 0.0,
+        "per_seed": [
+          0.0004467799997655675
+        ]
+      }
+    },
+    "brn_static_v10": {
+      "late_accuracy": {
+        "mean": 0.04513888888888889,
+        "sd": 0.0,
+        "per_seed": [
+          0.04513888888888889
+        ]
+      },
+      "stable_retention": {
+        "mean": 0.03894473928919734,
+        "sd": 0.0,
+        "per_seed": [
+          0.03894473928919734
+        ]
+      },
+      "revision_accuracy": {
+        "mean": 0.05172413793103448,
+        "sd": 0.0,
+        "per_seed": [
+          0.05172413793103448
+        ]
+      },
+      "state_bytes": {
+        "mean": 2370.0,
+        "sd": 0.0,
+        "per_seed": [
+          2370.0
+        ]
+      },
+      "update_seconds": {
+        "mean": 0.0014618600005633197,
+        "sd": 0.0,
+        "per_seed": [
+          0.0014618600005633197
+        ]
+      },
+      "read_seconds": {
+        "mean": 0.00040050000006885966,
+        "sd": 0.0,
+        "per_seed": [
+          0.00040050000006885966
+        ]
+      }
+    },
+    "edrn_v03": {
+      "late_accuracy": {
+        "mean": 0.05555555555555555,
+        "sd": 0.0,
+        "per_seed": [
+          0.05555555555555555
+        ]
+      },
+      "stable_retention": {
+        "mean": 0.03868709033589622,
+        "sd": 0.0,
+        "per_seed": [
+          0.03868709033589622
+        ]
+      },
+      "revision_accuracy": {
+        "mean": 0.06896551724137931,
+        "sd": 0.0,
+        "per_seed": [
+          0.06896551724137931
+        ]
+      },
+      "state_bytes": {
+        "mean": 6973.6,
+        "sd": 0.0,
+        "per_seed": [
+          6973.6
+        ]
+      },
+      "update_seconds": {
+        "mean": 0.00026453999562363605,
+        "sd": 0.0,
+        "per_seed": [
+          0.00026453999562363605
+        ]
+      },
+      "read_seconds": {
+        "mean": 0.0001955400000952068,
+        "sd": 0.0,
+        "per_seed": [
+          0.0001955400000952068
+        ]
+      }
+    },
+    "edrn_v04_packed": {
+      "late_accuracy": {
+        "mean": 0.05555555555555555,
+        "sd": 0.0,
+        "per_seed": [
+          0.05555555555555555
+        ]
+      },
+      "stable_retention": {
+        "mean": 0.03868709033589622,
+        "sd": 0.0,
+        "per_seed": [
+          0.03868709033589622
+        ]
+      },
+      "revision_accuracy": {
+        "mean": 0.06896551724137931,
+        "sd": 0.0,
+        "per_seed": [
+          0.06896551724137931
+        ]
+      },
+      "state_bytes": {
+        "mean": 1426.0,
+        "sd": 0.0,
+        "per_seed": [
+          1426.0
+        ]
+      },
+      "update_seconds": {
+        "mean": 0.00028075999980501363,
+        "sd": 0.0,
+        "per_seed": [
+          0.00028075999980501363
+        ]
+      },
+      "read_seconds": {
+        "mean": 0.00021231999999145047,
+        "sd": 0.0,
+        "per_seed": [
+          0.00021231999999145047
+        ]
+      }
+    },
+    "last_write": {
+      "late_accuracy": {
+        "mean": 0.04513888888888889,
+        "sd": 0.0,
+        "per_seed": [
+          0.04513888888888889
+        ]
+      },
+      "stable_retention": {
+        "mean": 0.03894473928919734,
+        "sd": 0.0,
+        "per_seed": [
+          0.03894473928919734
+        ]
+      },
+      "revision_accuracy": {
+        "mean": 0.05172413793103448,
+        "sd": 0.0,
+        "per_seed": [
+          0.05172413793103448
+        ]
+      },
+      "state_bytes": {
+        "mean": 5450.4,
+        "sd": 0.0,
+        "per_seed": [
+          5450.4
+        ]
+      },
+      "update_seconds": {
+        "mean": 0.00013189999972382794,
+        "sd": 0.0,
+        "per_seed": [
+          0.00013189999972382794
+        ]
+      },
+      "read_seconds": {
+        "mean": 0.00021848000014870194,
+        "sd": 0.0,
+        "per_seed": [
+          0.00021848000014870194
+        ]
+      }
+    }
+  },
+  "by_document": {
+    "1": {
+      "brn_adaptive_v11": {
+        "accuracy_mean": 0.020833333333333332,
+        "accuracy_sd": 0.0
+      },
+      "brn_static_v10": {
+        "accuracy_mean": 0.020833333333333332,
+        "accuracy_sd": 0.0
+      },
+      "edrn_v03": {
+        "accuracy_mean": 0.020833333333333332,
+        "accuracy_sd": 0.0
+      },
+      "edrn_v04_packed": {
+        "accuracy_mean": 0.020833333333333332,
+        "accuracy_sd": 0.0
+      },
+      "last_write": {
+        "accuracy_mean": 0.020833333333333332,
+        "accuracy_sd": 0.0
+      }
+    },
+    "2": {
+      "brn_adaptive_v11": {
+        "accuracy_mean": 0.041666666666666664,
+        "accuracy_sd": 0.0
+      },
+      "brn_static_v10": {
+        "accuracy_mean": 0.041666666666666664,
+        "accuracy_sd": 0.0
+      },
+      "edrn_v03": {
+        "accuracy_mean": 0.04861111111111111,
+        "accuracy_sd": 0.0
+      },
+      "edrn_v04_packed": {
+        "accuracy_mean": 0.04861111111111111,
+        "accuracy_sd": 0.0
+      },
+      "last_write": {
+        "accuracy_mean": 0.041666666666666664,
+        "accuracy_sd": 0.0
+      }
+    },
+    "3": {
+      "brn_adaptive_v11": {
+        "accuracy_mean": 0.04861111111111111,
+        "accuracy_sd": 0.0
+      },
+      "brn_static_v10": {
+        "accuracy_mean": 0.04861111111111111,
+        "accuracy_sd": 0.0
+      },
+      "edrn_v03": {
+        "accuracy_mean": 0.04861111111111111,
+        "accuracy_sd": 0.0
+      },
+      "edrn_v04_packed": {
+        "accuracy_mean": 0.04861111111111111,
+        "accuracy_sd": 0.0
+      },
+      "last_write": {
+        "accuracy_mean": 0.04861111111111111,
+        "accuracy_sd": 0.0
+      }
+    },
+    "4": {
+      "brn_adaptive_v11": {
+        "accuracy_mean": 0.0625,
+        "accuracy_sd": 0.0
+      },
+      "brn_static_v10": {
+        "accuracy_mean": 0.0625,
+        "accuracy_sd": 0.0
+      },
+      "edrn_v03": {
+        "accuracy_mean": 0.0625,
+        "accuracy_sd": 0.0
+      },
+      "edrn_v04_packed": {
+        "accuracy_mean": 0.0625,
+        "accuracy_sd": 0.0
+      },
+      "last_write": {
+        "accuracy_mean": 0.0625,
+        "accuracy_sd": 0.0
+      }
+    },
+    "5": {
+      "brn_adaptive_v11": {
+        "accuracy_mean": 0.027777777777777776,
+        "accuracy_sd": 0.0
+      },
+      "brn_static_v10": {
+        "accuracy_mean": 0.027777777777777776,
+        "accuracy_sd": 0.0
+      },
+      "edrn_v03": {
+        "accuracy_mean": 0.04861111111111111,
+        "accuracy_sd": 0.0
+      },
+      "edrn_v04_packed": {
+        "accuracy_mean": 0.04861111111111111,
+        "accuracy_sd": 0.0
+      },
+      "last_write": {
+        "accuracy_mean": 0.027777777777777776,
+        "accuracy_sd": 0.0
+      }
+    }
+  },
+  "criterion_met": false
+}

@@ -1,0 +1,3 @@
+# Dense fast-weight associative memory v1
+
+For key k∈R^d and one-hot value v∈R^c, memory M∈R^(c×d) is updated online. Hebbian v1: M←M+vkᵀ. Delta v1: M←M+(v−Mk)kᵀ/(kᵀk+ε). Readout is argmax(Mq). Both use c×d scalar state, O(cd) read, and O(cd) worst-case update. Neither includes trainable parameters; the matrix is episode-specific state. Hypothesis: delta correction reduces accumulated prediction error when key vectors overlap, at possible cost to earlier associations. Weakness: dense storage and interference; this first controlled test uses clean queries and does not test generalization or continual learning.

@@ -1,0 +1,16 @@
+{
+  "experiment_id": "M08-FAST-COMPRESSED-POSTERIOR-V03",
+  "research_goal": "Reduce top-K event posterior update overhead while preserving predictions, state size, and accuracy on fresh paired streams.",
+  "seeds": [35201, 35203, 35207, 35209, 35221],
+  "episodes_per_seed_profile": 40,
+  "contexts": 1,
+  "subjects": 64,
+  "relations": 1,
+  "values": 16,
+  "updates_per_episode": 512,
+  "profiles": [
+    {"name":"high_noise_slow_revision","revision_probability":0.10,"noise_probability":0.40}
+  ],
+  "methods": ["last_write","brn_known_rate_v10","exact_event_posterior_v01","compressed_v02_top2","fast_v03_top2","compressed_v02_top4","fast_v03_top4"],
+  "criterion": "Require fast V03 predictions to match V02 exactly on deterministic replay, preserve paired accuracy, and reduce median update time by at least 25% for both K=2 and K=4."
+}

@@ -1,0 +1,3 @@
+# Resource-stop record
+
+The full-budget configuration `m03_event_driven_relational_v02.json` (3,000 training episodes, 36 updates per episode, 12 epochs, three seeds) was started on the CPU-only workstation. It was manually stopped after more than nine minutes of accumulated process CPU time without reaching the first checkpoint. No metrics were collected or retained from that incomplete run; it is not a benchmark result. The benchmark definition was kept, and a separate reduced CPU configuration (512 episodes, 12 updates, 8 epochs) was created. All neural models in the reduced run use identical episode counts, seeds, epochs, and optimizer settings.

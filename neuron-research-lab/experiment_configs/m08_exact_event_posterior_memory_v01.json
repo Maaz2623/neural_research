@@ -1,0 +1,21 @@
+{
+  "experiment_id": "M08-EXACT-EVENT-POSTERIOR-MEMORY-V01",
+  "research_goal": "Test whether exact transition-plus-emission Bayesian updates improve relational recall over the sparse top-two BRN approximation on fresh paired streams.",
+  "seeds": [35101, 35107, 35113, 35119, 35129],
+  "episodes_per_seed_profile": 40,
+  "contexts": 1,
+  "subjects": 64,
+  "relations": 1,
+  "values": 16,
+  "updates_per_episode": 512,
+  "profiles": [
+    {"name":"low_noise_balanced_revision","revision_probability":0.25,"noise_probability":0.05},
+    {"name":"moderate_noise_balanced_revision","revision_probability":0.25,"noise_probability":0.20},
+    {"name":"high_noise_balanced_revision","revision_probability":0.25,"noise_probability":0.40},
+    {"name":"high_noise_slow_revision","revision_probability":0.10,"noise_probability":0.40},
+    {"name":"low_noise_frequent_revision","revision_probability":0.40,"noise_probability":0.05}
+  ],
+  "methods": ["last_write", "brn_known_rate_v10", "brn_online_rate_v11", "event_confirm_threshold_2", "exact_event_posterior_v01"],
+  "primary_success_criterion": "On high-noise balanced-revision streams, exact posterior exceeds known-rate sparse BRN by at least 2 percentage points and is positive on at least 4/5 paired seeds, while low-noise balanced-revision accuracy is no more than 1 pp lower.",
+  "criterion": {"profile":"high_noise_balanced_revision","candidate":"exact_event_posterior_v01","baseline":"brn_known_rate_v10","min_gain":0.02,"min_positive_seeds":4,"guard_profile":"low_noise_balanced_revision","max_guard_regression":0.01}
+}

@@ -1,0 +1,3 @@
+# M03 CPU v0.2 pilot correction
+
+The first reduced-budget pilot used immediate query-after-update pairs for redundant, changed, and noisy facts. Inspection showed this exposed the relevant value immediately before the target query, making the recurrent baseline results on redundancy/revision largely a recency-copy behavior and limiting the memory claim. The pilot raw record and report are preserved but are not used as evidence that EDRN is superior. A new protocol interleaves four distinct relation events before querying them; it has a new benchmark version and fresh seeds in `m03_event_driven_relational_cpu_v03.json`.

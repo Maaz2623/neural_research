@@ -1,0 +1,28 @@
+{
+  "experiment_id": "M03-BRN-CONTINUAL-DOCUMENTS-V01",
+  "research_question": "Across a sequence of noisy relational documents, can sparse BRN maintain unchanged facts while updating confirmed revisions, and does online noise adaptation help over a fixed Bayesian memory?",
+  "hypothesis": "The adaptive-noise BRN V0.11 will improve late-document exact recall over fixed-noise BRN V0.10 when documents contain 10% one-off contradictory observations and 20% confirmed fact revisions, without reducing retention of facts that remain unchanged.",
+  "primary_success_criterion": "Across five paired fresh seeds, mean end-to-end query accuracy over documents 4-5 is at least 3 percentage points higher for BRN V0.11 than BRN V0.10, positive on at least 4/5 seeds, with mean observation parser field accuracy of at least 95%.",
+  "success_thresholds": {
+    "min_late_gain_over_static_brn": 0.03,
+    "min_positive_seeds": 4,
+    "min_parser_accuracy": 0.95
+  },
+  "seeds": [63001, 63007, 63013, 63019, 63029],
+  "domain_spec": "experiment_configs/m09_brn_domain_b.json",
+  "documents": 6,
+  "revision_fraction_per_document": 0.20,
+  "one_off_noise_fraction_per_document": 0.10,
+  "parser_train_examples": 20000,
+  "parser_epochs": 10,
+  "parser_batch_size": 128,
+  "parser_learning_rate": 0.002,
+  "revision_probability_model": 0.20,
+  "noise_probability_model": 0.10,
+  "adaptive_noise_initial": 0.10,
+  "adaptive_noise_rate_step": 0.001,
+  "edrn_support_threshold": 2,
+  "edrn_evidence_window": 24,
+  "torch_threads": 4,
+  "notes": "Every condition receives identical generated document text and parser predictions. Only predicted tuples reach memories; gold entities, relations, values, revisions and query answers are used only for scoring. Each true revision is preceded by the previous value and followed by two adjacent confirmations of the new value. Noise is one isolated contradictory statement per selected key/document."
+}

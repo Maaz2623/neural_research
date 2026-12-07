@@ -1,0 +1,21 @@
+# M00-COPY-POSITION-EXTRAPOLATION-V2
+
+- Start UTC: 2026-12-02T12:57:43.107510+00:00
+- Milestone: 0 baseline establishment
+- Question: how well do standard sequence models retain a random sequence across a delimiter and blank delay?
+- Hypothesis: gated recurrent models and causal attention will outperform vanilla RNN on this short copy task.
+- Configuration: `{"experiment_id": "M00-COPY-POSITION-EXTRAPOLATION-V2", "milestone": 0, "benchmark": "synthetic-delayed-copy-length-extrapolation-v1", "seeds": [701, 809, 907], "train_examples": 768, "test_examples": 256, "sequence_length": 8, "test_sequence_length": 12, "vocab_size": 8, "hidden_size": 32, "model_hidden_sizes": {"transformer": 32, "transformer_sinusoidal": 32}, "batch_size": 64, "epochs": 60, "learning_rate": 0.003, "models": ["transformer", "transformer_sinusoidal"]}`
+- Environment: `{"python": "3.13.4 (tags/v3.13.4:8a526ec, Jun  3 2025, 17:46:04) [MSC v.1943 64 bit (AMD64)]", "platform": "Windows-11-10.0.26300-SP0", "torch": "2.15.0+cpu", "numpy": "2.3.0", "device": "cpu", "torch_threads": 4, "logical_cpus": 8}`
+- Dataset: independent uniform token sequences; separate generated test seeds.
+- Optimization budget: same examples, epochs, batch size, AdamW, and learning rate; parameter counts are reported.
+
+## Mean ± sample SD across seeds
+
+- transformer: token accuracy 0.1644 ± 0.0358; exact sequence 0.0000 ± 0.0000; params 14088; train 7.02 ± 1.35s; inference 0.010 ± 0.002s; final loss 0.0000 ± 0.0000.
+- transformer_sinusoidal: token accuracy 0.1933 ± 0.0249; exact sequence 0.0000 ± 0.0000; params 13288; train 7.32 ± 0.07s; inference 0.012 ± 0.000s; final loss 0.0001 ± 0.0000.
+
+- Per-seed raw metrics: `[{"architecture": "transformer", "seed": 701, "hidden_size": 32, "token_accuracy": 0.20442708333333334, "exact_sequence_accuracy": 0.0, "parameters": 14088, "train_seconds": 5.5679448999999295, "inference_seconds": 0.008379999999306165, "tokens_per_second": 366587.11220218986, "peak_rss_bytes_sampled": 304500736, "final_loss": 2.5181419914588332e-05}, {"architecture": "transformer", "seed": 809, "hidden_size": 32, "token_accuracy": 0.13541666666666666, "exact_sequence_accuracy": 0.0, "parameters": 14088, "train_seconds": 8.246989999999641, "inference_seconds": 0.011421400000472204, "tokens_per_second": 268968.7778970172, "peak_rss_bytes_sampled": 305389568, "final_loss": 1.7267808289034292e-05}, {"architecture": "transformer", "seed": 907, "hidden_size": 32, "token_accuracy": 0.1533203125, "exact_sequence_accuracy": 0.0, "parameters": 14088, "train_seconds": 7.249920700000075, "inference_seconds": 0.0110447999995813, "tokens_per_second": 278139.93916743237, "peak_rss_bytes_sampled": 305991680, "final_loss": 1.56948299263604e-05}, {"architecture": "transformer_sinusoidal", "seed": 701, "hidden_size": 32, "token_accuracy": 0.21061197916666666, "exact_sequence_accuracy": 0.0, "parameters": 13288, "train_seconds": 7.370154800000819, "inference_seconds": 0.011531599999216269, "tokens_per_second": 266398.41827749705, "peak_rss_bytes_sampled": 306360320, "final_loss": 0.00012867589248344302}, {"architecture": "transformer_sinusoidal", "seed": 809, "hidden_size": 32, "token_accuracy": 0.20442708333333334, "exact_sequence_accuracy": 0.0, "parameters": 13288, "train_seconds": 7.23800829999891, "inference_seconds": 0.011502800000016578, "tokens_per_second": 267065.4101606194, "peak_rss_bytes_sampled": 306368512, "final_loss": 7.954925240483135e-05}, {"architecture": "transformer_sinusoidal", "seed": 907, "hidden_size": 32, "token_accuracy": 0.16471354166666666, "exact_sequence_accuracy": 0.0, "parameters": 13288, "train_seconds": 7.354550500000187, "inference_seconds": 0.012088499999663327, "tokens_per_second": 254125.82206936818, "peak_rss_bytes_sampled": 306372608, "final_loss": 7.506962720071897e-05}]`
+- Peak RSS: process resident memory sampled every eighth training batch and after inference; brief peaks may be missed.
+- Interpretation: synthetic task only; parameter budgets are reported; one task is insufficient for general claims.
+- Next: test length generalization and compare fast-weight candidates on matched tasks.
+- Raw record: `results\raw\M00-COPY-POSITION-EXTRAPOLATION-V2_20261202_182827.json`

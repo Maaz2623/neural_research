@@ -1,0 +1,3 @@
+# Byte-level language baseline implementations
+
+M09 uses the laboratory's existing PyTorch `RecurrentBaseline` (vanilla RNN and GRU cells) and `SmallTransformer` with a causal attention mask. All consume raw UTF-8 bytes from a 256-token vocabulary and predict the next byte at every context position. Training splits are the same chronological 90/10 Tiny Shakespeare split. Models receive equal batch size, context length, update count, optimizer and random seeds. Hidden widths are chosen to keep parameter counts in a comparable small range; exact counts are reported per run. This is a first real-text language-model smoke benchmark; it does not yet include the BRN relational memory or claim language quality.

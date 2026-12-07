@@ -1,0 +1,1154 @@
+{
+  "experiment_id": "M09-BRN-TEXT-DECODER-V01",
+  "config": {
+    "experiment_id": "M09-BRN-TEXT-DECODER-V01",
+    "research_goal": "Test whether confidence-aware BRN retrieval improves a trainable text-question decoder after a learned parser converts fact text and question text into relation events.",
+    "primary_success_criterion": "On held-out templates, confidence-aware BRN improves answer accuracy by at least 3 percentage points over BRN with global copy, has positive paired gain on at least 4/5 seeds, and is no more than 2 points below last-write; parser field accuracy must exceed 95%.",
+    "criterion_thresholds": {
+      "min_gain_over_brn_global": 0.03,
+      "min_positive_seeds": 4,
+      "max_gap_below_last_write": 0.02,
+      "min_parser_field_accuracy": 0.95
+    },
+    "seeds": [
+      51001,
+      51007,
+      51013,
+      51019,
+      51031
+    ],
+    "train_parser_examples": 20000,
+    "parser_epochs": 10,
+    "parser_batch_size": 128,
+    "parser_learning_rate": 0.002,
+    "batch_size": 128,
+    "learning_rate": 0.002,
+    "train_episodes": 16,
+    "validation_episodes": 4,
+    "test_episodes": 8,
+    "updates_per_episode": 720,
+    "revision_probability": 0.25,
+    "noise_rates": [
+      0.15,
+      0.4
+    ],
+    "switch_fraction": 0.5,
+    "contexts": 4,
+    "subjects": 12,
+    "relations": 3,
+    "values": 48,
+    "decoder_hidden_size": 48,
+    "decoder_epochs": 10,
+    "decoder_batch_size": 64,
+    "decoder_learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "torch_threads": 4,
+    "initial_confidence_gate_bias": -0.905,
+    "initial_global_copy_scale": 0.0,
+    "initialization_policy": "Reset the same model seed before each condition so all shared decoder layers have identical initial weights.",
+    "inherit_text_config": "experiment_configs/m09_brn_text_relation_memory_v01.json"
+  },
+  "run_timestamp": "20261205_124807",
+  "started_utc": "2026-12-05T07:18:07.746390+00:00",
+  "environment": {
+    "python": "3.11.18 (main, Oct 26 2026, 14:08:50) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "logical_cpus": 8,
+    "torch": "2.15.0+cpu",
+    "numpy": "2.4.6",
+    "device": "cpu",
+    "threads": 4
+  },
+  "parser_runs": [
+    {
+      "seed": 51001,
+      "parameters": 39235,
+      "training_seconds": 33.019785700000284,
+      "epoch_loss": [
+        4.359305592099572,
+        0.9293940285588526,
+        0.1988840412087501,
+        0.08618596428708666,
+        0.0502282677182726,
+        0.0336473926450986,
+        0.024319391104446097,
+        0.01856578573299821,
+        0.014689216550415869,
+        0.011918424622742993
+      ]
+    },
+    {
+      "seed": 51007,
+      "parameters": 39235,
+      "training_seconds": 33.76035559999946,
+      "epoch_loss": [
+        4.291405323964016,
+        1.028335688600115,
+        0.23288113837409172,
+        0.09834188868285744,
+        0.05637574715504221,
+        0.03727163771867372,
+        0.026753221110553498,
+        0.020259491832345534,
+        0.015937893224322493,
+        0.012912927272545683
+      ]
+    },
+    {
+      "seed": 51013,
+      "parameters": 39235,
+      "training_seconds": 34.88684869999997,
+      "epoch_loss": [
+        4.327222076191265,
+        1.061781306365493,
+        0.24062965928938737,
+        0.0990717753910335,
+        0.056331699702200616,
+        0.037177309014235334,
+        0.02661092929352241,
+        0.020115463715639843,
+        0.01580893511700023,
+        0.012803073836027816
+      ]
+    },
+    {
+      "seed": 51019,
+      "parameters": 39235,
+      "training_seconds": 36.840354599999955,
+      "epoch_loss": [
+        4.464129610426107,
+        1.0649233828684328,
+        0.2495359735693901,
+        0.10532259480778579,
+        0.06008806191147513,
+        0.03981869383032914,
+        0.028498128412445638,
+        0.0216250907819552,
+        0.016990118832060485,
+        0.013704729296124665
+      ]
+    },
+    {
+      "seed": 51031,
+      "parameters": 39235,
+      "training_seconds": 36.556323600000724,
+      "epoch_loss": [
+        4.312149706919482,
+        0.9685019167365542,
+        0.22194360462343618,
+        0.09596065450815638,
+        0.05575626920078211,
+        0.03710595353441254,
+        0.02672123611210638,
+        0.02032010830867632,
+        0.01600328609821903,
+        0.012970001869805299
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "seed": 51001,
+      "condition": "direct",
+      "parameters": 37392,
+      "decoder_training_seconds": 6.200728099999651,
+      "parser_training_seconds": 33.019785700000284,
+      "test": {
+        "accuracy": 0.052083333333333336,
+        "nll": 2.8973608314990997,
+        "perplexity": 18.12624397518229,
+        "seconds": 0.0671810000003461
+      },
+      "gate": {
+        "copy_scale": null,
+        "w0": null,
+        "w1": null
+      },
+      "memory_stats": {
+        "parser_field_accuracy": 0.9999622584541062,
+        "memory_retrieval_accuracy": null,
+        "state_bytes": 0.0,
+        "parser_seconds_per_episode": 0.09105553750009676,
+        "memory_seconds_per_episode": 0.0027696374999095497
+      },
+      "checkpoint": "checkpoints\\M09-BRN-TEXT-DECODER-V01\\20261205_124807\\direct_seed_51001.pt"
+    },
+    {
+      "seed": 51001,
+      "condition": "last_write",
+      "parameters": 37393,
+      "decoder_training_seconds": 6.60288219999984,
+      "parser_training_seconds": 33.019785700000284,
+      "test": {
+        "accuracy": 0.3498263888888889,
+        "nll": 2.655247201315231,
+        "perplexity": 14.228502929263051,
+        "seconds": 0.07886030000008759
+      },
+      "gate": {
+        "copy_scale": 0.34079548716545105,
+        "w0": null,
+        "w1": null
+      },
+      "memory_stats": {
+        "parser_field_accuracy": 0.9999622584541062,
+        "memory_retrieval_accuracy": 0.5902777777777778,
+        "state_bytes": 17867.0,
+        "parser_seconds_per_episode": 0.1051332499999944,
+        "memory_seconds_per_episode": 0.004220124999960717
+      },
+      "checkpoint": "checkpoints\\M09-BRN-TEXT-DECODER-V01\\20261205_124807\\last_write_seed_51001.pt"
+    },
+    {
+      "seed": 51001,
+      "condition": "brn_nogate",
+      "parameters": 37392,
+      "decoder_training_seconds": 6.63623540000026,
+      "parser_training_seconds": 33.019785700000284,
+      "test": {
+        "accuracy": 0.052083333333333336,
+        "nll": 2.8973608314990997,
+        "perplexity": 18.12624397518229,
+        "seconds": 0.0734522000002471
+      },
+      "gate": {
+        "copy_scale": null,
+        "w0": null,
+        "w1": null
+      },
+      "memory_stats": {
+        "parser_field_accuracy": 0.9999622584541062,
+        "memory_retrieval_accuracy": 0.6440972222222222,
+        "state_bytes": 2370.0,
+        "parser_seconds_per_episode": 0.10526323749991207,
+        "memory_seconds_per_episode": 0.012976837499991234
+      },
+      "checkpoint": "checkpoints\\M09-BRN-TEXT-DECODER-V01\\20261205_124807\\brn_nogate_seed_51001.pt"
+    },
+    {
+      "seed": 51001,
+      "condition": "brn_global",
+      "parameters": 37393,
+      "decoder_training_seconds": 6.47062570000071,
+      "parser_training_seconds": 33.019785700000284,
+      "test": {
+        "accuracy": 0.3732638888888889,
+        "nll": 2.637139885375897,
+        "perplexity": 13.973181500354487,
+        "seconds": 0.06707839999944554
+      },
+      "gate": {
+        "copy_scale": 0.34034183621406555,
+        "w0": null,
+        "w1": null
+      },
+      "memory_stats": {
+        "parser_field_accuracy": 0.9999622584541062,
+        "memory_retrieval_accuracy": 0.6440972222222222,
+        "state_bytes": 2370.0,
+        "parser_seconds_per_episode": 0.10157437500004107,
+        "memory_seconds_per_episode": 0.013532512500091798
+      },
+      "checkpoint": "checkpoints\\M09-BRN-TEXT-DECODER-V01\\20261205_124807\\brn_global_seed_51001.pt"
+    },
+    {
+      "seed": 51001,
+      "condition": "brn_confidence",
+      "parameters": 37394,
+      "decoder_training_seconds": 6.535400300000219,
+      "parser_training_seconds": 33.019785700000284,
+      "test": {
+        "accuracy": 0.5694444444444444,
+        "nll": 2.2197898265181317,
+        "perplexity": 9.205395932438428,
+        "seconds": 0.0721518999998807
+      },
+      "gate": {
+        "copy_scale": null,
+        "w0": -0.584758996963501,
+        "w1": 0.3319951593875885
+      },
+      "memory_stats": {
+        "parser_field_accuracy": 0.9999622584541062,
+        "memory_retrieval_accuracy": 0.6440972222222222,
+        "state_bytes": 2370.0,
+        "parser_seconds_per_episode": 0.09264343750010084,
+        "memory_seconds_per_episode": 0.010169624999889493
+      },
+      "checkpoint": "checkpoints\\M09-BRN-TEXT-DECODER-V01\\20261205_124807\\brn_confidence_seed_51001.pt"
+    },
+    {
+      "seed": 51007,
+      "condition": "direct",
+      "parameters": 37392,
+      "decoder_training_seconds": 6.820549600000049,
+      "parser_training_seconds": 33.76035559999946,
+      "test": {
+        "accuracy": 0.06076388888888889,
+        "nll": 2.8342379375050464,
+        "perplexity": 17.017427014908208,
+        "seconds": 0.06247990000065329
+      },
+      "gate": {
+        "copy_scale": null,
+        "w0": null,
+        "w1": null
+      },
+      "memory_stats": {
+        "parser_field_accuracy": 1.0,
+        "memory_retrieval_accuracy": null,
+        "state_bytes": 0.0,
+        "parser_seconds_per_episode": 0.08836785000016789,
+        "memory_seconds_per_episode": 0.0028011625001909124
+      },
+      "checkpoint": "checkpoints\\M09-BRN-TEXT-DECODER-V01\\20261205_124807\\direct_seed_51007.pt"
+    },
+    {
+      "seed": 51007,
+      "condition": "last_write",
+      "parameters": 37393,
+      "decoder_training_seconds": 6.382981699999618,
+      "parser_training_seconds": 33.76035559999946,
+      "test": {
+        "accuracy": 0.2482638888888889,
+        "nll": 2.666693243301577,
+        "perplexity": 14.392298588932293,
+        "seconds": 0.09734739999930753
+      },
+      "gate": {
+        "copy_scale": 0.3064230978488922,
+        "w0": null,
+        "w1": null
+      },
+      "memory_stats": {
+        "parser_field_accuracy": 1.0,
+        "memory_retrieval_accuracy": 0.6032986111111112,
+        "state_bytes": 17901.5,
+        "parser_seconds_per_episode": 0.09427406249994874,
+        "memory_seconds_per_episode": 0.0038095749999911277
+      },
+      "checkpoint": "checkpoints\\M09-BRN-TEXT-DECODER-V01\\20261205_124807\\last_write_seed_51007.pt"
+    },
+    {
+      "seed": 51007,
+      "condition": "brn_nogate",
+      "parameters": 37392,
+      "decoder_training_seconds": 6.571137199999612,
+      "parser_training_seconds": 33.76035559999946,
+      "test": {
+        "accuracy": 0.06076388888888889,
+        "nll": 2.8342379375050464,
+        "perplexity": 17.017427014908208,
+        "seconds": 0.06719229999998788
+      },
+      "gate": {
+        "copy_scale": null,
+        "w0": null,
+        "w1": null
+      },
+      "memory_stats": {
+        "parser_field_accuracy": 1.0,
+        "memory_retrieval_accuracy": 0.6536458333333334,
+        "state_bytes": 2370.0,
+        "parser_seconds_per_episode": 0.0924206749999712,
+        "memory_seconds_per_episode": 0.010926812500201777
+      },
+      "checkpoint": "checkpoints\\M09-BRN-TEXT-DECODER-V01\\20261205_124807\\brn_nogate_seed_51007.pt"
+    },
+    {
+      "seed": 51007,
+      "condition": "brn_global",
+      "parameters": 37393,
+      "decoder_training_seconds": 6.634658299999501,
+      "parser_training_seconds": 33.76035559999946,
+      "test": {
+        "accuracy": 0.2708333333333333,
+        "nll": 2.6517111466576657,
+        "perplexity": 14.17827901479517,
+        "seconds": 0.08019679999961227
+      },
+      "gate": {
+        "copy_scale": 0.30584248900413513,
+        "w0": null,
+        "w1": null
+      },
+      "memory_stats": {
+        "parser_field_accuracy": 1.0,
+        "memory_retrieval_accuracy": 0.6536458333333334,
+        "state_bytes": 2370.0,
+        "parser_seconds_per_episode": 0.09826265000003787,
+        "memory_seconds_per_episode": 0.011018874999990658
+      },
+      "checkpoint": "checkpoints\\M09-BRN-TEXT-DECODER-V01\\20261205_124807\\brn_global_seed_51007.pt"
+    },
+    {
+      "seed": 51007,
+      "condition": "brn_confidence",
+      "parameters": 37394,
+      "decoder_training_seconds": 6.753793300000325,
+      "parser_training_seconds": 33.76035559999946,
+      "test": {
+        "accuracy": 0.5217013888888888,
+        "nll": 2.3120037164125176,
+        "perplexity": 10.094631182356183,
+        "seconds": 0.07936879999942903
+      },
+      "gate": {
+        "copy_scale": null,
+        "w0": -0.6209274530410767,
+        "w1": 0.29711028933525085
+      },
+      "memory_stats": {
+        "parser_field_accuracy": 1.0,
+        "memory_retrieval_accuracy": 0.6536458333333334,
+        "state_bytes": 2370.0,
+        "parser_seconds_per_episode": 0.0916732124999271,
+        "memory_seconds_per_episode": 0.011456487499913237
+      },
+      "checkpoint": "checkpoints\\M09-BRN-TEXT-DECODER-V01\\20261205_124807\\brn_confidence_seed_51007.pt"
+    },
+    {
+      "seed": 51013,
+      "condition": "direct",
+      "parameters": 37392,
+      "decoder_training_seconds": 7.9096755999999,
+      "parser_training_seconds": 34.88684869999997,
+      "test": {
+        "accuracy": 0.05555555555555555,
+        "nll": 2.8932597879320383,
+        "perplexity": 18.05205967942005,
+        "seconds": 0.09715409999989788
+      },
+      "gate": {
+        "copy_scale": null,
+        "w0": null,
+        "w1": null
+      },
+      "memory_stats": {
+        "parser_field_accuracy": 0.9998112922705314,
+        "memory_retrieval_accuracy": null,
+        "state_bytes": 0.0,
+        "parser_seconds_per_episode": 0.09328058750020318,
+        "memory_seconds_per_episode": 0.0030196875001138324
+      },
+      "checkpoint": "checkpoints\\M09-BRN-TEXT-DECODER-V01\\20261205_124807\\direct_seed_51013.pt"
+    },
+    {
+      "seed": 51013,
+      "condition": "last_write",
+      "parameters": 37393,
+      "decoder_training_seconds": 6.701980799999546,
+      "parser_training_seconds": 34.88684869999997,
+      "test": {
+        "accuracy": 0.28125,
+        "nll": 2.7020383048802614,
+        "perplexity": 14.910092085989255,
+        "seconds": 0.07962859999952343
+      },
+      "gate": {
+        "copy_scale": 0.33922868967056274,
+        "w0": null,
+        "w1": null
+      },
+      "memory_stats": {
+        "parser_field_accuracy": 0.9998112922705314,
+        "memory_retrieval_accuracy": 0.6284722222222222,
+        "state_bytes": 17832.5,
+        "parser_seconds_per_episode": 0.09900571250000212,
+        "memory_seconds_per_episode": 0.004713925000032759
+      },
+      "checkpoint": "checkpoints\\M09-BRN-TEXT-DECODER-V01\\20261205_124807\\last_write_seed_51013.pt"
+    },
+    {
+      "seed": 51013,
+      "condition": "brn_nogate",
+      "parameters": 37392,
+      "decoder_training_seconds": 7.080288099999962,
+      "parser_training_seconds": 34.88684869999997,
+      "test": {
+        "accuracy": 0.05555555555555555,
+        "nll": 2.8932597879320383,
+        "perplexity": 18.05205967942005,
+        "seconds": 0.07188899999982823
+      },
+      "gate": {
+        "copy_scale": null,
+        "w0": null,
+        "w1": null
+      },
+      "memory_stats": {
+        "parser_field_accuracy": 0.9998112922705314,
+        "memory_retrieval_accuracy": 0.6701388888888888,
+        "state_bytes": 2370.0,
+        "parser_seconds_per_episode": 0.10782259999984944,
+        "memory_seconds_per_episode": 0.013252975000000333
+      },
+      "checkpoint": "checkpoints\\M09-BRN-TEXT-DECODER-V01\\20261205_124807\\brn_nogate_seed_51013.pt"
+    },
+    {
+      "seed": 51013,
+      "condition": "brn_global",
+      "parameters": 37393,
+      "decoder_training_seconds": 7.286761200000001,
+      "parser_training_seconds": 34.88684869999997,
+      "test": {
+        "accuracy": 0.2977430555555556,
+        "nll": 2.6878644381132393,
+        "perplexity": 14.700249083739937,
+        "seconds": 0.09490809999988414
+      },
+      "gate": {
+        "copy_scale": 0.33856576681137085,
+        "w0": null,
+        "w1": null
+      },
+      "memory_stats": {
+        "parser_field_accuracy": 0.9998112922705314,
+        "memory_retrieval_accuracy": 0.6701388888888888,
+        "state_bytes": 2370.0,
+        "parser_seconds_per_episode": 0.09945165000010547,
+        "memory_seconds_per_episode": 0.011871562500118671
+      },
+      "checkpoint": "checkpoints\\M09-BRN-TEXT-DECODER-V01\\20261205_124807\\brn_global_seed_51013.pt"
+    },
+    {
+      "seed": 51013,
+      "condition": "brn_confidence",
+      "parameters": 37394,
+      "decoder_training_seconds": 7.053313800000069,
+      "parser_training_seconds": 34.88684869999997,
+      "test": {
+        "accuracy": 0.5572916666666666,
+        "nll": 2.1898186089884906,
+        "perplexity": 8.933592494341248,
+        "seconds": 0.08269539999946574
+      },
+      "gate": {
+        "copy_scale": null,
+        "w0": -0.5462382435798645,
+        "w1": 0.3689078986644745
+      },
+      "memory_stats": {
+        "parser_field_accuracy": 0.9998112922705314,
+        "memory_retrieval_accuracy": 0.6701388888888888,
+        "state_bytes": 2370.0,
+        "parser_seconds_per_episode": 0.11070795000011913,
+        "memory_seconds_per_episode": 0.014195287500001541
+      },
+      "checkpoint": "checkpoints\\M09-BRN-TEXT-DECODER-V01\\20261205_124807\\brn_confidence_seed_51013.pt"
+    },
+    {
+      "seed": 51019,
+      "condition": "direct",
+      "parameters": 37392,
+      "decoder_training_seconds": 6.86424580000039,
+      "parser_training_seconds": 36.840354599999955,
+      "test": {
+        "accuracy": 0.050347222222222224,
+        "nll": 2.8545337960951858,
+        "perplexity": 17.366339065025635,
+        "seconds": 0.08860769999955664
+      },
+      "gate": {
+        "copy_scale": null,
+        "w0": null,
+        "w1": null
+      },
+      "memory_stats": {
+        "parser_field_accuracy": 1.0,
+        "memory_retrieval_accuracy": null,
+        "state_bytes": 0.0,
+        "parser_seconds_per_episode": 0.13476437500025895,
+        "memory_seconds_per_episode": 0.0038319750001392094
+      },
+      "checkpoint": "checkpoints\\M09-BRN-TEXT-DECODER-V01\\20261205_124807\\direct_seed_51019.pt"
+    },
+    {
+      "seed": 51019,
+      "condition": "last_write",
+      "parameters": 37393,
+      "decoder_training_seconds": 6.8586232999996355,
+      "parser_training_seconds": 36.840354599999955,
+      "test": {
+        "accuracy": 0.359375,
+        "nll": 2.654636662763854,
+        "perplexity": 14.219818531046077,
+        "seconds": 0.06871070000033797
+      },
+      "gate": {
+        "copy_scale": 0.33956608176231384,
+        "w0": null,
+        "w1": null
+      },
+      "memory_stats": {
+        "parser_field_accuracy": 1.0,
+        "memory_retrieval_accuracy": 0.6085069444444444,
+        "state_bytes": 17844.0,
+        "parser_seconds_per_episode": 0.12792322499990405,
+        "memory_seconds_per_episode": 0.006196325000018987
+      },
+      "checkpoint": "checkpoints\\M09-BRN-TEXT-DECODER-V01\\20261205_124807\\last_write_seed_51019.pt"
+    },
+    {
+      "seed": 51019,
+      "condition": "brn_nogate",
+      "parameters": 37392,
+      "decoder_training_seconds": 6.553214200000184,
+      "parser_training_seconds": 36.840354599999955,
+      "test": {
+        "accuracy": 0.050347222222222224,
+        "nll": 2.8545337960951858,
+        "perplexity": 17.366339065025635,
+        "seconds": 0.08159869999963121
+      },
+      "gate": {
+        "copy_scale": null,
+        "w0": null,
+        "w1": null
+      },
+      "memory_stats": {
+        "parser_field_accuracy": 1.0,
+        "memory_retrieval_accuracy": 0.6545138888888888,
+        "state_bytes": 2370.0,
+        "parser_seconds_per_episode": 0.09788762500011217,
+        "memory_seconds_per_episode": 0.01119051249986569
+      },
+      "checkpoint": "checkpoints\\M09-BRN-TEXT-DECODER-V01\\20261205_124807\\brn_nogate_seed_51019.pt"
+    },
+    {
+      "seed": 51019,
+      "condition": "brn_global",
+      "parameters": 37393,
+      "decoder_training_seconds": 6.811306500000683,
+      "parser_training_seconds": 36.840354599999955,
+      "test": {
+        "accuracy": 0.3819444444444444,
+        "nll": 2.639101268723607,
+        "perplexity": 14.000615161031593,
+        "seconds": 0.0789267000000109
+      },
+      "gate": {
+        "copy_scale": 0.33949747681617737,
+        "w0": null,
+        "w1": null
+      },
+      "memory_stats": {
+        "parser_field_accuracy": 1.0,
+        "memory_retrieval_accuracy": 0.6545138888888888,
+        "state_bytes": 2370.0,
+        "parser_seconds_per_episode": 0.09965568750010334,
+        "memory_seconds_per_episode": 0.013847037500113402
+      },
+      "checkpoint": "checkpoints\\M09-BRN-TEXT-DECODER-V01\\20261205_124807\\brn_global_seed_51019.pt"
+    },
+    {
+      "seed": 51019,
+      "condition": "brn_confidence",
+      "parameters": 37394,
+      "decoder_training_seconds": 7.15061439999954,
+      "parser_training_seconds": 36.840354599999955,
+      "test": {
+        "accuracy": 0.5894097222222222,
+        "nll": 2.186799287330359,
+        "perplexity": 8.906659784755405,
+        "seconds": 0.08643620000020746
+      },
+      "gate": {
+        "copy_scale": null,
+        "w0": -0.5470628142356873,
+        "w1": 0.36888352036476135
+      },
+      "memory_stats": {
+        "parser_field_accuracy": 1.0,
+        "memory_retrieval_accuracy": 0.6545138888888888,
+        "state_bytes": 2370.0,
+        "parser_seconds_per_episode": 0.106557925000061,
+        "memory_seconds_per_episode": 0.012048787499907121
+      },
+      "checkpoint": "checkpoints\\M09-BRN-TEXT-DECODER-V01\\20261205_124807\\brn_confidence_seed_51019.pt"
+    },
+    {
+      "seed": 51031,
+      "condition": "direct",
+      "parameters": 37392,
+      "decoder_training_seconds": 7.116967200000545,
+      "parser_training_seconds": 36.556323600000724,
+      "test": {
+        "accuracy": 0.0720486111111111,
+        "nll": 2.8626444035520158,
+        "perplexity": 17.50776336738185,
+        "seconds": 0.07639310000013211
+      },
+      "gate": {
+        "copy_scale": null,
+        "w0": null,
+        "w1": null
+      },
+      "memory_stats": {
+        "parser_field_accuracy": 0.9997735507246377,
+        "memory_retrieval_accuracy": null,
+        "state_bytes": 0.0,
+        "parser_seconds_per_episode": 0.0944146124999179,
+        "memory_seconds_per_episode": 0.0033995375000586137
+      },
+      "checkpoint": "checkpoints\\M09-BRN-TEXT-DECODER-V01\\20261205_124807\\direct_seed_51031.pt"
+    },
+    {
+      "seed": 51031,
+      "condition": "last_write",
+      "parameters": 37393,
+      "decoder_training_seconds": 6.716869599999882,
+      "parser_training_seconds": 36.556323600000724,
+      "test": {
+        "accuracy": 0.2230902777777778,
+        "nll": 2.6972540170989103,
+        "perplexity": 14.838928284398051,
+        "seconds": 0.08111770000050456
+      },
+      "gate": {
+        "copy_scale": 0.3065349757671356,
+        "w0": null,
+        "w1": null
+      },
+      "memory_stats": {
+        "parser_field_accuracy": 0.9997735507246377,
+        "memory_retrieval_accuracy": 0.6032986111111112,
+        "state_bytes": 17832.5,
+        "parser_seconds_per_episode": 0.11282186249991355,
+        "memory_seconds_per_episode": 0.004739862500173331
+      },
+      "checkpoint": "checkpoints\\M09-BRN-TEXT-DECODER-V01\\20261205_124807\\last_write_seed_51031.pt"
+    },
+    {
+      "seed": 51031,
+      "condition": "brn_nogate",
+      "parameters": 37392,
+      "decoder_training_seconds": 6.648792599999979,
+      "parser_training_seconds": 36.556323600000724,
+      "test": {
+        "accuracy": 0.0720486111111111,
+        "nll": 2.8626444035520158,
+        "perplexity": 17.50776336738185,
+        "seconds": 0.07986419999997452
+      },
+      "gate": {
+        "copy_scale": null,
+        "w0": null,
+        "w1": null
+      },
+      "memory_stats": {
+        "parser_field_accuracy": 0.9997735507246377,
+        "memory_retrieval_accuracy": 0.6432291666666666,
+        "state_bytes": 2370.0,
+        "parser_seconds_per_episode": 0.10243997500003843,
+        "memory_seconds_per_episode": 0.012695087499992042
+      },
+      "checkpoint": "checkpoints\\M09-BRN-TEXT-DECODER-V01\\20261205_124807\\brn_nogate_seed_51031.pt"
+    },
+    {
+      "seed": 51031,
+      "condition": "brn_global",
+      "parameters": 37393,
+      "decoder_training_seconds": 6.85030740000002,
+      "parser_training_seconds": 36.556323600000724,
+      "test": {
+        "accuracy": 0.24305555555555555,
+        "nll": 2.667399530092047,
+        "perplexity": 14.402467269889963,
+        "seconds": 0.07944719999977679
+      },
+      "gate": {
+        "copy_scale": 0.34016773104667664,
+        "w0": null,
+        "w1": null
+      },
+      "memory_stats": {
+        "parser_field_accuracy": 0.9997735507246377,
+        "memory_retrieval_accuracy": 0.6432291666666666,
+        "state_bytes": 2370.0,
+        "parser_seconds_per_episode": 0.1040786374999243,
+        "memory_seconds_per_episode": 0.011047812499896281
+      },
+      "checkpoint": "checkpoints\\M09-BRN-TEXT-DECODER-V01\\20261205_124807\\brn_global_seed_51031.pt"
+    },
+    {
+      "seed": 51031,
+      "condition": "brn_confidence",
+      "parameters": 37394,
+      "decoder_training_seconds": 6.9574049999991985,
+      "parser_training_seconds": 36.556323600000724,
+      "test": {
+        "accuracy": 0.5217013888888888,
+        "nll": 2.2993518168417117,
+        "perplexity": 9.967719452560704,
+        "seconds": 0.09631139999964944
+      },
+      "gate": {
+        "copy_scale": null,
+        "w0": -0.6209201812744141,
+        "w1": 0.2966930568218231
+      },
+      "memory_stats": {
+        "parser_field_accuracy": 0.9997735507246377,
+        "memory_retrieval_accuracy": 0.6432291666666666,
+        "state_bytes": 2370.0,
+        "parser_seconds_per_episode": 0.0963320499998872,
+        "memory_seconds_per_episode": 0.010874849999936487
+      },
+      "checkpoint": "checkpoints\\M09-BRN-TEXT-DECODER-V01\\20261205_124807\\brn_confidence_seed_51031.pt"
+    }
+  ],
+  "pairs": [
+    {
+      "seed": 51001,
+      "direct": 0.052083333333333336,
+      "last_write": 0.3498263888888889,
+      "brn_nogate": 0.052083333333333336,
+      "brn_global": 0.3732638888888889,
+      "brn_confidence": 0.5694444444444444,
+      "confidence_minus_global": 0.19618055555555552,
+      "confidence_minus_lastwrite": 0.21961805555555552,
+      "brn_global_minus_nogate": 0.3211805555555556,
+      "brn_confidence_minus_direct": 0.517361111111111
+    },
+    {
+      "seed": 51007,
+      "direct": 0.06076388888888889,
+      "last_write": 0.2482638888888889,
+      "brn_nogate": 0.06076388888888889,
+      "brn_global": 0.2708333333333333,
+      "brn_confidence": 0.5217013888888888,
+      "confidence_minus_global": 0.2508680555555555,
+      "confidence_minus_lastwrite": 0.27343749999999994,
+      "brn_global_minus_nogate": 0.21006944444444442,
+      "brn_confidence_minus_direct": 0.46093749999999994
+    },
+    {
+      "seed": 51013,
+      "direct": 0.05555555555555555,
+      "last_write": 0.28125,
+      "brn_nogate": 0.05555555555555555,
+      "brn_global": 0.2977430555555556,
+      "brn_confidence": 0.5572916666666666,
+      "confidence_minus_global": 0.25954861111111105,
+      "confidence_minus_lastwrite": 0.27604166666666663,
+      "brn_global_minus_nogate": 0.24218750000000003,
+      "brn_confidence_minus_direct": 0.501736111111111
+    },
+    {
+      "seed": 51019,
+      "direct": 0.050347222222222224,
+      "last_write": 0.359375,
+      "brn_nogate": 0.050347222222222224,
+      "brn_global": 0.3819444444444444,
+      "brn_confidence": 0.5894097222222222,
+      "confidence_minus_global": 0.2074652777777778,
+      "confidence_minus_lastwrite": 0.2300347222222222,
+      "brn_global_minus_nogate": 0.3315972222222222,
+      "brn_confidence_minus_direct": 0.5390625
+    },
+    {
+      "seed": 51031,
+      "direct": 0.0720486111111111,
+      "last_write": 0.2230902777777778,
+      "brn_nogate": 0.0720486111111111,
+      "brn_global": 0.24305555555555555,
+      "brn_confidence": 0.5217013888888888,
+      "confidence_minus_global": 0.27864583333333326,
+      "confidence_minus_lastwrite": 0.29861111111111105,
+      "brn_global_minus_nogate": 0.17100694444444445,
+      "brn_confidence_minus_direct": 0.44965277777777773
+    }
+  ],
+  "summary": {
+    "direct": {
+      "accuracy": {
+        "mean": 0.058159722222222224,
+        "sd": 0.008723850365556325,
+        "per_seed": [
+          0.052083333333333336,
+          0.06076388888888889,
+          0.05555555555555555,
+          0.050347222222222224,
+          0.0720486111111111
+        ]
+      },
+      "nll": {
+        "mean": 2.8684073513166775,
+        "sd": 0.02668887203520847,
+        "per_seed": [
+          2.8973608314990997,
+          2.8342379375050464,
+          2.8932597879320383,
+          2.8545337960951858,
+          2.8626444035520158
+        ]
+      },
+      "perplexity": {
+        "mean": 17.613966620383604,
+        "sd": 0.469790286893235,
+        "per_seed": [
+          18.12624397518229,
+          17.017427014908208,
+          18.05205967942005,
+          17.366339065025635,
+          17.50776336738185
+        ]
+      },
+      "parameters": 37392,
+      "decoder_training_seconds_mean": 6.982433260000107,
+      "parser_training_seconds_mean": 35.01273364000008,
+      "state_bytes_mean": 0.0,
+      "parser_accuracy_mean": 0.9999094202898551,
+      "memory_retrieval_accuracy_mean": null,
+      "parser_seconds_per_episode_mean": 0.10037659250012894,
+      "memory_seconds_per_episode_mean": 0.0031644000000824236,
+      "gate_mean": {
+        "copy_scale": null,
+        "w0": null,
+        "w1": null
+      }
+    },
+    "last_write": {
+      "accuracy": {
+        "mean": 0.29236111111111107,
+        "sd": 0.06053839608592108,
+        "per_seed": [
+          0.3498263888888889,
+          0.2482638888888889,
+          0.28125,
+          0.359375,
+          0.2230902777777778
+        ]
+      },
+      "nll": {
+        "mean": 2.6751738858719665,
+        "sd": 0.02291288279808455,
+        "per_seed": [
+          2.655247201315231,
+          2.666693243301577,
+          2.7020383048802614,
+          2.654636662763854,
+          2.6972540170989103
+        ]
+      },
+      "perplexity": {
+        "mean": 14.517928083925744,
+        "sd": 0.33363630231873725,
+        "per_seed": [
+          14.228502929263051,
+          14.392298588932293,
+          14.910092085989255,
+          14.219818531046077,
+          14.838928284398051
+        ]
+      },
+      "parameters": 37393,
+      "decoder_training_seconds_mean": 6.652667519999705,
+      "parser_training_seconds_mean": 35.01273364000008,
+      "state_bytes_mean": 17855.5,
+      "parser_accuracy_mean": 0.9999094202898551,
+      "memory_retrieval_accuracy_mean": 0.6067708333333333,
+      "parser_seconds_per_episode_mean": 0.10783162249995257,
+      "memory_seconds_per_episode_mean": 0.0047359625000353844,
+      "gate_mean": {
+        "copy_scale": 0.3265096664428711,
+        "w0": null,
+        "w1": null
+      }
+    },
+    "brn_nogate": {
+      "accuracy": {
+        "mean": 0.058159722222222224,
+        "sd": 0.008723850365556325,
+        "per_seed": [
+          0.052083333333333336,
+          0.06076388888888889,
+          0.05555555555555555,
+          0.050347222222222224,
+          0.0720486111111111
+        ]
+      },
+      "nll": {
+        "mean": 2.8684073513166775,
+        "sd": 0.02668887203520847,
+        "per_seed": [
+          2.8973608314990997,
+          2.8342379375050464,
+          2.8932597879320383,
+          2.8545337960951858,
+          2.8626444035520158
+        ]
+      },
+      "perplexity": {
+        "mean": 17.613966620383604,
+        "sd": 0.469790286893235,
+        "per_seed": [
+          18.12624397518229,
+          17.017427014908208,
+          18.05205967942005,
+          17.366339065025635,
+          17.50776336738185
+        ]
+      },
+      "parameters": 37392,
+      "decoder_training_seconds_mean": 6.6979334999999995,
+      "parser_training_seconds_mean": 35.01273364000008,
+      "state_bytes_mean": 2370.0,
+      "parser_accuracy_mean": 0.9999094202898551,
+      "memory_retrieval_accuracy_mean": 0.653125,
+      "parser_seconds_per_episode_mean": 0.10116682249997666,
+      "memory_seconds_per_episode_mean": 0.012208445000010216,
+      "gate_mean": {
+        "copy_scale": null,
+        "w0": null,
+        "w1": null
+      }
+    },
+    "brn_global": {
+      "accuracy": {
+        "mean": 0.3133680555555556,
+        "sd": 0.06182115907904463,
+        "per_seed": [
+          0.3732638888888889,
+          0.2708333333333333,
+          0.2977430555555556,
+          0.3819444444444444,
+          0.24305555555555555
+        ]
+      },
+      "nll": {
+        "mean": 2.656643253792491,
+        "sd": 0.021230215088184297,
+        "per_seed": [
+          2.637139885375897,
+          2.6517111466576657,
+          2.6878644381132393,
+          2.639101268723607,
+          2.667399530092047
+        ]
+      },
+      "perplexity": {
+        "mean": 14.250958405962232,
+        "sd": 0.30410980437107415,
+        "per_seed": [
+          13.973181500354487,
+          14.17827901479517,
+          14.700249083739937,
+          14.000615161031593,
+          14.402467269889963
+        ]
+      },
+      "parameters": 37393,
+      "decoder_training_seconds_mean": 6.810731820000183,
+      "parser_training_seconds_mean": 35.01273364000008,
+      "state_bytes_mean": 2370.0,
+      "parser_accuracy_mean": 0.9999094202898551,
+      "memory_retrieval_accuracy_mean": 0.653125,
+      "parser_seconds_per_episode_mean": 0.10060460000004241,
+      "memory_seconds_per_episode_mean": 0.012263560000042162,
+      "gate_mean": {
+        "copy_scale": 0.3328830599784851,
+        "w0": null,
+        "w1": null
+      }
+    },
+    "brn_confidence": {
+      "accuracy": {
+        "mean": 0.5519097222222222,
+        "sd": 0.029865400612452613,
+        "per_seed": [
+          0.5694444444444444,
+          0.5217013888888888,
+          0.5572916666666666,
+          0.5894097222222222,
+          0.5217013888888888
+        ]
+      },
+      "nll": {
+        "mean": 2.241552651218242,
+        "sd": 0.060108357686709614,
+        "per_seed": [
+          2.2197898265181317,
+          2.3120037164125176,
+          2.1898186089884906,
+          2.186799287330359,
+          2.2993518168417117
+        ]
+      },
+      "perplexity": {
+        "mean": 9.421599769290392,
+        "sd": 0.5703675084045143,
+        "per_seed": [
+          9.205395932438428,
+          10.094631182356183,
+          8.933592494341248,
+          8.906659784755405,
+          9.967719452560704
+        ]
+      },
+      "parameters": 37394,
+      "decoder_training_seconds_mean": 6.89010535999987,
+      "parser_training_seconds_mean": 35.01273364000008,
+      "state_bytes_mean": 2370.0,
+      "parser_accuracy_mean": 0.9999094202898551,
+      "memory_retrieval_accuracy_mean": 0.653125,
+      "parser_seconds_per_episode_mean": 0.09958291500001906,
+      "memory_seconds_per_episode_mean": 0.011749007499929576,
+      "gate_mean": {
+        "copy_scale": null,
+        "w0": -0.5839815378189087,
+        "w1": 0.33271798491477966
+      }
+    }
+  },
+  "paired": {
+    "confidence_minus_global": {
+      "mean": 0.2385416666666666,
+      "sd": 0.03521995685297338,
+      "per_seed": [
+        0.19618055555555552,
+        0.2508680555555555,
+        0.25954861111111105,
+        0.2074652777777778,
+        0.27864583333333326
+      ]
+    },
+    "confidence_minus_lastwrite": {
+      "mean": 0.25954861111111105,
+      "sd": 0.03337783668355967,
+      "per_seed": [
+        0.21961805555555552,
+        0.27343749999999994,
+        0.27604166666666663,
+        0.2300347222222222,
+        0.29861111111111105
+      ]
+    },
+    "brn_global_minus_nogate": {
+      "mean": 0.25520833333333337,
+      "sd": 0.06979350208338361,
+      "per_seed": [
+        0.3211805555555556,
+        0.21006944444444442,
+        0.24218750000000003,
+        0.3315972222222222,
+        0.17100694444444445
+      ]
+    },
+    "brn_confidence_minus_direct": {
+      "mean": 0.4937499999999999,
+      "sd": 0.03773496508146092,
+      "per_seed": [
+        0.517361111111111,
+        0.46093749999999994,
+        0.501736111111111,
+        0.5390625,
+        0.44965277777777773
+      ]
+    }
+  },
+  "criterion_met": true,
+  "completed_utc": "2026-12-05T07:25:25.761943+00:00"
+}

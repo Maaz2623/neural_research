@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050" role="img" aria-labelledby="title desc">
+  <title id="title">How BRN v0.11 represents information compared with a Transformer</title>
+  <desc id="desc">BRN stores an explicit probability belief for each known relation key and updates it online. A Transformer processes token vectors through attention and feedforward layers, distributing learned information across activations and weights. A dashed panel shows a possible, untested Transformer plus BRN integration.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#607080"/></marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#17836b"/></marker>
+    <style>
+      .title{font:700 31px Arial,sans-serif;fill:#182632}.subtitle{font:16px Arial,sans-serif;fill:#566572}
+      .head{font:700 22px Arial,sans-serif;fill:#182632}.label{font:700 16px Arial,sans-serif;fill:#243746}
+      .body{font:15px Arial,sans-serif;fill:#304250}.small{font:13px Arial,sans-serif;fill:#566572}
+      .mono{font:14px Consolas,monospace;fill:#233542}.white{fill:#fff}.green{fill:#126d59}
+    </style>
+  </defs>
+  <rect width="1600" height="1050" fill="#f5f4f0"/>
+  <text x="800" y="52" text-anchor="middle" class="title">Two different ways to represent information</text>
+  <text x="800" y="82" text-anchor="middle" class="subtitle">BRN is a compact explicit memory cell; Transformer neurons are components of a learned distributed network.</text>
+
+  <!-- BRN panel -->
+  <rect x="48" y="118" width="720" height="558" rx="18" fill="#ffffff" stroke="#b7d8ce" stroke-width="2"/>
+  <rect x="48" y="118" width="720" height="62" rx="18" fill="#e4f2ed"/>
+  <path d="M48 160 L48 180 L768 180 L768 160" fill="#e4f2ed"/>
+  <text x="80" y="157" class="head">BRN v0.11 — explicit relational belief</text>
+  <rect x="78" y="211" width="175" height="77" rx="12" fill="#f0f5f7" stroke="#c9d6dc"/>
+  <text x="165" y="239" text-anchor="middle" class="label">Observed event</text>
+  <text x="165" y="264" text-anchor="middle" class="mono">(c, s, r, value)</text>
+  <line x1="253" y1="250" x2="292" y2="250" stroke="#607080" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="300" y="211" width="180" height="77" rx="12" fill="#f0f5f7" stroke="#c9d6dc"/>
+  <text x="390" y="239" text-anchor="middle" class="label">Known-key lookup</text>
+  <text x="390" y="264" text-anchor="middle" class="small">fixed relation slot</text>
+  <line x1="480" y1="250" x2="519" y2="250" stroke="#607080" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="527" y="202" width="207" height="95" rx="12" fill="#eaf5f1" stroke="#8bbbad" stroke-width="2"/>
+  <text x="630" y="228" text-anchor="middle" class="label">Stored belief</text>
+  <text x="630" y="252" text-anchor="middle" class="mono">top 1: id, p1</text>
+  <text x="630" y="274" text-anchor="middle" class="mono">top 2: id, p2, residual R</text>
+
+  <rect x="100" y="338" width="299" height="100" rx="12" fill="#fff5e6" stroke="#e2bd7f" stroke-width="2"/>
+  <text x="249" y="367" text-anchor="middle" class="label">Online belief update</text>
+  <text x="249" y="393" text-anchor="middle" class="mono">Bayes-style evidence</text>
+  <text x="249" y="416" text-anchor="middle" class="small">retain strongest 2; compress the rest</text>
+  <line x1="527" y1="297" x2="399" y2="365" stroke="#17836b" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <path d="M250 438 C250 479 625 482 625 303" fill="none" stroke="#17836b" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <text x="443" y="474" text-anchor="middle" class="small green">only the addressed slot changes</text>
+
+  <rect x="443" y="338" width="291" height="100" rx="12" fill="#f1eef8" stroke="#c5b7dc" stroke-width="2"/>
+  <text x="588" y="367" text-anchor="middle" class="label">Shared noise estimate</text>
+  <text x="588" y="393" text-anchor="middle" class="mono">n &lt;- n + eta * score</text>
+  <text x="588" y="416" text-anchor="middle" class="small">revision rate r is supplied</text>
+  <line x1="399" y1="389" x2="443" y2="389" stroke="#607080" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M588 338 C588 315 586 307 594 297" fill="none" stroke="#607080" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="100" y="526" width="634" height="103" rx="12" fill="#e8f3ef" stroke="#a7cfc2"/>
+  <text x="126" y="555" class="label">Query</text>
+  <text x="126" y="582" class="body">Read the addressed slot; return the value with the highest belief.</text>
+  <text x="126" y="607" class="small">Explicit, inspectable, online-updated; known discrete keys; no trainable weights.</text>
+
+  <!-- Transformer panel -->
+  <rect x="832" y="118" width="720" height="558" rx="18" fill="#ffffff" stroke="#c5ced9" stroke-width="2"/>
+  <rect x="832" y="118" width="720" height="62" rx="18" fill="#e9edf4"/>
+  <path d="M832 160 L832 180 L1552 180 L1552 160" fill="#e9edf4"/>
+  <text x="864" y="157" class="head">Typical Transformer — distributed token representation</text>
+  <rect x="864" y="211" width="140" height="77" rx="12" fill="#f0f5f7" stroke="#c9d6dc"/>
+  <text x="934" y="239" text-anchor="middle" class="label">Text tokens</text>
+  <text x="934" y="264" text-anchor="middle" class="small">words / pieces</text>
+  <line x1="1004" y1="250" x2="1032" y2="250" stroke="#607080" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="1040" y="211" width="143" height="77" rx="12" fill="#f0f5f7" stroke="#c9d6dc"/>
+  <text x="1111" y="239" text-anchor="middle" class="label">Embeddings</text>
+  <text x="1111" y="264" text-anchor="middle" class="mono">vectors x1...xt</text>
+  <line x1="1183" y1="250" x2="1211" y2="250" stroke="#607080" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="1219" y="202" width="143" height="95" rx="12" fill="#edf2fa" stroke="#aabbd1" stroke-width="2"/>
+  <text x="1290" y="228" text-anchor="middle" class="label">Self-attention</text>
+  <text x="1290" y="252" text-anchor="middle" class="mono">Q, K, V</text>
+  <text x="1290" y="274" text-anchor="middle" class="small">mix context</text>
+  <line x1="1362" y1="250" x2="1390" y2="250" stroke="#607080" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="1398" y="211" width="122" height="77" rx="12" fill="#f0f5f7" stroke="#c9d6dc"/>
+  <text x="1459" y="239" text-anchor="middle" class="label">Next-token</text>
+  <text x="1459" y="264" text-anchor="middle" class="small">probabilities</text>
+
+  <rect x="865" y="338" width="289" height="100" rx="12" fill="#f1eef8" stroke="#c5b7dc" stroke-width="2"/>
+  <text x="1009" y="367" text-anchor="middle" class="label">Feedforward neuron channels</text>
+  <text x="1009" y="393" text-anchor="middle" class="mono">h' = W2 * sigma(W1 * h)</text>
+  <text x="1009" y="416" text-anchor="middle" class="small">learned vector activations</text>
+  <path d="M1290 297 C1290 324 1154 315 1148 360" fill="none" stroke="#607080" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M1154 416 C1288 461 1458 435 1458 292" fill="none" stroke="#607080" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="1180" y="354" width="340" height="84" rx="12" fill="#f7f8fa" stroke="#d2d9e0"/>
+  <text x="1350" y="381" text-anchor="middle" class="label">KV cache during generation</text>
+  <text x="1350" y="406" text-anchor="middle" class="small">stores token keys/values for current context</text>
+  <path d="M1320 297 C1320 324 1360 322 1360 354" fill="none" stroke="#8795a1" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+
+  <rect x="865" y="526" width="655" height="103" rx="12" fill="#edf1f7" stroke="#bdc9d8"/>
+  <text x="891" y="555" class="label">Representation</text>
+  <text x="891" y="582" class="body">Meaning is spread across vectors, attention patterns, and learned weights.</text>
+  <text x="891" y="607" class="small">General-purpose next-token model; weights usually fixed during ordinary inference.</text>
+
+  <!-- Future integration -->
+  <rect x="48" y="715" width="1504" height="245" rx="18" fill="#fffdf7" stroke="#d1b875" stroke-width="2" stroke-dasharray="9 7"/>
+  <text x="800" y="754" text-anchor="middle" class="head">Possible future combination — not implemented or tested yet</text>
+  <rect x="135" y="793" width="340" height="96" rx="14" fill="#e9edf4" stroke="#aabbd1" stroke-width="2"/>
+  <text x="305" y="829" text-anchor="middle" class="label">Transformer reads text</text>
+  <text x="305" y="855" text-anchor="middle" class="small">extracts a proposed fact or question</text>
+  <line x1="475" y1="841" x2="626" y2="841" stroke="#607080" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="635" y="793" width="330" height="96" rx="14" fill="#e4f2ed" stroke="#8bbbad" stroke-width="2"/>
+  <text x="800" y="829" text-anchor="middle" class="label">BRN stores / retrieves</text>
+  <text x="800" y="855" text-anchor="middle" class="small">online fact memory with uncertainty</text>
+  <line x1="965" y1="841" x2="1116" y2="841" stroke="#607080" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="1125" y="793" width="340" height="96" rx="14" fill="#e9edf4" stroke="#aabbd1" stroke-width="2"/>
+  <text x="1295" y="829" text-anchor="middle" class="label">Transformer writes answer</text>
+  <text x="1295" y="855" text-anchor="middle" class="small">uses retrieved fact in natural language</text>
+  <text x="800" y="927" text-anchor="middle" class="small">Key open question: can BRN improve answer quality or resource use over the same Transformer alone?</text>
+</svg>

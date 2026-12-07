@@ -1,0 +1,23 @@
+{
+  "experiment_id": "M08-REVISION-EVIDENCE-MEMORY-V01",
+  "research_goal": "Test whether likelihood-ratio evidence about persistent revisions versus transient noise improves stable-plus-provisional memory without the fixed support rule's revision delay.",
+  "seeds": [34103,34109,34117,34123,34129],
+  "episodes_per_seed_profile": 40,
+  "contexts": 1,
+  "subjects": 64,
+  "relations": 1,
+  "values": 16,
+  "updates_per_episode": 512,
+  "profiles": [
+    {"name":"low_noise_balanced_revision","revision_probability":0.25,"noise_probability":0.05},
+    {"name":"moderate_noise_balanced_revision","revision_probability":0.25,"noise_probability":0.20},
+    {"name":"high_noise_balanced_revision","revision_probability":0.25,"noise_probability":0.40},
+    {"name":"high_noise_slow_revision","revision_probability":0.10,"noise_probability":0.40},
+    {"name":"low_noise_frequent_revision","revision_probability":0.40,"noise_probability":0.05}
+  ],
+  "methods": ["last_write","brn_sparse_v11","event_confirm_threshold_2","adaptive_event_v09","revision_evidence_odds_1","revision_evidence_odds_3","revision_evidence_odds_10"],
+  "event_memory": {"evidence_window":512,"adaptive_revision_prior":0.35,"forgetting":0.02},
+  "primary_success_criterion": "At high noise with slow revision, likelihood-ratio odds-threshold-3 exceeds fixed threshold-2 by at least 5 percentage points and is within 5 points of BRN, with positive paired gains over threshold-2 on at least 4/5 seeds.",
+  "criterion": {"profile":"high_noise_slow_revision","candidate":"revision_evidence_odds_3","baseline":"event_confirm_threshold_2","target_baseline":"brn_sparse_v11","min_gain_over_fixed":0.05,"max_gap_to_brn":0.05,"min_positive_seeds":4},
+  "success_document": "Report a replicated architecture finding only if this predeclared criterion passes. Otherwise preserve the threshold sweep and use its diagnostics to select the next rule."
+}

@@ -1,0 +1,28 @@
+{
+  "experiment_id": "M08-UNKNOWN-RATE-TOP2-V02-JOINT",
+  "calibration_seeds": [39101,39107,39113,39119,39127],
+  "calibration_episodes_per_seed": 8,
+  "evaluation_seeds": [39203,39209,39211,39217,39223,39227,39233,39239,39241,39251],
+  "evaluation_episodes_per_seed": 20,
+  "timing_repeats": 2,
+  "contexts": 1,
+  "subjects": 64,
+  "relations": 1,
+  "values": 16,
+  "updates_per_episode": 512,
+  "key_sampling": [
+    {"name":"uniform","distribution":"uniform"},
+    {"name":"zipf_alpha_1_1","distribution":"zipf","alpha":1.1}
+  ],
+  "profiles": [
+    {"name":"high_noise_slow_revision","revision_probability":0.10,"noise_probability":0.40},
+    {"name":"high_noise_balanced_revision","revision_probability":0.25,"noise_probability":0.40}
+  ],
+  "methods": ["last_write","brn_oracle_v10","brn_estimated_v10","brn_online_estimated_v11","independent_top2_oracle_v03","joint_exact_oracle_v02","joint_exact_estimated_v02","joint_top2_oracle_v01","joint_top2_estimated_v01"],
+  "criteria": {
+    "max_each_rate_error":0.05,
+    "max_estimated_top2_gap_to_joint_oracle":0.02,
+    "max_state_bytes":1500,
+    "max_runtime_ratio_to_oracle_brn":1.20
+  }
+}

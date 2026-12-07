@@ -1,0 +1,545 @@
+{
+  "config": {
+    "experiment_id": "M03-BRN-ONLINE-RATE-SHIFT-V12",
+    "milestone": 3,
+    "benchmark": "continual-relations-switching-noise-delayed-recall",
+    "seeds": [
+      8101,
+      8209,
+      8303
+    ],
+    "train_episodes": 512,
+    "test_episodes": 256,
+    "contexts": 3,
+    "subjects": 6,
+    "relations": 2,
+    "values": 12,
+    "updates_per_episode": 108,
+    "revision_probability": 0.35,
+    "noise_rates": [
+      0.05,
+      0.5
+    ],
+    "switch_fraction": 0.5,
+    "noise_candidates": [
+      0.05,
+      0.15,
+      0.25,
+      0.35,
+      0.45,
+      0.55
+    ],
+    "rate_forgetting": 0.02,
+    "support_threshold": 2,
+    "evidence_window": 24,
+    "epochs": 20,
+    "batch_size": 64,
+    "learning_rate": 0.003,
+    "hidden_sizes": {
+      "rnn": 32,
+      "gru": 20,
+      "lstm": 20
+    }
+  },
+  "started_utc": "2026-12-02T18:30:30.492033+00:00",
+  "completed_utc": "2026-12-02T18:32:06.523110+00:00",
+  "environment": {
+    "python": "3.13.4 (tags/v3.13.4:8a526ec, Jun  3 2025, 17:46:04) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.3.0",
+    "device": "cpu",
+    "threads": 4
+  },
+  "protocol": "noise probability switches from 0.05 to 0.50 halfway through the 108 updates; revision probability is fixed at 0.35; adaptive filter knows revision probability but estimates noise from candidate models; all queries are delayed to end",
+  "neural_runs": {
+    "rnn": [
+      {
+        "seed": 8101,
+        "accuracy": 0.07703993055555555,
+        "parameters": 2284,
+        "train_seconds": 5.056329299997742,
+        "inference_seconds": 0.022102800001448486,
+        "peak_rss_bytes_sampled": 361193472
+      },
+      {
+        "seed": 8209,
+        "accuracy": 0.08018663194444445,
+        "parameters": 2284,
+        "train_seconds": 5.624211900001683,
+        "inference_seconds": 0.026335300000937423,
+        "peak_rss_bytes_sampled": 377569280
+      },
+      {
+        "seed": 8303,
+        "accuracy": 0.07562934027777778,
+        "parameters": 2284,
+        "train_seconds": 5.605293900000106,
+        "inference_seconds": 0.032925600000453414,
+        "peak_rss_bytes_sampled": 390950912
+      }
+    ],
+    "gru": [
+      {
+        "seed": 8101,
+        "accuracy": 0.08051215277777778,
+        "parameters": 3072,
+        "train_seconds": 13.609565599999769,
+        "inference_seconds": 0.07709230000182288,
+        "peak_rss_bytes_sampled": 371503104
+      },
+      {
+        "seed": 8209,
+        "accuracy": 0.08235677083333333,
+        "parameters": 3072,
+        "train_seconds": 13.58262189999732,
+        "inference_seconds": 0.08392979999916861,
+        "peak_rss_bytes_sampled": 380465152
+      },
+      {
+        "seed": 8303,
+        "accuracy": 0.08040364583333333,
+        "parameters": 3072,
+        "train_seconds": 14.199009100000694,
+        "inference_seconds": 0.07895089999874472,
+        "peak_rss_bytes_sampled": 382369792
+      }
+    ],
+    "lstm": [
+      {
+        "seed": 8101,
+        "accuracy": 0.07845052083333333,
+        "parameters": 4012,
+        "train_seconds": 3.8789843000013207,
+        "inference_seconds": 0.0488805000022694,
+        "peak_rss_bytes_sampled": 383127552
+      },
+      {
+        "seed": 8209,
+        "accuracy": 0.0851779513888889,
+        "parameters": 4012,
+        "train_seconds": 3.694327400000475,
+        "inference_seconds": 0.032417700000223704,
+        "peak_rss_bytes_sampled": 390877184
+      },
+      {
+        "seed": 8303,
+        "accuracy": 0.080078125,
+        "parameters": 4012,
+        "train_seconds": 3.525487000002613,
+        "inference_seconds": 0.03863600000113365,
+        "peak_rss_bytes_sampled": 392388608
+      }
+    ]
+  },
+  "memory_runs": {
+    "adaptive_bayes": [
+      {
+        "seed": 8101,
+        "accuracy": {
+          "mean": 0.6086154513888888,
+          "std": 0.07742164016593042
+        },
+        "state_bytes": {
+          "mean": 11037.0,
+          "std": 0.0
+        },
+        "writes": {
+          "mean": 103.5390625,
+          "std": 3.7831459960528857
+        },
+        "estimated_noise_rate_final": {
+          "mean": 0.35498548093495563,
+          "std": 0.04393716354465979
+        },
+        "processing_seconds_per_episode": {
+          "mean": 0.026232302343728975,
+          "std": NaN
+        }
+      },
+      {
+        "seed": 8209,
+        "accuracy": {
+          "mean": 0.5972222222222222,
+          "std": 0.08382209607764335
+        },
+        "state_bytes": {
+          "mean": 11037.0,
+          "std": 0.0
+        },
+        "writes": {
+          "mean": 103.828125,
+          "std": 3.7533971540563664
+        },
+        "estimated_noise_rate_final": {
+          "mean": 0.3591692375544213,
+          "std": 0.04689541616529892
+        },
+        "processing_seconds_per_episode": {
+          "mean": 0.02175975624993498,
+          "std": NaN
+        }
+      },
+      {
+        "seed": 8303,
+        "accuracy": {
+          "mean": 0.5893012152777777,
+          "std": 0.07920384965097346
+        },
+        "state_bytes": {
+          "mean": 11037.0,
+          "std": 0.0
+        },
+        "writes": {
+          "mean": 104.20703125,
+          "std": 3.52137859799144
+        },
+        "estimated_noise_rate_final": {
+          "mean": 0.3640258437673254,
+          "std": 0.04270552518533046
+        },
+        "processing_seconds_per_episode": {
+          "mean": 0.02596059921864935,
+          "std": NaN
+        }
+      }
+    ],
+    "known_mean_bayes": [
+      {
+        "seed": 8101,
+        "accuracy": {
+          "mean": 0.6078559027777777,
+          "std": 0.07515183482964286
+        },
+        "state_bytes": {
+          "mean": 1949.0,
+          "std": 0.0
+        },
+        "writes": {
+          "mean": 104.8671875,
+          "std": 4.543249409407151
+        },
+        "processing_seconds_per_episode": {
+          "mean": 0.0014051140624928848,
+          "std": NaN
+        }
+      },
+      {
+        "seed": 8209,
+        "accuracy": {
+          "mean": 0.5992838541666666,
+          "std": 0.07903952148538619
+        },
+        "state_bytes": {
+          "mean": 1949.0,
+          "std": 0.0
+        },
+        "writes": {
+          "mean": 105.15234375,
+          "std": 4.71087960386984
+        },
+        "processing_seconds_per_episode": {
+          "mean": 0.0011670218749202377,
+          "std": NaN
+        }
+      },
+      {
+        "seed": 8303,
+        "accuracy": {
+          "mean": 0.596462673611111,
+          "std": 0.07561993832227823
+        },
+        "state_bytes": {
+          "mean": 1949.0,
+          "std": 0.0
+        },
+        "writes": {
+          "mean": 105.5625,
+          "std": 4.4988015833413355
+        },
+        "processing_seconds_per_episode": {
+          "mean": 0.0013691082031357382,
+          "std": NaN
+        }
+      }
+    ],
+    "edrn_v04_packed": [
+      {
+        "seed": 8101,
+        "accuracy": {
+          "mean": 0.462890625,
+          "std": 0.08030272424131159
+        },
+        "state_bytes": {
+          "mean": 562.0,
+          "std": 0.0
+        },
+        "writes": {
+          "mean": 42.8671875,
+          "std": 2.395653232787397
+        },
+        "processing_seconds_per_episode": {
+          "mean": 0.00012620703125776345,
+          "std": NaN
+        }
+      },
+      {
+        "seed": 8209,
+        "accuracy": {
+          "mean": 0.4695095486111111,
+          "std": 0.07438439750104887
+        },
+        "state_bytes": {
+          "mean": 562.0,
+          "std": 0.0
+        },
+        "writes": {
+          "mean": 42.890625,
+          "std": 2.1170989214340588
+        },
+        "processing_seconds_per_episode": {
+          "mean": 0.0001065960938291255,
+          "std": NaN
+        }
+      },
+      {
+        "seed": 8303,
+        "accuracy": {
+          "mean": 0.4575737847222222,
+          "std": 0.08180901799490375
+        },
+        "state_bytes": {
+          "mean": 562.0,
+          "std": 0.0
+        },
+        "writes": {
+          "mean": 42.56640625,
+          "std": 2.105893777696581
+        },
+        "processing_seconds_per_episode": {
+          "mean": 0.00012273789049288553,
+          "std": NaN
+        }
+      }
+    ],
+    "last_write": [
+      {
+        "seed": 8101,
+        "accuracy": {
+          "mean": 0.6078559027777777,
+          "std": 0.07515183482964286
+        },
+        "state_bytes": {
+          "mean": 4480.0,
+          "std": 0.0
+        },
+        "writes": {
+          "mean": 144.0,
+          "std": 0.0
+        },
+        "processing_seconds_per_episode": {
+          "mean": 6.625820330441456e-05,
+          "std": NaN
+        }
+      },
+      {
+        "seed": 8209,
+        "accuracy": {
+          "mean": 0.5992838541666666,
+          "std": 0.07903952148538619
+        },
+        "state_bytes": {
+          "mean": 4480.0,
+          "std": 0.0
+        },
+        "writes": {
+          "mean": 144.0,
+          "std": 0.0
+        },
+        "processing_seconds_per_episode": {
+          "mean": 5.5879296951388824e-05,
+          "std": NaN
+        }
+      },
+      {
+        "seed": 8303,
+        "accuracy": {
+          "mean": 0.596462673611111,
+          "std": 0.07561993832227823
+        },
+        "state_bytes": {
+          "mean": 4480.0,
+          "std": 0.0
+        },
+        "writes": {
+          "mean": 144.0,
+          "std": 0.0
+        },
+        "processing_seconds_per_episode": {
+          "mean": 6.501250001633707e-05,
+          "std": NaN
+        }
+      }
+    ]
+  },
+  "summary": {
+    "rnn": {
+      "accuracy": {
+        "mean": 0.07761863425925926,
+        "std": 0.0023331095808550575
+      },
+      "parameters": {
+        "mean": 2284.0,
+        "std": 0.0
+      },
+      "train_seconds": {
+        "mean": 5.428611699999844,
+        "std": 0.32254474370931624
+      },
+      "inference_seconds": {
+        "mean": 0.027121233334279776,
+        "std": 0.005454036886376845
+      },
+      "peak_rss_bytes_sampled": {
+        "mean": 376571221.3333333,
+        "std": 14903804.87207818
+      }
+    },
+    "gru": {
+      "accuracy": {
+        "mean": 0.08109085648148147,
+        "std": 0.0010976555921219263
+      },
+      "parameters": {
+        "mean": 3072.0,
+        "std": 0.0
+      },
+      "train_seconds": {
+        "mean": 13.797065533332594,
+        "std": 0.3483539347156283
+      },
+      "inference_seconds": {
+        "mean": 0.07999099999991206,
+        "std": 0.003535421836605493
+      },
+      "peak_rss_bytes_sampled": {
+        "mean": 378112682.6666667,
+        "std": 5802741.679201421
+      }
+    },
+    "lstm": {
+      "accuracy": {
+        "mean": 0.0812355324074074,
+        "std": 0.0035098823911915936
+      },
+      "parameters": {
+        "mean": 4012.0,
+        "std": 0.0
+      },
+      "train_seconds": {
+        "mean": 3.699599566668136,
+        "std": 0.17680761319191765
+      },
+      "inference_seconds": {
+        "mean": 0.03997806666787559,
+        "std": 0.00831305017309073
+      },
+      "peak_rss_bytes_sampled": {
+        "mean": 388797781.3333333,
+        "std": 4968372.585302891
+      }
+    },
+    "adaptive_bayes": {
+      "accuracy": {
+        "mean": 0.5983796296296297,
+        "std": 0.009708997016632494
+      },
+      "state_bytes": {
+        "mean": 11037.0,
+        "std": 0.0
+      },
+      "writes": {
+        "mean": 103.85807291666667,
+        "std": 0.3349898819795097
+      },
+      "processing_seconds_per_episode": {
+        "mean": 0.024650885937437767,
+        "std": 0.0025074745860156756
+      },
+      "estimated_noise_rate_final": {
+        "mean": 0.3593935207522341,
+        "std": 0.004524352688489146
+      },
+      "parameters": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "known_mean_bayes": {
+      "accuracy": {
+        "mean": 0.6012008101851851,
+        "std": 0.005933587278682811
+      },
+      "state_bytes": {
+        "mean": 1949.0,
+        "std": 0.0
+      },
+      "writes": {
+        "mean": 105.19401041666667,
+        "std": 0.34952389259876904
+      },
+      "processing_seconds_per_episode": {
+        "mean": 0.0013137480468496203,
+        "std": 0.00012833757292313
+      },
+      "parameters": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "edrn_v04_packed": {
+      "accuracy": {
+        "mean": 0.46332465277777785,
+        "std": 0.005979707349589784
+      },
+      "state_bytes": {
+        "mean": 562.0,
+        "std": 0.0
+      },
+      "writes": {
+        "mean": 42.774739583333336,
+        "std": 0.1808021361458316
+      },
+      "processing_seconds_per_episode": {
+        "mean": 0.00011851367185992483,
+        "std": 1.0465669305007566e-05
+      },
+      "parameters": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "last_write": {
+      "accuracy": {
+        "mean": 0.6012008101851851,
+        "std": 0.005933587278682811
+      },
+      "state_bytes": {
+        "mean": 4480.0,
+        "std": 0.0
+      },
+      "writes": {
+        "mean": 144.0,
+        "std": 0.0
+      },
+      "processing_seconds_per_episode": {
+        "mean": 6.238333342404682e-05,
+        "std": 5.666993206165936e-06
+      },
+      "parameters": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,926 @@
+{
+  "config": {
+    "experiment_id": "M08-EXACT-EVENT-POSTERIOR-MEMORY-V01",
+    "research_goal": "Test whether exact transition-plus-emission Bayesian updates improve relational recall over the sparse top-two BRN approximation on fresh paired streams.",
+    "seeds": [
+      35101,
+      35107,
+      35113,
+      35119,
+      35129
+    ],
+    "episodes_per_seed_profile": 40,
+    "contexts": 1,
+    "subjects": 64,
+    "relations": 1,
+    "values": 16,
+    "updates_per_episode": 512,
+    "profiles": [
+      {
+        "name": "low_noise_balanced_revision",
+        "revision_probability": 0.25,
+        "noise_probability": 0.05
+      },
+      {
+        "name": "moderate_noise_balanced_revision",
+        "revision_probability": 0.25,
+        "noise_probability": 0.2
+      },
+      {
+        "name": "high_noise_balanced_revision",
+        "revision_probability": 0.25,
+        "noise_probability": 0.4
+      },
+      {
+        "name": "high_noise_slow_revision",
+        "revision_probability": 0.1,
+        "noise_probability": 0.4
+      },
+      {
+        "name": "low_noise_frequent_revision",
+        "revision_probability": 0.4,
+        "noise_probability": 0.05
+      }
+    ],
+    "methods": [
+      "last_write",
+      "brn_known_rate_v10",
+      "brn_online_rate_v11",
+      "event_confirm_threshold_2",
+      "exact_event_posterior_v01"
+    ],
+    "primary_success_criterion": "On high-noise balanced-revision streams, exact posterior exceeds known-rate sparse BRN by at least 2 percentage points and is positive on at least 4/5 paired seeds, while low-noise balanced-revision accuracy is no more than 1 pp lower.",
+    "criterion": {
+      "profile": "high_noise_balanced_revision",
+      "candidate": "exact_event_posterior_v01",
+      "baseline": "brn_known_rate_v10",
+      "min_gain": 0.02,
+      "min_positive_seeds": 4,
+      "guard_profile": "low_noise_balanced_revision",
+      "max_guard_regression": 0.01
+    }
+  },
+  "environment": {
+    "python": "3.13.4 (tags/v3.13.4:8a526ec, Jun  3 2025, 17:46:04) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu_model": "Intel(R) Core(TM) i7-8665U CPU @ 1.90GHz",
+    "cpu_logical_count": 8,
+    "execution": "CPU only; no GPU kernels used"
+  },
+  "summary": {
+    "low_noise_balanced_revision": {
+      "last_write": {
+        "accuracy": {
+          "mean": 0.949140625,
+          "sd": 0.004982574616068209,
+          "per_seed": [
+            0.946484375,
+            0.94453125,
+            0.945703125,
+            0.953515625,
+            0.95546875
+          ]
+        },
+        "update_seconds_per_episode_mean": 0.00025474500001109845,
+        "state_bytes_mean": 8149.7
+      },
+      "brn_known_rate_v10": {
+        "accuracy": {
+          "mean": 0.949140625,
+          "sd": 0.004982574616068209,
+          "per_seed": [
+            0.946484375,
+            0.94453125,
+            0.945703125,
+            0.953515625,
+            0.95546875
+          ]
+        },
+        "update_seconds_per_episode_mean": 0.00193759800000862,
+        "state_bytes_mean": 1250
+      },
+      "brn_online_rate_v11": {
+        "accuracy": {
+          "mean": 0.949140625,
+          "sd": 0.004982574616068209,
+          "per_seed": [
+            0.946484375,
+            0.94453125,
+            0.945703125,
+            0.953515625,
+            0.95546875
+          ]
+        },
+        "update_seconds_per_episode_mean": 0.0027637990000357604,
+        "state_bytes_mean": 1250
+      },
+      "event_confirm_threshold_2": {
+        "accuracy": {
+          "mean": 0.734375,
+          "sd": 0.011941247162213113,
+          "per_seed": [
+            0.74375,
+            0.72734375,
+            0.718359375,
+            0.74765625,
+            0.734765625
+          ]
+        },
+        "update_seconds_per_episode_mean": 0.0004180254999664612,
+        "state_bytes_mean": 786
+      },
+      "exact_event_posterior_v01": {
+        "accuracy": {
+          "mean": 0.949140625,
+          "sd": 0.004982574616068209,
+          "per_seed": [
+            0.946484375,
+            0.94453125,
+            0.945703125,
+            0.953515625,
+            0.95546875
+          ]
+        },
+        "update_seconds_per_episode_mean": 0.0030408160000024507,
+        "state_bytes_mean": 4297
+      }
+    },
+    "moderate_noise_balanced_revision": {
+      "last_write": {
+        "accuracy": {
+          "mean": 0.800390625,
+          "sd": 0.008165837875143278,
+          "per_seed": [
+            0.80078125,
+            0.78828125,
+            0.80078125,
+            0.80078125,
+            0.811328125
+          ]
+        },
+        "update_seconds_per_episode_mean": 0.00025265749997288367,
+        "state_bytes_mean": 8147.86
+      },
+      "brn_known_rate_v10": {
+        "accuracy": {
+          "mean": 0.800390625,
+          "sd": 0.008165837875143278,
+          "per_seed": [
+            0.80078125,
+            0.78828125,
+            0.80078125,
+            0.80078125,
+            0.811328125
+          ]
+        },
+        "update_seconds_per_episode_mean": 0.0020051895000551666,
+        "state_bytes_mean": 1250
+      },
+      "brn_online_rate_v11": {
+        "accuracy": {
+          "mean": 0.800390625,
+          "sd": 0.008165837875143278,
+          "per_seed": [
+            0.80078125,
+            0.78828125,
+            0.80078125,
+            0.80078125,
+            0.811328125
+          ]
+        },
+        "update_seconds_per_episode_mean": 0.002682422999987466,
+        "state_bytes_mean": 1250
+      },
+      "event_confirm_threshold_2": {
+        "accuracy": {
+          "mean": 0.6378125,
+          "sd": 0.007566437508002027,
+          "per_seed": [
+            0.644140625,
+            0.63984375,
+            0.626171875,
+            0.644140625,
+            0.634765625
+          ]
+        },
+        "update_seconds_per_episode_mean": 0.0004325934999314995,
+        "state_bytes_mean": 786
+      },
+      "exact_event_posterior_v01": {
+        "accuracy": {
+          "mean": 0.800390625,
+          "sd": 0.008165837875143278,
+          "per_seed": [
+            0.80078125,
+            0.78828125,
+            0.80078125,
+            0.80078125,
+            0.811328125
+          ]
+        },
+        "update_seconds_per_episode_mean": 0.0030358510000451132,
+        "state_bytes_mean": 4297
+      }
+    },
+    "high_noise_balanced_revision": {
+      "last_write": {
+        "accuracy": {
+          "mean": 0.60421875,
+          "sd": 0.008204984908197595,
+          "per_seed": [
+            0.60234375,
+            0.59453125,
+            0.60234375,
+            0.6046875,
+            0.6171875
+          ]
+        },
+        "update_seconds_per_episode_mean": 0.0002619445000300402,
+        "state_bytes_mean": 8149.24
+      },
+      "brn_known_rate_v10": {
+        "accuracy": {
+          "mean": 0.636875,
+          "sd": 0.008027319989320063,
+          "per_seed": [
+            0.624609375,
+            0.634375,
+            0.640234375,
+            0.6390625,
+            0.64609375
+          ]
+        },
+        "update_seconds_per_episode_mean": 0.0020583234999867273,
+        "state_bytes_mean": 1250
+      },
+      "brn_online_rate_v11": {
+        "accuracy": {
+          "mean": 0.626796875,
+          "sd": 0.006842073139316051,
+          "per_seed": [
+            0.616796875,
+            0.630078125,
+            0.630078125,
+            0.623046875,
+            0.633984375
+          ]
+        },
+        "update_seconds_per_episode_mean": 0.0028316394999910698,
+        "state_bytes_mean": 1250
+      },
+      "event_confirm_threshold_2": {
+        "accuracy": {
+          "mean": 0.4690625,
+          "sd": 0.00756643750800204,
+          "per_seed": [
+            0.467578125,
+            0.480078125,
+            0.46796875,
+            0.470703125,
+            0.458984375
+          ]
+        },
+        "update_seconds_per_episode_mean": 0.0004534410000178468,
+        "state_bytes_mean": 786
+      },
+      "exact_event_posterior_v01": {
+        "accuracy": {
+          "mean": 0.640859375,
+          "sd": 0.007795880760756762,
+          "per_seed": [
+            0.630078125,
+            0.6375,
+            0.646484375,
+            0.640234375,
+            0.65
+          ]
+        },
+        "update_seconds_per_episode_mean": 0.003148891999976513,
+        "state_bytes_mean": 4297
+      }
+    },
+    "high_noise_slow_revision": {
+      "last_write": {
+        "accuracy": {
+          "mean": 0.59484375,
+          "sd": 0.003987437548492142,
+          "per_seed": [
+            0.595703125,
+            0.587890625,
+            0.597265625,
+            0.59765625,
+            0.595703125
+          ]
+        },
+        "update_seconds_per_episode_mean": 0.00031447899999875517,
+        "state_bytes_mean": 8148.78
+      },
+      "brn_known_rate_v10": {
+        "accuracy": {
+          "mean": 0.747890625,
+          "sd": 0.011221888706131963,
+          "per_seed": [
+            0.734375,
+            0.75078125,
+            0.737890625,
+            0.758203125,
+            0.758203125
+          ]
+        },
+        "update_seconds_per_episode_mean": 0.0024326815000040368,
+        "state_bytes_mean": 1250
+      },
+      "brn_online_rate_v11": {
+        "accuracy": {
+          "mean": 0.7471875,
+          "sd": 0.01093191821856985,
+          "per_seed": [
+            0.731640625,
+            0.752734375,
+            0.73984375,
+            0.755078125,
+            0.756640625
+          ]
+        },
+        "update_seconds_per_episode_mean": 0.0033534089999875507,
+        "state_bytes_mean": 1250
+      },
+      "event_confirm_threshold_2": {
+        "accuracy": {
+          "mean": 0.7025781249999999,
+          "sd": 0.007455720525521825,
+          "per_seed": [
+            0.695703125,
+            0.703125,
+            0.695703125,
+            0.713671875,
+            0.7046875
+          ]
+        },
+        "update_seconds_per_episode_mean": 0.0005295705000344242,
+        "state_bytes_mean": 786
+      },
+      "exact_event_posterior_v01": {
+        "accuracy": {
+          "mean": 0.7789843750000001,
+          "sd": 0.008338723029206137,
+          "per_seed": [
+            0.767578125,
+            0.77734375,
+            0.776953125,
+            0.790234375,
+            0.7828125
+          ]
+        },
+        "update_seconds_per_episode_mean": 0.003714700500077015,
+        "state_bytes_mean": 4297
+      }
+    },
+    "low_noise_frequent_revision": {
+      "last_write": {
+        "accuracy": {
+          "mean": 0.950078125,
+          "sd": 0.0057502865927219135,
+          "per_seed": [
+            0.95390625,
+            0.941015625,
+            0.94765625,
+            0.953515625,
+            0.954296875
+          ]
+        },
+        "update_seconds_per_episode_mean": 0.00031803250001757985,
+        "state_bytes_mean": 8147.86
+      },
+      "brn_known_rate_v10": {
+        "accuracy": {
+          "mean": 0.950078125,
+          "sd": 0.0057502865927219135,
+          "per_seed": [
+            0.95390625,
+            0.941015625,
+            0.94765625,
+            0.953515625,
+            0.954296875
+          ]
+        },
+        "update_seconds_per_episode_mean": 0.0024562434999779725,
+        "state_bytes_mean": 1250
+      },
+      "brn_online_rate_v11": {
+        "accuracy": {
+          "mean": 0.950078125,
+          "sd": 0.0057502865927219135,
+          "per_seed": [
+            0.95390625,
+            0.941015625,
+            0.94765625,
+            0.953515625,
+            0.954296875
+          ]
+        },
+        "update_seconds_per_episode_mean": 0.0033741764999967927,
+        "state_bytes_mean": 1250
+      },
+      "event_confirm_threshold_2": {
+        "accuracy": {
+          "mean": 0.576640625,
+          "sd": 0.009417222628315083,
+          "per_seed": [
+            0.582421875,
+            0.572265625,
+            0.562109375,
+            0.581640625,
+            0.584765625
+          ]
+        },
+        "update_seconds_per_episode_mean": 0.0005376014999956169,
+        "state_bytes_mean": 786
+      },
+      "exact_event_posterior_v01": {
+        "accuracy": {
+          "mean": 0.950078125,
+          "sd": 0.0057502865927219135,
+          "per_seed": [
+            0.95390625,
+            0.941015625,
+            0.94765625,
+            0.953515625,
+            0.954296875
+          ]
+        },
+        "update_seconds_per_episode_mean": 0.0038092990000131977,
+        "state_bytes_mean": 4297
+      }
+    }
+  },
+  "paired": {
+    "low_noise_balanced_revision": {
+      "brn_known_rate_v10_minus_last_write": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "brn_online_rate_v11_minus_last_write": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "event_confirm_threshold_2_minus_last_write": {
+        "mean": -0.21476562500000002,
+        "sd": 0.010288353596497468,
+        "per_seed": [
+          -0.20273437500000002,
+          -0.2171875000000001,
+          -0.22734374999999996,
+          -0.20585937499999996,
+          -0.220703125
+        ]
+      },
+      "exact_event_posterior_v01_minus_last_write": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "brn_known_rate_v10_minus_brn_known_rate_v10": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "brn_online_rate_v11_minus_brn_known_rate_v10": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "event_confirm_threshold_2_minus_brn_known_rate_v10": {
+        "mean": -0.21476562500000002,
+        "sd": 0.010288353596497468,
+        "per_seed": [
+          -0.20273437500000002,
+          -0.2171875000000001,
+          -0.22734374999999996,
+          -0.20585937499999996,
+          -0.220703125
+        ]
+      },
+      "exact_event_posterior_v01_minus_brn_known_rate_v10": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "moderate_noise_balanced_revision": {
+      "brn_known_rate_v10_minus_last_write": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "brn_online_rate_v11_minus_last_write": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "event_confirm_threshold_2_minus_last_write": {
+        "mean": -0.16257812499999996,
+        "sd": 0.012356969780186284,
+        "per_seed": [
+          -0.15664062499999998,
+          -0.1484375,
+          -0.17460937499999996,
+          -0.15664062499999998,
+          -0.17656249999999996
+        ]
+      },
+      "exact_event_posterior_v01_minus_last_write": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "brn_known_rate_v10_minus_brn_known_rate_v10": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "brn_online_rate_v11_minus_brn_known_rate_v10": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "event_confirm_threshold_2_minus_brn_known_rate_v10": {
+        "mean": -0.16257812499999996,
+        "sd": 0.012356969780186284,
+        "per_seed": [
+          -0.15664062499999998,
+          -0.1484375,
+          -0.17460937499999996,
+          -0.15664062499999998,
+          -0.17656249999999996
+        ]
+      },
+      "exact_event_posterior_v01_minus_brn_known_rate_v10": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "high_noise_balanced_revision": {
+      "brn_known_rate_v10_minus_last_write": {
+        "mean": 0.03265625000000003,
+        "sd": 0.00714213776371875,
+        "per_seed": [
+          0.022265625000000067,
+          0.03984375000000007,
+          0.03789062500000007,
+          0.03437499999999993,
+          0.028906250000000022
+        ]
+      },
+      "brn_online_rate_v11_minus_last_write": {
+        "mean": 0.02257812500000005,
+        "sd": 0.00883192672566414,
+        "per_seed": [
+          0.014453125000000067,
+          0.03554687500000009,
+          0.02773437500000009,
+          0.018359374999999956,
+          0.016796875000000044
+        ]
+      },
+      "event_confirm_threshold_2_minus_last_write": {
+        "mean": -0.13515624999999998,
+        "sd": 0.015507369719749402,
+        "per_seed": [
+          -0.13476562499999994,
+          -0.11445312499999993,
+          -0.13437499999999997,
+          -0.13398437500000004,
+          -0.158203125
+        ]
+      },
+      "exact_event_posterior_v01_minus_last_write": {
+        "mean": 0.036640625000000024,
+        "sd": 0.006918585208629163,
+        "per_seed": [
+          0.02773437500000009,
+          0.04296875,
+          0.044140625000000044,
+          0.03554687499999998,
+          0.03281250000000002
+        ]
+      },
+      "brn_known_rate_v10_minus_brn_known_rate_v10": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "brn_online_rate_v11_minus_brn_known_rate_v10": {
+        "mean": -0.010078124999999983,
+        "sd": 0.00441423533953645,
+        "per_seed": [
+          -0.0078125,
+          -0.004296874999999978,
+          -0.010156249999999978,
+          -0.016015624999999978,
+          -0.012109374999999978
+        ]
+      },
+      "event_confirm_threshold_2_minus_brn_known_rate_v10": {
+        "mean": -0.1678125,
+        "sd": 0.013147302479976652,
+        "per_seed": [
+          -0.15703125,
+          -0.154296875,
+          -0.17226562500000003,
+          -0.16835937499999998,
+          -0.18710937500000002
+        ]
+      },
+      "exact_event_posterior_v01_minus_brn_known_rate_v10": {
+        "mean": 0.003984374999999996,
+        "sd": 0.0019994506081358844,
+        "per_seed": [
+          0.005468750000000022,
+          0.0031249999999999334,
+          0.006249999999999978,
+          0.0011718750000000444,
+          0.00390625
+        ]
+      }
+    },
+    "high_noise_slow_revision": {
+      "brn_known_rate_v10_minus_last_write": {
+        "mean": 0.15304687499999997,
+        "sd": 0.012282656368267293,
+        "per_seed": [
+          0.138671875,
+          0.16289062499999996,
+          0.140625,
+          0.16054687499999998,
+          0.16249999999999998
+        ]
+      },
+      "brn_online_rate_v11_minus_last_write": {
+        "mean": 0.15234375,
+        "sd": 0.012454139505413924,
+        "per_seed": [
+          0.13593750000000004,
+          0.16484374999999996,
+          0.142578125,
+          0.15742187500000004,
+          0.16093749999999996
+        ]
+      },
+      "event_confirm_threshold_2_minus_last_write": {
+        "mean": 0.10773437499999998,
+        "sd": 0.00825596818926694,
+        "per_seed": [
+          0.09999999999999998,
+          0.115234375,
+          0.09843749999999996,
+          0.11601562499999996,
+          0.10898437500000002
+        ]
+      },
+      "exact_event_posterior_v01_minus_last_write": {
+        "mean": 0.184140625,
+        "sd": 0.008344210836992778,
+        "per_seed": [
+          0.171875,
+          0.189453125,
+          0.1796875,
+          0.19257812500000004,
+          0.18710937500000002
+        ]
+      },
+      "brn_known_rate_v10_minus_brn_known_rate_v10": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "brn_online_rate_v11_minus_brn_known_rate_v10": {
+        "mean": -0.0007031249999999822,
+        "sd": 0.0024920527980838176,
+        "per_seed": [
+          -0.0027343749999999556,
+          0.001953125,
+          0.001953125,
+          -0.0031249999999999334,
+          -0.0015625000000000222
+        ]
+      },
+      "event_confirm_threshold_2_minus_brn_known_rate_v10": {
+        "mean": -0.0453125,
+        "sd": 0.005640441046169361,
+        "per_seed": [
+          -0.03867187500000002,
+          -0.047656249999999956,
+          -0.042187500000000044,
+          -0.04453125000000002,
+          -0.053515624999999956
+        ]
+      },
+      "exact_event_posterior_v01_minus_brn_known_rate_v10": {
+        "mean": 0.03109375000000003,
+        "sd": 0.005731681502976442,
+        "per_seed": [
+          0.033203125,
+          0.026562500000000044,
+          0.0390625,
+          0.03203125000000007,
+          0.024609375000000044
+        ]
+      }
+    },
+    "low_noise_frequent_revision": {
+      "brn_known_rate_v10_minus_last_write": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "brn_online_rate_v11_minus_last_write": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "event_confirm_threshold_2_minus_last_write": {
+        "mean": -0.3734375,
+        "sd": 0.006894282263563558,
+        "per_seed": [
+          -0.371484375,
+          -0.36875,
+          -0.38554687499999996,
+          -0.37187499999999996,
+          -0.3695312500000001
+        ]
+      },
+      "exact_event_posterior_v01_minus_last_write": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "brn_known_rate_v10_minus_brn_known_rate_v10": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "brn_online_rate_v11_minus_brn_known_rate_v10": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "event_confirm_threshold_2_minus_brn_known_rate_v10": {
+        "mean": -0.3734375,
+        "sd": 0.006894282263563558,
+        "per_seed": [
+          -0.371484375,
+          -0.36875,
+          -0.38554687499999996,
+          -0.37187499999999996,
+          -0.3695312500000001
+        ]
+      },
+      "exact_event_posterior_v01_minus_brn_known_rate_v10": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "episodes": 1000,
+  "criterion_check": {
+    "candidate_minus_brn_mean": 0.003984374999999996,
+    "positive_paired_seeds": 5,
+    "guard_profile_gain": 0.0,
+    "passed": false,
+    "predeclared": {
+      "profile": "high_noise_balanced_revision",
+      "candidate": "exact_event_posterior_v01",
+      "baseline": "brn_known_rate_v10",
+      "min_gain": 0.02,
+      "min_positive_seeds": 4,
+      "guard_profile": "low_noise_balanced_revision",
+      "max_guard_regression": 0.01
+    }
+  },
+  "completed_utc": "2026-12-04T07:21:52Z"
+}
