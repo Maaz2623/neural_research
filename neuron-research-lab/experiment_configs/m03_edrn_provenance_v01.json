@@ -1,0 +1,30 @@
+{
+  "experiment_id": "M03-EDRN-PROVENANCE-V01",
+  "research_question": "Can event provenance let a compact EDRN distinguish repeated statements from one source from corroboration by independent sources, while retaining an explicit trusted one-shot update path?",
+  "hypothesis": "EDRN V0.5 will retain V0.4's accuracy on independent-source revisions, reject repeated same-source noise bursts more often, and correctly apply trusted one-shot updates. It will remain vulnerable to independent-source coordinated false reports, which provenance alone cannot distinguish from corroboration.",
+  "primary_success_criterion": "Across five fresh paired seeds, V0.5 reaches at least 95% revised-key accuracy for independent-source, delayed independent-source, and trusted one-shot revisions; rejects at least 95% of same-source repeated noise; and does not fall more than 2 percentage points below V0.4 on the two independent-source revision protocols. Parser field accuracy must be at least 95%.",
+  "seeds": [65003, 65011, 65017, 65023, 65029],
+  "domain_spec": "experiment_configs/m09_brn_domain_b.json",
+  "revision_fraction": 0.20,
+  "noise_fraction": 0.10,
+  "parser_train_examples": 20000,
+  "parser_epochs": 10,
+  "parser_batch_size": 128,
+  "parser_learning_rate": 0.002,
+  "revision_probability_model": 0.20,
+  "noise_probability_model": 0.10,
+  "adaptive_noise_initial": 0.10,
+  "adaptive_noise_rate_step": 0.001,
+  "edrn_support_threshold": 2,
+  "edrn_evidence_window": 512,
+  "protocols": [
+    {"name": "untrusted_one_shot", "revision_mode": "single", "noise_mode": "single"},
+    {"name": "same_source_repeats", "revision_mode": "same_source_pair", "noise_mode": "same_source_burst"},
+    {"name": "independent_source_pair", "revision_mode": "independent_pair", "noise_mode": "same_source_burst"},
+    {"name": "delayed_independent_source", "revision_mode": "delayed_pair", "noise_mode": "same_source_burst"},
+    {"name": "trusted_one_shot", "revision_mode": "trusted_single", "noise_mode": "same_source_burst"},
+    {"name": "independent_source_noise", "revision_mode": "independent_pair", "noise_mode": "independent_burst"}
+  ],
+  "torch_threads": 4,
+  "provenance_policy": "An event carries numeric source_id and trusted metadata supplied by document/source metadata. Two matching reports count as independent only if source_id differs. trusted=true allows one-event commitment. The parser predicts only relation tuple fields; provenance metadata is supplied separately and is not learned from text."
+}

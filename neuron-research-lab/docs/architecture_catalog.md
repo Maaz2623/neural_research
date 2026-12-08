@@ -20,11 +20,35 @@ Top-two categorical posterior with uniform residual probability mass. Full desig
 
 Adds a shared score-gradient noise-rate estimator to the top-two sparse posterior. Full design and V20 fresh-seed scale confirmation: `architectures/experimental/sparse_bayesian_v11_online.md`. It nearly matched full score-gradient BRN accuracy with about 87% less estimated state and 72% less processing time on the 32-value/144-slot benchmark; last-write remained faster but less accurate.
 
+## Provenance-aware event-driven relational neuron v0.5
+
+Adds a pending candidate source ID to packed EDRN V0.4. Repeated matching reports from that same source do not confirm a change; a distinct source commits it, and an explicitly trusted event may update immediately. The metadata is supplied externally and is not learned from text. In five-seed synthetic text experiments it passed the predeclared gate for distinct-source confirmation, delayed confirmation, trusted one-shot updates, and rejection of repeated same-source noise, but accepted two-source coordinated false reports and did not learn untrusted one-shot changes. Full design: `architectures/experimental/event_driven_relational_v05_provenance.md`; experiment: `experiments/milestone_03/M03-EDRN-PROVENANCE-V01_20261208_122433.md`.
+
+## Provenance-aware event-driven relational neuron v0.6
+
+Adds decaying Beta-style source reputation estimated from independent corroboration and contradiction; ignores external trust flags. In a five-seed source-drift stream it lowered a source score from 0.82 to 0.25 after adjudicated false updates, then recovered it to 0.83 after fresh corroborated evidence. It withheld a correct one-shot update during low confidence and recovered later. It tied last-write and static-trust V0.5 on final accuracy, but used an estimated 15,639 B due to source bookkeeping. This is mechanism evidence, not an efficiency win. Design: `architectures/experimental/event_driven_relational_v06_reputation.md`; experiment: `experiments/milestone_03/M03-EDRN-PROVENANCE-V03-DRIFT-REPUTATION_20261208_124959.md`.
+
 ## Learned addressable GRU memory v0.1
 
 Keeps a separate recurrent state slot for each known relation key and applies a shared GRUCell update only to the observed slot. On a matched synthetic delayed-recall task it scored 57.18% vs 1.97% for a 96-hidden GRU, then reproduced at 57.87% vs 1.27% on three fresh seeds. It used fewer learned parameters than the GRU, but more persistent state and slower CPU inference; online BRN and last-write controls scored higher. Complete equations, costs, paired measurements, and next steps: `architectures/experimental/addressable_gru_memory_v01.md`.
+
+## Bounded provenance-aware event-driven relational neuron v0.6b
+
+Replaces V0.6's unbounded float dictionary with 16 fixed source slots and 1/8-precision evidence counts. In a source-churn stream it cut state from 18,031 B to 3,235 B (82%) but increased update time (4.9 vs 3.3 ms) and averaged 66 evictions. Final accuracy was 91.7%, below last-write and V0.5 trust-on (100%). All methods accepted 100% of a two-source collusion attack, then corrected it after fresh sources reported the truth. This is a storage/runtime tradeoff, not a general improvement. Design: `architectures/experimental/event_driven_relational_v06b_bounded_reputation.md`; benchmark: `experiments/milestone_03/M03-EDRN-PROVENANCE-V04-COLLUSION-CACHE_20261208_130008.md`.
 
 
 ## Exact event-likelihood rate bank v0.1
 
 Maintains an exact per-slot posterior filter for each candidate exclusive-event rate pair, scores the full predictive event likelihood, and discounts old rate evidence for regime adaptation. Single-candidate state matched the dense exact filter exactly on the deterministic validation stream. On repeated synthetic shifts, the bank improved first-shift query accuracy over the moment BOCPD and rolling-window refitter, but required about 90× top-2 state and remained slower than frozen memory. Full design and limitations: `architectures/experimental/exact_event_likelihood_bank_v01.md`; experiment `M08-EXACT-LIKELIHOOD-ADAPTATION-V01`.
+
+## Decoder-integrated EDRN V0.4 (M09 evidence)
+
+EDRN V0.4 supplied a binary retrieval-availability hint to the shared byte decoder; BRN V0.11 was evaluated with global and confidence-conditioned routes. Across five paired seeds on closed-vocabulary delayed fact QA, EDRN reached 2.9% ± 1.6% exact candidate selection, versus 22.3% ± 4.6% for BRN-confidence, while using 1,426 B vs 2,370 B state. The predeclared EDRN non-inferiority gate failed. Confidence-conditioned BRN beat BRN-global by 19.10 ± 4.70 pp on the same QA task. These findings motivate adding calibrated confidence to EDRN but do not show unrestricted language generation. Report: `experiments/milestone_08/M09-EDRN-BYTE-LM-V03-INDEPENDENT-DOMAIN_20261208_131046.md`.
+
+## EDRN V0.4 with stability-confidence decoder routing (M09 V04)
+
+The packed neuron is unchanged; its pending-revision state supplies a two-level uncertainty hint to a causal byte decoder: confidence 1.0 when the stable value has no live candidate, 0.5 while a live conflicting candidate is pending, and no hint if there is no value. A learned gate maps this feature to a retrieved-byte logit bias. Across discovery and fresh-seed runs (five paired seeds each), the route beat EDRN-global in exact selection on 10/10 seeds. Mean exact selection was 29.6% in discovery and 24.8% in fresh seeds. Against BRN-confidence it scored 29.6% vs 22.3% in discovery, but only 24.8% vs 24.3% in fresh seeds; over all ten paired seeds the mean paired difference was +3.91 ± 4.81 pp (8/10 wins). It preserved the 1,426 B EDRN memory state and improved descriptive Shakespeare byte perplexity in both runs. This is a promising memory-routing result in one synthetic, closed-vocabulary QA setup, not broad evidence of language-model superiority. Full equations, per-seed results, and caveats: `RESEARCH_LOG.md` entry and reports `M09-EDRN-BYTE-LM-V04-STABILITY-CONFIDENCE_20261208_133648.md` / `M09-EDRN-BYTE-LM-V04R1-FRESH-SEEDS_20261208_140659.md`.
+
+### Cross-domain transfer (M09 V05R1)
+
+With training-only parser paraphrases covering varied role markers and field order, the same decoder route transferred to new contexts, subjects, relation labels, values, and held-out docket/record questions. Across five seeds, parser field accuracy averaged 99.69%. Exact candidate selection was 35.7% ± 3.8% for EDRN stability-confidence, 34.3% ± 4.1% BRN-confidence, and 4.5% ± 2.3% EDRN-global. EDRN confidence beat its global control on 5/5 seeds and BRN confidence on 4/5 (+1.48 ± 3.23 pp). State remained 1,426 B. This is a fresh-domain controlled QA transfer result; it is not unconstrained language-generation evidence. Complete design: `architectures/experimental/edrn_stability_confidence_decoder_v01.md`; benchmark: `experiments/milestone_08/M09-EDRN-BYTE-LM-V05R1-PARSER-AUGMENT_20261208_145755.md`.

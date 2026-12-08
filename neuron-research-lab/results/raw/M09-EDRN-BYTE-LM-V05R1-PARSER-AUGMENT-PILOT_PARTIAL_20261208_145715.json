@@ -1,0 +1,289 @@
+{
+  "experiment_id": "M09-EDRN-BYTE-LM-V05R1-PARSER-AUGMENT-PILOT",
+  "timestamp": "20261208_145715",
+  "completed_seeds": [
+    62003
+  ],
+  "config": {
+    "experiment_id": "M09-EDRN-BYTE-LM-V05R1-PARSER-AUGMENT",
+    "research_question": "Does diversified parser-template training restore reliable held-out parsing in new-domain EDRN confidence transfer?",
+    "primary_success_criterion": "First run a parser-only gate on the new fact domain: mean held-out field accuracy >=95%, with context, subject, and relation each >=90%. If the gate passes, run the matched six-condition decoder comparison over five seeds; require EDRN confidence to improve over EDRN-global on at least 4/5 seeds and >=5 pp mean, and compare honestly with BRN confidence.",
+    "success_thresholds": {
+      "min_gain_over_brn_global": 0.05,
+      "min_positive_seeds": 4,
+      "min_parser_accuracy": 0.95
+    },
+    "edrn_noninferiority_margin": 0.03,
+    "seeds": [
+      62003
+    ],
+    "train_parser_examples": 256,
+    "parser_epochs": 1,
+    "parser_batch_size": 128,
+    "parser_learning_rate": 0.002,
+    "contexts": 4,
+    "subjects": 12,
+    "relations": 3,
+    "values": 48,
+    "updates_per_episode": 72,
+    "revision_probability": 0.25,
+    "noise_rates": [
+      0.15,
+      0.4
+    ],
+    "switch_fraction": 0.5,
+    "train_episodes": 1,
+    "validation_episodes": 1,
+    "test_episodes": 1,
+    "batch_size": 4,
+    "candidate_batch_size": 64,
+    "steps": 2,
+    "context_length": 128,
+    "hidden_size": 64,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "eval_batches": 1,
+    "cpu_threads": 4,
+    "initial_confidence_gate_bias": -0.905,
+    "edrn_support_threshold": 2,
+    "edrn_evidence_window": 512,
+    "edrn_stability_confidence": {
+      "no_live_pending_candidate": 1.0,
+      "live_pending_candidate": 0.5,
+      "no_retrieved_value": 0.0
+    },
+    "shakespeare_dataset": "datasets/generated/tiny_shakespeare_byte/tiny_shakespeare.txt",
+    "shakespeare_split": "chronological 90/10, shared across conditions",
+    "text_config": "experiment_configs/m09_brn_text_relation_memory_v01.json",
+    "domain_spec": "experiment_configs/m09_edrn_domain_c.json",
+    "heldout_template_variant": "fieldnotes_v04",
+    "fact_domain": "new entity names, contexts, three new relation labels, and 48 new categorical values; training-only diversified sentence and role-marker paraphrases",
+    "training_schedule": "Five paired seeds, 250 matched decoder updates per condition; parser and decoder train on the same learned template family, with fieldnotes_v03 reserved for held-out QA.",
+    "memory_route": "Compare direct, last-write, BRN global, BRN confidence, EDRN global, and EDRN stability-confidence using the identical byte-GRU decoder. EDRN state confidence is 1.0 without a live pending revision, 0.5 with one, and unavailable when no stable value exists.",
+    "transfer_test": "Held-out docket/record query and statement templates distinct from the parser augmentation templates.",
+    "parser_augmentation": "balanced_role_paraphrases_v1",
+    "pilot_only_parser_gate": true,
+    "_run_exp": "M09-EDRN-BYTE-LM-V05R1-PARSER-AUGMENT-PILOT",
+    "_config_path": "experiment_configs\\m09_edrn_byte_lm_v05r1_parser_augment.json",
+    "_stamp": "20261208_145715"
+  },
+  "parser_runs": [
+    {
+      "seed": 62003,
+      "parameters": 40195,
+      "training_seconds": 0.04080160000012256,
+      "losses": [
+        8.793983459472656
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "condition": "direct",
+      "seed": 62003,
+      "decoder_parameters": 58048,
+      "parser_parameters": 40195,
+      "total_trainable_parameters": 98243,
+      "training_seconds": 0.13802279999981693,
+      "parser_training_seconds": 0.04080160000012256,
+      "train_target_bytes": 1072,
+      "peak_rss_bytes": 323002368,
+      "shakespeare_validation_nll": 5.49592399597168,
+      "shakespeare_validation_perplexity": 243.69659683624658,
+      "shakespeare_byte_accuracy": 0.0,
+      "qa": {
+        "answer_byte_nll": 5.4667609267764625,
+        "answer_byte_perplexity": 236.69228613341645,
+        "answer_byte_accuracy": 0.0020060180541624875,
+        "exact_answer_accuracy": 0.013888888888888888,
+        "seconds": 0.9960317999994004,
+        "queries_per_second": 144.57369734589466
+      },
+      "gate": {
+        "copy_scale": null,
+        "w0": null,
+        "w1": null
+      },
+      "parser_field_accuracy": 0.3611111111111111,
+      "memory_retrieval_accuracy": null,
+      "memory_state_bytes": 0.0,
+      "parser_seconds_per_episode": 0.02703050000127405,
+      "memory_seconds_per_episode": 0.0005196999991312623
+    },
+    {
+      "condition": "last_write",
+      "seed": 62003,
+      "decoder_parameters": 58049,
+      "parser_parameters": 40195,
+      "total_trainable_parameters": 98244,
+      "training_seconds": 0.1877295000012964,
+      "parser_training_seconds": 0.04080160000012256,
+      "train_target_bytes": 1072,
+      "peak_rss_bytes": 323297280,
+      "shakespeare_validation_nll": 5.49592399597168,
+      "shakespeare_validation_perplexity": 243.69659683624658,
+      "shakespeare_byte_accuracy": 0.0,
+      "qa": {
+        "answer_byte_nll": 5.466922597752677,
+        "answer_byte_perplexity": 236.73055549981763,
+        "answer_byte_accuracy": 0.0020060180541624875,
+        "exact_answer_accuracy": 0.013888888888888888,
+        "seconds": 1.1987946000008378,
+        "queries_per_second": 120.12066120409565
+      },
+      "gate": {
+        "copy_scale": -0.001956591382622719,
+        "w0": null,
+        "w1": null
+      },
+      "parser_field_accuracy": 0.3611111111111111,
+      "memory_retrieval_accuracy": 0.006944444444444444,
+      "memory_state_bytes": 2564.0,
+      "parser_seconds_per_episode": 0.02703050000127405,
+      "memory_seconds_per_episode": 0.000822899999548099
+    },
+    {
+      "condition": "brn_global",
+      "seed": 62003,
+      "decoder_parameters": 58049,
+      "parser_parameters": 40195,
+      "total_trainable_parameters": 98244,
+      "training_seconds": 0.2536543000005622,
+      "parser_training_seconds": 0.04080160000012256,
+      "train_target_bytes": 1072,
+      "peak_rss_bytes": 325472256,
+      "shakespeare_validation_nll": 5.49592399597168,
+      "shakespeare_validation_perplexity": 243.69659683624658,
+      "shakespeare_byte_accuracy": 0.0,
+      "qa": {
+        "answer_byte_nll": 5.466910345686807,
+        "answer_byte_perplexity": 236.72765507922622,
+        "answer_byte_accuracy": 0.0020060180541624875,
+        "exact_answer_accuracy": 0.013888888888888888,
+        "seconds": 3.6682595999991463,
+        "queries_per_second": 39.255673180827635
+      },
+      "gate": {
+        "copy_scale": -0.001956591382622719,
+        "w0": null,
+        "w1": null
+      },
+      "parser_field_accuracy": 0.3611111111111111,
+      "memory_retrieval_accuracy": 0.006944444444444444,
+      "memory_state_bytes": 2370.0,
+      "parser_seconds_per_episode": 0.02703050000127405,
+      "memory_seconds_per_episode": 0.0019840999993903097
+    },
+    {
+      "condition": "brn_confidence",
+      "seed": 62003,
+      "decoder_parameters": 58050,
+      "parser_parameters": 40195,
+      "total_trainable_parameters": 98245,
+      "training_seconds": 1.159013300000879,
+      "parser_training_seconds": 0.04080160000012256,
+      "train_target_bytes": 1072,
+      "peak_rss_bytes": 324997120,
+      "shakespeare_validation_nll": 5.495927810668945,
+      "shakespeare_validation_perplexity": 243.6975264667613,
+      "shakespeare_byte_accuracy": 0.0,
+      "qa": {
+        "answer_byte_nll": 5.441212223635779,
+        "answer_byte_perplexity": 230.72170030634834,
+        "answer_byte_accuracy": 0.044132397191574725,
+        "exact_answer_accuracy": 0.006944444444444444,
+        "seconds": 3.262856700001066,
+        "queries_per_second": 44.13310581489924
+      },
+      "gate": {
+        "copy_scale": null,
+        "w0": -0.9069372415542603,
+        "w1": -0.0019896808080375195
+      },
+      "parser_field_accuracy": 0.3611111111111111,
+      "memory_retrieval_accuracy": 0.006944444444444444,
+      "memory_state_bytes": 2370.0,
+      "parser_seconds_per_episode": 0.02703050000127405,
+      "memory_seconds_per_episode": 0.0019274000005680136
+    },
+    {
+      "condition": "edrn_v04_global",
+      "seed": 62003,
+      "decoder_parameters": 58049,
+      "parser_parameters": 40195,
+      "total_trainable_parameters": 98244,
+      "training_seconds": 0.2913594000001467,
+      "parser_training_seconds": 0.04080160000012256,
+      "train_target_bytes": 1072,
+      "peak_rss_bytes": 325152768,
+      "shakespeare_validation_nll": 5.49592399597168,
+      "shakespeare_validation_perplexity": 243.69659683624658,
+      "shakespeare_byte_accuracy": 0.0,
+      "qa": {
+        "answer_byte_nll": 5.466949111885494,
+        "answer_byte_perplexity": 236.7368322884195,
+        "answer_byte_accuracy": 0.0020060180541624875,
+        "exact_answer_accuracy": 0.013888888888888888,
+        "seconds": 5.9802151000003505,
+        "queries_per_second": 24.07940142487376
+      },
+      "gate": {
+        "copy_scale": -0.001956591382622719,
+        "w0": null,
+        "w1": null
+      },
+      "parser_field_accuracy": 0.3611111111111111,
+      "memory_retrieval_accuracy": 0.027777777777777776,
+      "memory_state_bytes": 1426.0,
+      "parser_seconds_per_episode": 0.02703050000127405,
+      "memory_seconds_per_episode": 0.0009126999993895879
+    },
+    {
+      "condition": "edrn_v04_stability_confidence",
+      "seed": 62003,
+      "decoder_parameters": 58050,
+      "parser_parameters": 40195,
+      "total_trainable_parameters": 98245,
+      "training_seconds": 0.26370029999998224,
+      "parser_training_seconds": 0.04080160000012256,
+      "train_target_bytes": 1072,
+      "peak_rss_bytes": 325439488,
+      "shakespeare_validation_nll": 5.495927810668945,
+      "shakespeare_validation_perplexity": 243.6975264667613,
+      "shakespeare_byte_accuracy": 0.0,
+      "qa": {
+        "answer_byte_nll": 5.434516446457969,
+        "answer_byte_perplexity": 229.18199970957056,
+        "answer_byte_accuracy": 0.04914744232698094,
+        "exact_answer_accuracy": 0.027777777777777776,
+        "seconds": 6.271682299999156,
+        "queries_per_second": 22.960346699962685
+      },
+      "gate": {
+        "copy_scale": null,
+        "w0": -0.9069372415542603,
+        "w1": -0.0019553944002836943
+      },
+      "parser_field_accuracy": 0.3611111111111111,
+      "memory_retrieval_accuracy": 0.027777777777777776,
+      "memory_state_bytes": 1426.0,
+      "parser_seconds_per_episode": 0.02703050000127405,
+      "memory_seconds_per_episode": 0.0010349000003770925
+    }
+  ],
+  "paired": [
+    {
+      "seed": 62003,
+      "confidence_minus_global": -0.006944444444444444,
+      "confidence_minus_lastwrite": -0.006944444444444444,
+      "confidence_minus_direct": -0.006944444444444444,
+      "confidence_minus_global_nll": 0.025698122051027283,
+      "edrn_minus_confidence": 0.006944444444444444,
+      "edrn_minus_brn_global": 0.0,
+      "edrn_minus_lastwrite": 0.0,
+      "edrn_minus_direct": 0.0,
+      "edrn_stability_minus_edrn_global": 0.013888888888888888,
+      "edrn_stability_minus_brn_confidence": 0.020833333333333332
+    }
+  ]
+}

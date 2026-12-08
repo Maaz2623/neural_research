@@ -1,23 +1,26 @@
 # Research Roadmap — Toward Language Generation with BRN
 
 **Roadmap owner:** Neuron Research Lab  
-**Updated:** 2026-12-05  
+**Updated:** 2026-12-08
 **Ultimate objective:** build a model that learns and generates language, while testing whether the BRN relational memory provides measurable benefits in learning, retention, or efficiency.
 
-This is an evidence-gated roadmap, not a promise of dates or a claim that BRN will win. The immediate research work is on BRN's language interface. The RNN/GRU/LSTM/Transformer comparison is now a fixed decoder reference; it is not the main research direction.
+This is an evidence-gated roadmap, not a promise of dates or a claim that BRN will win. Relational memory and source-aware EDRN remain competing memory candidates; neither has shown a general text-generation gain. The RNN/GRU/LSTM/Transformer comparison is a fixed decoder reference.
 
 ## Where we are
 
 - The lab has reproducible experiment configs, runners, per-seed result records, checkpoints, reports, and plots.
-- BRN with confidence-aware copy routing has a fresh-seed-confirmed result on a **synthetic structured-recall task**. It has not yet been shown to improve natural-text learning or generation.
+- Confidence-aware relational-memory routing has fresh-seed-confirmed results on **synthetic structured-recall tasks**. A new EDRN stable/pending confidence route is the current candidate, but its slight pooled lead over BRN-confidence needs validation on a different fact domain and query templates. No condition has yet shown a reliable natural-text generation gain.
 - A small causal byte predictor has been trained on Tiny Shakespeare. In M09 V02, four roughly parameter-matched models were trained for 250 updates across three seeds. Transformer validation perplexity was 20.66 ± 0.59; all samples were still mostly garbled. BRN was not part of that run.
 - We therefore have a language-model training path and a promising memory component, but not yet a BRN-augmented language model.
+
+**Latest transfer gate:** M09 V05R1 evaluated stability-confidence EDRN with a parser that passed a new-domain held-out gate (99.69% mean field accuracy). Exact candidate selection was 35.7% ± 3.8% for EDRN-confidence, 34.3% ± 4.1% BRN-confidence, and 4.5% ± 2.3% EDRN-global. EDRN-confidence beat its global control on 5/5 seeds and BRN-confidence on 4/5 (+1.48 ± 3.23 pp), with lower estimated memory state (1,426 B vs 2,370 B). This supports transfer to a second synthetic fact domain and different query wording; it remains candidate-ranked QA. **Next:** test unconstrained byte continuation so the model must generate a response without a supplied answer list. Score fact correctness separately from prose perplexity. Report: [M09 V05R1](../experiments/milestone_08/M09-EDRN-BYTE-LM-V05R1-PARSER-AUGMENT_20261208_145755.md); [architecture/interface design](../architectures/experimental/edrn_stability_confidence_decoder_v01.md).
 
 ## Evidence map
 
 | Capability | Current evidence | Status |
 |---|---|---|
 | Store and retrieve structured changing facts | Synthetic online relational-memory experiments | Demonstrated on controlled tasks |
+| Adjust to changing reliability of information sources | EDRN V0.6 source score fell after independent correction and recovered with new corroboration | Mechanism shown on synthetic tuples; memory cost and collusion remain open |
 | Help a decoder use memory | Confidence-aware BRN routing beat its memory controls on synthetic answer retrieval | Confirmed on that task only |
 | Parse relationships from text | Earlier generated-template parser experiments | Prototype; needs stronger wording and noise tests |
 | Predict bytes in real text | Tiny Shakespeare RNN/GRU/LSTM/Transformer baseline | Training works; outputs remain weak |
@@ -106,9 +109,17 @@ Five new paired seeds tested new entities, contexts, relation labels and values,
 
 Five paired seeds processed six sequential synthetic documents containing 144 relation keys, 20% confirmed revisions per document after the first, and one isolated contradictory observation on 10% of keys/document. A shared text parser had 100% observation field accuracy. BRN V0.11 and fixed-noise BRN V0.10 both reached 95.28% ± 0.84% late-document query accuracy, with exactly zero paired difference; the adaptive-noise hypothesis failed despite the learned noise estimate changing over the stream. Last-write matched them. EDRN V0.3 and packed V0.4 reached 96.67% ± 1.17%, +1.39 ± 1.37 pp over BRN V0.11 in 4/5 seeds. Packed V0.4 matched V0.3's accuracy with 1,426 B estimated state vs 20,532 B, and was smaller than BRN V0.11 (2,370 B) and last-write (17,936 B). The protocol explicitly expresses revision as two adjacent confirmations, which is aligned with EDRN's mechanism; vary confirmation count, spacing, and single-event revisions next. Results compare memory systems with a shared parser, not LM architectures. Full report/raw/graph: `experiments/milestone_03/M03-BRN-CONTINUAL-DOCUMENTS-V01_20261207_131431.md`, `results/raw/M03-BRN-CONTINUAL-DOCUMENTS-V01_20261207_131431.json`, `results/plots/M03-BRN-CONTINUAL-DOCUMENTS-V01_20261207_131431.svg`.
 
+### Stage 3 update-rule robustness — M03-EDRN-REVISION-ROBUSTNESS-V01
+
+Five fresh paired seeds compared last-write, BRN V0.11 and packed EDRN V0.4 across one-shot revisions, adjacent confirmations, confirmations spaced by unrelated observations, and repeated wrong-value bursts. Parser field accuracy was 100%. EDRN scored 79.86% on one-shot changes (−10.42 pp vs BRN; it retained old facts but committed none of the changes), 100% on adjacent and spaced confirmations (+9.72 pp in both), and 83.06% ± 0.83% on clustered noise (−7.22 ± 0.83 pp; repeated noise passed its support threshold). State estimate was 1,426 B vs 2,370 B BRN and 17,936 B last-write. The conjunctive cross-protocol criterion failed. EDRN's useful role is narrower: compact updates with corroborating evidence and isolated errors. Proposed next change: EDRN V0.5 with evidence provenance, so repetitions from one source/document do not count as independent confirmations; separately test whether a high-confidence single-event update can recover one-shot changes without reopening the noise failure. This remains synthetic memory evidence, not a language-model result. Report/raw/graph: `experiments/milestone_03/M03-EDRN-REVISION-ROBUSTNESS-V01_20261208_120625.md`, `results/raw/M03-EDRN-REVISION-ROBUSTNESS-V01_20261208_120625.json`, `results/plots/M03-EDRN-REVISION-ROBUSTNESS-V01_20261208_120625.svg`.
+
+### Stage 3 provenance-aware EDRN — M03-EDRN-PROVENANCE-V01
+
+EDRN V0.5 adds a pending source ID: repeated candidate statements from the same ID do not increase support; a distinct source confirms and commits. An explicit trusted flag can authorize a one-shot update. Five paired seeds tested six controlled protocols with a 100%-accurate shared parser. V0.5 reached 100% revised-key accuracy for same-document independent sources, delayed independent corroboration, and trusted one-shot revisions; it rejected 100% of repeated same-source noise. It did not update untrusted one-shot or same-source repeated revisions (0% revision accuracy). It also accepted two-source coordinated false noise, showing provenance is not truth validation. The preregistered gate passed. Estimated state was 2,082 B vs 1,426 B V0.4, 2,370 B BRN and 17,936 B last-write. Source and trust metadata were supplied externally, not inferred from text; the test used one update transaction and is not a language-model evaluation. Next: sequential documents with source reliability changes and trusted-source errors, then integrate with the byte decoder. Report/raw/graph: `experiments/milestone_03/M03-EDRN-PROVENANCE-V01_20261208_122433.md`, `results/raw/M03-EDRN-PROVENANCE-V01_20261208_122433.json`, `results/plots/M03-EDRN-PROVENANCE-V01_20261208_122433.svg`.
+
 ## Immediate work item
 
-Run an **independent replication** with fresh seeds and a separately generated relational-text domain, using held-out templates and entities. Preserve the four paired conditions and the standard prose byte evaluation. Confirm whether confidence routing generalizes beyond the current exact value phrases. Keep answer selection, answer-byte NLL, prose perplexity, and runtime/state as separate outcomes. Only after the replication should the lab move to sequential multi-document learning and forgetting tests.
+Test **EDRN V0.5 across sequential documents**, including source reliability changes, source-ID reuse, trusted-source corruption and multiple revisions of the same key. Follow with a matched byte-decoder integration test against BRN and last-write. Keep source/trust metadata assumptions explicit; do not imply the parser learned provenance. Compare update accuracy, false updates, retention, state, runtime and generated-text quality separately. Do not combine BRN and EDRN until component-level effects are understood.
 
 ## Decision rules
 

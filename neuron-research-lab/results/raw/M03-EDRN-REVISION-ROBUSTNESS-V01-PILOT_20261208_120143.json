@@ -1,0 +1,1578 @@
+{
+  "experiment_id": "M03-EDRN-REVISION-ROBUSTNESS-V01-PILOT",
+  "timestamp": "20261208_120143",
+  "config": {
+    "experiment_id": "M03-EDRN-REVISION-ROBUSTNESS-V01",
+    "research_question": "Does packed EDRN remain competitive with BRN and last-write when revision confirmations vary and contradictory noise arrives in bursts?",
+    "hypothesis": "Packed EDRN V0.4 will be robust to spaced confirmations but fail on one-observation revisions and may falsely commit repeated noise.",
+    "primary_success_criterion": "Report each protocol separately over five paired seeds; robustness requires packed EDRN within 2 percentage points of BRN on single-confirmation and clustered-noise protocols, and no more than 2 points below BRN on spaced confirmations.",
+    "seeds": [
+      64001
+    ],
+    "domain_spec": "experiment_configs/m09_brn_domain_b.json",
+    "documents": 5,
+    "protocols": [
+      {
+        "name": "single_confirmation",
+        "revision_confirmations": 1,
+        "spacing_rounds": 0,
+        "noise_repetitions": 1
+      },
+      {
+        "name": "adjacent_confirmation",
+        "revision_confirmations": 2,
+        "spacing_rounds": 0,
+        "noise_repetitions": 1
+      },
+      {
+        "name": "spaced_confirmation",
+        "revision_confirmations": 2,
+        "spacing_rounds": 2,
+        "noise_repetitions": 1
+      },
+      {
+        "name": "clustered_noise",
+        "revision_confirmations": 2,
+        "spacing_rounds": 0,
+        "noise_repetitions": 2
+      }
+    ],
+    "revision_fraction_per_document": 0.2,
+    "noise_fraction_per_document": 0.1,
+    "parser_train_examples": 256,
+    "parser_epochs": 1,
+    "parser_batch_size": 128,
+    "parser_learning_rate": 0.002,
+    "revision_probability_model": 0.2,
+    "noise_probability_model": 0.1,
+    "adaptive_noise_initial": 0.1,
+    "adaptive_noise_rate_step": 0.001,
+    "edrn_support_threshold": 2,
+    "edrn_evidence_window": 512,
+    "torch_threads": 4,
+    "notes": "The same parser and event text feed all conditions. Initial old-value observations precede new revision or noise evidence. Spaced confirmation rounds are separated by shuffled true statements across all keys. Clustered noise repeats the same incorrect value twice. Gold labels are used for scoring only.",
+    "contexts": 4,
+    "subjects": 12,
+    "relations": 3,
+    "values": 48
+  },
+  "pilot_only": true,
+  "environment": {
+    "python": "3.11.18 (main, Oct 26 2026, 14:08:50) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.15.0+cpu",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "threads": 4
+  },
+  "parser_runs": [
+    {
+      "seed": 64001,
+      "training_seconds": 0.05615349999970931,
+      "parameters": 39235,
+      "losses": [
+        8.867444038391113
+      ],
+      "accuracy": 0.24151770616946264
+    }
+  ],
+  "parser_accuracy": {
+    "mean": 0.24151770616946264,
+    "sd": 0.0,
+    "per_seed": [
+      0.24151770616946264
+    ]
+  },
+  "runs": [
+    {
+      "seed": 64001,
+      "protocol": "single_confirmation",
+      "document": 1,
+      "model": "last_write",
+      "accuracy": 0.006944444444444444,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.006944444444444444,
+      "false_noise_commit": 0.0,
+      "state_bytes": 3376,
+      "update_seconds": 0.0002140999999937776,
+      "read_seconds": 0.0002816999999595282,
+      "parser_accuracy": 0.22916666666666666
+    },
+    {
+      "seed": 64001,
+      "protocol": "single_confirmation",
+      "document": 1,
+      "model": "brn_v11",
+      "accuracy": 0.006944444444444444,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.006944444444444444,
+      "false_noise_commit": 0.0,
+      "state_bytes": 2370,
+      "update_seconds": 0.001662399999986519,
+      "read_seconds": 0.00043099999993501115,
+      "parser_accuracy": 0.22916666666666666
+    },
+    {
+      "seed": 64001,
+      "protocol": "single_confirmation",
+      "document": 1,
+      "model": "edrn_v04_packed",
+      "accuracy": 0.0,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.0,
+      "false_noise_commit": 0.0,
+      "state_bytes": 1426,
+      "update_seconds": 0.0002604000001156237,
+      "read_seconds": 0.00020080000012967503,
+      "parser_accuracy": 0.22916666666666666
+    },
+    {
+      "seed": 64001,
+      "protocol": "single_confirmation",
+      "document": 2,
+      "model": "last_write",
+      "accuracy": 0.020833333333333332,
+      "revision_accuracy": 0.034482758620689655,
+      "stable_accuracy": 0.017391304347826087,
+      "false_noise_commit": 0.0,
+      "state_bytes": 3652,
+      "update_seconds": 0.00017610000031709205,
+      "read_seconds": 0.00019199999996999395,
+      "parser_accuracy": 0.23413897280966767
+    },
+    {
+      "seed": 64001,
+      "protocol": "single_confirmation",
+      "document": 2,
+      "model": "brn_v11",
+      "accuracy": 0.006944444444444444,
+      "revision_accuracy": 0.034482758620689655,
+      "stable_accuracy": 0.0,
+      "false_noise_commit": 0.0,
+      "state_bytes": 2370,
+      "update_seconds": 0.0018614999999044812,
+      "read_seconds": 0.00039160000005722395,
+      "parser_accuracy": 0.23413897280966767
+    },
+    {
+      "seed": 64001,
+      "protocol": "single_confirmation",
+      "document": 2,
+      "model": "edrn_v04_packed",
+      "accuracy": 0.020833333333333332,
+      "revision_accuracy": 0.034482758620689655,
+      "stable_accuracy": 0.017391304347826087,
+      "false_noise_commit": 0.0,
+      "state_bytes": 1426,
+      "update_seconds": 0.00027440000030765077,
+      "read_seconds": 0.00021080000033180113,
+      "parser_accuracy": 0.23413897280966767
+    },
+    {
+      "seed": 64001,
+      "protocol": "single_confirmation",
+      "document": 3,
+      "model": "last_write",
+      "accuracy": 0.027777777777777776,
+      "revision_accuracy": 0.06896551724137931,
+      "stable_accuracy": 0.017391304347826087,
+      "false_noise_commit": 0.0,
+      "state_bytes": 3928,
+      "update_seconds": 0.00029469999981301953,
+      "read_seconds": 0.00029230000018287683,
+      "parser_accuracy": 0.23793436293436293
+    },
+    {
+      "seed": 64001,
+      "protocol": "single_confirmation",
+      "document": 3,
+      "model": "brn_v11",
+      "accuracy": 0.020833333333333332,
+      "revision_accuracy": 0.034482758620689655,
+      "stable_accuracy": 0.017391304347826087,
+      "false_noise_commit": 0.0,
+      "state_bytes": 2370,
+      "update_seconds": 0.0027966000002379587,
+      "read_seconds": 0.0006238999999368389,
+      "parser_accuracy": 0.23793436293436293
+    },
+    {
+      "seed": 64001,
+      "protocol": "single_confirmation",
+      "document": 3,
+      "model": "edrn_v04_packed",
+      "accuracy": 0.034722222222222224,
+      "revision_accuracy": 0.034482758620689655,
+      "stable_accuracy": 0.034782608695652174,
+      "false_noise_commit": 0.0,
+      "state_bytes": 1426,
+      "update_seconds": 0.0004455999996935134,
+      "read_seconds": 0.00032869999995455146,
+      "parser_accuracy": 0.23793436293436293
+    },
+    {
+      "seed": 64001,
+      "protocol": "single_confirmation",
+      "document": 4,
+      "model": "last_write",
+      "accuracy": 0.013888888888888888,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.017391304347826087,
+      "false_noise_commit": 0.07142857142857142,
+      "state_bytes": 4204,
+      "update_seconds": 0.00019559999964258168,
+      "read_seconds": 0.0001922999999806052,
+      "parser_accuracy": 0.24113475177304963
+    },
+    {
+      "seed": 64001,
+      "protocol": "single_confirmation",
+      "document": 4,
+      "model": "brn_v11",
+      "accuracy": 0.034722222222222224,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.043478260869565216,
+      "false_noise_commit": 0.07142857142857142,
+      "state_bytes": 2370,
+      "update_seconds": 0.0029510999997910403,
+      "read_seconds": 0.0006976999998187239,
+      "parser_accuracy": 0.24113475177304963
+    },
+    {
+      "seed": 64001,
+      "protocol": "single_confirmation",
+      "document": 4,
+      "model": "edrn_v04_packed",
+      "accuracy": 0.034722222222222224,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.043478260869565216,
+      "false_noise_commit": 0.07142857142857142,
+      "state_bytes": 1426,
+      "update_seconds": 0.0004582999999911408,
+      "read_seconds": 0.00034839999989344506,
+      "parser_accuracy": 0.24113475177304963
+    },
+    {
+      "seed": 64001,
+      "protocol": "single_confirmation",
+      "document": 5,
+      "model": "last_write",
+      "accuracy": 0.006944444444444444,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.008695652173913044,
+      "false_noise_commit": 0.0,
+      "state_bytes": 4388,
+      "update_seconds": 0.00030379999998331186,
+      "read_seconds": 0.00029180000001360895,
+      "parser_accuracy": 0.24355381165919282
+    },
+    {
+      "seed": 64001,
+      "protocol": "single_confirmation",
+      "document": 5,
+      "model": "brn_v11",
+      "accuracy": 0.013888888888888888,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.017391304347826087,
+      "false_noise_commit": 0.0,
+      "state_bytes": 2370,
+      "update_seconds": 0.00286950000008801,
+      "read_seconds": 0.0004206000003250665,
+      "parser_accuracy": 0.24355381165919282
+    },
+    {
+      "seed": 64001,
+      "protocol": "single_confirmation",
+      "document": 5,
+      "model": "edrn_v04_packed",
+      "accuracy": 0.020833333333333332,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.02608695652173913,
+      "false_noise_commit": 0.0,
+      "state_bytes": 1426,
+      "update_seconds": 0.0004679999997279083,
+      "read_seconds": 0.0003477000000202679,
+      "parser_accuracy": 0.24355381165919282
+    },
+    {
+      "seed": 64001,
+      "protocol": "adjacent_confirmation",
+      "document": 1,
+      "model": "last_write",
+      "accuracy": 0.034722222222222224,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.034722222222222224,
+      "false_noise_commit": 0.0,
+      "state_bytes": 2472,
+      "update_seconds": 0.00022019999960321002,
+      "read_seconds": 0.0002924999998867861,
+      "parser_accuracy": 0.234375
+    },
+    {
+      "seed": 64001,
+      "protocol": "adjacent_confirmation",
+      "document": 1,
+      "model": "brn_v11",
+      "accuracy": 0.027777777777777776,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.027777777777777776,
+      "false_noise_commit": 0.0,
+      "state_bytes": 2370,
+      "update_seconds": 0.0021206000001257053,
+      "read_seconds": 0.000629799999842362,
+      "parser_accuracy": 0.234375
+    },
+    {
+      "seed": 64001,
+      "protocol": "adjacent_confirmation",
+      "document": 1,
+      "model": "edrn_v04_packed",
+      "accuracy": 0.0625,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.0625,
+      "false_noise_commit": 0.0,
+      "state_bytes": 1426,
+      "update_seconds": 0.0003507999999783351,
+      "read_seconds": 0.0003299999998489511,
+      "parser_accuracy": 0.234375
+    },
+    {
+      "seed": 64001,
+      "protocol": "adjacent_confirmation",
+      "document": 2,
+      "model": "last_write",
+      "accuracy": 0.034722222222222224,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.043478260869565216,
+      "false_noise_commit": 0.0,
+      "state_bytes": 3652,
+      "update_seconds": 0.0002196999998886895,
+      "read_seconds": 0.00019810000003417372,
+      "parser_accuracy": 0.24097222222222223
+    },
+    {
+      "seed": 64001,
+      "protocol": "adjacent_confirmation",
+      "document": 2,
+      "model": "brn_v11",
+      "accuracy": 0.027777777777777776,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.034782608695652174,
+      "false_noise_commit": 0.0,
+      "state_bytes": 2370,
+      "update_seconds": 0.002134200000000419,
+      "read_seconds": 0.00042130000019824365,
+      "parser_accuracy": 0.24097222222222223
+    },
+    {
+      "seed": 64001,
+      "protocol": "adjacent_confirmation",
+      "document": 2,
+      "model": "edrn_v04_packed",
+      "accuracy": 0.034722222222222224,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.043478260869565216,
+      "false_noise_commit": 0.0,
+      "state_bytes": 1426,
+      "update_seconds": 0.0003245000002607412,
+      "read_seconds": 0.00021860000015294645,
+      "parser_accuracy": 0.24097222222222223
+    },
+    {
+      "seed": 64001,
+      "protocol": "adjacent_confirmation",
+      "document": 3,
+      "model": "last_write",
+      "accuracy": 0.0625,
+      "revision_accuracy": 0.06896551724137931,
+      "stable_accuracy": 0.06086956521739131,
+      "false_noise_commit": 0.0,
+      "state_bytes": 4020,
+      "update_seconds": 0.0003378000001248438,
+      "read_seconds": 0.00030559999959223205,
+      "parser_accuracy": 0.24913194444444445
+    },
+    {
+      "seed": 64001,
+      "protocol": "adjacent_confirmation",
+      "document": 3,
+      "model": "brn_v11",
+      "accuracy": 0.0625,
+      "revision_accuracy": 0.034482758620689655,
+      "stable_accuracy": 0.06956521739130435,
+      "false_noise_commit": 0.0,
+      "state_bytes": 2370,
+      "update_seconds": 0.0033634999999776483,
+      "read_seconds": 0.0006460999998125772,
+      "parser_accuracy": 0.24913194444444445
+    },
+    {
+      "seed": 64001,
+      "protocol": "adjacent_confirmation",
+      "document": 3,
+      "model": "edrn_v04_packed",
+      "accuracy": 0.0625,
+      "revision_accuracy": 0.034482758620689655,
+      "stable_accuracy": 0.06956521739130435,
+      "false_noise_commit": 0.0,
+      "state_bytes": 1426,
+      "update_seconds": 0.0005299000004015397,
+      "read_seconds": 0.0003461999999672116,
+      "parser_accuracy": 0.24913194444444445
+    },
+    {
+      "seed": 64001,
+      "protocol": "adjacent_confirmation",
+      "document": 4,
+      "model": "last_write",
+      "accuracy": 0.020833333333333332,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.02608695652173913,
+      "false_noise_commit": 0.0,
+      "state_bytes": 4296,
+      "update_seconds": 0.00035320000006322516,
+      "read_seconds": 0.00020570000015140977,
+      "parser_accuracy": 0.2474747474747475
+    },
+    {
+      "seed": 64001,
+      "protocol": "adjacent_confirmation",
+      "document": 4,
+      "model": "brn_v11",
+      "accuracy": 0.041666666666666664,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.05217391304347826,
+      "false_noise_commit": 0.0,
+      "state_bytes": 2370,
+      "update_seconds": 0.0036574999999174906,
+      "read_seconds": 0.0006865999998808547,
+      "parser_accuracy": 0.2474747474747475
+    },
+    {
+      "seed": 64001,
+      "protocol": "adjacent_confirmation",
+      "document": 4,
+      "model": "edrn_v04_packed",
+      "accuracy": 0.041666666666666664,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.05217391304347826,
+      "false_noise_commit": 0.0,
+      "state_bytes": 1426,
+      "update_seconds": 0.00034729999970295466,
+      "read_seconds": 0.00023469999996450497,
+      "parser_accuracy": 0.2474747474747475
+    },
+    {
+      "seed": 64001,
+      "protocol": "adjacent_confirmation",
+      "document": 5,
+      "model": "last_write",
+      "accuracy": 0.020833333333333332,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.02608695652173913,
+      "false_noise_commit": 0.0,
+      "state_bytes": 4296,
+      "update_seconds": 0.0003113000002485933,
+      "read_seconds": 0.00028969999993933016,
+      "parser_accuracy": 0.24231150793650794
+    },
+    {
+      "seed": 64001,
+      "protocol": "adjacent_confirmation",
+      "document": 5,
+      "model": "brn_v11",
+      "accuracy": 0.027777777777777776,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.034782608695652174,
+      "false_noise_commit": 0.0,
+      "state_bytes": 2370,
+      "update_seconds": 0.0030560000000150467,
+      "read_seconds": 0.0006201000001055945,
+      "parser_accuracy": 0.24231150793650794
+    },
+    {
+      "seed": 64001,
+      "protocol": "adjacent_confirmation",
+      "document": 5,
+      "model": "edrn_v04_packed",
+      "accuracy": 0.020833333333333332,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.02608695652173913,
+      "false_noise_commit": 0.0,
+      "state_bytes": 1426,
+      "update_seconds": 0.0005520000004253234,
+      "read_seconds": 0.0003806999998232641,
+      "parser_accuracy": 0.24231150793650794
+    },
+    {
+      "seed": 64001,
+      "protocol": "spaced_confirmation",
+      "document": 1,
+      "model": "last_write",
+      "accuracy": 0.006944444444444444,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.006944444444444444,
+      "false_noise_commit": 0.0,
+      "state_bytes": 3744,
+      "update_seconds": 0.0005465999997795734,
+      "read_seconds": 0.00036659999977928237,
+      "parser_accuracy": 0.2326388888888889
+    },
+    {
+      "seed": 64001,
+      "protocol": "spaced_confirmation",
+      "document": 1,
+      "model": "brn_v11",
+      "accuracy": 0.006944444444444444,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.006944444444444444,
+      "false_noise_commit": 0.0,
+      "state_bytes": 2370,
+      "update_seconds": 0.00524249999989479,
+      "read_seconds": 0.0008235999998760235,
+      "parser_accuracy": 0.2326388888888889
+    },
+    {
+      "seed": 64001,
+      "protocol": "spaced_confirmation",
+      "document": 1,
+      "model": "edrn_v04_packed",
+      "accuracy": 0.020833333333333332,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.020833333333333332,
+      "false_noise_commit": 0.0,
+      "state_bytes": 1426,
+      "update_seconds": 0.0008247999999184685,
+      "read_seconds": 0.0004243000003043562,
+      "parser_accuracy": 0.2326388888888889
+    },
+    {
+      "seed": 64001,
+      "protocol": "spaced_confirmation",
+      "document": 2,
+      "model": "last_write",
+      "accuracy": 0.034722222222222224,
+      "revision_accuracy": 0.10344827586206896,
+      "stable_accuracy": 0.017391304347826087,
+      "false_noise_commit": 0.14285714285714285,
+      "state_bytes": 4296,
+      "update_seconds": 0.0005715000002055604,
+      "read_seconds": 0.00031869999975242536,
+      "parser_accuracy": 0.24074074074074073
+    },
+    {
+      "seed": 64001,
+      "protocol": "spaced_confirmation",
+      "document": 2,
+      "model": "brn_v11",
+      "accuracy": 0.041666666666666664,
+      "revision_accuracy": 0.10344827586206896,
+      "stable_accuracy": 0.02608695652173913,
+      "false_noise_commit": 0.14285714285714285,
+      "state_bytes": 2370,
+      "update_seconds": 0.0060577999997804,
+      "read_seconds": 0.000693299999966257,
+      "parser_accuracy": 0.24074074074074073
+    },
+    {
+      "seed": 64001,
+      "protocol": "spaced_confirmation",
+      "document": 2,
+      "model": "edrn_v04_packed",
+      "accuracy": 0.034722222222222224,
+      "revision_accuracy": 0.06896551724137931,
+      "stable_accuracy": 0.02608695652173913,
+      "false_noise_commit": 0.14285714285714285,
+      "state_bytes": 1426,
+      "update_seconds": 0.0009109000002354151,
+      "read_seconds": 0.0003625000003921741,
+      "parser_accuracy": 0.24074074074074073
+    },
+    {
+      "seed": 64001,
+      "protocol": "spaced_confirmation",
+      "document": 3,
+      "model": "last_write",
+      "accuracy": 0.034722222222222224,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.043478260869565216,
+      "false_noise_commit": 0.0,
+      "state_bytes": 4480,
+      "update_seconds": 0.0003584999999475258,
+      "read_seconds": 0.00020459999996091938,
+      "parser_accuracy": 0.24677579365079366
+    },
+    {
+      "seed": 64001,
+      "protocol": "spaced_confirmation",
+      "document": 3,
+      "model": "brn_v11",
+      "accuracy": 0.027777777777777776,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.034782608695652174,
+      "false_noise_commit": 0.0,
+      "state_bytes": 2370,
+      "update_seconds": 0.005062700000053155,
+      "read_seconds": 0.0008123000002342451,
+      "parser_accuracy": 0.24677579365079366
+    },
+    {
+      "seed": 64001,
+      "protocol": "spaced_confirmation",
+      "document": 3,
+      "model": "edrn_v04_packed",
+      "accuracy": 0.027777777777777776,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.034782608695652174,
+      "false_noise_commit": 0.0,
+      "state_bytes": 1426,
+      "update_seconds": 0.0008897000002434652,
+      "read_seconds": 0.00037730000030933297,
+      "parser_accuracy": 0.24677579365079366
+    },
+    {
+      "seed": 64001,
+      "protocol": "spaced_confirmation",
+      "document": 4,
+      "model": "last_write",
+      "accuracy": 0.034722222222222224,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.043478260869565216,
+      "false_noise_commit": 0.0,
+      "state_bytes": 4480,
+      "update_seconds": 0.0005697999999938475,
+      "read_seconds": 0.0003197000000909611,
+      "parser_accuracy": 0.2454312865497076
+    },
+    {
+      "seed": 64001,
+      "protocol": "spaced_confirmation",
+      "document": 4,
+      "model": "brn_v11",
+      "accuracy": 0.034722222222222224,
+      "revision_accuracy": 0.034482758620689655,
+      "stable_accuracy": 0.034782608695652174,
+      "false_noise_commit": 0.0,
+      "state_bytes": 2370,
+      "update_seconds": 0.005909699999847362,
+      "read_seconds": 0.0006948999998712679,
+      "parser_accuracy": 0.2454312865497076
+    },
+    {
+      "seed": 64001,
+      "protocol": "spaced_confirmation",
+      "document": 4,
+      "model": "edrn_v04_packed",
+      "accuracy": 0.027777777777777776,
+      "revision_accuracy": 0.034482758620689655,
+      "stable_accuracy": 0.02608695652173913,
+      "false_noise_commit": 0.0,
+      "state_bytes": 1426,
+      "update_seconds": 0.0008929999999054417,
+      "read_seconds": 0.00035740000021178275,
+      "parser_accuracy": 0.2454312865497076
+    },
+    {
+      "seed": 64001,
+      "protocol": "spaced_confirmation",
+      "document": 5,
+      "model": "last_write",
+      "accuracy": 0.013888888888888888,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.017391304347826087,
+      "false_noise_commit": 0.07142857142857142,
+      "state_bytes": 4480,
+      "update_seconds": 0.0003988999997091014,
+      "read_seconds": 0.0002428000002510089,
+      "parser_accuracy": 0.24406828703703703
+    },
+    {
+      "seed": 64001,
+      "protocol": "spaced_confirmation",
+      "document": 5,
+      "model": "brn_v11",
+      "accuracy": 0.020833333333333332,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.02608695652173913,
+      "false_noise_commit": 0.07142857142857142,
+      "state_bytes": 2370,
+      "update_seconds": 0.004008500000054482,
+      "read_seconds": 0.0004733999999189109,
+      "parser_accuracy": 0.24406828703703703
+    },
+    {
+      "seed": 64001,
+      "protocol": "spaced_confirmation",
+      "document": 5,
+      "model": "edrn_v04_packed",
+      "accuracy": 0.034722222222222224,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.043478260869565216,
+      "false_noise_commit": 0.0,
+      "state_bytes": 1426,
+      "update_seconds": 0.0005785000003015739,
+      "read_seconds": 0.00024210000037783175,
+      "parser_accuracy": 0.24406828703703703
+    },
+    {
+      "seed": 64001,
+      "protocol": "clustered_noise",
+      "document": 1,
+      "model": "last_write",
+      "accuracy": 0.04861111111111111,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.04861111111111111,
+      "false_noise_commit": 0.0,
+      "state_bytes": 2380,
+      "update_seconds": 0.0003152999997837469,
+      "read_seconds": 0.0003955000001951703,
+      "parser_accuracy": 0.2534722222222222
+    },
+    {
+      "seed": 64001,
+      "protocol": "clustered_noise",
+      "document": 1,
+      "model": "brn_v11",
+      "accuracy": 0.041666666666666664,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.041666666666666664,
+      "false_noise_commit": 0.0,
+      "state_bytes": 2370,
+      "update_seconds": 0.0027527000002010027,
+      "read_seconds": 0.0007510000000365835,
+      "parser_accuracy": 0.2534722222222222
+    },
+    {
+      "seed": 64001,
+      "protocol": "clustered_noise",
+      "document": 1,
+      "model": "edrn_v04_packed",
+      "accuracy": 0.020833333333333332,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.020833333333333332,
+      "false_noise_commit": 0.0,
+      "state_bytes": 1426,
+      "update_seconds": 0.000404400000206806,
+      "read_seconds": 0.0004191999996692175,
+      "parser_accuracy": 0.2534722222222222
+    },
+    {
+      "seed": 64001,
+      "protocol": "clustered_noise",
+      "document": 2,
+      "model": "last_write",
+      "accuracy": 0.041666666666666664,
+      "revision_accuracy": 0.034482758620689655,
+      "stable_accuracy": 0.043478260869565216,
+      "false_noise_commit": 0.0,
+      "state_bytes": 3560,
+      "update_seconds": 0.0002420999999230844,
+      "read_seconds": 0.00021419999984573224,
+      "parser_accuracy": 0.24064171122994651
+    },
+    {
+      "seed": 64001,
+      "protocol": "clustered_noise",
+      "document": 2,
+      "model": "brn_v11",
+      "accuracy": 0.041666666666666664,
+      "revision_accuracy": 0.034482758620689655,
+      "stable_accuracy": 0.043478260869565216,
+      "false_noise_commit": 0.0,
+      "state_bytes": 2370,
+      "update_seconds": 0.0031315999999605992,
+      "read_seconds": 0.0007071999998515821,
+      "parser_accuracy": 0.24064171122994651
+    },
+    {
+      "seed": 64001,
+      "protocol": "clustered_noise",
+      "document": 2,
+      "model": "edrn_v04_packed",
+      "accuracy": 0.013888888888888888,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.017391304347826087,
+      "false_noise_commit": 0.0,
+      "state_bytes": 1426,
+      "update_seconds": 0.0005996999998387764,
+      "read_seconds": 0.00037119999979040585,
+      "parser_accuracy": 0.24064171122994651
+    },
+    {
+      "seed": 64001,
+      "protocol": "clustered_noise",
+      "document": 3,
+      "model": "last_write",
+      "accuracy": 0.034722222222222224,
+      "revision_accuracy": 0.034482758620689655,
+      "stable_accuracy": 0.034782608695652174,
+      "false_noise_commit": 0.0,
+      "state_bytes": 3744,
+      "update_seconds": 0.00039010000000416767,
+      "read_seconds": 0.0003523000000313914,
+      "parser_accuracy": 0.2322019867549669
+    },
+    {
+      "seed": 64001,
+      "protocol": "clustered_noise",
+      "document": 3,
+      "model": "brn_v11",
+      "accuracy": 0.006944444444444444,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.008695652173913044,
+      "false_noise_commit": 0.0,
+      "state_bytes": 2370,
+      "update_seconds": 0.005402000000231055,
+      "read_seconds": 0.0007933000001685286,
+      "parser_accuracy": 0.2322019867549669
+    },
+    {
+      "seed": 64001,
+      "protocol": "clustered_noise",
+      "document": 3,
+      "model": "edrn_v04_packed",
+      "accuracy": 0.006944444444444444,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.008695652173913044,
+      "false_noise_commit": 0.0,
+      "state_bytes": 1426,
+      "update_seconds": 0.0007331000001613575,
+      "read_seconds": 0.00043619999996735714,
+      "parser_accuracy": 0.2322019867549669
+    },
+    {
+      "seed": 64001,
+      "protocol": "clustered_noise",
+      "document": 4,
+      "model": "last_write",
+      "accuracy": 0.013888888888888888,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.017391304347826087,
+      "false_noise_commit": 0.0,
+      "state_bytes": 3928,
+      "update_seconds": 0.00038700000004610047,
+      "read_seconds": 0.00034580000010464573,
+      "parser_accuracy": 0.23501199040767387
+    },
+    {
+      "seed": 64001,
+      "protocol": "clustered_noise",
+      "document": 4,
+      "model": "brn_v11",
+      "accuracy": 0.006944444444444444,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.008695652173913044,
+      "false_noise_commit": 0.07142857142857142,
+      "state_bytes": 2370,
+      "update_seconds": 0.003213500000128988,
+      "read_seconds": 0.0005203999999139342,
+      "parser_accuracy": 0.23501199040767387
+    },
+    {
+      "seed": 64001,
+      "protocol": "clustered_noise",
+      "document": 4,
+      "model": "edrn_v04_packed",
+      "accuracy": 0.006944444444444444,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.008695652173913044,
+      "false_noise_commit": 0.07142857142857142,
+      "state_bytes": 1426,
+      "update_seconds": 0.00044189999971422367,
+      "read_seconds": 0.0003606999998737592,
+      "parser_accuracy": 0.23501199040767387
+    },
+    {
+      "seed": 64001,
+      "protocol": "clustered_noise",
+      "document": 5,
+      "model": "last_write",
+      "accuracy": 0.027777777777777776,
+      "revision_accuracy": 0.06896551724137931,
+      "stable_accuracy": 0.017391304347826087,
+      "false_noise_commit": 0.0,
+      "state_bytes": 4204,
+      "update_seconds": 0.00040709999984755996,
+      "read_seconds": 0.0003643000000010943,
+      "parser_accuracy": 0.23613721804511278
+    },
+    {
+      "seed": 64001,
+      "protocol": "clustered_noise",
+      "document": 5,
+      "model": "brn_v11",
+      "accuracy": 0.020833333333333332,
+      "revision_accuracy": 0.034482758620689655,
+      "stable_accuracy": 0.017391304347826087,
+      "false_noise_commit": 0.0,
+      "state_bytes": 2370,
+      "update_seconds": 0.003619399999934103,
+      "read_seconds": 0.0005295000000842265,
+      "parser_accuracy": 0.23613721804511278
+    },
+    {
+      "seed": 64001,
+      "protocol": "clustered_noise",
+      "document": 5,
+      "model": "edrn_v04_packed",
+      "accuracy": 0.006944444444444444,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.008695652173913044,
+      "false_noise_commit": 0.0,
+      "state_bytes": 1426,
+      "update_seconds": 0.00038799999992988887,
+      "read_seconds": 0.0003228000000490283,
+      "parser_accuracy": 0.23613721804511278
+    }
+  ],
+  "summary": {
+    "single_confirmation": {
+      "last_write": {
+        "accuracy": {
+          "mean": 0.010416666666666666,
+          "sd": 0.0,
+          "per_seed": [
+            0.010416666666666666
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 0.013043478260869566,
+          "sd": 0.0,
+          "per_seed": [
+            0.013043478260869566
+          ]
+        },
+        "false_noise_commit": {
+          "mean": 0.03571428571428571,
+          "sd": 0.0,
+          "per_seed": [
+            0.03571428571428571
+          ]
+        },
+        "state_bytes": {
+          "mean": 4296.0,
+          "sd": 0.0,
+          "per_seed": [
+            4296.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 0.00024969999981294677,
+          "sd": 0.0,
+          "per_seed": [
+            0.00024969999981294677
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.00024204999999710708,
+          "sd": 0.0,
+          "per_seed": [
+            0.00024204999999710708
+          ]
+        }
+      },
+      "brn_v11": {
+        "accuracy": {
+          "mean": 0.024305555555555556,
+          "sd": 0.0,
+          "per_seed": [
+            0.024305555555555556
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 0.03043478260869565,
+          "sd": 0.0,
+          "per_seed": [
+            0.03043478260869565
+          ]
+        },
+        "false_noise_commit": {
+          "mean": 0.03571428571428571,
+          "sd": 0.0,
+          "per_seed": [
+            0.03571428571428571
+          ]
+        },
+        "state_bytes": {
+          "mean": 2370.0,
+          "sd": 0.0,
+          "per_seed": [
+            2370.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 0.002910299999939525,
+          "sd": 0.0,
+          "per_seed": [
+            0.002910299999939525
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.0005591500000718952,
+          "sd": 0.0,
+          "per_seed": [
+            0.0005591500000718952
+          ]
+        }
+      },
+      "edrn_v04_packed": {
+        "accuracy": {
+          "mean": 0.027777777777777776,
+          "sd": 0.0,
+          "per_seed": [
+            0.027777777777777776
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 0.034782608695652174,
+          "sd": 0.0,
+          "per_seed": [
+            0.034782608695652174
+          ]
+        },
+        "false_noise_commit": {
+          "mean": 0.03571428571428571,
+          "sd": 0.0,
+          "per_seed": [
+            0.03571428571428571
+          ]
+        },
+        "state_bytes": {
+          "mean": 1426.0,
+          "sd": 0.0,
+          "per_seed": [
+            1426.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 0.00046314999985952454,
+          "sd": 0.0,
+          "per_seed": [
+            0.00046314999985952454
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.0003480499999568565,
+          "sd": 0.0,
+          "per_seed": [
+            0.0003480499999568565
+          ]
+        }
+      },
+      "edrn_minus_brn": {
+        "mean": 0.0034722222222222203,
+        "sd": 0.0,
+        "per_seed": [
+          0.0034722222222222203
+        ]
+      }
+    },
+    "adjacent_confirmation": {
+      "last_write": {
+        "accuracy": {
+          "mean": 0.020833333333333332,
+          "sd": 0.0,
+          "per_seed": [
+            0.020833333333333332
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 0.02608695652173913,
+          "sd": 0.0,
+          "per_seed": [
+            0.02608695652173913
+          ]
+        },
+        "false_noise_commit": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0
+          ]
+        },
+        "state_bytes": {
+          "mean": 4296.0,
+          "sd": 0.0,
+          "per_seed": [
+            4296.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 0.0003322500001559092,
+          "sd": 0.0,
+          "per_seed": [
+            0.0003322500001559092
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.00024770000004536996,
+          "sd": 0.0,
+          "per_seed": [
+            0.00024770000004536996
+          ]
+        }
+      },
+      "brn_v11": {
+        "accuracy": {
+          "mean": 0.034722222222222224,
+          "sd": 0.0,
+          "per_seed": [
+            0.034722222222222224
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 0.043478260869565216,
+          "sd": 0.0,
+          "per_seed": [
+            0.043478260869565216
+          ]
+        },
+        "false_noise_commit": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0
+          ]
+        },
+        "state_bytes": {
+          "mean": 2370.0,
+          "sd": 0.0,
+          "per_seed": [
+            2370.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 0.0033567499999662687,
+          "sd": 0.0,
+          "per_seed": [
+            0.0033567499999662687
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.0006533499999932246,
+          "sd": 0.0,
+          "per_seed": [
+            0.0006533499999932246
+          ]
+        }
+      },
+      "edrn_v04_packed": {
+        "accuracy": {
+          "mean": 0.03125,
+          "sd": 0.0,
+          "per_seed": [
+            0.03125
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 0.03913043478260869,
+          "sd": 0.0,
+          "per_seed": [
+            0.03913043478260869
+          ]
+        },
+        "false_noise_commit": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0
+          ]
+        },
+        "state_bytes": {
+          "mean": 1426.0,
+          "sd": 0.0,
+          "per_seed": [
+            1426.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 0.000449650000064139,
+          "sd": 0.0,
+          "per_seed": [
+            0.000449650000064139
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.0003076999998938845,
+          "sd": 0.0,
+          "per_seed": [
+            0.0003076999998938845
+          ]
+        }
+      },
+      "edrn_minus_brn": {
+        "mean": -0.0034722222222222238,
+        "sd": 0.0,
+        "per_seed": [
+          -0.0034722222222222238
+        ]
+      }
+    },
+    "spaced_confirmation": {
+      "last_write": {
+        "accuracy": {
+          "mean": 0.024305555555555556,
+          "sd": 0.0,
+          "per_seed": [
+            0.024305555555555556
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 0.03043478260869565,
+          "sd": 0.0,
+          "per_seed": [
+            0.03043478260869565
+          ]
+        },
+        "false_noise_commit": {
+          "mean": 0.03571428571428571,
+          "sd": 0.0,
+          "per_seed": [
+            0.03571428571428571
+          ]
+        },
+        "state_bytes": {
+          "mean": 4480.0,
+          "sd": 0.0,
+          "per_seed": [
+            4480.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 0.0004843499998514744,
+          "sd": 0.0,
+          "per_seed": [
+            0.0004843499998514744
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.000281250000170985,
+          "sd": 0.0,
+          "per_seed": [
+            0.000281250000170985
+          ]
+        }
+      },
+      "brn_v11": {
+        "accuracy": {
+          "mean": 0.027777777777777776,
+          "sd": 0.0,
+          "per_seed": [
+            0.027777777777777776
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 0.017241379310344827,
+          "sd": 0.0,
+          "per_seed": [
+            0.017241379310344827
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 0.03043478260869565,
+          "sd": 0.0,
+          "per_seed": [
+            0.03043478260869565
+          ]
+        },
+        "false_noise_commit": {
+          "mean": 0.03571428571428571,
+          "sd": 0.0,
+          "per_seed": [
+            0.03571428571428571
+          ]
+        },
+        "state_bytes": {
+          "mean": 2370.0,
+          "sd": 0.0,
+          "per_seed": [
+            2370.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 0.004959099999950922,
+          "sd": 0.0,
+          "per_seed": [
+            0.004959099999950922
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.0005841499998950894,
+          "sd": 0.0,
+          "per_seed": [
+            0.0005841499998950894
+          ]
+        }
+      },
+      "edrn_v04_packed": {
+        "accuracy": {
+          "mean": 0.03125,
+          "sd": 0.0,
+          "per_seed": [
+            0.03125
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 0.017241379310344827,
+          "sd": 0.0,
+          "per_seed": [
+            0.017241379310344827
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 0.034782608695652174,
+          "sd": 0.0,
+          "per_seed": [
+            0.034782608695652174
+          ]
+        },
+        "false_noise_commit": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0
+          ]
+        },
+        "state_bytes": {
+          "mean": 1426.0,
+          "sd": 0.0,
+          "per_seed": [
+            1426.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 0.0007357500001035078,
+          "sd": 0.0,
+          "per_seed": [
+            0.0007357500001035078
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.00029975000029480725,
+          "sd": 0.0,
+          "per_seed": [
+            0.00029975000029480725
+          ]
+        }
+      },
+      "edrn_minus_brn": {
+        "mean": 0.0034722222222222238,
+        "sd": 0.0,
+        "per_seed": [
+          0.0034722222222222238
+        ]
+      }
+    },
+    "clustered_noise": {
+      "last_write": {
+        "accuracy": {
+          "mean": 0.020833333333333332,
+          "sd": 0.0,
+          "per_seed": [
+            0.020833333333333332
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 0.034482758620689655,
+          "sd": 0.0,
+          "per_seed": [
+            0.034482758620689655
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 0.017391304347826087,
+          "sd": 0.0,
+          "per_seed": [
+            0.017391304347826087
+          ]
+        },
+        "false_noise_commit": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0
+          ]
+        },
+        "state_bytes": {
+          "mean": 4066.0,
+          "sd": 0.0,
+          "per_seed": [
+            4066.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 0.0003970499999468302,
+          "sd": 0.0,
+          "per_seed": [
+            0.0003970499999468302
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.00035505000005287,
+          "sd": 0.0,
+          "per_seed": [
+            0.00035505000005287
+          ]
+        }
+      },
+      "brn_v11": {
+        "accuracy": {
+          "mean": 0.013888888888888888,
+          "sd": 0.0,
+          "per_seed": [
+            0.013888888888888888
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 0.017241379310344827,
+          "sd": 0.0,
+          "per_seed": [
+            0.017241379310344827
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 0.013043478260869566,
+          "sd": 0.0,
+          "per_seed": [
+            0.013043478260869566
+          ]
+        },
+        "false_noise_commit": {
+          "mean": 0.03571428571428571,
+          "sd": 0.0,
+          "per_seed": [
+            0.03571428571428571
+          ]
+        },
+        "state_bytes": {
+          "mean": 2370.0,
+          "sd": 0.0,
+          "per_seed": [
+            2370.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 0.0034164500000315456,
+          "sd": 0.0,
+          "per_seed": [
+            0.0034164500000315456
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.0005249499999990803,
+          "sd": 0.0,
+          "per_seed": [
+            0.0005249499999990803
+          ]
+        }
+      },
+      "edrn_v04_packed": {
+        "accuracy": {
+          "mean": 0.006944444444444444,
+          "sd": 0.0,
+          "per_seed": [
+            0.006944444444444444
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 0.008695652173913044,
+          "sd": 0.0,
+          "per_seed": [
+            0.008695652173913044
+          ]
+        },
+        "false_noise_commit": {
+          "mean": 0.03571428571428571,
+          "sd": 0.0,
+          "per_seed": [
+            0.03571428571428571
+          ]
+        },
+        "state_bytes": {
+          "mean": 1426.0,
+          "sd": 0.0,
+          "per_seed": [
+            1426.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 0.00041494999982205627,
+          "sd": 0.0,
+          "per_seed": [
+            0.00041494999982205627
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.00034174999996139377,
+          "sd": 0.0,
+          "per_seed": [
+            0.00034174999996139377
+          ]
+        }
+      },
+      "edrn_minus_brn": {
+        "mean": -0.006944444444444444,
+        "sd": 0.0,
+        "per_seed": [
+          -0.006944444444444444
+        ]
+      }
+    }
+  },
+  "criterion_met": false
+}

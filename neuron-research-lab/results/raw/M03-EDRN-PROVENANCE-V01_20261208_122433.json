@@ -1,0 +1,4606 @@
+{
+  "experiment_id": "M03-EDRN-PROVENANCE-V01",
+  "timestamp": "20261208_122433",
+  "config": {
+    "experiment_id": "M03-EDRN-PROVENANCE-V01",
+    "research_question": "Can event provenance let a compact EDRN distinguish repeated statements from one source from corroboration by independent sources, while retaining an explicit trusted one-shot update path?",
+    "hypothesis": "EDRN V0.5 will retain V0.4's accuracy on independent-source revisions, reject repeated same-source noise bursts more often, and correctly apply trusted one-shot updates. It will remain vulnerable to independent-source coordinated false reports, which provenance alone cannot distinguish from corroboration.",
+    "primary_success_criterion": "Across five fresh paired seeds, V0.5 reaches at least 95% revised-key accuracy for independent-source, delayed independent-source, and trusted one-shot revisions; rejects at least 95% of same-source repeated noise; and does not fall more than 2 percentage points below V0.4 on the two independent-source revision protocols. Parser field accuracy must be at least 95%.",
+    "seeds": [
+      65003,
+      65011,
+      65017,
+      65023,
+      65029
+    ],
+    "domain_spec": "experiment_configs/m09_brn_domain_b.json",
+    "revision_fraction": 0.2,
+    "noise_fraction": 0.1,
+    "parser_train_examples": 20000,
+    "parser_epochs": 10,
+    "parser_batch_size": 128,
+    "parser_learning_rate": 0.002,
+    "revision_probability_model": 0.2,
+    "noise_probability_model": 0.1,
+    "adaptive_noise_initial": 0.1,
+    "adaptive_noise_rate_step": 0.001,
+    "edrn_support_threshold": 2,
+    "edrn_evidence_window": 512,
+    "protocols": [
+      {
+        "name": "untrusted_one_shot",
+        "revision_mode": "single",
+        "noise_mode": "single"
+      },
+      {
+        "name": "same_source_repeats",
+        "revision_mode": "same_source_pair",
+        "noise_mode": "same_source_burst"
+      },
+      {
+        "name": "independent_source_pair",
+        "revision_mode": "independent_pair",
+        "noise_mode": "same_source_burst"
+      },
+      {
+        "name": "delayed_independent_source",
+        "revision_mode": "delayed_pair",
+        "noise_mode": "same_source_burst"
+      },
+      {
+        "name": "trusted_one_shot",
+        "revision_mode": "trusted_single",
+        "noise_mode": "same_source_burst"
+      },
+      {
+        "name": "independent_source_noise",
+        "revision_mode": "independent_pair",
+        "noise_mode": "independent_burst"
+      }
+    ],
+    "torch_threads": 4,
+    "provenance_policy": "An event carries numeric source_id and trusted metadata supplied by document/source metadata. Two matching reports count as independent only if source_id differs. trusted=true allows one-event commitment. The parser predicts only relation tuple fields; provenance metadata is supplied separately and is not learned from text.",
+    "contexts": 4,
+    "subjects": 12,
+    "relations": 3,
+    "values": 48
+  },
+  "pilot_only": false,
+  "environment": {
+    "python": "3.11.18 (main, Oct 26 2026, 14:08:50) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.15.0+cpu",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "threads": 4
+  },
+  "parser_runs": [
+    {
+      "seed": 65003,
+      "training_seconds": 42.8056188999999,
+      "parameters": 39235,
+      "losses": [
+        4.377076243898671,
+        1.0170543704442918,
+        0.23473843267768812,
+        0.09819594201198809,
+        0.056266615321491936,
+        0.03720878233100958,
+        0.026737227454591707,
+        0.020320069258380088,
+        0.016049499670933387,
+        0.01299363129718858
+      ],
+      "accuracy": 1.0
+    },
+    {
+      "seed": 65011,
+      "training_seconds": 44.24081930000011,
+      "parameters": 39235,
+      "losses": [
+        4.331103441062247,
+        0.9873824533383557,
+        0.21367785780672816,
+        0.09135768757124615,
+        0.053047227679164546,
+        0.03539714373790535,
+        0.02558516626762357,
+        0.019441707136856903,
+        0.015332689538455693,
+        0.012422189377485567
+      ],
+      "accuracy": 1.0
+    },
+    {
+      "seed": 65017,
+      "training_seconds": 39.780707099999745,
+      "parameters": 39235,
+      "losses": [
+        4.279240752481352,
+        0.9910381517972157,
+        0.23434289321777926,
+        0.09828490113756459,
+        0.05596452835164252,
+        0.03678072382737497,
+        0.026382993799960536,
+        0.01994809189775757,
+        0.015707400734210092,
+        0.012728440871901192
+      ],
+      "accuracy": 1.0
+    },
+    {
+      "seed": 65023,
+      "training_seconds": 35.732143899999755,
+      "parameters": 39235,
+      "losses": [
+        4.302523746611966,
+        1.0378464756497912,
+        0.22747491803138878,
+        0.09368373064478491,
+        0.053492683537636594,
+        0.03535452502880507,
+        0.025425168845778817,
+        0.01929071815506478,
+        0.015197800324078957,
+        0.01229817645659872
+      ],
+      "accuracy": 1.0
+    },
+    {
+      "seed": 65029,
+      "training_seconds": 57.83859510000002,
+      "parameters": 39235,
+      "losses": [
+        4.294139474820179,
+        0.9694532501469751,
+        0.21813081902493336,
+        0.09421370078803627,
+        0.05503614707167741,
+        0.03682075168012054,
+        0.026635132089352153,
+        0.020302016851581207,
+        0.015968798250434506,
+        0.012961584979751308
+      ],
+      "accuracy": 1.0
+    }
+  ],
+  "parser_accuracy": {
+    "mean": 1.0,
+    "sd": 0.0,
+    "per_seed": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "runs": [
+    {
+      "seed": 65003,
+      "protocol": "untrusted_one_shot",
+      "model": "last_write",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 17936,
+      "read_seconds": 0.00037730000030933297,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 4.529999841906829e-05,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65003,
+      "protocol": "untrusted_one_shot",
+      "model": "brn_v11",
+      "accuracy": 0.8958333333333334,
+      "revision_accuracy": 0.8620689655172413,
+      "stable_accuracy": 0.9043478260869565,
+      "noise_rejection": 0.21428571428571427,
+      "noise_answer_rate": 0.7857142857142857,
+      "state_bytes": 2370,
+      "read_seconds": 0.0006859000000076776,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0007326999989345495,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65003,
+      "protocol": "untrusted_one_shot",
+      "model": "edrn_v04",
+      "accuracy": 0.7986111111111112,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 1.0,
+      "noise_rejection": 1.0,
+      "noise_answer_rate": 0.0,
+      "state_bytes": 1426,
+      "read_seconds": 0.0002703000000110478,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 9.819999968385673e-05,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65003,
+      "protocol": "untrusted_one_shot",
+      "model": "edrn_v05",
+      "accuracy": 0.7986111111111112,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 1.0,
+      "noise_rejection": 1.0,
+      "noise_answer_rate": 0.0,
+      "state_bytes": 2082,
+      "read_seconds": 0.00028870000005554175,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0001231999990523036,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65003,
+      "protocol": "same_source_repeats",
+      "model": "last_write",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 17936,
+      "read_seconds": 0.0002961999998660758,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 9.250000130123226e-05,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65003,
+      "protocol": "same_source_repeats",
+      "model": "brn_v11",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 2370,
+      "read_seconds": 0.000457399999959307,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0012809000004381232,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65003,
+      "protocol": "same_source_repeats",
+      "model": "edrn_v04",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 1426,
+      "read_seconds": 0.00024020000000746222,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0002693000010367541,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65003,
+      "protocol": "same_source_repeats",
+      "model": "edrn_v05",
+      "accuracy": 0.7986111111111112,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 1.0,
+      "noise_rejection": 1.0,
+      "noise_answer_rate": 0.0,
+      "state_bytes": 2082,
+      "read_seconds": 0.0002826999998433166,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00024609999900349067,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65003,
+      "protocol": "independent_source_pair",
+      "model": "last_write",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 17936,
+      "read_seconds": 0.00037739999970654026,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00010130000191566069,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65003,
+      "protocol": "independent_source_pair",
+      "model": "brn_v11",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 2370,
+      "read_seconds": 0.0007094999996297702,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0014644999996562547,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65003,
+      "protocol": "independent_source_pair",
+      "model": "edrn_v04",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 1426,
+      "read_seconds": 0.0003783000001931214,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00023050000254443148,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65003,
+      "protocol": "independent_source_pair",
+      "model": "edrn_v05",
+      "accuracy": 1.0,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 1.0,
+      "noise_rejection": 1.0,
+      "noise_answer_rate": 0.0,
+      "state_bytes": 2082,
+      "read_seconds": 0.00036150000005363836,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0003059999999095453,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65003,
+      "protocol": "delayed_independent_source",
+      "model": "last_write",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 17936,
+      "read_seconds": 0.0002961000000141212,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0002181999971071491,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65003,
+      "protocol": "delayed_independent_source",
+      "model": "brn_v11",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 2370,
+      "read_seconds": 0.0005021000001761422,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.002930000002379529,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65003,
+      "protocol": "delayed_independent_source",
+      "model": "edrn_v04",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 1426,
+      "read_seconds": 0.000257799999872077,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0003851000001304783,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65003,
+      "protocol": "delayed_independent_source",
+      "model": "edrn_v05",
+      "accuracy": 1.0,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 1.0,
+      "noise_rejection": 1.0,
+      "noise_answer_rate": 0.0,
+      "state_bytes": 2082,
+      "read_seconds": 0.00044720000005327165,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0005470999999488413,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65003,
+      "protocol": "trusted_one_shot",
+      "model": "last_write",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 17936,
+      "read_seconds": 0.00040399999988949276,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 6.049999956303509e-05,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65003,
+      "protocol": "trusted_one_shot",
+      "model": "brn_v11",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 2370,
+      "read_seconds": 0.0006268000001909968,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0008302999990519311,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65003,
+      "protocol": "trusted_one_shot",
+      "model": "edrn_v04",
+      "accuracy": 0.7013888888888888,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 1426,
+      "read_seconds": 0.00047469999981331057,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0001147000016317179,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65003,
+      "protocol": "trusted_one_shot",
+      "model": "edrn_v05",
+      "accuracy": 1.0,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 1.0,
+      "noise_rejection": 1.0,
+      "noise_answer_rate": 0.0,
+      "state_bytes": 2082,
+      "read_seconds": 0.00048060000017358107,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00016569999934290536,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65003,
+      "protocol": "independent_source_noise",
+      "model": "last_write",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 17936,
+      "read_seconds": 0.0004592999998749292,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00010339999971620273,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65003,
+      "protocol": "independent_source_noise",
+      "model": "brn_v11",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 2370,
+      "read_seconds": 0.0004629000000022643,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.001515099999778613,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65003,
+      "protocol": "independent_source_noise",
+      "model": "edrn_v04",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 1426,
+      "read_seconds": 0.0002837000001818524,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00023580000106449006,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65003,
+      "protocol": "independent_source_noise",
+      "model": "edrn_v05",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 2082,
+      "read_seconds": 0.00036499999987427145,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00031740000304125715,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65011,
+      "protocol": "untrusted_one_shot",
+      "model": "last_write",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 17936,
+      "read_seconds": 0.0004472999999052263,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 3.8700004552083556e-05,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65011,
+      "protocol": "untrusted_one_shot",
+      "model": "brn_v11",
+      "accuracy": 0.8680555555555556,
+      "revision_accuracy": 0.7931034482758621,
+      "stable_accuracy": 0.8869565217391304,
+      "noise_rejection": 0.07142857142857142,
+      "noise_answer_rate": 0.9285714285714286,
+      "state_bytes": 2370,
+      "read_seconds": 0.0006952000003366265,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0005413000062617357,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65011,
+      "protocol": "untrusted_one_shot",
+      "model": "edrn_v04",
+      "accuracy": 0.7986111111111112,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 1.0,
+      "noise_rejection": 1.0,
+      "noise_answer_rate": 0.0,
+      "state_bytes": 1426,
+      "read_seconds": 0.0003646000004664529,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 6.720000419591088e-05,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65011,
+      "protocol": "untrusted_one_shot",
+      "model": "edrn_v05",
+      "accuracy": 0.7986111111111112,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 1.0,
+      "noise_rejection": 1.0,
+      "noise_answer_rate": 0.0,
+      "state_bytes": 2082,
+      "read_seconds": 0.00041229999987990595,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 9.87999992503319e-05,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65011,
+      "protocol": "same_source_repeats",
+      "model": "last_write",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 17936,
+      "read_seconds": 0.0003301999995528604,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00010599999586702324,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65011,
+      "protocol": "same_source_repeats",
+      "model": "brn_v11",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 2370,
+      "read_seconds": 0.00045339999996940605,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0016409999998359126,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65011,
+      "protocol": "same_source_repeats",
+      "model": "edrn_v04",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 1426,
+      "read_seconds": 0.00023320000036619604,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0002885999992940924,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65011,
+      "protocol": "same_source_repeats",
+      "model": "edrn_v05",
+      "accuracy": 0.7986111111111112,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 1.0,
+      "noise_rejection": 1.0,
+      "noise_answer_rate": 0.0,
+      "state_bytes": 2082,
+      "read_seconds": 0.00026359999992564553,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00029379999705270166,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65011,
+      "protocol": "independent_source_pair",
+      "model": "last_write",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 17936,
+      "read_seconds": 0.0004862000005232403,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 6.890000167913968e-05,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65011,
+      "protocol": "independent_source_pair",
+      "model": "brn_v11",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 2370,
+      "read_seconds": 0.00046610000026703347,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.000971099994785618,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65011,
+      "protocol": "independent_source_pair",
+      "model": "edrn_v04",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 1426,
+      "read_seconds": 0.00022949999947741162,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00017499999194114935,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65011,
+      "protocol": "independent_source_pair",
+      "model": "edrn_v05",
+      "accuracy": 1.0,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 1.0,
+      "noise_rejection": 1.0,
+      "noise_answer_rate": 0.0,
+      "state_bytes": 2082,
+      "read_seconds": 0.0002611999998407555,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00020289999247324886,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65011,
+      "protocol": "delayed_independent_source",
+      "model": "last_write",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 17936,
+      "read_seconds": 0.0002907999996750732,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0002035000097748707,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65011,
+      "protocol": "delayed_independent_source",
+      "model": "brn_v11",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 2370,
+      "read_seconds": 0.0005191000000195345,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.002613199994812021,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65011,
+      "protocol": "delayed_independent_source",
+      "model": "edrn_v04",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 1426,
+      "read_seconds": 0.0003089000001637032,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0003519000019878149,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65011,
+      "protocol": "delayed_independent_source",
+      "model": "edrn_v05",
+      "accuracy": 1.0,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 1.0,
+      "noise_rejection": 1.0,
+      "noise_answer_rate": 0.0,
+      "state_bytes": 2082,
+      "read_seconds": 0.0003816999997070525,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0005008000025554793,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65011,
+      "protocol": "trusted_one_shot",
+      "model": "last_write",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 17936,
+      "read_seconds": 0.0004307999997763545,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 4.699999863078119e-05,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65011,
+      "protocol": "trusted_one_shot",
+      "model": "brn_v11",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 2370,
+      "read_seconds": 0.000483400000121037,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0006672000017715618,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65011,
+      "protocol": "trusted_one_shot",
+      "model": "edrn_v04",
+      "accuracy": 0.7013888888888888,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 1426,
+      "read_seconds": 0.0003764000002774992,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 9.550000322633423e-05,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65011,
+      "protocol": "trusted_one_shot",
+      "model": "edrn_v05",
+      "accuracy": 1.0,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 1.0,
+      "noise_rejection": 1.0,
+      "noise_answer_rate": 0.0,
+      "state_bytes": 2082,
+      "read_seconds": 0.000418599999647995,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0001365000016448903,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65011,
+      "protocol": "independent_source_noise",
+      "model": "last_write",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 17936,
+      "read_seconds": 0.0003494000002319808,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00011329999961162684,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65011,
+      "protocol": "independent_source_noise",
+      "model": "brn_v11",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 2370,
+      "read_seconds": 0.0005387999999584281,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0014984999997977866,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65011,
+      "protocol": "independent_source_noise",
+      "model": "edrn_v04",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 1426,
+      "read_seconds": 0.00024619999931019265,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0002376000002186629,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65011,
+      "protocol": "independent_source_noise",
+      "model": "edrn_v05",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 2082,
+      "read_seconds": 0.0003657000006569433,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0003104999950664933,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65017,
+      "protocol": "untrusted_one_shot",
+      "model": "last_write",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 17936,
+      "read_seconds": 0.000287699999717006,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 4.169999920122791e-05,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65017,
+      "protocol": "untrusted_one_shot",
+      "model": "brn_v11",
+      "accuracy": 0.8541666666666666,
+      "revision_accuracy": 0.7586206896551724,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 2370,
+      "read_seconds": 0.0006221000003279187,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0006249999996725819,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65017,
+      "protocol": "untrusted_one_shot",
+      "model": "edrn_v04",
+      "accuracy": 0.7986111111111112,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 1.0,
+      "noise_rejection": 1.0,
+      "noise_answer_rate": 0.0,
+      "state_bytes": 1426,
+      "read_seconds": 0.00023130000045057386,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00010299999757990008,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65017,
+      "protocol": "untrusted_one_shot",
+      "model": "edrn_v05",
+      "accuracy": 0.7986111111111112,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 1.0,
+      "noise_rejection": 1.0,
+      "noise_answer_rate": 0.0,
+      "state_bytes": 2082,
+      "read_seconds": 0.00026230000003124587,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00013039999703323701,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65017,
+      "protocol": "same_source_repeats",
+      "model": "last_write",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 17936,
+      "read_seconds": 0.00028779999956896063,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 6.680000024061883e-05,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65017,
+      "protocol": "same_source_repeats",
+      "model": "brn_v11",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 2370,
+      "read_seconds": 0.0004561000005196547,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0010131000008186675,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65017,
+      "protocol": "same_source_repeats",
+      "model": "edrn_v04",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 1426,
+      "read_seconds": 0.00023039999996399274,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00016340000092895934,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65017,
+      "protocol": "same_source_repeats",
+      "model": "edrn_v05",
+      "accuracy": 0.7986111111111112,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 1.0,
+      "noise_rejection": 1.0,
+      "noise_answer_rate": 0.0,
+      "state_bytes": 2082,
+      "read_seconds": 0.0002612999996927101,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00019750000046769856,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65017,
+      "protocol": "independent_source_pair",
+      "model": "last_write",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 17936,
+      "read_seconds": 0.00028340000062598847,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 6.449999818869401e-05,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65017,
+      "protocol": "independent_source_pair",
+      "model": "brn_v11",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 2370,
+      "read_seconds": 0.00044179999986226903,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0009828000011111726,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65017,
+      "protocol": "independent_source_pair",
+      "model": "edrn_v04",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 1426,
+      "read_seconds": 0.0002299999996466795,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00015830000211281003,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65017,
+      "protocol": "independent_source_pair",
+      "model": "edrn_v05",
+      "accuracy": 1.0,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 1.0,
+      "noise_rejection": 1.0,
+      "noise_answer_rate": 0.0,
+      "state_bytes": 2082,
+      "read_seconds": 0.0002750000003288733,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00020290000156819588,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65017,
+      "protocol": "delayed_independent_source",
+      "model": "last_write",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 17936,
+      "read_seconds": 0.0003194999999323045,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0001669999919613474,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65017,
+      "protocol": "delayed_independent_source",
+      "model": "brn_v11",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 2370,
+      "read_seconds": 0.00045229999977891566,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.002041699995061208,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65017,
+      "protocol": "delayed_independent_source",
+      "model": "edrn_v04",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 1426,
+      "read_seconds": 0.0002296999991813209,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00027629999567579944,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65017,
+      "protocol": "delayed_independent_source",
+      "model": "edrn_v05",
+      "accuracy": 1.0,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 1.0,
+      "noise_rejection": 1.0,
+      "noise_answer_rate": 0.0,
+      "state_bytes": 2082,
+      "read_seconds": 0.00026189999971393263,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00038889999905222794,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65017,
+      "protocol": "trusted_one_shot",
+      "model": "last_write",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 17936,
+      "read_seconds": 0.00028019999990647193,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 4.690000150731066e-05,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65017,
+      "protocol": "trusted_one_shot",
+      "model": "brn_v11",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 2370,
+      "read_seconds": 0.0005590000000665896,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0007397000008495525,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65017,
+      "protocol": "trusted_one_shot",
+      "model": "edrn_v04",
+      "accuracy": 0.7013888888888888,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 1426,
+      "read_seconds": 0.0002314000003025285,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00010790000214910833,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65017,
+      "protocol": "trusted_one_shot",
+      "model": "edrn_v05",
+      "accuracy": 1.0,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 1.0,
+      "noise_rejection": 1.0,
+      "noise_answer_rate": 0.0,
+      "state_bytes": 2082,
+      "read_seconds": 0.0006190999993123114,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00014510000255540945,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65017,
+      "protocol": "independent_source_noise",
+      "model": "last_write",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 17936,
+      "read_seconds": 0.00027969999973720405,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 7.749999713269062e-05,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65017,
+      "protocol": "independent_source_noise",
+      "model": "brn_v11",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 2370,
+      "read_seconds": 0.0004227999997965526,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0009765999948285753,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65017,
+      "protocol": "independent_source_noise",
+      "model": "edrn_v04",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 1426,
+      "read_seconds": 0.00021910000032221433,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00015549999989161734,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65017,
+      "protocol": "independent_source_noise",
+      "model": "edrn_v05",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 2082,
+      "read_seconds": 0.0002522000004319125,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00020279999807826243,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65023,
+      "protocol": "untrusted_one_shot",
+      "model": "last_write",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 17936,
+      "read_seconds": 0.00028199999997013947,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 5.529999998543644e-05,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65023,
+      "protocol": "untrusted_one_shot",
+      "model": "brn_v11",
+      "accuracy": 0.9097222222222222,
+      "revision_accuracy": 0.896551724137931,
+      "stable_accuracy": 0.9130434782608695,
+      "noise_rejection": 0.2857142857142857,
+      "noise_answer_rate": 0.7142857142857143,
+      "state_bytes": 2370,
+      "read_seconds": 0.00048740000056568533,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.000822699998934695,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65023,
+      "protocol": "untrusted_one_shot",
+      "model": "edrn_v04",
+      "accuracy": 0.7986111111111112,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 1.0,
+      "noise_rejection": 1.0,
+      "noise_answer_rate": 0.0,
+      "state_bytes": 1426,
+      "read_seconds": 0.0002899999999499414,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 9.74000004134723e-05,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65023,
+      "protocol": "untrusted_one_shot",
+      "model": "edrn_v05",
+      "accuracy": 0.7986111111111112,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 1.0,
+      "noise_rejection": 1.0,
+      "noise_answer_rate": 0.0,
+      "state_bytes": 2082,
+      "read_seconds": 0.0003724000007423456,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00014700000247103162,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65023,
+      "protocol": "same_source_repeats",
+      "model": "last_write",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 17936,
+      "read_seconds": 0.00029040000026725465,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 7.300000743271085e-05,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65023,
+      "protocol": "same_source_repeats",
+      "model": "brn_v11",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 2370,
+      "read_seconds": 0.0004764000004797708,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.001069400000233145,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65023,
+      "protocol": "same_source_repeats",
+      "model": "edrn_v04",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 1426,
+      "read_seconds": 0.0002294000005349517,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00016619999587419443,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65023,
+      "protocol": "same_source_repeats",
+      "model": "edrn_v05",
+      "accuracy": 0.7986111111111112,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 1.0,
+      "noise_rejection": 1.0,
+      "noise_answer_rate": 0.0,
+      "state_bytes": 2082,
+      "read_seconds": 0.00025970000024244655,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00020160000804025913,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65023,
+      "protocol": "independent_source_pair",
+      "model": "last_write",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 17936,
+      "read_seconds": 0.0004461999997147359,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 9.970000610337593e-05,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65023,
+      "protocol": "independent_source_pair",
+      "model": "brn_v11",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 2370,
+      "read_seconds": 0.0007078999997247593,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0014948999960324727,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65023,
+      "protocol": "independent_source_pair",
+      "model": "edrn_v04",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 1426,
+      "read_seconds": 0.00036050000016984995,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00023220000275614439,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65023,
+      "protocol": "independent_source_pair",
+      "model": "edrn_v05",
+      "accuracy": 1.0,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 1.0,
+      "noise_rejection": 1.0,
+      "noise_answer_rate": 0.0,
+      "state_bytes": 2082,
+      "read_seconds": 0.0004589000000123633,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0003034000010302407,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65023,
+      "protocol": "delayed_independent_source",
+      "model": "last_write",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 17936,
+      "read_seconds": 0.0004490000001169392,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00024359999952139333,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65023,
+      "protocol": "delayed_independent_source",
+      "model": "brn_v11",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 2370,
+      "read_seconds": 0.0006828000005043577,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0030963999988671276,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65023,
+      "protocol": "delayed_independent_source",
+      "model": "edrn_v04",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 1426,
+      "read_seconds": 0.0003712999996423605,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00041450000298937084,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65023,
+      "protocol": "delayed_independent_source",
+      "model": "edrn_v05",
+      "accuracy": 1.0,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 1.0,
+      "noise_rejection": 1.0,
+      "noise_answer_rate": 0.0,
+      "state_bytes": 2082,
+      "read_seconds": 0.0004347000003690482,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0005841999991389457,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65023,
+      "protocol": "trusted_one_shot",
+      "model": "last_write",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 17936,
+      "read_seconds": 0.00037200000042503234,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 6.939999639143934e-05,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65023,
+      "protocol": "trusted_one_shot",
+      "model": "brn_v11",
+      "accuracy": 0.8958333333333334,
+      "revision_accuracy": 0.9655172413793104,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 2370,
+      "read_seconds": 0.0006968999996388447,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.001002400003017101,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65023,
+      "protocol": "trusted_one_shot",
+      "model": "edrn_v04",
+      "accuracy": 0.7013888888888888,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 1426,
+      "read_seconds": 0.00036729999919771217,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00013649999982590089,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65023,
+      "protocol": "trusted_one_shot",
+      "model": "edrn_v05",
+      "accuracy": 1.0,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 1.0,
+      "noise_rejection": 1.0,
+      "noise_answer_rate": 0.0,
+      "state_bytes": 2082,
+      "read_seconds": 0.0004361000001154025,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00020170000152575085,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65023,
+      "protocol": "independent_source_noise",
+      "model": "last_write",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 17936,
+      "read_seconds": 0.0004312999999456224,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 6.889999622217147e-05,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65023,
+      "protocol": "independent_source_noise",
+      "model": "brn_v11",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 2370,
+      "read_seconds": 0.0006653999998889049,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0009601000019756611,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65023,
+      "protocol": "independent_source_noise",
+      "model": "edrn_v04",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 1426,
+      "read_seconds": 0.0003780999995797174,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00015099999927770114,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65023,
+      "protocol": "independent_source_noise",
+      "model": "edrn_v05",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 2082,
+      "read_seconds": 0.00041509999937261455,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00020209999729559058,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65029,
+      "protocol": "untrusted_one_shot",
+      "model": "last_write",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 17936,
+      "read_seconds": 0.0005229999997027335,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 6.379999831551686e-05,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65029,
+      "protocol": "untrusted_one_shot",
+      "model": "brn_v11",
+      "accuracy": 0.9097222222222222,
+      "revision_accuracy": 0.896551724137931,
+      "stable_accuracy": 0.9130434782608695,
+      "noise_rejection": 0.2857142857142857,
+      "noise_answer_rate": 0.7142857142857143,
+      "state_bytes": 2370,
+      "read_seconds": 0.0008387999996557483,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0009691999994174694,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65029,
+      "protocol": "untrusted_one_shot",
+      "model": "edrn_v04",
+      "accuracy": 0.7986111111111112,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 1.0,
+      "noise_rejection": 1.0,
+      "noise_answer_rate": 0.0,
+      "state_bytes": 1426,
+      "read_seconds": 0.00044019999950251076,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00011210000138817122,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65029,
+      "protocol": "untrusted_one_shot",
+      "model": "edrn_v05",
+      "accuracy": 0.7986111111111112,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 1.0,
+      "noise_rejection": 1.0,
+      "noise_answer_rate": 0.0,
+      "state_bytes": 2082,
+      "read_seconds": 0.0005037000000811531,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0001706000002741348,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65029,
+      "protocol": "same_source_repeats",
+      "model": "last_write",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 17936,
+      "read_seconds": 0.0005865999992238358,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 9.560000125929946e-05,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65029,
+      "protocol": "same_source_repeats",
+      "model": "brn_v11",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 2370,
+      "read_seconds": 0.0009131999995588558,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0015385999959107721,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65029,
+      "protocol": "same_source_repeats",
+      "model": "edrn_v04",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 1426,
+      "read_seconds": 0.0005135000001246226,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00022729999818693614,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65029,
+      "protocol": "same_source_repeats",
+      "model": "edrn_v05",
+      "accuracy": 0.7986111111111112,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 1.0,
+      "noise_rejection": 1.0,
+      "noise_answer_rate": 0.0,
+      "state_bytes": 2082,
+      "read_seconds": 0.0006588999995074118,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00027719999980035936,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65029,
+      "protocol": "independent_source_pair",
+      "model": "last_write",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 17936,
+      "read_seconds": 0.0005362000001696288,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00014709999322803924,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65029,
+      "protocol": "independent_source_pair",
+      "model": "brn_v11",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 2370,
+      "read_seconds": 0.0012127999998483574,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.002091100001052837,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65029,
+      "protocol": "independent_source_pair",
+      "model": "edrn_v04",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 1426,
+      "read_seconds": 0.0005240000000412692,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00031149999176705023,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65029,
+      "protocol": "independent_source_pair",
+      "model": "edrn_v05",
+      "accuracy": 1.0,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 1.0,
+      "noise_rejection": 1.0,
+      "noise_answer_rate": 0.0,
+      "state_bytes": 2082,
+      "read_seconds": 0.000533799999175244,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0003783000047405949,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65029,
+      "protocol": "delayed_independent_source",
+      "model": "last_write",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 17936,
+      "read_seconds": 0.0005854999999428401,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0002877000051739742,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65029,
+      "protocol": "delayed_independent_source",
+      "model": "brn_v11",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 2370,
+      "read_seconds": 0.0008686999999554246,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.003708400002324197,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65029,
+      "protocol": "delayed_independent_source",
+      "model": "edrn_v04",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 1426,
+      "read_seconds": 0.0004576999999699183,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0004897000053460943,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65029,
+      "protocol": "delayed_independent_source",
+      "model": "edrn_v05",
+      "accuracy": 1.0,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 1.0,
+      "noise_rejection": 1.0,
+      "noise_answer_rate": 0.0,
+      "state_bytes": 2082,
+      "read_seconds": 0.0006445999997595209,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0006594999922526767,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65029,
+      "protocol": "trusted_one_shot",
+      "model": "last_write",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 17936,
+      "read_seconds": 0.000587200000154553,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 7.919999916339293e-05,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65029,
+      "protocol": "trusted_one_shot",
+      "model": "brn_v11",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 2370,
+      "read_seconds": 0.0009074999998119893,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0011386999976821244,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65029,
+      "protocol": "trusted_one_shot",
+      "model": "edrn_v04",
+      "accuracy": 0.7013888888888888,
+      "revision_accuracy": 0.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 1426,
+      "read_seconds": 0.0004550000003291643,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00015659999826311832,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65029,
+      "protocol": "trusted_one_shot",
+      "model": "edrn_v05",
+      "accuracy": 1.0,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 1.0,
+      "noise_rejection": 1.0,
+      "noise_answer_rate": 0.0,
+      "state_bytes": 2082,
+      "read_seconds": 0.0004865000000791042,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0002280999942740891,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65029,
+      "protocol": "independent_source_noise",
+      "model": "last_write",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 17936,
+      "read_seconds": 0.0005043999999543303,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.00011340000128257088,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65029,
+      "protocol": "independent_source_noise",
+      "model": "brn_v11",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 2370,
+      "read_seconds": 0.0007829999995010439,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.002025099999627855,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65029,
+      "protocol": "independent_source_noise",
+      "model": "edrn_v04",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 1426,
+      "read_seconds": 0.00042720000055851415,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0002689000011741882,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    },
+    {
+      "seed": 65029,
+      "protocol": "independent_source_noise",
+      "model": "edrn_v05",
+      "accuracy": 0.9027777777777778,
+      "revision_accuracy": 1.0,
+      "stable_accuracy": 0.8782608695652174,
+      "noise_rejection": 0.0,
+      "noise_answer_rate": 1.0,
+      "state_bytes": 2082,
+      "read_seconds": 0.00046769999971729703,
+      "query_parse_accuracy": 1.0,
+      "update_seconds": 0.0003561000003173831,
+      "parser_accuracy": 1.0,
+      "parser_training_seconds": 0.0
+    }
+  ],
+  "summary": {
+    "untrusted_one_shot": {
+      "last_write": {
+        "accuracy": {
+          "mean": 0.9027777777777779,
+          "sd": 1.2412670766236366e-16,
+          "per_seed": [
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 0.8782608695652174,
+          "sd": 0.0,
+          "per_seed": [
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174
+          ]
+        },
+        "noise_rejection": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "noise_answer_rate": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "state_bytes": {
+          "mean": 17936.0,
+          "sd": 0.0,
+          "per_seed": [
+            17936.0,
+            17936.0,
+            17936.0,
+            17936.0,
+            17936.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 4.896000009466661e-05,
+          "sd": 1.0389801244269997e-05,
+          "per_seed": [
+            4.529999841906829e-05,
+            3.8700004552083556e-05,
+            4.169999920122791e-05,
+            5.529999998543644e-05,
+            6.379999831551686e-05
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.00038345999992088763,
+          "sd": 0.00010374127910502343,
+          "per_seed": [
+            0.00037730000030933297,
+            0.0004472999999052263,
+            0.000287699999717006,
+            0.00028199999997013947,
+            0.0005229999997027335
+          ]
+        },
+        "parser_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "brn_v11": {
+        "accuracy": {
+          "mean": 0.8875,
+          "sd": 0.025230419617479103,
+          "per_seed": [
+            0.8958333333333334,
+            0.8680555555555556,
+            0.8541666666666666,
+            0.9097222222222222,
+            0.9097222222222222
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 0.8413793103448276,
+          "sd": 0.06264104180891363,
+          "per_seed": [
+            0.8620689655172413,
+            0.7931034482758621,
+            0.7586206896551724,
+            0.896551724137931,
+            0.896551724137931
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 0.8991304347826088,
+          "sd": 0.015796436630073837,
+          "per_seed": [
+            0.9043478260869565,
+            0.8869565217391304,
+            0.8782608695652174,
+            0.9130434782608695,
+            0.9130434782608695
+          ]
+        },
+        "noise_rejection": {
+          "mean": 0.17142857142857143,
+          "sd": 0.12975644374703535,
+          "per_seed": [
+            0.21428571428571427,
+            0.07142857142857142,
+            0.0,
+            0.2857142857142857,
+            0.2857142857142857
+          ]
+        },
+        "noise_answer_rate": {
+          "mean": 0.8285714285714286,
+          "sd": 0.12975644374703535,
+          "per_seed": [
+            0.7857142857142857,
+            0.9285714285714286,
+            1.0,
+            0.7142857142857143,
+            0.7142857142857143
+          ]
+        },
+        "state_bytes": {
+          "mean": 2370.0,
+          "sd": 0.0,
+          "per_seed": [
+            2370.0,
+            2370.0,
+            2370.0,
+            2370.0,
+            2370.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 0.0007381800006442063,
+          "sd": 0.00016741814803877974,
+          "per_seed": [
+            0.0007326999989345495,
+            0.0005413000062617357,
+            0.0006249999996725819,
+            0.000822699998934695,
+            0.0009691999994174694
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.0006658800001787313,
+          "sd": 0.000127410348549825,
+          "per_seed": [
+            0.0006859000000076776,
+            0.0006952000003366265,
+            0.0006221000003279187,
+            0.00048740000056568533,
+            0.0008387999996557483
+          ]
+        },
+        "parser_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "edrn_v04": {
+        "accuracy": {
+          "mean": 0.7986111111111112,
+          "sd": 0.0,
+          "per_seed": [
+            0.7986111111111112,
+            0.7986111111111112,
+            0.7986111111111112,
+            0.7986111111111112,
+            0.7986111111111112
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "noise_rejection": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "noise_answer_rate": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "state_bytes": {
+          "mean": 1426.0,
+          "sd": 0.0,
+          "per_seed": [
+            1426.0,
+            1426.0,
+            1426.0,
+            1426.0,
+            1426.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 9.558000065226224e-05,
+          "sd": 1.6908339448623162e-05,
+          "per_seed": [
+            9.819999968385673e-05,
+            6.720000419591088e-05,
+            0.00010299999757990008,
+            9.74000004134723e-05,
+            0.00011210000138817122
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.0003192800000761054,
+          "sd": 8.317509820332753e-05,
+          "per_seed": [
+            0.0002703000000110478,
+            0.0003646000004664529,
+            0.00023130000045057386,
+            0.0002899999999499414,
+            0.00044019999950251076
+          ]
+        },
+        "parser_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "edrn_v05": {
+        "accuracy": {
+          "mean": 0.7986111111111112,
+          "sd": 0.0,
+          "per_seed": [
+            0.7986111111111112,
+            0.7986111111111112,
+            0.7986111111111112,
+            0.7986111111111112,
+            0.7986111111111112
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "noise_rejection": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "noise_answer_rate": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "state_bytes": {
+          "mean": 2082.0,
+          "sd": 0.0,
+          "per_seed": [
+            2082.0,
+            2082.0,
+            2082.0,
+            2082.0,
+            2082.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 0.00013399999961620778,
+          "sd": 2.6819769662140443e-05,
+          "per_seed": [
+            0.0001231999990523036,
+            9.87999992503319e-05,
+            0.00013039999703323701,
+            0.00014700000247103162,
+            0.0001706000002741348
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.00036788000015803847,
+          "sd": 9.728469561381767e-05,
+          "per_seed": [
+            0.00028870000005554175,
+            0.00041229999987990595,
+            0.00026230000003124587,
+            0.0003724000007423456,
+            0.0005037000000811531
+          ]
+        },
+        "parser_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "revision_v05_minus_v04": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "same_source_repeats": {
+      "last_write": {
+        "accuracy": {
+          "mean": 0.9027777777777779,
+          "sd": 1.2412670766236366e-16,
+          "per_seed": [
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 0.8782608695652174,
+          "sd": 0.0,
+          "per_seed": [
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174
+          ]
+        },
+        "noise_rejection": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "noise_answer_rate": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "state_bytes": {
+          "mean": 17936.0,
+          "sd": 0.0,
+          "per_seed": [
+            17936.0,
+            17936.0,
+            17936.0,
+            17936.0,
+            17936.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 8.678000122017693e-05,
+          "sd": 1.6347841323611673e-05,
+          "per_seed": [
+            9.250000130123226e-05,
+            0.00010599999586702324,
+            6.680000024061883e-05,
+            7.300000743271085e-05,
+            9.560000125929946e-05
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.00035823999969579744,
+          "sd": 0.0001287900925068257,
+          "per_seed": [
+            0.0002961999998660758,
+            0.0003301999995528604,
+            0.00028779999956896063,
+            0.00029040000026725465,
+            0.0005865999992238358
+          ]
+        },
+        "parser_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "brn_v11": {
+        "accuracy": {
+          "mean": 0.9027777777777779,
+          "sd": 1.2412670766236366e-16,
+          "per_seed": [
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 0.8782608695652174,
+          "sd": 0.0,
+          "per_seed": [
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174
+          ]
+        },
+        "noise_rejection": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "noise_answer_rate": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "state_bytes": {
+          "mean": 2370.0,
+          "sd": 0.0,
+          "per_seed": [
+            2370.0,
+            2370.0,
+            2370.0,
+            2370.0,
+            2370.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 0.001308599999447324,
+          "sd": 0.0002778011597304036,
+          "per_seed": [
+            0.0012809000004381232,
+            0.0016409999998359126,
+            0.0010131000008186675,
+            0.001069400000233145,
+            0.0015385999959107721
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.0005513000000973989,
+          "sd": 0.00020251313508234492,
+          "per_seed": [
+            0.000457399999959307,
+            0.00045339999996940605,
+            0.0004561000005196547,
+            0.0004764000004797708,
+            0.0009131999995588558
+          ]
+        },
+        "parser_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "edrn_v04": {
+        "accuracy": {
+          "mean": 0.9027777777777779,
+          "sd": 1.2412670766236366e-16,
+          "per_seed": [
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 0.8782608695652174,
+          "sd": 0.0,
+          "per_seed": [
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174
+          ]
+        },
+        "noise_rejection": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "noise_answer_rate": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "state_bytes": {
+          "mean": 1426.0,
+          "sd": 0.0,
+          "per_seed": [
+            1426.0,
+            1426.0,
+            1426.0,
+            1426.0,
+            1426.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 0.00022295999906418729,
+          "sd": 5.75411425533532e-05,
+          "per_seed": [
+            0.0002693000010367541,
+            0.0002885999992940924,
+            0.00016340000092895934,
+            0.00016619999587419443,
+            0.00022729999818693614
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.0002893400001994451,
+          "sd": 0.0001253802934616675,
+          "per_seed": [
+            0.00024020000000746222,
+            0.00023320000036619604,
+            0.00023039999996399274,
+            0.0002294000005349517,
+            0.0005135000001246226
+          ]
+        },
+        "parser_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "edrn_v05": {
+        "accuracy": {
+          "mean": 0.7986111111111112,
+          "sd": 0.0,
+          "per_seed": [
+            0.7986111111111112,
+            0.7986111111111112,
+            0.7986111111111112,
+            0.7986111111111112,
+            0.7986111111111112
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "noise_rejection": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "noise_answer_rate": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "state_bytes": {
+          "mean": 2082.0,
+          "sd": 0.0,
+          "per_seed": [
+            2082.0,
+            2082.0,
+            2082.0,
+            2082.0,
+            2082.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 0.00024324000087290188,
+          "sd": 4.342755740981696e-05,
+          "per_seed": [
+            0.00024609999900349067,
+            0.00029379999705270166,
+            0.00019750000046769856,
+            0.00020160000804025913,
+            0.00027719999980035936
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.0003452399998423061,
+          "sd": 0.0001755861268244435,
+          "per_seed": [
+            0.0002826999998433166,
+            0.00026359999992564553,
+            0.0002612999996927101,
+            0.00025970000024244655,
+            0.0006588999995074118
+          ]
+        },
+        "parser_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "revision_v05_minus_v04": {
+        "mean": -1.0,
+        "sd": 0.0,
+        "per_seed": [
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      }
+    },
+    "independent_source_pair": {
+      "last_write": {
+        "accuracy": {
+          "mean": 0.9027777777777779,
+          "sd": 1.2412670766236366e-16,
+          "per_seed": [
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 0.8782608695652174,
+          "sd": 0.0,
+          "per_seed": [
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174
+          ]
+        },
+        "noise_rejection": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "noise_answer_rate": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "state_bytes": {
+          "mean": 17936.0,
+          "sd": 0.0,
+          "per_seed": [
+            17936.0,
+            17936.0,
+            17936.0,
+            17936.0,
+            17936.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 9.630000022298191e-05,
+          "sd": 3.30877598055937e-05,
+          "per_seed": [
+            0.00010130000191566069,
+            6.890000167913968e-05,
+            6.449999818869401e-05,
+            9.970000610337593e-05,
+            0.00014709999322803924
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.00042588000014802673,
+          "sd": 9.858089056585669e-05,
+          "per_seed": [
+            0.00037739999970654026,
+            0.0004862000005232403,
+            0.00028340000062598847,
+            0.0004461999997147359,
+            0.0005362000001696288
+          ]
+        },
+        "parser_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "brn_v11": {
+        "accuracy": {
+          "mean": 0.9027777777777779,
+          "sd": 1.2412670766236366e-16,
+          "per_seed": [
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 0.8782608695652174,
+          "sd": 0.0,
+          "per_seed": [
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174
+          ]
+        },
+        "noise_rejection": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "noise_answer_rate": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "state_bytes": {
+          "mean": 2370.0,
+          "sd": 0.0,
+          "per_seed": [
+            2370.0,
+            2370.0,
+            2370.0,
+            2370.0,
+            2370.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 0.001400879998527671,
+          "sd": 0.0004606497183914645,
+          "per_seed": [
+            0.0014644999996562547,
+            0.000971099994785618,
+            0.0009828000011111726,
+            0.0014948999960324727,
+            0.002091100001052837
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.0007076199998664378,
+          "sd": 0.00030992040421270897,
+          "per_seed": [
+            0.0007094999996297702,
+            0.00046610000026703347,
+            0.00044179999986226903,
+            0.0007078999997247593,
+            0.0012127999998483574
+          ]
+        },
+        "parser_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "edrn_v04": {
+        "accuracy": {
+          "mean": 0.9027777777777779,
+          "sd": 1.2412670766236366e-16,
+          "per_seed": [
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 0.8782608695652174,
+          "sd": 0.0,
+          "per_seed": [
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174
+          ]
+        },
+        "noise_rejection": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "noise_answer_rate": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "state_bytes": {
+          "mean": 1426.0,
+          "sd": 0.0,
+          "per_seed": [
+            1426.0,
+            1426.0,
+            1426.0,
+            1426.0,
+            1426.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 0.0002214999982243171,
+          "sd": 6.010819225626478e-05,
+          "per_seed": [
+            0.00023050000254443148,
+            0.00017499999194114935,
+            0.00015830000211281003,
+            0.00023220000275614439,
+            0.00031149999176705023
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.0003444599999056663,
+          "sd": 0.0001224274603942819,
+          "per_seed": [
+            0.0003783000001931214,
+            0.00022949999947741162,
+            0.0002299999996466795,
+            0.00036050000016984995,
+            0.0005240000000412692
+          ]
+        },
+        "parser_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "edrn_v05": {
+        "accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "noise_rejection": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "noise_answer_rate": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "state_bytes": {
+          "mean": 2082.0,
+          "sd": 0.0,
+          "per_seed": [
+            2082.0,
+            2082.0,
+            2082.0,
+            2082.0,
+            2082.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 0.00027869999994436514,
+          "sd": 7.544339250987893e-05,
+          "per_seed": [
+            0.0003059999999095453,
+            0.00020289999247324886,
+            0.00020290000156819588,
+            0.0003034000010302407,
+            0.0003783000047405949
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.0003780799998821749,
+          "sd": 0.00011762430415605254,
+          "per_seed": [
+            0.00036150000005363836,
+            0.0002611999998407555,
+            0.0002750000003288733,
+            0.0004589000000123633,
+            0.000533799999175244
+          ]
+        },
+        "parser_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "revision_v05_minus_v04": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "delayed_independent_source": {
+      "last_write": {
+        "accuracy": {
+          "mean": 0.9027777777777779,
+          "sd": 1.2412670766236366e-16,
+          "per_seed": [
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 0.8782608695652174,
+          "sd": 0.0,
+          "per_seed": [
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174
+          ]
+        },
+        "noise_rejection": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "noise_answer_rate": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "state_bytes": {
+          "mean": 17936.0,
+          "sd": 0.0,
+          "per_seed": [
+            17936.0,
+            17936.0,
+            17936.0,
+            17936.0,
+            17936.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 0.00022400000070774695,
+          "sd": 4.512410993470368e-05,
+          "per_seed": [
+            0.0002181999971071491,
+            0.0002035000097748707,
+            0.0001669999919613474,
+            0.00024359999952139333,
+            0.0002877000051739742
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.00038817999993625565,
+          "sd": 0.00012778183366743466,
+          "per_seed": [
+            0.0002961000000141212,
+            0.0002907999996750732,
+            0.0003194999999323045,
+            0.0004490000001169392,
+            0.0005854999999428401
+          ]
+        },
+        "parser_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "brn_v11": {
+        "accuracy": {
+          "mean": 0.9027777777777779,
+          "sd": 1.2412670766236366e-16,
+          "per_seed": [
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 0.8782608695652174,
+          "sd": 0.0,
+          "per_seed": [
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174
+          ]
+        },
+        "noise_rejection": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "noise_answer_rate": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "state_bytes": {
+          "mean": 2370.0,
+          "sd": 0.0,
+          "per_seed": [
+            2370.0,
+            2370.0,
+            2370.0,
+            2370.0,
+            2370.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 0.0028779399986888165,
+          "sd": 0.0006143051860883256,
+          "per_seed": [
+            0.002930000002379529,
+            0.002613199994812021,
+            0.002041699995061208,
+            0.0030963999988671276,
+            0.003708400002324197
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.0006050000000868749,
+          "sd": 0.0001709349584512206,
+          "per_seed": [
+            0.0005021000001761422,
+            0.0005191000000195345,
+            0.00045229999977891566,
+            0.0006828000005043577,
+            0.0008686999999554246
+          ]
+        },
+        "parser_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "edrn_v04": {
+        "accuracy": {
+          "mean": 0.9027777777777779,
+          "sd": 1.2412670766236366e-16,
+          "per_seed": [
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 0.8782608695652174,
+          "sd": 0.0,
+          "per_seed": [
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174
+          ]
+        },
+        "noise_rejection": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "noise_answer_rate": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "state_bytes": {
+          "mean": 1426.0,
+          "sd": 0.0,
+          "per_seed": [
+            1426.0,
+            1426.0,
+            1426.0,
+            1426.0,
+            1426.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 0.00038350000122591157,
+          "sd": 7.863269377737815e-05,
+          "per_seed": [
+            0.0003851000001304783,
+            0.0003519000019878149,
+            0.00027629999567579944,
+            0.00041450000298937084,
+            0.0004897000053460943
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.00032507999976587597,
+          "sd": 9.166527167778432e-05,
+          "per_seed": [
+            0.000257799999872077,
+            0.0003089000001637032,
+            0.0002296999991813209,
+            0.0003712999996423605,
+            0.0004576999999699183
+          ]
+        },
+        "parser_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "edrn_v05": {
+        "accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "noise_rejection": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "noise_answer_rate": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "state_bytes": {
+          "mean": 2082.0,
+          "sd": 0.0,
+          "per_seed": [
+            2082.0,
+            2082.0,
+            2082.0,
+            2082.0,
+            2082.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 0.0005360999985896342,
+          "sd": 0.00010071754825080014,
+          "per_seed": [
+            0.0005470999999488413,
+            0.0005008000025554793,
+            0.00038889999905222794,
+            0.0005841999991389457,
+            0.0006594999922526767
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.0004340199999205652,
+          "sd": 0.00013863692512256233,
+          "per_seed": [
+            0.00044720000005327165,
+            0.0003816999997070525,
+            0.00026189999971393263,
+            0.0004347000003690482,
+            0.0006445999997595209
+          ]
+        },
+        "parser_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "revision_v05_minus_v04": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "trusted_one_shot": {
+      "last_write": {
+        "accuracy": {
+          "mean": 0.9027777777777779,
+          "sd": 1.2412670766236366e-16,
+          "per_seed": [
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 0.8782608695652174,
+          "sd": 0.0,
+          "per_seed": [
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174
+          ]
+        },
+        "noise_rejection": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "noise_answer_rate": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "state_bytes": {
+          "mean": 17936.0,
+          "sd": 0.0,
+          "per_seed": [
+            17936.0,
+            17936.0,
+            17936.0,
+            17936.0,
+            17936.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 6.0599999051191845e-05,
+          "sd": 1.410726675686502e-05,
+          "per_seed": [
+            6.049999956303509e-05,
+            4.699999863078119e-05,
+            4.690000150731066e-05,
+            6.939999639143934e-05,
+            7.919999916339293e-05
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.0004148400000303809,
+          "sd": 0.00011185190212654299,
+          "per_seed": [
+            0.00040399999988949276,
+            0.0004307999997763545,
+            0.00028019999990647193,
+            0.00037200000042503234,
+            0.000587200000154553
+          ]
+        },
+        "parser_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "brn_v11": {
+        "accuracy": {
+          "mean": 0.9013888888888889,
+          "sd": 0.003105649968749697,
+          "per_seed": [
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778,
+            0.8958333333333334,
+            0.9027777777777778
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 0.993103448275862,
+          "sd": 0.015421158465515773,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            0.9655172413793104,
+            1.0
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 0.8782608695652174,
+          "sd": 0.0,
+          "per_seed": [
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174
+          ]
+        },
+        "noise_rejection": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "noise_answer_rate": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "state_bytes": {
+          "mean": 2370.0,
+          "sd": 0.0,
+          "per_seed": [
+            2370.0,
+            2370.0,
+            2370.0,
+            2370.0,
+            2370.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 0.0008756600004744541,
+          "sd": 0.0001931652729282529,
+          "per_seed": [
+            0.0008302999990519311,
+            0.0006672000017715618,
+            0.0007397000008495525,
+            0.001002400003017101,
+            0.0011386999976821244
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.0006547199999658915,
+          "sd": 0.00016199480532535368,
+          "per_seed": [
+            0.0006268000001909968,
+            0.000483400000121037,
+            0.0005590000000665896,
+            0.0006968999996388447,
+            0.0009074999998119893
+          ]
+        },
+        "parser_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "edrn_v04": {
+        "accuracy": {
+          "mean": 0.7013888888888888,
+          "sd": 0.0,
+          "per_seed": [
+            0.7013888888888888,
+            0.7013888888888888,
+            0.7013888888888888,
+            0.7013888888888888,
+            0.7013888888888888
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 0.8782608695652174,
+          "sd": 0.0,
+          "per_seed": [
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174
+          ]
+        },
+        "noise_rejection": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "noise_answer_rate": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "state_bytes": {
+          "mean": 1426.0,
+          "sd": 0.0,
+          "per_seed": [
+            1426.0,
+            1426.0,
+            1426.0,
+            1426.0,
+            1426.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 0.00012224000101923593,
+          "sd": 2.4297487611320602e-05,
+          "per_seed": [
+            0.0001147000016317179,
+            9.550000322633423e-05,
+            0.00010790000214910833,
+            0.00013649999982590089,
+            0.00015659999826311832
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.00038095999998404294,
+          "sd": 9.597485600749488e-05,
+          "per_seed": [
+            0.00047469999981331057,
+            0.0003764000002774992,
+            0.0002314000003025285,
+            0.00036729999919771217,
+            0.0004550000003291643
+          ]
+        },
+        "parser_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "edrn_v05": {
+        "accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "noise_rejection": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "noise_answer_rate": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "state_bytes": {
+          "mean": 2082.0,
+          "sd": 0.0,
+          "per_seed": [
+            2082.0,
+            2082.0,
+            2082.0,
+            2082.0,
+            2082.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 0.000175419999868609,
+          "sd": 3.871164943104068e-05,
+          "per_seed": [
+            0.00016569999934290536,
+            0.0001365000016448903,
+            0.00014510000255540945,
+            0.00020170000152575085,
+            0.0002280999942740891
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.00048817999986567885,
+          "sd": 7.866706403254642e-05,
+          "per_seed": [
+            0.00048060000017358107,
+            0.000418599999647995,
+            0.0006190999993123114,
+            0.0004361000001154025,
+            0.0004865000000791042
+          ]
+        },
+        "parser_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "revision_v05_minus_v04": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "independent_source_noise": {
+      "last_write": {
+        "accuracy": {
+          "mean": 0.9027777777777779,
+          "sd": 1.2412670766236366e-16,
+          "per_seed": [
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 0.8782608695652174,
+          "sd": 0.0,
+          "per_seed": [
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174
+          ]
+        },
+        "noise_rejection": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "noise_answer_rate": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "state_bytes": {
+          "mean": 17936.0,
+          "sd": 0.0,
+          "per_seed": [
+            17936.0,
+            17936.0,
+            17936.0,
+            17936.0,
+            17936.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 9.52999987930525e-05,
+          "sd": 2.080276621867687e-05,
+          "per_seed": [
+            0.00010339999971620273,
+            0.00011329999961162684,
+            7.749999713269062e-05,
+            6.889999622217147e-05,
+            0.00011340000128257088
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.00040481999994881337,
+          "sd": 8.987745548029017e-05,
+          "per_seed": [
+            0.0004592999998749292,
+            0.0003494000002319808,
+            0.00027969999973720405,
+            0.0004312999999456224,
+            0.0005043999999543303
+          ]
+        },
+        "parser_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "brn_v11": {
+        "accuracy": {
+          "mean": 0.9027777777777779,
+          "sd": 1.2412670766236366e-16,
+          "per_seed": [
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 0.8782608695652174,
+          "sd": 0.0,
+          "per_seed": [
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174
+          ]
+        },
+        "noise_rejection": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "noise_answer_rate": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "state_bytes": {
+          "mean": 2370.0,
+          "sd": 0.0,
+          "per_seed": [
+            2370.0,
+            2370.0,
+            2370.0,
+            2370.0,
+            2370.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 0.0013950799992016982,
+          "sd": 0.0004433843733279412,
+          "per_seed": [
+            0.001515099999778613,
+            0.0014984999997977866,
+            0.0009765999948285753,
+            0.0009601000019756611,
+            0.002025099999627855
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.0005745799998294387,
+          "sd": 0.0001487253911039264,
+          "per_seed": [
+            0.0004629000000022643,
+            0.0005387999999584281,
+            0.0004227999997965526,
+            0.0006653999998889049,
+            0.0007829999995010439
+          ]
+        },
+        "parser_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "edrn_v04": {
+        "accuracy": {
+          "mean": 0.9027777777777779,
+          "sd": 1.2412670766236366e-16,
+          "per_seed": [
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 0.8782608695652174,
+          "sd": 0.0,
+          "per_seed": [
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174
+          ]
+        },
+        "noise_rejection": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "noise_answer_rate": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "state_bytes": {
+          "mean": 1426.0,
+          "sd": 0.0,
+          "per_seed": [
+            1426.0,
+            1426.0,
+            1426.0,
+            1426.0,
+            1426.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 0.00020976000032533194,
+          "sd": 5.326249220404314e-05,
+          "per_seed": [
+            0.00023580000106449006,
+            0.0002376000002186629,
+            0.00015549999989161734,
+            0.00015099999927770114,
+            0.0002689000011741882
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.0003108599999904982,
+          "sd": 8.859273685470831e-05,
+          "per_seed": [
+            0.0002837000001818524,
+            0.00024619999931019265,
+            0.00021910000032221433,
+            0.0003780999995797174,
+            0.00042720000055851415
+          ]
+        },
+        "parser_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "edrn_v05": {
+        "accuracy": {
+          "mean": 0.9027777777777779,
+          "sd": 1.2412670766236366e-16,
+          "per_seed": [
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778,
+            0.9027777777777778
+          ]
+        },
+        "revision_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "stable_accuracy": {
+          "mean": 0.8782608695652174,
+          "sd": 0.0,
+          "per_seed": [
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174,
+            0.8782608695652174
+          ]
+        },
+        "noise_rejection": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "noise_answer_rate": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "state_bytes": {
+          "mean": 2082.0,
+          "sd": 0.0,
+          "per_seed": [
+            2082.0,
+            2082.0,
+            2082.0,
+            2082.0,
+            2082.0
+          ]
+        },
+        "update_seconds": {
+          "mean": 0.00027777999875979733,
+          "sd": 7.092924055948054e-05,
+          "per_seed": [
+            0.00031740000304125715,
+            0.0003104999950664933,
+            0.00020279999807826243,
+            0.00020209999729559058,
+            0.0003561000003173831
+          ]
+        },
+        "read_seconds": {
+          "mean": 0.0003731400000106078,
+          "sd": 7.976580060039137e-05,
+          "per_seed": [
+            0.00036499999987427145,
+            0.0003657000006569433,
+            0.0002522000004319125,
+            0.00041509999937261455,
+            0.00046769999971729703
+          ]
+        },
+        "parser_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "revision_v05_minus_v04": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "criterion_met": true
+}

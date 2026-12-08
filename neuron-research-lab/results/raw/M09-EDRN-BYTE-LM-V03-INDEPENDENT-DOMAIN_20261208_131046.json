@@ -1,0 +1,1757 @@
+{
+  "experiment_id": "M09-EDRN-BYTE-LM-V03-INDEPENDENT-DOMAIN",
+  "timestamp": "20261208_131046",
+  "config": {
+    "experiment_id": "M09-EDRN-BYTE-LM-V03-INDEPENDENT-DOMAIN",
+    "research_question": "Does packed EDRN V0.4 improve a causal byte decoder's structured fact-answer generation compared with BRN, last-write, and no-memory controls, while preserving ordinary prose prediction?",
+    "primary_success_criterion": "Across five fresh paired seeds, confidence BRN improves exact answer selection over BRN global-copy by at least 3 percentage points with positive gains on at least 4/5 seeds and parser field accuracy of at least 95%. Separately, EDRN is a candidate for decoder integration only if it is within 3 percentage points of confidence BRN in exact answer selection, has lower memory state, and parser accuracy is at least 95%.",
+    "success_thresholds": {
+      "min_gain_over_brn_global": 0.03,
+      "min_positive_seeds": 4,
+      "min_parser_accuracy": 0.95
+    },
+    "edrn_noninferiority_margin": 0.03,
+    "seeds": [
+      69001,
+      69007,
+      69013,
+      69019,
+      69029
+    ],
+    "train_parser_examples": 20000,
+    "parser_epochs": 10,
+    "parser_batch_size": 128,
+    "parser_learning_rate": 0.002,
+    "contexts": 4,
+    "subjects": 12,
+    "relations": 3,
+    "values": 48,
+    "updates_per_episode": 720,
+    "revision_probability": 0.25,
+    "noise_rates": [
+      0.15,
+      0.4
+    ],
+    "switch_fraction": 0.5,
+    "train_episodes": 12,
+    "validation_episodes": 3,
+    "test_episodes": 6,
+    "batch_size": 32,
+    "candidate_batch_size": 128,
+    "steps": 250,
+    "context_length": 128,
+    "hidden_size": 64,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "eval_batches": 40,
+    "cpu_threads": 4,
+    "initial_confidence_gate_bias": -0.905,
+    "edrn_support_threshold": 2,
+    "edrn_evidence_window": 512,
+    "shakespeare_dataset": "datasets/generated/tiny_shakespeare_byte/tiny_shakespeare.txt",
+    "shakespeare_split": "chronological 90/10, shared across conditions",
+    "text_config": "experiment_configs/m09_brn_text_relation_memory_v01.json",
+    "domain_spec": "experiment_configs/m09_brn_domain_b.json",
+    "heldout_template_variant": "ledger_v2",
+    "fact_domain": "independent entities and facts: assigned instrument, shift weekday, delivery method",
+    "training_schedule": "Each optimizer step uses one QA batch and one Tiny Shakespeare next-byte batch; conditions share episode bytes, batch indices, and initialization.",
+    "memory_route": "EDRN V0.4 receives parser-predicted tuples and the same single-stream observations as other methods. It receives no provenance or trust labels. At answer positions, a binary available/not-available retrieval hint is given a learned global byte-logit bias. Ordinary Shakespeare bytes receive no memory hint.",
+    "_run_exp": "M09-EDRN-BYTE-LM-V03-INDEPENDENT-DOMAIN",
+    "_config_path": "experiment_configs\\m09_edrn_byte_lm_v03.json",
+    "_stamp": "20261208_131046"
+  },
+  "pilot_only": false,
+  "environment": {
+    "python": "3.11.18 (main, Oct 26 2026, 14:08:50) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.4.6",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "logical_cpus": 8,
+    "threads": 4,
+    "device": "cpu"
+  },
+  "dataset": {
+    "path": "datasets/generated/tiny_shakespeare_byte/tiny_shakespeare.txt",
+    "domain_spec": "experiment_configs\\m09_brn_domain_b.json",
+    "bytes": 1115394,
+    "train_bytes": 1003854,
+    "validation_bytes": 111540,
+    "split": "chronological 90/10, shared across conditions",
+    "task": "same Tiny Shakespeare stream plus parser-derived controlled relational QA; QA and prose metrics remain separate"
+  },
+  "parser_runs": [
+    {
+      "seed": 69001,
+      "parameters": 39235,
+      "training_seconds": 34.02231599999959,
+      "losses": [
+        4.416946978326056,
+        1.0646290046394251,
+        0.24166443782627203,
+        0.10051779114421766,
+        0.05738035425733609,
+        0.037802533299964705,
+        0.027111848875595507,
+        0.020549258312127394,
+        0.01618574049537349,
+        0.013057318664375385
+      ]
+    },
+    {
+      "seed": 69007,
+      "parameters": 39235,
+      "training_seconds": 32.09244629999921,
+      "losses": [
+        4.401617958287525,
+        1.0477807713542016,
+        0.2331075323330369,
+        0.09774566963789569,
+        0.05621089292749478,
+        0.03724003211850194,
+        0.026855054483482032,
+        0.020373143854841683,
+        0.016071872168760392,
+        0.013010653073952836
+      ]
+    },
+    {
+      "seed": 69013,
+      "parameters": 39235,
+      "training_seconds": 32.1362708000006,
+      "losses": [
+        4.304951310917071,
+        1.0065266207145278,
+        0.21577655291481382,
+        0.08974453545869536,
+        0.0516004077378352,
+        0.03421156595989018,
+        0.024679120582569936,
+        0.018755602371540798,
+        0.014811521467224807,
+        0.0119872023025231
+      ]
+    },
+    {
+      "seed": 69019,
+      "parameters": 39235,
+      "training_seconds": 31.2742530000005,
+      "losses": [
+        4.313635649195143,
+        0.9849004227264672,
+        0.2281927448833824,
+        0.09719464728596863,
+        0.056055182769040396,
+        0.03720553231182372,
+        0.026824737062594695,
+        0.02033663306764926,
+        0.016020802081010904,
+        0.012969495259984663
+      ]
+    },
+    {
+      "seed": 69029,
+      "parameters": 39235,
+      "training_seconds": 31.856716700000106,
+      "losses": [
+        4.249384511048627,
+        1.0766263625044732,
+        0.2597551220541547,
+        0.10527002185013644,
+        0.059079383209252816,
+        0.03866509223582259,
+        0.027477461037931927,
+        0.02072026483287477,
+        0.016228251900689997,
+        0.013088880427134264
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "condition": "direct",
+      "seed": 69001,
+      "decoder_parameters": 58048,
+      "parser_parameters": 39235,
+      "total_trainable_parameters": 97283,
+      "training_seconds": 28.109389200000805,
+      "parser_training_seconds": 34.02231599999959,
+      "train_target_bytes": 1081833,
+      "peak_rss_bytes": 357822464,
+      "shakespeare_validation_nll": 2.490032821893692,
+      "shakespeare_validation_perplexity": 12.06167200086407,
+      "shakespeare_byte_accuracy": 0.3025775098425197,
+      "qa": {
+        "answer_byte_nll": 1.6945891924616363,
+        "answer_byte_perplexity": 5.444408901524265,
+        "answer_byte_accuracy": 0.5319955094021892,
+        "exact_answer_accuracy": 0.02199074074074074,
+        "seconds": 2.6423767999995107,
+        "queries_per_second": 326.9783476755321
+      },
+      "gate": {
+        "copy_scale": null,
+        "w0": null,
+        "w1": null
+      },
+      "parser_field_accuracy": 0.9985909822866345,
+      "memory_retrieval_accuracy": null,
+      "memory_state_bytes": 0.0,
+      "parser_seconds_per_episode": 0.09833311666670852,
+      "memory_seconds_per_episode": 0.0003612166665334371
+    },
+    {
+      "condition": "last_write",
+      "seed": 69001,
+      "decoder_parameters": 58049,
+      "parser_parameters": 39235,
+      "total_trainable_parameters": 97284,
+      "training_seconds": 28.964612799999486,
+      "parser_training_seconds": 34.02231599999959,
+      "train_target_bytes": 1081833,
+      "peak_rss_bytes": 359440384,
+      "shakespeare_validation_nll": 2.4811489999294283,
+      "shakespeare_validation_perplexity": 11.95499281527598,
+      "shakespeare_byte_accuracy": 0.30423228346456693,
+      "qa": {
+        "answer_byte_nll": 1.5857375969213467,
+        "answer_byte_perplexity": 4.882891656425601,
+        "answer_byte_accuracy": 0.5739545326971653,
+        "exact_answer_accuracy": 0.03009259259259259,
+        "seconds": 3.1797059999998964,
+        "queries_per_second": 271.72323478964034
+      },
+      "gate": {
+        "copy_scale": 0.23100031912326813,
+        "w0": null,
+        "w1": null
+      },
+      "parser_field_accuracy": 0.9985909822866345,
+      "memory_retrieval_accuracy": 0.6122685185185185,
+      "memory_state_bytes": 17859.333333333332,
+      "parser_seconds_per_episode": 0.09833311666670852,
+      "memory_seconds_per_episode": 0.0015675999998165935
+    },
+    {
+      "condition": "brn_global",
+      "seed": 69001,
+      "decoder_parameters": 58049,
+      "parser_parameters": 39235,
+      "total_trainable_parameters": 97284,
+      "training_seconds": 28.130777499999567,
+      "parser_training_seconds": 34.02231599999959,
+      "train_target_bytes": 1081833,
+      "peak_rss_bytes": 365658112,
+      "shakespeare_validation_nll": 2.4801327109336855,
+      "shakespeare_validation_perplexity": 11.942849259359953,
+      "shakespeare_byte_accuracy": 0.3048351377952756,
+      "qa": {
+        "answer_byte_nll": 1.5763509138314813,
+        "answer_byte_perplexity": 4.837271943738968,
+        "answer_byte_accuracy": 0.5790064552343531,
+        "exact_answer_accuracy": 0.03356481481481482,
+        "seconds": 3.0438718000004883,
+        "queries_per_second": 283.8490109865538
+      },
+      "gate": {
+        "copy_scale": 0.23188886046409607,
+        "w0": null,
+        "w1": null
+      },
+      "parser_field_accuracy": 0.9985909822866345,
+      "memory_retrieval_accuracy": 0.6527777777777778,
+      "memory_state_bytes": 2370.0,
+      "parser_seconds_per_episode": 0.09833311666670852,
+      "memory_seconds_per_episode": 0.007825600000008611
+    },
+    {
+      "condition": "brn_confidence",
+      "seed": 69001,
+      "decoder_parameters": 58050,
+      "parser_parameters": 39235,
+      "total_trainable_parameters": 97285,
+      "training_seconds": 29.07592990000012,
+      "parser_training_seconds": 34.02231599999959,
+      "train_target_bytes": 1081833,
+      "peak_rss_bytes": 366063616,
+      "shakespeare_validation_nll": 2.466094100475311,
+      "shakespeare_validation_perplexity": 11.7763596267352,
+      "shakespeare_byte_accuracy": 0.30774483267716535,
+      "qa": {
+        "answer_byte_nll": 1.3553681806833655,
+        "answer_byte_perplexity": 3.8781885679247607,
+        "answer_byte_accuracy": 0.6856581532416502,
+        "exact_answer_accuracy": 0.2534722222222222,
+        "seconds": 2.984462500000518,
+        "queries_per_second": 289.49936546358015
+      },
+      "gate": {
+        "copy_scale": null,
+        "w0": -0.6501243114471436,
+        "w1": 0.2579866647720337
+      },
+      "parser_field_accuracy": 0.9985909822866345,
+      "memory_retrieval_accuracy": 0.6527777777777778,
+      "memory_state_bytes": 2370.0,
+      "parser_seconds_per_episode": 0.09833311666670852,
+      "memory_seconds_per_episode": 0.008661183333363928
+    },
+    {
+      "condition": "edrn_v04_global",
+      "seed": 69001,
+      "decoder_parameters": 58049,
+      "parser_parameters": 39235,
+      "total_trainable_parameters": 97284,
+      "training_seconds": 29.116295800000444,
+      "parser_training_seconds": 34.02231599999959,
+      "train_target_bytes": 1081833,
+      "peak_rss_bytes": 361660416,
+      "shakespeare_validation_nll": 2.482760864496231,
+      "shakespeare_validation_perplexity": 11.97427818311639,
+      "shakespeare_byte_accuracy": 0.3041092519685039,
+      "qa": {
+        "answer_byte_nll": 1.5976128709261064,
+        "answer_byte_perplexity": 4.941222997611802,
+        "answer_byte_accuracy": 0.5689026101599776,
+        "exact_answer_accuracy": 0.03009259259259259,
+        "seconds": 3.03468520000024,
+        "queries_per_second": 284.7082788026685
+      },
+      "gate": {
+        "copy_scale": 0.22839781641960144,
+        "w0": null,
+        "w1": null
+      },
+      "parser_field_accuracy": 0.9985909822866345,
+      "memory_retrieval_accuracy": 0.5590277777777778,
+      "memory_state_bytes": 1426.0,
+      "parser_seconds_per_episode": 0.09833311666670852,
+      "memory_seconds_per_episode": 0.00198756666668487
+    },
+    {
+      "condition": "direct",
+      "seed": 69007,
+      "decoder_parameters": 58048,
+      "parser_parameters": 39235,
+      "total_trainable_parameters": 97283,
+      "training_seconds": 26.588766900000337,
+      "parser_training_seconds": 32.09244629999921,
+      "train_target_bytes": 1081366,
+      "peak_rss_bytes": 361742336,
+      "shakespeare_validation_nll": 2.5398799180984497,
+      "shakespeare_validation_perplexity": 12.678148463247298,
+      "shakespeare_byte_accuracy": 0.2874630905511811,
+      "qa": {
+        "answer_byte_nll": 1.7416789415809844,
+        "answer_byte_perplexity": 5.7069169639048285,
+        "answer_byte_accuracy": 0.5067039106145251,
+        "exact_answer_accuracy": 0.019675925925925927,
+        "seconds": 2.752852900000107,
+        "queries_per_second": 313.85621803474004
+      },
+      "gate": {
+        "copy_scale": null,
+        "w0": null,
+        "w1": null
+      },
+      "parser_field_accuracy": 0.9488727858293076,
+      "memory_retrieval_accuracy": null,
+      "memory_state_bytes": 0.0,
+      "parser_seconds_per_episode": 0.08066186666671153,
+      "memory_seconds_per_episode": 0.00034064999999827705
+    },
+    {
+      "condition": "last_write",
+      "seed": 69007,
+      "decoder_parameters": 58049,
+      "parser_parameters": 39235,
+      "total_trainable_parameters": 97284,
+      "training_seconds": 29.021966299999804,
+      "parser_training_seconds": 32.09244629999921,
+      "train_target_bytes": 1081366,
+      "peak_rss_bytes": 362541056,
+      "shakespeare_validation_nll": 2.5302947759628296,
+      "shakespeare_validation_perplexity": 12.557207153985226,
+      "shakespeare_byte_accuracy": 0.2926919291338583,
+      "qa": {
+        "answer_byte_nll": 1.6753885373473167,
+        "answer_byte_perplexity": 5.340869873406109,
+        "answer_byte_accuracy": 0.5427374301675978,
+        "exact_answer_accuracy": 0.023148148148148147,
+        "seconds": 3.2526018000007753,
+        "queries_per_second": 265.63349992605737
+      },
+      "gate": {
+        "copy_scale": 0.23046647012233734,
+        "w0": null,
+        "w1": null
+      },
+      "parser_field_accuracy": 0.9488727858293076,
+      "memory_retrieval_accuracy": 0.3472222222222222,
+      "memory_state_bytes": 17522.0,
+      "parser_seconds_per_episode": 0.08066186666671153,
+      "memory_seconds_per_episode": 0.0014891500003007725
+    },
+    {
+      "condition": "brn_global",
+      "seed": 69007,
+      "decoder_parameters": 58049,
+      "parser_parameters": 39235,
+      "total_trainable_parameters": 97284,
+      "training_seconds": 28.721863499999927,
+      "parser_training_seconds": 32.09244629999921,
+      "train_target_bytes": 1081366,
+      "peak_rss_bytes": 366522368,
+      "shakespeare_validation_nll": 2.529372733831406,
+      "shakespeare_validation_perplexity": 12.545634216124288,
+      "shakespeare_byte_accuracy": 0.29301181102362206,
+      "qa": {
+        "answer_byte_nll": 1.6660562974435311,
+        "answer_byte_perplexity": 5.291259442723092,
+        "answer_byte_accuracy": 0.5497206703910614,
+        "exact_answer_accuracy": 0.023148148148148147,
+        "seconds": 3.5932928000001993,
+        "queries_per_second": 240.4479813056014
+      },
+      "gate": {
+        "copy_scale": 0.2343456745147705,
+        "w0": null,
+        "w1": null
+      },
+      "parser_field_accuracy": 0.9488727858293076,
+      "memory_retrieval_accuracy": 0.3900462962962963,
+      "memory_state_bytes": 2370.0,
+      "parser_seconds_per_episode": 0.08066186666671153,
+      "memory_seconds_per_episode": 0.0068465999999413425
+    },
+    {
+      "condition": "brn_confidence",
+      "seed": 69007,
+      "decoder_parameters": 58050,
+      "parser_parameters": 39235,
+      "total_trainable_parameters": 97285,
+      "training_seconds": 29.9456596,
+      "parser_training_seconds": 32.09244629999921,
+      "train_target_bytes": 1081366,
+      "peak_rss_bytes": 365084672,
+      "shakespeare_validation_nll": 2.502830320596695,
+      "shakespeare_validation_perplexity": 12.217023165589154,
+      "shakespeare_byte_accuracy": 0.30396161417322837,
+      "qa": {
+        "answer_byte_nll": 1.6435867643535689,
+        "answer_byte_perplexity": 5.173693090474207,
+        "answer_byte_accuracy": 0.5812849162011173,
+        "exact_answer_accuracy": 0.1423611111111111,
+        "seconds": 3.267831600000136,
+        "queries_per_second": 264.3955092422645
+      },
+      "gate": {
+        "copy_scale": null,
+        "w0": -0.6509428024291992,
+        "w1": 0.2634826600551605
+      },
+      "parser_field_accuracy": 0.9488727858293076,
+      "memory_retrieval_accuracy": 0.3900462962962963,
+      "memory_state_bytes": 2370.0,
+      "parser_seconds_per_episode": 0.08066186666671153,
+      "memory_seconds_per_episode": 0.007132766666624472
+    },
+    {
+      "condition": "edrn_v04_global",
+      "seed": 69007,
+      "decoder_parameters": 58049,
+      "parser_parameters": 39235,
+      "total_trainable_parameters": 97284,
+      "training_seconds": 29.22059679999984,
+      "parser_training_seconds": 32.09244629999921,
+      "train_target_bytes": 1081366,
+      "peak_rss_bytes": 369086464,
+      "shakespeare_validation_nll": 2.531887447834015,
+      "shakespeare_validation_perplexity": 12.57722259938753,
+      "shakespeare_byte_accuracy": 0.2918307086614173,
+      "qa": {
+        "answer_byte_nll": 1.677295441566794,
+        "answer_byte_perplexity": 5.351064117337673,
+        "answer_byte_accuracy": 0.5423184357541899,
+        "exact_answer_accuracy": 0.019675925925925927,
+        "seconds": 3.3277387000007366,
+        "queries_per_second": 259.63577008008735
+      },
+      "gate": {
+        "copy_scale": 0.23142710328102112,
+        "w0": null,
+        "w1": null
+      },
+      "parser_field_accuracy": 0.9488727858293076,
+      "memory_retrieval_accuracy": 0.34837962962962965,
+      "memory_state_bytes": 1426.0,
+      "parser_seconds_per_episode": 0.08066186666671153,
+      "memory_seconds_per_episode": 0.0018657333331854413
+    },
+    {
+      "condition": "direct",
+      "seed": 69013,
+      "decoder_parameters": 58048,
+      "parser_parameters": 39235,
+      "total_trainable_parameters": 97283,
+      "training_seconds": 54.92674170000009,
+      "parser_training_seconds": 32.1362708000006,
+      "train_target_bytes": 1081727,
+      "peak_rss_bytes": 363896832,
+      "shakespeare_validation_nll": 2.4991147100925444,
+      "shakespeare_validation_perplexity": 12.171713694287028,
+      "shakespeare_byte_accuracy": 0.3061638779527559,
+      "qa": {
+        "answer_byte_nll": 1.7053863143341408,
+        "answer_byte_perplexity": 5.503511341915245,
+        "answer_byte_accuracy": 0.5089600677296459,
+        "exact_answer_accuracy": 0.018518518518518517,
+        "seconds": 4.514540500000294,
+        "queries_per_second": 191.38160350980212
+      },
+      "gate": {
+        "copy_scale": null,
+        "w0": null,
+        "w1": null
+      },
+      "parser_field_accuracy": 1.0,
+      "memory_retrieval_accuracy": null,
+      "memory_state_bytes": 0.0,
+      "parser_seconds_per_episode": 0.08593811666666322,
+      "memory_seconds_per_episode": 0.0003575499999897147
+    },
+    {
+      "condition": "last_write",
+      "seed": 69013,
+      "decoder_parameters": 58049,
+      "parser_parameters": 39235,
+      "total_trainable_parameters": 97284,
+      "training_seconds": 40.02810089999912,
+      "parser_training_seconds": 32.1362708000006,
+      "train_target_bytes": 1081727,
+      "peak_rss_bytes": 363945984,
+      "shakespeare_validation_nll": 2.4935175120830535,
+      "shakespeare_validation_perplexity": 12.103776508929393,
+      "shakespeare_byte_accuracy": 0.3089812992125984,
+      "qa": {
+        "answer_byte_nll": 1.5994658403926425,
+        "answer_byte_perplexity": 4.950387421029942,
+        "answer_byte_accuracy": 0.5573585438126146,
+        "exact_answer_accuracy": 0.018518518518518517,
+        "seconds": 3.0645760000006703,
+        "queries_per_second": 281.9313340572435
+      },
+      "gate": {
+        "copy_scale": 0.23136936128139496,
+        "w0": null,
+        "w1": null
+      },
+      "parser_field_accuracy": 1.0,
+      "memory_retrieval_accuracy": 0.6168981481481481,
+      "memory_state_bytes": 17813.333333333332,
+      "parser_seconds_per_episode": 0.08593811666666322,
+      "memory_seconds_per_episode": 0.0016570833331570611
+    },
+    {
+      "condition": "brn_global",
+      "seed": 69013,
+      "decoder_parameters": 58049,
+      "parser_parameters": 39235,
+      "total_trainable_parameters": 97284,
+      "training_seconds": 39.84295199999997,
+      "parser_training_seconds": 32.1362708000006,
+      "train_target_bytes": 1081727,
+      "peak_rss_bytes": 369160192,
+      "shakespeare_validation_nll": 2.492147129774094,
+      "shakespeare_validation_perplexity": 12.087201067669671,
+      "shakespeare_byte_accuracy": 0.30855068897637794,
+      "qa": {
+        "answer_byte_nll": 1.5935891735608931,
+        "answer_byte_perplexity": 4.921380957607866,
+        "answer_byte_accuracy": 0.5597573021024411,
+        "exact_answer_accuracy": 0.018518518518518517,
+        "seconds": 3.2002924000007624,
+        "queries_per_second": 269.9753310040652
+      },
+      "gate": {
+        "copy_scale": 0.23011662065982819,
+        "w0": null,
+        "w1": null
+      },
+      "parser_field_accuracy": 1.0,
+      "memory_retrieval_accuracy": 0.6412037037037037,
+      "memory_state_bytes": 2370.0,
+      "parser_seconds_per_episode": 0.08593811666666322,
+      "memory_seconds_per_episode": 0.008082700000159093
+    },
+    {
+      "condition": "brn_confidence",
+      "seed": 69013,
+      "decoder_parameters": 58050,
+      "parser_parameters": 39235,
+      "total_trainable_parameters": 97285,
+      "training_seconds": 29.993213300000207,
+      "parser_training_seconds": 32.1362708000006,
+      "train_target_bytes": 1081727,
+      "peak_rss_bytes": 368369664,
+      "shakespeare_validation_nll": 2.4795041918754577,
+      "shakespeare_validation_perplexity": 11.935345309425704,
+      "shakespeare_byte_accuracy": 0.3112081692913386,
+      "qa": {
+        "answer_byte_nll": 1.3645101147186425,
+        "answer_byte_perplexity": 3.9138052666894283,
+        "answer_byte_accuracy": 0.6799774234513899,
+        "exact_answer_accuracy": 0.2511574074074074,
+        "seconds": 3.220208400000047,
+        "queries_per_second": 268.3056164936367
+      },
+      "gate": {
+        "copy_scale": null,
+        "w0": -0.6513526439666748,
+        "w1": 0.25890734791755676
+      },
+      "parser_field_accuracy": 1.0,
+      "memory_retrieval_accuracy": 0.6412037037037037,
+      "memory_state_bytes": 2370.0,
+      "parser_seconds_per_episode": 0.08593811666666322,
+      "memory_seconds_per_episode": 0.0070664333334207186
+    },
+    {
+      "condition": "edrn_v04_global",
+      "seed": 69013,
+      "decoder_parameters": 58049,
+      "parser_parameters": 39235,
+      "total_trainable_parameters": 97284,
+      "training_seconds": 29.76643839999997,
+      "parser_training_seconds": 32.1362708000006,
+      "train_target_bytes": 1081727,
+      "peak_rss_bytes": 365056000,
+      "shakespeare_validation_nll": 2.493653267621994,
+      "shakespeare_validation_perplexity": 12.105419775171303,
+      "shakespeare_byte_accuracy": 0.3089812992125984,
+      "qa": {
+        "answer_byte_nll": 1.611778801858977,
+        "answer_byte_perplexity": 5.01171815722849,
+        "answer_byte_accuracy": 0.5515733032312685,
+        "exact_answer_accuracy": 0.018518518518518517,
+        "seconds": 3.050068100000317,
+        "queries_per_second": 283.2723636563755
+      },
+      "gate": {
+        "copy_scale": 0.22575543820858002,
+        "w0": null,
+        "w1": null
+      },
+      "parser_field_accuracy": 1.0,
+      "memory_retrieval_accuracy": 0.5613425925925926,
+      "memory_state_bytes": 1426.0,
+      "parser_seconds_per_episode": 0.08593811666666322,
+      "memory_seconds_per_episode": 0.0017013833332081656
+    },
+    {
+      "condition": "direct",
+      "seed": 69019,
+      "decoder_parameters": 58048,
+      "parser_parameters": 39235,
+      "total_trainable_parameters": 97283,
+      "training_seconds": 26.478901100000257,
+      "parser_training_seconds": 31.2742530000005,
+      "train_target_bytes": 1081666,
+      "peak_rss_bytes": 366112768,
+      "shakespeare_validation_nll": 2.5174477636814117,
+      "shakespeare_validation_perplexity": 12.396916392749437,
+      "shakespeare_byte_accuracy": 0.28811515748031497,
+      "qa": {
+        "answer_byte_nll": 1.7024839263823297,
+        "answer_byte_perplexity": 5.487561174886944,
+        "answer_byte_accuracy": 0.5351600726967706,
+        "exact_answer_accuracy": 0.020833333333333332,
+        "seconds": 2.6198429999994914,
+        "queries_per_second": 329.7907546368877
+      },
+      "gate": {
+        "copy_scale": null,
+        "w0": null,
+        "w1": null
+      },
+      "parser_field_accuracy": 0.9885768921095008,
+      "memory_retrieval_accuracy": null,
+      "memory_state_bytes": 0.0,
+      "parser_seconds_per_episode": 0.09252998333340656,
+      "memory_seconds_per_episode": 0.0003240499998658682
+    },
+    {
+      "condition": "last_write",
+      "seed": 69019,
+      "decoder_parameters": 58049,
+      "parser_parameters": 39235,
+      "total_trainable_parameters": 97284,
+      "training_seconds": 30.270940499999597,
+      "parser_training_seconds": 31.2742530000005,
+      "train_target_bytes": 1081666,
+      "peak_rss_bytes": 366260224,
+      "shakespeare_validation_nll": 2.508082830905914,
+      "shakespeare_validation_perplexity": 12.281362028063986,
+      "shakespeare_byte_accuracy": 0.29043430118110236,
+      "qa": {
+        "answer_byte_nll": 1.611555607713483,
+        "answer_byte_perplexity": 5.010599695898584,
+        "answer_byte_accuracy": 0.5810149587585628,
+        "exact_answer_accuracy": 0.020833333333333332,
+        "seconds": 3.8240255000000616,
+        "queries_per_second": 225.93991593413435
+      },
+      "gate": {
+        "copy_scale": 0.2310849130153656,
+        "w0": null,
+        "w1": null
+      },
+      "parser_field_accuracy": 0.9885768921095008,
+      "memory_retrieval_accuracy": 0.49189814814814814,
+      "memory_state_bytes": 17890.0,
+      "parser_seconds_per_episode": 0.09252998333340656,
+      "memory_seconds_per_episode": 0.0015830999999100943
+    },
+    {
+      "condition": "brn_global",
+      "seed": 69019,
+      "decoder_parameters": 58049,
+      "parser_parameters": 39235,
+      "total_trainable_parameters": 97284,
+      "training_seconds": 31.116454500000145,
+      "parser_training_seconds": 31.2742530000005,
+      "train_target_bytes": 1081666,
+      "peak_rss_bytes": 371159040,
+      "shakespeare_validation_nll": 2.5072688162326813,
+      "shakespeare_validation_perplexity": 12.27136888699939,
+      "shakespeare_byte_accuracy": 0.290625,
+      "qa": {
+        "answer_byte_nll": 1.6079152718324352,
+        "answer_byte_perplexity": 4.992392590137013,
+        "answer_byte_accuracy": 0.5811547602404585,
+        "exact_answer_accuracy": 0.020833333333333332,
+        "seconds": 3.1537803999999596,
+        "queries_per_second": 273.9569311801199
+      },
+      "gate": {
+        "copy_scale": 0.23365813493728638,
+        "w0": null,
+        "w1": null
+      },
+      "parser_field_accuracy": 0.9885768921095008,
+      "memory_retrieval_accuracy": 0.4976851851851852,
+      "memory_state_bytes": 2370.0,
+      "parser_seconds_per_episode": 0.09252998333340656,
+      "memory_seconds_per_episode": 0.008323516666526606
+    },
+    {
+      "condition": "brn_confidence",
+      "seed": 69019,
+      "decoder_parameters": 58050,
+      "parser_parameters": 39235,
+      "total_trainable_parameters": 97285,
+      "training_seconds": 30.652700300000106,
+      "parser_training_seconds": 31.2742530000005,
+      "train_target_bytes": 1081666,
+      "peak_rss_bytes": 369377280,
+      "shakespeare_validation_nll": 2.486661994457245,
+      "shakespeare_validation_perplexity": 12.021082634262388,
+      "shakespeare_byte_accuracy": 0.3032972440944882,
+      "qa": {
+        "answer_byte_nll": 1.5032022395343692,
+        "answer_byte_perplexity": 4.496063515184271,
+        "answer_byte_accuracy": 0.6372151544806375,
+        "exact_answer_accuracy": 0.2361111111111111,
+        "seconds": 3.202027499999531,
+        "queries_per_second": 269.8290380079892
+      },
+      "gate": {
+        "copy_scale": null,
+        "w0": -0.6490572094917297,
+        "w1": 0.2600266933441162
+      },
+      "parser_field_accuracy": 0.9885768921095008,
+      "memory_retrieval_accuracy": 0.4976851851851852,
+      "memory_state_bytes": 2370.0,
+      "parser_seconds_per_episode": 0.09252998333340656,
+      "memory_seconds_per_episode": 0.00811136666652601
+    },
+    {
+      "condition": "edrn_v04_global",
+      "seed": 69019,
+      "decoder_parameters": 58049,
+      "parser_parameters": 39235,
+      "total_trainable_parameters": 97284,
+      "training_seconds": 29.93966619999992,
+      "parser_training_seconds": 31.2742530000005,
+      "train_target_bytes": 1081666,
+      "peak_rss_bytes": 366534656,
+      "shakespeare_validation_nll": 2.5100106060504914,
+      "shakespeare_validation_perplexity": 12.30506056791201,
+      "shakespeare_byte_accuracy": 0.2899052657480315,
+      "qa": {
+        "answer_byte_nll": 1.626857657192482,
+        "answer_byte_perplexity": 5.0878617667927415,
+        "answer_byte_accuracy": 0.5706696490982804,
+        "exact_answer_accuracy": 0.020833333333333332,
+        "seconds": 3.1461721000005127,
+        "queries_per_second": 274.61943356495317
+      },
+      "gate": {
+        "copy_scale": 0.22691160440444946,
+        "w0": null,
+        "w1": null
+      },
+      "parser_field_accuracy": 0.9885768921095008,
+      "memory_retrieval_accuracy": 0.4224537037037037,
+      "memory_state_bytes": 1426.0,
+      "parser_seconds_per_episode": 0.09252998333340656,
+      "memory_seconds_per_episode": 0.0018136833333907514
+    },
+    {
+      "condition": "direct",
+      "seed": 69029,
+      "decoder_parameters": 58048,
+      "parser_parameters": 39235,
+      "total_trainable_parameters": 97283,
+      "training_seconds": 26.411205299999892,
+      "parser_training_seconds": 31.856716700000106,
+      "train_target_bytes": 1081293,
+      "peak_rss_bytes": 362770432,
+      "shakespeare_validation_nll": 2.4962165653705597,
+      "shakespeare_validation_perplexity": 12.136489373730573,
+      "shakespeare_byte_accuracy": 0.2945374015748031,
+      "qa": {
+        "answer_byte_nll": 1.7212612268825371,
+        "answer_byte_perplexity": 5.59157626520525,
+        "answer_byte_accuracy": 0.4909371926373472,
+        "exact_answer_accuracy": 0.023148148148148147,
+        "seconds": 2.7818080000006375,
+        "queries_per_second": 310.58937209174826
+      },
+      "gate": {
+        "copy_scale": null,
+        "w0": null,
+        "w1": null
+      },
+      "parser_field_accuracy": 0.948268921095008,
+      "memory_retrieval_accuracy": null,
+      "memory_state_bytes": 0.0,
+      "parser_seconds_per_episode": 0.07953523333314176,
+      "memory_seconds_per_episode": 0.00028111666673188057
+    },
+    {
+      "condition": "last_write",
+      "seed": 69029,
+      "decoder_parameters": 58049,
+      "parser_parameters": 39235,
+      "total_trainable_parameters": 97284,
+      "training_seconds": 30.312778999999864,
+      "parser_training_seconds": 31.856716700000106,
+      "train_target_bytes": 1081293,
+      "peak_rss_bytes": 363823104,
+      "shakespeare_validation_nll": 2.4903689444065096,
+      "shakespeare_validation_perplexity": 12.065726881795989,
+      "shakespeare_byte_accuracy": 0.296259842519685,
+      "qa": {
+        "answer_byte_nll": 1.6447187606935147,
+        "answer_byte_perplexity": 5.179553008193583,
+        "answer_byte_accuracy": 0.5454545454545454,
+        "exact_answer_accuracy": 0.07060185185185185,
+        "seconds": 2.993901399999231,
+        "queries_per_second": 288.5866581979693
+      },
+      "gate": {
+        "copy_scale": 0.23403297364711761,
+        "w0": null,
+        "w1": null
+      },
+      "parser_field_accuracy": 0.948268921095008,
+      "memory_retrieval_accuracy": 0.4224537037037037,
+      "memory_state_bytes": 17675.333333333332,
+      "parser_seconds_per_episode": 0.07953523333314176,
+      "memory_seconds_per_episode": 0.0013514499999776792
+    },
+    {
+      "condition": "brn_global",
+      "seed": 69029,
+      "decoder_parameters": 58049,
+      "parser_parameters": 39235,
+      "total_trainable_parameters": 97284,
+      "training_seconds": 30.591976099999556,
+      "parser_training_seconds": 31.856716700000106,
+      "train_target_bytes": 1081293,
+      "peak_rss_bytes": 363823104,
+      "shakespeare_validation_nll": 2.4888996481895447,
+      "shakespeare_validation_perplexity": 12.04801177249217,
+      "shakespeare_byte_accuracy": 0.2968934547244094,
+      "qa": {
+        "answer_byte_nll": 1.6406499880055587,
+        "answer_byte_perplexity": 5.158521399809605,
+        "answer_byte_accuracy": 0.5450330195307012,
+        "exact_answer_accuracy": 0.06365740740740741,
+        "seconds": 3.163236900000811,
+        "queries_per_second": 273.1379366495688
+      },
+      "gate": {
+        "copy_scale": 0.2311607003211975,
+        "w0": null,
+        "w1": null
+      },
+      "parser_field_accuracy": 0.948268921095008,
+      "memory_retrieval_accuracy": 0.42824074074074076,
+      "memory_state_bytes": 2370.0,
+      "parser_seconds_per_episode": 0.07953523333314176,
+      "memory_seconds_per_episode": 0.00671481666646893
+    },
+    {
+      "condition": "brn_confidence",
+      "seed": 69029,
+      "decoder_parameters": 58050,
+      "parser_parameters": 39235,
+      "total_trainable_parameters": 97285,
+      "training_seconds": 30.04012049999983,
+      "parser_training_seconds": 31.856716700000106,
+      "train_target_bytes": 1081293,
+      "peak_rss_bytes": 368005120,
+      "shakespeare_validation_nll": 2.475809097290039,
+      "shakespeare_validation_perplexity": 11.89132446028576,
+      "shakespeare_byte_accuracy": 0.29899114173228347,
+      "qa": {
+        "answer_byte_nll": 1.5510811203814767,
+        "answer_byte_perplexity": 4.716566603457696,
+        "answer_byte_accuracy": 0.5988478291414921,
+        "exact_answer_accuracy": 0.23148148148148148,
+        "seconds": 3.30577059999996,
+        "queries_per_second": 261.3611482902082
+      },
+      "gate": {
+        "copy_scale": null,
+        "w0": -0.6528242826461792,
+        "w1": 0.26412513852119446
+      },
+      "parser_field_accuracy": 0.948268921095008,
+      "memory_retrieval_accuracy": 0.42824074074074076,
+      "memory_state_bytes": 2370.0,
+      "parser_seconds_per_episode": 0.07953523333314176,
+      "memory_seconds_per_episode": 0.006674299999910242
+    },
+    {
+      "condition": "edrn_v04_global",
+      "seed": 69029,
+      "decoder_parameters": 58049,
+      "parser_parameters": 39235,
+      "total_trainable_parameters": 97284,
+      "training_seconds": 30.968321399999695,
+      "parser_training_seconds": 31.856716700000106,
+      "train_target_bytes": 1081293,
+      "peak_rss_bytes": 365920256,
+      "shakespeare_validation_nll": 2.491729599237442,
+      "shakespeare_validation_perplexity": 12.082155345566102,
+      "shakespeare_byte_accuracy": 0.2960814468503937,
+      "qa": {
+        "answer_byte_nll": 1.6570373203743387,
+        "answer_byte_perplexity": 5.243752250308389,
+        "answer_byte_accuracy": 0.5358999578474076,
+        "exact_answer_accuracy": 0.056712962962962965,
+        "seconds": 3.058804500000406,
+        "queries_per_second": 282.4632957091195
+      },
+      "gate": {
+        "copy_scale": 0.2306978851556778,
+        "w0": null,
+        "w1": null
+      },
+      "parser_field_accuracy": 0.948268921095008,
+      "memory_retrieval_accuracy": 0.3680555555555556,
+      "memory_state_bytes": 1426.0,
+      "parser_seconds_per_episode": 0.07953523333314176,
+      "memory_seconds_per_episode": 0.0016110999999909836
+    }
+  ],
+  "paired": [
+    {
+      "seed": 69001,
+      "confidence_minus_global": 0.21990740740740738,
+      "confidence_minus_lastwrite": 0.22337962962962962,
+      "confidence_minus_direct": 0.23148148148148145,
+      "confidence_minus_global_nll": 0.22098273314811578,
+      "edrn_minus_confidence": -0.22337962962962962,
+      "edrn_minus_brn_global": -0.0034722222222222272,
+      "edrn_minus_lastwrite": 0.0,
+      "edrn_minus_direct": 0.00810185185185185
+    },
+    {
+      "seed": 69007,
+      "confidence_minus_global": 0.11921296296296297,
+      "confidence_minus_lastwrite": 0.11921296296296297,
+      "confidence_minus_direct": 0.12268518518518517,
+      "confidence_minus_global_nll": 0.022469533089962246,
+      "edrn_minus_confidence": -0.12268518518518517,
+      "edrn_minus_brn_global": -0.0034722222222222203,
+      "edrn_minus_lastwrite": -0.0034722222222222203,
+      "edrn_minus_direct": 0.0
+    },
+    {
+      "seed": 69013,
+      "confidence_minus_global": 0.23263888888888887,
+      "confidence_minus_lastwrite": 0.23263888888888887,
+      "confidence_minus_direct": 0.23263888888888887,
+      "confidence_minus_global_nll": 0.22907905884225066,
+      "edrn_minus_confidence": -0.23263888888888887,
+      "edrn_minus_brn_global": 0.0,
+      "edrn_minus_lastwrite": 0.0,
+      "edrn_minus_direct": 0.0
+    },
+    {
+      "seed": 69019,
+      "confidence_minus_global": 0.21527777777777776,
+      "confidence_minus_lastwrite": 0.21527777777777776,
+      "confidence_minus_direct": 0.21527777777777776,
+      "confidence_minus_global_nll": 0.10471303229806606,
+      "edrn_minus_confidence": -0.21527777777777776,
+      "edrn_minus_brn_global": 0.0,
+      "edrn_minus_lastwrite": 0.0,
+      "edrn_minus_direct": 0.0
+    },
+    {
+      "seed": 69029,
+      "confidence_minus_global": 0.16782407407407407,
+      "confidence_minus_lastwrite": 0.16087962962962965,
+      "confidence_minus_direct": 0.20833333333333334,
+      "confidence_minus_global_nll": 0.089568867624082,
+      "edrn_minus_confidence": -0.17476851851851852,
+      "edrn_minus_brn_global": -0.0069444444444444475,
+      "edrn_minus_lastwrite": -0.013888888888888881,
+      "edrn_minus_direct": 0.03356481481481482
+    }
+  ],
+  "summary": {
+    "direct": {
+      "answer_byte_accuracy": {
+        "mean": 0.5147513506160956,
+        "sd": 0.018569405735596303,
+        "per_seed": [
+          0.5319955094021892,
+          0.5067039106145251,
+          0.5089600677296459,
+          0.5351600726967706,
+          0.4909371926373472
+        ]
+      },
+      "exact_answer_accuracy": {
+        "mean": 0.020833333333333332,
+        "sd": 0.001830021794078923,
+        "per_seed": [
+          0.02199074074074074,
+          0.019675925925925927,
+          0.018518518518518517,
+          0.020833333333333332,
+          0.023148148148148147
+        ]
+      },
+      "answer_byte_nll": {
+        "mean": 1.7130799203283256,
+        "sd": 0.018696333005975462,
+        "per_seed": [
+          1.6945891924616363,
+          1.7416789415809844,
+          1.7053863143341408,
+          1.7024839263823297,
+          1.7212612268825371
+        ]
+      },
+      "answer_byte_perplexity": {
+        "mean": 5.546794929487307,
+        "sd": 0.10429458194688512,
+        "per_seed": [
+          5.444408901524265,
+          5.7069169639048285,
+          5.503511341915245,
+          5.487561174886944,
+          5.59157626520525
+        ]
+      },
+      "shakespeare_nll": {
+        "mean": 2.5085383558273313,
+        "sd": 0.02027780485573557,
+        "per_seed": [
+          2.490032821893692,
+          2.5398799180984497,
+          2.4991147100925444,
+          2.5174477636814117,
+          2.4962165653705597
+        ]
+      },
+      "shakespeare_perplexity": {
+        "mean": 12.288987984975682,
+        "sd": 0.2508864590676508,
+        "per_seed": [
+          12.06167200086407,
+          12.678148463247298,
+          12.171713694287028,
+          12.396916392749437,
+          12.136489373730573
+        ]
+      },
+      "shakespeare_byte_accuracy": {
+        "mean": 0.29577140748031494,
+        "sd": 0.008418662849847896,
+        "per_seed": [
+          0.3025775098425197,
+          0.2874630905511811,
+          0.3061638779527559,
+          0.28811515748031497,
+          0.2945374015748031
+        ]
+      },
+      "training_seconds": {
+        "mean": 32.503000840000276,
+        "sd": 12.554938182596203,
+        "per_seed": [
+          28.109389200000805,
+          26.588766900000337,
+          54.92674170000009,
+          26.478901100000257,
+          26.411205299999892
+        ]
+      },
+      "peak_rss_bytes": {
+        "mean": 362468966.4,
+        "sd": 3062880.509880332,
+        "per_seed": [
+          357822464.0,
+          361742336.0,
+          363896832.0,
+          366112768.0,
+          362770432.0
+        ]
+      },
+      "total_parameters": 97283,
+      "memory_state_bytes": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "parser_accuracy": {
+        "mean": 0.9768619162640901,
+        "sd": 0.026199783794313296,
+        "per_seed": [
+          0.9985909822866345,
+          0.9488727858293076,
+          1.0,
+          0.9885768921095008,
+          0.948268921095008
+        ]
+      },
+      "memory_retrieval_accuracy": {
+        "mean": null,
+        "sd": null,
+        "per_seed": []
+      },
+      "decoder_inference_seconds": {
+        "mean": 3.0622842400000083,
+        "sd": 0.8147912967609102,
+        "per_seed": [
+          2.6423767999995107,
+          2.752852900000107,
+          4.514540500000294,
+          2.6198429999994914,
+          2.7818080000006375
+        ]
+      }
+    },
+    "last_write": {
+      "answer_byte_accuracy": {
+        "mean": 0.5601040021780972,
+        "sd": 0.01697680217309367,
+        "per_seed": [
+          0.5739545326971653,
+          0.5427374301675978,
+          0.5573585438126146,
+          0.5810149587585628,
+          0.5454545454545454
+        ]
+      },
+      "exact_answer_accuracy": {
+        "mean": 0.032638888888888884,
+        "sd": 0.021659295596438078,
+        "per_seed": [
+          0.03009259259259259,
+          0.023148148148148147,
+          0.018518518518518517,
+          0.020833333333333332,
+          0.07060185185185185
+        ]
+      },
+      "answer_byte_nll": {
+        "mean": 1.6233732686136608,
+        "sd": 0.03636235770199705,
+        "per_seed": [
+          1.5857375969213467,
+          1.6753885373473167,
+          1.5994658403926425,
+          1.611555607713483,
+          1.6447187606935147
+        ]
+      },
+      "answer_byte_perplexity": {
+        "mean": 5.072860330990763,
+        "sd": 0.18586052557414232,
+        "per_seed": [
+          4.882891656425601,
+          5.340869873406109,
+          4.950387421029942,
+          5.010599695898584,
+          5.179553008193583
+        ]
+      },
+      "shakespeare_nll": {
+        "mean": 2.5006826126575468,
+        "sd": 0.0191762606560128,
+        "per_seed": [
+          2.4811489999294283,
+          2.5302947759628296,
+          2.4935175120830535,
+          2.508082830905914,
+          2.4903689444065096
+        ]
+      },
+      "shakespeare_perplexity": {
+        "mean": 12.192613077610115,
+        "sd": 0.23519175603609732,
+        "per_seed": [
+          11.95499281527598,
+          12.557207153985226,
+          12.103776508929393,
+          12.281362028063986,
+          12.065726881795989
+        ]
+      },
+      "shakespeare_byte_accuracy": {
+        "mean": 0.2985199311023622,
+        "sd": 0.007850512894356955,
+        "per_seed": [
+          0.30423228346456693,
+          0.2926919291338583,
+          0.3089812992125984,
+          0.29043430118110236,
+          0.296259842519685
+        ]
+      },
+      "training_seconds": {
+        "mean": 31.719679899999573,
+        "sd": 4.689779549666816,
+        "per_seed": [
+          28.964612799999486,
+          29.021966299999804,
+          40.02810089999912,
+          30.270940499999597,
+          30.312778999999864
+        ]
+      },
+      "peak_rss_bytes": {
+        "mean": 363202150.4,
+        "sd": 2493923.525027341,
+        "per_seed": [
+          359440384.0,
+          362541056.0,
+          363945984.0,
+          366260224.0,
+          363823104.0
+        ]
+      },
+      "total_parameters": 97284,
+      "memory_state_bytes": {
+        "mean": 17751.999999999996,
+        "sd": 152.5647403563482,
+        "per_seed": [
+          17859.333333333332,
+          17522.0,
+          17813.333333333332,
+          17890.0,
+          17675.333333333332
+        ]
+      },
+      "parser_accuracy": {
+        "mean": 0.9768619162640901,
+        "sd": 0.026199783794313296,
+        "per_seed": [
+          0.9985909822866345,
+          0.9488727858293076,
+          1.0,
+          0.9885768921095008,
+          0.948268921095008
+        ]
+      },
+      "memory_retrieval_accuracy": {
+        "mean": 0.4981481481481482,
+        "sd": 0.11797496341366424,
+        "per_seed": [
+          0.6122685185185185,
+          0.3472222222222222,
+          0.6168981481481481,
+          0.49189814814814814,
+          0.4224537037037037
+        ]
+      },
+      "decoder_inference_seconds": {
+        "mean": 3.262962140000127,
+        "sd": 0.3292346267408586,
+        "per_seed": [
+          3.1797059999998964,
+          3.2526018000007753,
+          3.0645760000006703,
+          3.8240255000000616,
+          2.993901399999231
+        ]
+      }
+    },
+    "brn_global": {
+      "answer_byte_accuracy": {
+        "mean": 0.5629344414998031,
+        "sd": 0.016548780247158515,
+        "per_seed": [
+          0.5790064552343531,
+          0.5497206703910614,
+          0.5597573021024411,
+          0.5811547602404585,
+          0.5450330195307012
+        ]
+      },
+      "exact_answer_accuracy": {
+        "mean": 0.03194444444444444,
+        "sd": 0.018637493968151793,
+        "per_seed": [
+          0.03356481481481482,
+          0.023148148148148147,
+          0.018518518518518517,
+          0.020833333333333332,
+          0.06365740740740741
+        ]
+      },
+      "answer_byte_nll": {
+        "mean": 1.6169123289347798,
+        "sd": 0.036224132519734255,
+        "per_seed": [
+          1.5763509138314813,
+          1.6660562974435311,
+          1.5935891735608931,
+          1.6079152718324352,
+          1.6406499880055587
+        ]
+      },
+      "answer_byte_perplexity": {
+        "mean": 5.040165266803308,
+        "sd": 0.1834489715779508,
+        "per_seed": [
+          4.837271943738968,
+          5.291259442723092,
+          4.921380957607866,
+          4.992392590137013,
+          5.158521399809605
+        ]
+      },
+      "shakespeare_nll": {
+        "mean": 2.4995642077922824,
+        "sd": 0.01932768845373696,
+        "per_seed": [
+          2.4801327109336855,
+          2.529372733831406,
+          2.492147129774094,
+          2.5072688162326813,
+          2.4888996481895447
+        ]
+      },
+      "shakespeare_perplexity": {
+        "mean": 12.179013040529094,
+        "sd": 0.2368041336715716,
+        "per_seed": [
+          11.942849259359953,
+          12.545634216124288,
+          12.087201067669671,
+          12.27136888699939,
+          12.04801177249217
+        ]
+      },
+      "shakespeare_byte_accuracy": {
+        "mean": 0.2987832185039371,
+        "sd": 0.00767245213642795,
+        "per_seed": [
+          0.3048351377952756,
+          0.29301181102362206,
+          0.30855068897637794,
+          0.290625,
+          0.2968934547244094
+        ]
+      },
+      "training_seconds": {
+        "mean": 31.680804719999834,
+        "sd": 4.7297651517045844,
+        "per_seed": [
+          28.130777499999567,
+          28.721863499999927,
+          39.84295199999997,
+          31.116454500000145,
+          30.591976099999556
+        ]
+      },
+      "peak_rss_bytes": {
+        "mean": 367264563.2,
+        "sd": 2904115.127335554,
+        "per_seed": [
+          365658112.0,
+          366522368.0,
+          369160192.0,
+          371159040.0,
+          363823104.0
+        ]
+      },
+      "total_parameters": 97284,
+      "memory_state_bytes": {
+        "mean": 2370.0,
+        "sd": 0.0,
+        "per_seed": [
+          2370.0,
+          2370.0,
+          2370.0,
+          2370.0,
+          2370.0
+        ]
+      },
+      "parser_accuracy": {
+        "mean": 0.9768619162640901,
+        "sd": 0.026199783794313296,
+        "per_seed": [
+          0.9985909822866345,
+          0.9488727858293076,
+          1.0,
+          0.9885768921095008,
+          0.948268921095008
+        ]
+      },
+      "memory_retrieval_accuracy": {
+        "mean": 0.5219907407407407,
+        "sd": 0.12052607450874828,
+        "per_seed": [
+          0.6527777777777778,
+          0.3900462962962963,
+          0.6412037037037037,
+          0.4976851851851852,
+          0.42824074074074076
+        ]
+      },
+      "decoder_inference_seconds": {
+        "mean": 3.2308948600004443,
+        "sd": 0.21081427960311633,
+        "per_seed": [
+          3.0438718000004883,
+          3.5932928000001993,
+          3.2002924000007624,
+          3.1537803999999596,
+          3.163236900000811
+        ]
+      }
+    },
+    "brn_confidence": {
+      "answer_byte_accuracy": {
+        "mean": 0.6365966953032574,
+        "sd": 0.04683392607234566,
+        "per_seed": [
+          0.6856581532416502,
+          0.5812849162011173,
+          0.6799774234513899,
+          0.6372151544806375,
+          0.5988478291414921
+        ]
+      },
+      "exact_answer_accuracy": {
+        "mean": 0.22291666666666665,
+        "sd": 0.04601040197816189,
+        "per_seed": [
+          0.2534722222222222,
+          0.1423611111111111,
+          0.2511574074074074,
+          0.2361111111111111,
+          0.23148148148148148
+        ]
+      },
+      "answer_byte_nll": {
+        "mean": 1.4835496839342845,
+        "sd": 0.12365223590181766,
+        "per_seed": [
+          1.3553681806833655,
+          1.6435867643535689,
+          1.3645101147186425,
+          1.5032022395343692,
+          1.5510811203814767
+        ]
+      },
+      "answer_byte_perplexity": {
+        "mean": 4.4356634087460725,
+        "sd": 0.5500810638779144,
+        "per_seed": [
+          3.8781885679247607,
+          5.173693090474207,
+          3.9138052666894283,
+          4.496063515184271,
+          4.716566603457696
+        ]
+      },
+      "shakespeare_nll": {
+        "mean": 2.4821799409389493,
+        "sd": 0.013720682645382024,
+        "per_seed": [
+          2.466094100475311,
+          2.502830320596695,
+          2.4795041918754577,
+          2.486661994457245,
+          2.475809097290039
+        ]
+      },
+      "shakespeare_perplexity": {
+        "mean": 11.968227039259641,
+        "sd": 0.16469786367633568,
+        "per_seed": [
+          11.7763596267352,
+          12.217023165589154,
+          11.935345309425704,
+          12.021082634262388,
+          11.89132446028576
+        ]
+      },
+      "shakespeare_byte_accuracy": {
+        "mean": 0.30504060039370084,
+        "sd": 0.004640884368744058,
+        "per_seed": [
+          0.30774483267716535,
+          0.30396161417322837,
+          0.3112081692913386,
+          0.3032972440944882,
+          0.29899114173228347
+        ]
+      },
+      "training_seconds": {
+        "mean": 29.941524720000054,
+        "sd": 0.5629020857058402,
+        "per_seed": [
+          29.07592990000012,
+          29.9456596,
+          29.993213300000207,
+          30.652700300000106,
+          30.04012049999983
+        ]
+      },
+      "peak_rss_bytes": {
+        "mean": 367380070.4,
+        "sd": 1757891.8257358158,
+        "per_seed": [
+          366063616.0,
+          365084672.0,
+          368369664.0,
+          369377280.0,
+          368005120.0
+        ]
+      },
+      "total_parameters": 97285,
+      "memory_state_bytes": {
+        "mean": 2370.0,
+        "sd": 0.0,
+        "per_seed": [
+          2370.0,
+          2370.0,
+          2370.0,
+          2370.0,
+          2370.0
+        ]
+      },
+      "parser_accuracy": {
+        "mean": 0.9768619162640901,
+        "sd": 0.026199783794313296,
+        "per_seed": [
+          0.9985909822866345,
+          0.9488727858293076,
+          1.0,
+          0.9885768921095008,
+          0.948268921095008
+        ]
+      },
+      "memory_retrieval_accuracy": {
+        "mean": 0.5219907407407407,
+        "sd": 0.12052607450874828,
+        "per_seed": [
+          0.6527777777777778,
+          0.3900462962962963,
+          0.6412037037037037,
+          0.4976851851851852,
+          0.42824074074074076
+        ]
+      },
+      "decoder_inference_seconds": {
+        "mean": 3.1960601200000385,
+        "sd": 0.12507981112443378,
+        "per_seed": [
+          2.984462500000518,
+          3.267831600000136,
+          3.220208400000047,
+          3.202027499999531,
+          3.30577059999996
+        ]
+      }
+    },
+    "edrn_v04_global": {
+      "answer_byte_accuracy": {
+        "mean": 0.5538727912182249,
+        "sd": 0.015571154474149033,
+        "per_seed": [
+          0.5689026101599776,
+          0.5423184357541899,
+          0.5515733032312685,
+          0.5706696490982804,
+          0.5358999578474076
+        ]
+      },
+      "exact_answer_accuracy": {
+        "mean": 0.029166666666666664,
+        "sd": 0.01606671591910556,
+        "per_seed": [
+          0.03009259259259259,
+          0.019675925925925927,
+          0.018518518518518517,
+          0.020833333333333332,
+          0.056712962962962965
+        ]
+      },
+      "answer_byte_nll": {
+        "mean": 1.6341164183837396,
+        "sd": 0.03268777865707663,
+        "per_seed": [
+          1.5976128709261064,
+          1.677295441566794,
+          1.611778801858977,
+          1.626857657192482,
+          1.6570373203743387
+        ]
+      },
+      "answer_byte_perplexity": {
+        "mean": 5.127123857855819,
+        "sd": 0.16820414613964368,
+        "per_seed": [
+          4.941222997611802,
+          5.351064117337673,
+          5.01171815722849,
+          5.0878617667927415,
+          5.243752250308389
+        ]
+      },
+      "shakespeare_nll": {
+        "mean": 2.5020083570480347,
+        "sd": 0.019382481821685445,
+        "per_seed": [
+          2.482760864496231,
+          2.531887447834015,
+          2.493653267621994,
+          2.5100106060504914,
+          2.491729599237442
+        ]
+      },
+      "shakespeare_perplexity": {
+        "mean": 12.208827294230666,
+        "sd": 0.23807988518879306,
+        "per_seed": [
+          11.97427818311639,
+          12.57722259938753,
+          12.105419775171303,
+          12.30506056791201,
+          12.082155345566102
+        ]
+      },
+      "shakespeare_byte_accuracy": {
+        "mean": 0.29818159448818893,
+        "sd": 0.008139605851003297,
+        "per_seed": [
+          0.3041092519685039,
+          0.2918307086614173,
+          0.3089812992125984,
+          0.2899052657480315,
+          0.2960814468503937
+        ]
+      },
+      "training_seconds": {
+        "mean": 29.802263719999974,
+        "sd": 0.739719845826867,
+        "per_seed": [
+          29.116295800000444,
+          29.22059679999984,
+          29.76643839999997,
+          29.93966619999992,
+          30.968321399999695
+        ]
+      },
+      "peak_rss_bytes": {
+        "mean": 365651558.4,
+        "sd": 2689541.955295139,
+        "per_seed": [
+          361660416.0,
+          369086464.0,
+          365056000.0,
+          366534656.0,
+          365920256.0
+        ]
+      },
+      "total_parameters": 97284,
+      "memory_state_bytes": {
+        "mean": 1426.0,
+        "sd": 0.0,
+        "per_seed": [
+          1426.0,
+          1426.0,
+          1426.0,
+          1426.0,
+          1426.0
+        ]
+      },
+      "parser_accuracy": {
+        "mean": 0.9768619162640901,
+        "sd": 0.026199783794313296,
+        "per_seed": [
+          0.9985909822866345,
+          0.9488727858293076,
+          1.0,
+          0.9885768921095008,
+          0.948268921095008
+        ]
+      },
+      "memory_retrieval_accuracy": {
+        "mean": 0.4518518518518519,
+        "sd": 0.10255178273091811,
+        "per_seed": [
+          0.5590277777777778,
+          0.34837962962962965,
+          0.5613425925925926,
+          0.4224537037037037,
+          0.3680555555555556
+        ]
+      },
+      "decoder_inference_seconds": {
+        "mean": 3.1234937200004422,
+        "sd": 0.12216105236120724,
+        "per_seed": [
+          3.03468520000024,
+          3.3277387000007366,
+          3.050068100000317,
+          3.1461721000005127,
+          3.058804500000406
+        ]
+      }
+    }
+  },
+  "criterion_met": true,
+  "edrn_noninferiority_gate_met": false
+}
