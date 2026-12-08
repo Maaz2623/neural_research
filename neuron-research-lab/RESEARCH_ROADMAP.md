@@ -4,9 +4,7 @@ Updated 2026-12-08. This is the operational roadmap, centered on the project's g
 
 ## Current focus
 
-**Updated after independent M10 replication:** On a second fact domain and held-out ledger templates, five fresh paired seeds produced 24.14% ± 2.80% exact fact answers for EDRN stability-confidence vs 15.95% ± 1.57% BRN-confidence. The paired advantage was +8.19 ± 3.73 pp, positive 5/5; EDRN-global was 0.09% ± 0.21%, with +24.05 ± 2.96 pp gain, positive 5/5. The original M10 run showed the same direction. Both use position-wise retrieved-answer bytes, so evidence supports memory-assisted factual generation only. EDRN uses smaller persistent state (1,426 B vs 2,370 B), but slightly lower throughput and comparable process costs. Some outputs looped to the generation cap. **Next:** remove answer-byte hints; condition on a relation representation and make the decoder compose the answer, with explicit loop/stop diagnostics.
-
-**Prior stages:** M09 stability-confidence development, cross-domain parser transfer, and M10's two-domain short-answer replication are complete; historical details remain in versioned reports and the research log.
+**M12 fixed-threshold screening is complete.** BRN-global retrieved 64.88% ± 2.21%, last-write 60.93% ± 0.73%, and EDRN thresholds 1/2/3 reached 60.93%/55.25%/40.16% on five paired seeds. Threshold 1 is last-write-equivalent; more support increased revision lag. EDRN is smaller (1,426 B vs 2,370 B) and faster in this memory-only CPU pass, but BRN has higher retrieval accuracy. **Next:** checkpoint and classify errors into revision lag, noise overwrite, and parser error. Use that diagnosis to formulate one adaptive EDRN update rule, then compare on fresh seeds. Do not retest the decoder until retrieval improves.
 
 ## Current position
 
@@ -21,10 +19,10 @@ Updated 2026-12-08. This is the operational roadmap, centered on the project's g
 
 ## Next gated steps
 
-1. **Remove copy hints:** condition the byte decoder on retrieved relational state and generate answer bytes without position-wise target-value input; keep direct, EDRN-global and BRN-confidence routes.
-2. **Diagnose generation failures:** log repetition, newline/stop behavior and exactness conditional on correct vs incorrect retrieval; test a declared repetition/termination method as a separate ablation.
-3. **Naturalized continual text:** if relation-conditioned composition works, stream documents with changing/conflicting facts and generate longer answers with evidence attribution.
-4. **Language feasibility:** compare against matched byte RNN/GRU/LSTM/Transformer decoders on shared text only after removing direct answer-copy assistance.
+1. **Diagnose memory errors:** add intermediate query checkpoints to the Domain D stream and separate parser mistakes, delayed valid revisions, and noise-driven overwrites.
+2. **Test one adaptive EDRN rule:** preregister its evidence/noise adaptation, compare with BRN and last-write on fresh paired seeds, and report accuracy, state, and update/runtime cost.
+3. **Retest no-hint generation only if retrieval improves:** reuse M11's byte-GRU setup and preserve decoder/route controls.
+4. **Language feasibility:** compare against matched byte RNN/GRU/LSTM/Transformer decoders after memory benefit survives the no-hint test.
 
 
 The detailed experimental design, success gates, metrics, and decision rules are in [`docs/ROADMAP_TO_LANGUAGE_GENERATION.md`](docs/ROADMAP_TO_LANGUAGE_GENERATION.md). `CURRENT_STATUS.md` is the resume point.

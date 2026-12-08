@@ -60,3 +60,16 @@ With training-only parser paraphrases covering varied role markers and field ord
 ### Independent replication (M10 V01R1)
 
 On five fresh seeds, a second generated fact lexicon and ledger templates, EDRN stability-confidence achieved 24.14% ± 2.80% exact autoregressive answers vs 15.95% ± 1.57% BRN-confidence; paired gain +8.19 ± 3.73 pp, positive 5/5. It also beat EDRN-global 5/5 (+24.05 ± 2.96 pp). The parser passed at 99.65% mean field accuracy. This reproduces memory-assisted fact answering across two synthetic domains, with position-wise retrieved-byte hints. It still does not test compositional generation from relational state alone. Throughput was 1,493 queries/s vs 1,539 for BRN-confidence; some outputs repeated until the cap. Full report/raw/plot: experiments/milestone_08/M10-EDRN-FREE-BYTE-GENERATION-V01R1-DOMAIN-D_20261208_160535.md and matching files in results/raw and results/plots.
+
+## Relational value-conditioned byte-GRU (M11)
+
+Rather than passing the retrieved answer spelling as byte hints, M11 maps the retrieved categorical value ID to a learned embedding and conditions a causal byte-GRU. V01 added the vector only to the initial hidden state and achieved 0% exact answers over five seeds. V02 concatenated it to every recurrent input and reached 16.71% with BRN-global, 14.79% BRN-confidence, 12.57% last-write, 9.33% EDRN stability-confidence, 8.22% EDRN-global, and 0% direct. Thus persistent relation context enabled no-hint short-answer generation, but EDRN trailed BRN and missed its own 5 pp confidence-over-global gate. Synthetic Domain D only; not a language model. Reports M11 V01/V02 hold full methods and per-seed artifacts.
+
+### M11 V03 oracle-retrieval diagnostic
+
+Using the M11 V02 persistent-context decoder, an oracle categorical value ID yielded 83.26% ± 4.15% exact answers, while actual EDRN stability-confidence yielded 7.27% ± 1.28% with only 55.63% ± 2.13% retrieval accuracy. BRN-global achieved 15.58% ± 2.79%. Oracle is an upper-bound diagnostic, not a deployable system: it uses the target value ID but never its bytes. It shows memory retrieval is the dominant bottleneck; decoder composition still has residual errors. M11 V03 report contains full details.
+
+
+## EDRN support-threshold sweep (M12)
+
+On five fresh Domain D seeds with a shared held-out parser, BRN-global achieved 64.88% ± 2.21% exact retrieval; last-write and EDRN threshold 1 both scored 60.93% ± 0.73%; threshold 2 scored 55.25% ± 2.25%; threshold 3 scored 40.16% ± 1.93%. Threshold 1 exactly matched last-write on every seed because it commits each changed observation immediately. Higher fixed thresholds incur revision lag and did not improve final accuracy on this mixed noise/revision stream. EDRN uses 1,426 B vs BRN 2,370 B and was faster in this CPU memory-pass microbenchmark, but it did not beat BRN on accuracy. This is a retrieval-only synthetic diagnostic. See M12 versioned report and raw results.

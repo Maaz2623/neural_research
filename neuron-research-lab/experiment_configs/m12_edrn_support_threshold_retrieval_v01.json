@@ -1,0 +1,22 @@
+{
+  "experiment_id": "M12-EDRN-SUPPORT-THRESHOLD-RETRIEVAL-V01",
+  "research_question": "Does EDRN's support threshold cause its retrieval deficit against BRN in the M11 memory bottleneck setting?",
+  "hypothesis": "Lowering the EDRN threshold improves recall of valid revisions, while raising it may reduce noise-driven overwrites; one threshold may improve the accuracy/latency tradeoff over threshold 2.",
+  "seeds": [69901, 69907, 69913, 69919, 69929],
+  "conditions": ["last_write", "brn_global", "edrn_t1", "edrn_t2", "edrn_t3"],
+  "support_thresholds": [1, 2, 3],
+  "episodes_per_seed": 6,
+  "episode_offset": 90000,
+  "noise_rates": [0.15, 0.4],
+  "revision_probability": 0.25,
+  "updates_per_episode": 720,
+  "switch_fraction": 0.5,
+  "evidence_window": 512,
+  "domain_spec": "experiment_configs/m10_edrn_domain_d.json",
+  "heldout_template_variant": "ledger_v2",
+  "parser_augmentation": "balanced_role_paraphrases_v1",
+  "text_config": "experiment_configs/m09_brn_text_relation_memory_v01.json",
+  "parser_config": "experiment_configs/m10_edrn_free_byte_generation_v01r1.json",
+  "protocol": "The learned parser and held-out text episodes are shared per seed across all memory conditions; memory receives parser predictions, not gold tuples. The primary outcome is exact categorical retrieval accuracy. This is a memory-only diagnostic with no decoder training or answer-byte hints.",
+  "decision_rule": "Report all thresholds and paired seed differences. This screening experiment nominates, but does not establish, a threshold; any apparent winner requires a fresh-seed replication and separated revision/noise analysis."
+}

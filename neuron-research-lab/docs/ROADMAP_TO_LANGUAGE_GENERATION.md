@@ -119,7 +119,7 @@ EDRN V0.5 adds a pending source ID: repeated candidate statements from the same 
 
 ## Immediate work item
 
-Remove position-wise answer-byte hints. Condition the decoder on retrieved relational state and generate the answer sequence itself. Keep direct, EDRN-global and BRN-confidence controls, and score parser/retrieval errors, exact answer, repetition/termination, prose quality, runtime, persistent state and process RAM separately.
+Run an EDRN support-threshold sweep against BRN and last-write on matched noisy/revision streams; measure stable-fact accuracy, revision delay, noise acceptance, memory and compute. Then test the best retrieval rule in the no-hint decoder.
 
 ## Decision rules
 
@@ -149,3 +149,16 @@ M09-BRN-TEXT-RELATION-MEMORY-V01: [report](../experiments/milestone_08/M09-BRN-T
 ### M10 independent-domain replication — V01R1 Domain D
 
 Five fresh paired seeds used disjoint entities, contexts, relation labels and answer values, with held-out ledger templates and matched compute. EDRN stability-confidence scored 24.14% ± 2.80% exact byte-generated fact answers vs 15.95% ± 1.57% BRN-confidence; paired gain +8.19 ± 3.73 pp (5/5), and +24.05 ± 2.96 pp vs EDRN-global (5/5). Parser field accuracy was 99.65%. This independently reproduces the M10 direction. The critical interface still supplies retrieved answer bytes position-wise, so next remove that direct copy signal and require generation from relational state. Several final-seed outputs repeated fragments to the byte cap. Report: experiments/milestone_08/M10-EDRN-FREE-BYTE-GENERATION-V01R1-DOMAIN-D_20261208_160535.md.
+
+### M11: relation-conditioned generation without target-byte copy hints
+
+V01 placed a learned retrieved-value embedding only in the GRU initial state; all routes scored 0% exact generated answers across five seeds. V02 concatenated that vector to every recurrent byte input. Exact generation then reached 16.71% ± 4.93% for BRN-global, 14.79% ± 4.50% BRN-confidence, 12.57% ± 3.35% last-write, 9.33% ± 2.83% EDRN stability-confidence, 8.22% ± 3.22% EDRN-global, and 0% direct. This is the first no-answer-byte-hint composition result, but EDRN trails BRN and has lower retrieval accuracy. Next: oracle-retrieval diagnostic and conditional scoring to determine whether the memory or decoder is limiting. Reports: M11 V01/V02 in experiments/milestone_08.
+
+### M11 V03 oracle-retrieval diagnostic
+
+Five fresh seeds compared actual memory against correct value IDs using the same persistent-context byte-GRU. Oracle reached 83.26% ± 4.15% exact answers, actual EDRN stability-confidence 7.27% ± 1.28%, EDRN retrieval accuracy 55.63% ± 2.13%, BRN-global 15.58% ± 2.79%, and BRN-confidence 12.34% ± 2.05%. The oracle uses target categorical IDs but no answer bytes, so it diagnoses the memory-to-decoder interface and is not a system baseline. The large gap identifies retrieval as the main bottleneck; next is an EDRN revision/noise support-threshold sweep against BRN and last-write. Full report: experiments/milestone_08/M11-RELATIONAL-STATE-BYTE-GENERATION-V03-ORACLE-DIAGNOSTIC_20261208_180058.md.
+
+
+### M12 — EDRN threshold retrieval diagnosis
+
+A five-seed retrieval-only sweep on Domain D compared last-write, BRN-global, and EDRN support thresholds 1/2/3 using the same parser predictions and held-out streams. BRN-global scored 64.88% ± 2.21%; last-write and threshold 1 both scored 60.93% ± 0.73%; threshold 2 55.25% ± 2.25%; threshold 3 40.16% ± 1.93%. Threshold 1 matched last-write exactly on every seed; thresholds 2/3 incurred increasingly damaging revision lag. The fixed-threshold improvement hypothesis failed, though EDRN retained lower estimated memory and memory-pass time. Next: checkpoint and classify revision-lag vs noise-overwrite errors, then test a single adaptive rule against BRN. Report: `experiments/milestone_08/M12-EDRN-SUPPORT-THRESHOLD-RETRIEVAL-V01_20261208_183235.md`.

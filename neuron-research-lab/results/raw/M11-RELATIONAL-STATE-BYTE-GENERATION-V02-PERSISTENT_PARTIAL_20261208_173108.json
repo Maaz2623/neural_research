@@ -1,0 +1,2693 @@
+{
+  "experiment_id": "M11-RELATIONAL-STATE-BYTE-GENERATION-V02-PERSISTENT",
+  "config": {
+    "experiment_id": "M11-RELATIONAL-STATE-BYTE-GENERATION-V02-PERSISTENT",
+    "research_question": "Can a causal byte-GRU compose synthetic fact answers from a retrieved relational value embedding without receiving answer bytes as a per-position hint?",
+    "success_criterion": "Five paired seeds on Domain D. Report all six routes. EDRN stability-confidence must exceed EDRN-global by 5 pp on average and on at least 4/5 seeds, with parser field accuracy >=95%; comparison with BRN-confidence is reported independently.",
+    "seeds": [
+      69701,
+      69707,
+      69713,
+      69719,
+      69729
+    ],
+    "source_config": "experiment_configs/m10_edrn_free_byte_generation_v01r1.json",
+    "domain_spec": "experiment_configs/m10_edrn_domain_d.json",
+    "template_variant": "ledger_v2",
+    "train_parser_examples": 20000,
+    "parser_epochs": 10,
+    "parser_batch_size": 128,
+    "parser_learning_rate": 0.002,
+    "train_episodes": 12,
+    "validation_episodes": 3,
+    "test_episodes": 6,
+    "noise_rates": [
+      0.15,
+      0.4
+    ],
+    "revision_probability": 0.25,
+    "updates_per_episode": 720,
+    "steps": 250,
+    "batch_size": 32,
+    "context_length": 128,
+    "hidden_size": 64,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "eval_batches": 40,
+    "generation_max_bytes": 48,
+    "cpu_threads": 4,
+    "routes": [
+      "direct",
+      "last_write",
+      "brn_global",
+      "brn_confidence",
+      "edrn_v04_global",
+      "edrn_v04_stability_confidence"
+    ],
+    "representation": "Retrieved categorical relation value is mapped through a learned 48-entry embedding and projected into the GRU initial hidden state; no answer-character/byte sequence is passed to the decoder. Confidence-conditioned routes scale the relational embedding using a state-derived confidence scalar. Missing retrieval maps to the zero embedding.",
+    "_stamp": "20261208_173108",
+    "_run_exp": "M11-RELATIONAL-STATE-BYTE-GENERATION-V02-PERSISTENT"
+  },
+  "timestamp": "20261208_173108",
+  "runs": [
+    {
+      "condition": "direct",
+      "seed": 69701,
+      "parameters": 77568,
+      "training_seconds": 35.83933070000057,
+      "peak_rss_bytes": 365821952,
+      "teacher_forced": {
+        "answer_byte_nll": 1.6148408227772624,
+        "answer_byte_perplexity": 5.027087661926251,
+        "byte_accuracy": 0.5790425827998886,
+        "seconds": 0.6040446999977576
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.2946334803516821,
+        "termination_rate": 1.0,
+        "mean_bytes": 6.0,
+        "repetition_stops": 0,
+        "seconds": 3.388601100003143,
+        "queries_per_second": 254.97247226862984,
+        "examples": [
+          {
+            "target": "uranium",
+            "generated": "tistan",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "foxtrot",
+            "generated": "tistan",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "turnstone",
+            "generated": "tistan",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "zinc",
+            "generated": "tistan",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "osprey",
+            "generated": "tistan",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "amberjack",
+            "generated": "tistan",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "gallium",
+            "generated": "tistan",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "quartzite",
+            "generated": "tistan",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.488074368238449,
+      "prose_perplexity": 12.038072891669414,
+      "parser_accuracy": 0.9998993558776168,
+      "retrieval_accuracy": null,
+      "memory_state_bytes": 0.0,
+      "parser_seconds": 39.732753299998876
+    },
+    {
+      "condition": "last_write",
+      "seed": 69701,
+      "parameters": 77568,
+      "training_seconds": 37.91799809999793,
+      "peak_rss_bytes": 366256128,
+      "teacher_forced": {
+        "answer_byte_nll": 1.2743066951494526,
+        "answer_byte_perplexity": 3.576221138946656,
+        "byte_accuracy": 0.6726969106596159,
+        "seconds": 0.6698528000015358
+      },
+      "generation": {
+        "exact_match": 0.12037037037037036,
+        "char_similarity": 0.501413739588028,
+        "termination_rate": 0.9895833333333334,
+        "mean_bytes": 6.5844907407407405,
+        "repetition_stops": 9,
+        "seconds": 4.16615240000101,
+        "queries_per_second": 207.38559635979482,
+        "examples": [
+          {
+            "target": "uranium",
+            "generated": "silium",
+            "retrieved_value": 7,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "foxtrot",
+            "generated": "forot",
+            "retrieved_value": 16,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "turnstone",
+            "generated": "turnstone",
+            "retrieved_value": 47,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "zinc",
+            "generated": "zinc",
+            "retrieved_value": 5,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "osprey",
+            "generated": "istan",
+            "retrieved_value": 23,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "amberjack",
+            "generated": "tangstar",
+            "retrieved_value": 37,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "gallium",
+            "generated": "golium",
+            "retrieved_value": 9,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "quartzite",
+            "generated": "tithe",
+            "retrieved_value": 21,
+            "retrieval_correct": true,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.4223506927490233,
+      "prose_perplexity": 11.27232597012981,
+      "parser_accuracy": 0.9998993558776168,
+      "retrieval_accuracy": 0.6053240740740741,
+      "memory_state_bytes": 17798.0,
+      "parser_seconds": 39.732753299998876
+    },
+    {
+      "condition": "brn_global",
+      "seed": 69701,
+      "parameters": 77568,
+      "training_seconds": 45.46837480000249,
+      "peak_rss_bytes": 366288896,
+      "teacher_forced": {
+        "answer_byte_nll": 1.2057451280868716,
+        "answer_byte_perplexity": 3.3392463175165132,
+        "byte_accuracy": 0.6930141942666296,
+        "seconds": 0.5732803999999305
+      },
+      "generation": {
+        "exact_match": 0.16550925925925927,
+        "char_similarity": 0.5265914825549763,
+        "termination_rate": 0.9895833333333334,
+        "mean_bytes": 6.5717592592592595,
+        "repetition_stops": 9,
+        "seconds": 3.444817100000364,
+        "queries_per_second": 250.8115742922632,
+        "examples": [
+          {
+            "target": "uranium",
+            "generated": "silicon",
+            "retrieved_value": 7,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "foxtrot",
+            "generated": "fortor",
+            "retrieved_value": 16,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "turnstone",
+            "generated": "turnstone",
+            "retrieved_value": 47,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "zinc",
+            "generated": "zinc",
+            "retrieved_value": 5,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "osprey",
+            "generated": "orell",
+            "retrieved_value": 18,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "amberjack",
+            "generated": "conercarchar",
+            "retrieved_value": 32,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "gallium",
+            "generated": "inium",
+            "retrieved_value": 9,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "quartzite",
+            "generated": "tithe",
+            "retrieved_value": 21,
+            "retrieval_correct": true,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.4236984074115755,
+      "prose_perplexity": 11.287528090880329,
+      "parser_accuracy": 0.9998993558776168,
+      "retrieval_accuracy": 0.6319444444444444,
+      "memory_state_bytes": 2370.0,
+      "parser_seconds": 39.732753299998876
+    },
+    {
+      "condition": "brn_confidence",
+      "seed": 69701,
+      "parameters": 77568,
+      "training_seconds": 34.6704172000027,
+      "peak_rss_bytes": 366301184,
+      "teacher_forced": {
+        "answer_byte_nll": 1.2484431498580508,
+        "answer_byte_perplexity": 3.484913244254658,
+        "byte_accuracy": 0.6928750347898692,
+        "seconds": 0.5382401000024402
+      },
+      "generation": {
+        "exact_match": 0.12384259259259259,
+        "char_similarity": 0.5138545895276416,
+        "termination_rate": 0.9895833333333334,
+        "mean_bytes": 6.46875,
+        "repetition_stops": 9,
+        "seconds": 3.778021699999954,
+        "queries_per_second": 228.69111630566087,
+        "examples": [
+          {
+            "target": "uranium",
+            "generated": "silincon",
+            "retrieved_value": 7,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "foxtrot",
+            "generated": "forat",
+            "retrieved_value": 16,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "turnstone",
+            "generated": "turnstone",
+            "retrieved_value": 47,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "zinc",
+            "generated": "zinc",
+            "retrieved_value": 5,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "osprey",
+            "generated": "orester",
+            "retrieved_value": 18,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "amberjack",
+            "generated": "conech",
+            "retrieved_value": 32,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "gallium",
+            "generated": "gollium",
+            "retrieved_value": 9,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "quartzite",
+            "generated": "zite",
+            "retrieved_value": 21,
+            "retrieval_correct": true,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.437408047914505,
+      "prose_perplexity": 11.44334167681963,
+      "parser_accuracy": 0.9998993558776168,
+      "retrieval_accuracy": 0.6319444444444444,
+      "memory_state_bytes": 2370.0,
+      "parser_seconds": 39.732753299998876
+    },
+    {
+      "condition": "edrn_v04_global",
+      "seed": 69701,
+      "parameters": 77568,
+      "training_seconds": 37.12817329999962,
+      "peak_rss_bytes": 366297088,
+      "teacher_forced": {
+        "answer_byte_nll": 1.2877190062017352,
+        "answer_byte_perplexity": 3.624509635539243,
+        "byte_accuracy": 0.6646256610075146,
+        "seconds": 0.5443449000013061
+      },
+      "generation": {
+        "exact_match": 0.09606481481481481,
+        "char_similarity": 0.4399581553762313,
+        "termination_rate": 0.9895833333333334,
+        "mean_bytes": 6.2094907407407405,
+        "repetition_stops": 9,
+        "seconds": 3.5668497000006028,
+        "queries_per_second": 242.2305599251502,
+        "examples": [
+          {
+            "target": "uranium",
+            "generated": "uranium",
+            "retrieved_value": 4,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "foxtrot",
+            "generated": "tartar",
+            "retrieved_value": 16,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "turnstone",
+            "generated": "turangon",
+            "retrieved_value": 36,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "zinc",
+            "generated": "copper",
+            "retrieved_value": 9,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "osprey",
+            "generated": "orallo",
+            "retrieved_value": 18,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "amberjack",
+            "generated": "tartartar",
+            "retrieved_value": 32,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "gallium",
+            "generated": "tilium",
+            "retrieved_value": 10,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "quartzite",
+            "generated": "coppe",
+            "retrieved_value": 21,
+            "retrieval_correct": true,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.421299088001251,
+      "prose_perplexity": 11.260478169314824,
+      "parser_accuracy": 0.9998993558776168,
+      "retrieval_accuracy": 0.5277777777777778,
+      "memory_state_bytes": 1426.0,
+      "parser_seconds": 39.732753299998876
+    },
+    {
+      "condition": "edrn_v04_stability_confidence",
+      "seed": 69701,
+      "parameters": 77568,
+      "training_seconds": 37.88143969999874,
+      "peak_rss_bytes": 366424064,
+      "teacher_forced": {
+        "answer_byte_nll": 1.3254102804456596,
+        "answer_byte_perplexity": 3.763729222771736,
+        "byte_accuracy": 0.6475090453659894,
+        "seconds": 0.7179125000002387
+      },
+      "generation": {
+        "exact_match": 0.1111111111111111,
+        "char_similarity": 0.4467406520180535,
+        "termination_rate": 0.9895833333333334,
+        "mean_bytes": 5.97337962962963,
+        "repetition_stops": 9,
+        "seconds": 3.6953369000002567,
+        "queries_per_second": 233.80818133251665,
+        "examples": [
+          {
+            "target": "uranium",
+            "generated": "uranium",
+            "retrieved_value": 4,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "foxtrot",
+            "generated": "torat",
+            "retrieved_value": 16,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "turnstone",
+            "generated": "tangon",
+            "retrieved_value": 36,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "zinc",
+            "generated": "copper",
+            "retrieved_value": 9,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "osprey",
+            "generated": "forest",
+            "retrieved_value": 18,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "amberjack",
+            "generated": "tangor",
+            "retrieved_value": 32,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "gallium",
+            "generated": "tillium",
+            "retrieved_value": 10,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "quartzite",
+            "generated": "tithe",
+            "retrieved_value": 21,
+            "retrieval_correct": true,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.431337147951126,
+      "prose_perplexity": 11.374080745069184,
+      "parser_accuracy": 0.9998993558776168,
+      "retrieval_accuracy": 0.5277777777777778,
+      "memory_state_bytes": 1426.0,
+      "parser_seconds": 39.732753299998876
+    },
+    {
+      "condition": "direct",
+      "seed": 69707,
+      "parameters": 77568,
+      "training_seconds": 34.853005199998734,
+      "peak_rss_bytes": 356216832,
+      "teacher_forced": {
+        "answer_byte_nll": 1.6874960452594139,
+        "answer_byte_perplexity": 5.40592754605782,
+        "byte_accuracy": 0.5437864887406172,
+        "seconds": 0.7601758999990125
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.2642052686186458,
+        "termination_rate": 1.0,
+        "mean_bytes": 6.0,
+        "repetition_stops": 0,
+        "seconds": 4.542782799999259,
+        "queries_per_second": 190.19179169211898,
+        "examples": [
+          {
+            "target": "cobalt",
+            "generated": "therat",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "cypress",
+            "generated": "therat",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "bluejay",
+            "generated": "therat",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "tellurium",
+            "generated": "therat",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "kilo",
+            "generated": "therat",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "ptarmigan",
+            "generated": "therat",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "zinc",
+            "generated": "therat",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "quartzite",
+            "generated": "therat",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.5263259530067446,
+      "prose_perplexity": 12.50746858903566,
+      "parser_accuracy": 1.0,
+      "retrieval_accuracy": null,
+      "memory_state_bytes": 0.0,
+      "parser_seconds": 40.0809792
+    },
+    {
+      "condition": "last_write",
+      "seed": 69707,
+      "parameters": 77568,
+      "training_seconds": 36.68252390000271,
+      "peak_rss_bytes": 356290560,
+      "teacher_forced": {
+        "answer_byte_nll": 1.2942438437430948,
+        "answer_byte_perplexity": 3.6482362941976096,
+        "byte_accuracy": 0.7007228245760356,
+        "seconds": 0.5244458000015584
+      },
+      "generation": {
+        "exact_match": 0.17592592592592593,
+        "char_similarity": 0.5294257972077674,
+        "termination_rate": 0.9953703703703703,
+        "mean_bytes": 6.311342592592593,
+        "repetition_stops": 4,
+        "seconds": 3.710297300000093,
+        "queries_per_second": 232.86543641663926,
+        "examples": [
+          {
+            "target": "cobalt",
+            "generated": "tithat",
+            "retrieved_value": 5,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "cypress",
+            "generated": "delta",
+            "retrieved_value": 19,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "bluejay",
+            "generated": "bluejay",
+            "retrieved_value": 33,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "tellurium",
+            "generated": "tith",
+            "retrieved_value": 9,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "kilo",
+            "generated": "ton",
+            "retrieved_value": 22,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "ptarmigan",
+            "generated": "stonechat",
+            "retrieved_value": 46,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "zinc",
+            "generated": "tithat",
+            "retrieved_value": 5,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "quartzite",
+            "generated": "tartit",
+            "retrieved_value": 21,
+            "retrieval_correct": true,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.4456477880477907,
+      "prose_perplexity": 11.538021370854459,
+      "parser_accuracy": 1.0,
+      "retrieval_accuracy": 0.6134259259259259,
+      "memory_state_bytes": 17874.666666666668,
+      "parser_seconds": 40.0809792
+    },
+    {
+      "condition": "brn_global",
+      "seed": 69707,
+      "parameters": 77568,
+      "training_seconds": 36.194086600000446,
+      "peak_rss_bytes": 356257792,
+      "teacher_forced": {
+        "answer_byte_nll": 1.231026633263186,
+        "answer_byte_perplexity": 3.424743687896436,
+        "byte_accuracy": 0.7214345287739783,
+        "seconds": 0.5693734000014956
+      },
+      "generation": {
+        "exact_match": 0.23842592592592593,
+        "char_similarity": 0.5946000546472094,
+        "termination_rate": 0.9733796296296297,
+        "mean_bytes": 6.430555555555555,
+        "repetition_stops": 23,
+        "seconds": 3.436321199998929,
+        "queries_per_second": 251.4316764103045,
+        "examples": [
+          {
+            "target": "cobalt",
+            "generated": "sobalt",
+            "retrieved_value": 3,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "cypress",
+            "generated": "delta",
+            "retrieved_value": 19,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "bluejay",
+            "generated": "bluejay",
+            "retrieved_value": 33,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "tellurium",
+            "generated": "titanium",
+            "retrieved_value": 9,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "kilo",
+            "generated": "seal",
+            "retrieved_value": 17,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "ptarmigan",
+            "generated": "stonechat",
+            "retrieved_value": 46,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "zinc",
+            "generated": "ingon",
+            "retrieved_value": 5,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "quartzite",
+            "generated": "tite",
+            "retrieved_value": 21,
+            "retrieval_correct": true,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.438282072544098,
+      "prose_perplexity": 11.453347811457089,
+      "parser_accuracy": 1.0,
+      "retrieval_accuracy": 0.6597222222222222,
+      "memory_state_bytes": 2370.0,
+      "parser_seconds": 40.0809792
+    },
+    {
+      "condition": "brn_confidence",
+      "seed": 69707,
+      "parameters": 77568,
+      "training_seconds": 39.12444870000036,
+      "peak_rss_bytes": 356323328,
+      "teacher_forced": {
+        "answer_byte_nll": 1.2815026955472097,
+        "answer_byte_perplexity": 3.6020484428797386,
+        "byte_accuracy": 0.7037809285515707,
+        "seconds": 0.5394534000006388
+      },
+      "generation": {
+        "exact_match": 0.21412037037037038,
+        "char_similarity": 0.5682132670635325,
+        "termination_rate": 0.9942129629629629,
+        "mean_bytes": 6.380787037037037,
+        "repetition_stops": 4,
+        "seconds": 3.5281630999998015,
+        "queries_per_second": 244.88663803553996,
+        "examples": [
+          {
+            "target": "cobalt",
+            "generated": "cobalt",
+            "retrieved_value": 3,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "cypress",
+            "generated": "delta",
+            "retrieved_value": 19,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "bluejay",
+            "generated": "bluejay",
+            "retrieved_value": 33,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "tellurium",
+            "generated": "thingo",
+            "retrieved_value": 9,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "kilo",
+            "generated": "boral",
+            "retrieved_value": 17,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "ptarmigan",
+            "generated": "stonechat",
+            "retrieved_value": 46,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "zinc",
+            "generated": "binc",
+            "retrieved_value": 5,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "quartzite",
+            "generated": "terar",
+            "retrieved_value": 21,
+            "retrieval_correct": true,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.445465785264969,
+      "prose_perplexity": 11.535921609943669,
+      "parser_accuracy": 1.0,
+      "retrieval_accuracy": 0.6597222222222222,
+      "memory_state_bytes": 2370.0,
+      "parser_seconds": 40.0809792
+    },
+    {
+      "condition": "edrn_v04_global",
+      "seed": 69707,
+      "parameters": 77568,
+      "training_seconds": 34.43722369999887,
+      "peak_rss_bytes": 369963008,
+      "teacher_forced": {
+        "answer_byte_nll": 1.3065916181162551,
+        "answer_byte_perplexity": 3.693563159868696,
+        "byte_accuracy": 0.6902974701139839,
+        "seconds": 0.6402616999985185
+      },
+      "generation": {
+        "exact_match": 0.1076388888888889,
+        "char_similarity": 0.4663080780983501,
+        "termination_rate": 0.9583333333333334,
+        "mean_bytes": 6.221064814814815,
+        "repetition_stops": 36,
+        "seconds": 3.594577100000606,
+        "queries_per_second": 240.3620720779238,
+        "examples": [
+          {
+            "target": "cobalt",
+            "generated": "tonium",
+            "retrieved_value": 3,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "cypress",
+            "generated": "corellur",
+            "retrieved_value": 18,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "bluejay",
+            "generated": "blureran",
+            "retrieved_value": 33,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "tellurium",
+            "generated": "tith",
+            "retrieved_value": 4,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "kilo",
+            "generated": "sello",
+            "retrieved_value": 17,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "ptarmigan",
+            "generated": "barmit",
+            "retrieved_value": 44,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "zinc",
+            "generated": "tith",
+            "retrieved_value": 5,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "quartzite",
+            "generated": "tango",
+            "retrieved_value": 24,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.440941107273102,
+      "prose_perplexity": 11.483843187214683,
+      "parser_accuracy": 1.0,
+      "retrieval_accuracy": 0.5567129629629629,
+      "memory_state_bytes": 1426.0,
+      "parser_seconds": 40.0809792
+    },
+    {
+      "condition": "edrn_v04_stability_confidence",
+      "seed": 69707,
+      "parameters": 77568,
+      "training_seconds": 38.03087919999962,
+      "peak_rss_bytes": 356331520,
+      "teacher_forced": {
+        "answer_byte_nll": 1.3444289471954107,
+        "answer_byte_perplexity": 3.835995359111111,
+        "byte_accuracy": 0.6737559077008618,
+        "seconds": 0.9233793000021251
+      },
+      "generation": {
+        "exact_match": 0.1111111111111111,
+        "char_similarity": 0.4631975054075802,
+        "termination_rate": 0.9942129629629629,
+        "mean_bytes": 6.123842592592593,
+        "repetition_stops": 5,
+        "seconds": 3.9974054000012984,
+        "queries_per_second": 216.14019934023187,
+        "examples": [
+          {
+            "target": "cobalt",
+            "generated": "selloum",
+            "retrieved_value": 3,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "cypress",
+            "generated": "coprellures",
+            "retrieved_value": 18,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "bluejay",
+            "generated": "barecopper",
+            "retrieved_value": 33,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "tellurium",
+            "generated": "tinium",
+            "retrieved_value": 4,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "kilo",
+            "generated": "sello",
+            "retrieved_value": 17,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "ptarmigan",
+            "generated": "barmium",
+            "retrieved_value": 44,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "zinc",
+            "generated": "tinc",
+            "retrieved_value": 5,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "quartzite",
+            "generated": "tango",
+            "retrieved_value": 24,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.4486040353775023,
+      "prose_perplexity": 11.57218108312335,
+      "parser_accuracy": 1.0,
+      "retrieval_accuracy": 0.5567129629629629,
+      "memory_state_bytes": 1426.0,
+      "parser_seconds": 40.0809792
+    },
+    {
+      "condition": "direct",
+      "seed": 69713,
+      "parameters": 77568,
+      "training_seconds": 36.05046229999789,
+      "peak_rss_bytes": 357081088,
+      "teacher_forced": {
+        "answer_byte_nll": 1.7161653664101053,
+        "answer_byte_perplexity": 5.563154850023328,
+        "byte_accuracy": 0.5205878275336199,
+        "seconds": 0.5321474000011222
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.21309339564064153,
+        "termination_rate": 1.0,
+        "mean_bytes": 9.0,
+        "repetition_stops": 0,
+        "seconds": 3.4009862999992038,
+        "queries_per_second": 254.04395189719003,
+        "examples": [
+          {
+            "target": "copper",
+            "generated": "therester",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "falcon",
+            "generated": "therester",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "dragonfly",
+            "generated": "therester",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "copper",
+            "generated": "therester",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "zenith",
+            "generated": "therester",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "cormorant",
+            "generated": "therester",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "iridium",
+            "generated": "therester",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "arctic",
+            "generated": "therester",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.512636584043503,
+      "prose_perplexity": 12.337415849702136,
+      "parser_accuracy": 0.9997987117552335,
+      "retrieval_accuracy": null,
+      "memory_state_bytes": 0.0,
+      "parser_seconds": 43.951356899997336
+    },
+    {
+      "condition": "last_write",
+      "seed": 69713,
+      "parameters": 77568,
+      "training_seconds": 36.60145819999889,
+      "peak_rss_bytes": 357101568,
+      "teacher_forced": {
+        "answer_byte_nll": 1.2799631302693375,
+        "answer_byte_perplexity": 3.5965071208758745,
+        "byte_accuracy": 0.6787744350478303,
+        "seconds": 0.5535481000006257
+      },
+      "generation": {
+        "exact_match": 0.13773148148148148,
+        "char_similarity": 0.49641673644451706,
+        "termination_rate": 0.9699074074074074,
+        "mean_bytes": 6.390046296296297,
+        "repetition_stops": 20,
+        "seconds": 5.231270799999038,
+        "queries_per_second": 165.16063362656715,
+        "examples": [
+          {
+            "target": "copper",
+            "generated": "copper",
+            "retrieved_value": 0,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "falcon",
+            "generated": "foxt",
+            "retrieved_value": 22,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "dragonfly",
+            "generated": "tangongon",
+            "retrieved_value": 35,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "copper",
+            "generated": "copper",
+            "retrieved_value": 0,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "zenith",
+            "generated": "borer",
+            "retrieved_value": 29,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "cormorant",
+            "generated": "corangor",
+            "retrieved_value": 34,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "iridium",
+            "generated": "nium",
+            "retrieved_value": 1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "arctic",
+            "generated": "ist",
+            "retrieved_value": 28,
+            "retrieval_correct": true,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.438160467147827,
+      "prose_perplexity": 11.451955107239739,
+      "parser_accuracy": 0.9997987117552335,
+      "retrieval_accuracy": 0.625,
+      "memory_state_bytes": 17859.333333333332,
+      "parser_seconds": 43.951356899997336
+    },
+    {
+      "condition": "brn_global",
+      "seed": 69713,
+      "parameters": 77568,
+      "training_seconds": 37.293743400001404,
+      "peak_rss_bytes": 357048320,
+      "teacher_forced": {
+        "answer_byte_nll": 1.2213270582465663,
+        "answer_byte_perplexity": 3.391685712916053,
+        "byte_accuracy": 0.7141272702065715,
+        "seconds": 0.5861475999990944
+      },
+      "generation": {
+        "exact_match": 0.16087962962962962,
+        "char_similarity": 0.5261710406824571,
+        "termination_rate": 0.9803240740740741,
+        "mean_bytes": 6.804398148148148,
+        "repetition_stops": 17,
+        "seconds": 3.7760183999998844,
+        "queries_per_second": 228.81244434614683,
+        "examples": [
+          {
+            "target": "copper",
+            "generated": "inium",
+            "retrieved_value": 0,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "falcon",
+            "generated": "istal",
+            "retrieved_value": 22,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "dragonfly",
+            "generated": "tangongon",
+            "retrieved_value": 35,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "copper",
+            "generated": "inium",
+            "retrieved_value": 0,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "zenith",
+            "generated": "berelo",
+            "retrieved_value": 29,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "cormorant",
+            "generated": "corangor",
+            "retrieved_value": 34,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "iridium",
+            "generated": "nickel",
+            "retrieved_value": 1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "arctic",
+            "generated": "istar",
+            "retrieved_value": 28,
+            "retrieval_correct": true,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.4322469770908355,
+      "prose_perplexity": 11.384433924266329,
+      "parser_accuracy": 0.9997987117552335,
+      "retrieval_accuracy": 0.6793981481481481,
+      "memory_state_bytes": 2370.0,
+      "parser_seconds": 43.951356899997336
+    },
+    {
+      "condition": "brn_confidence",
+      "seed": 69713,
+      "parameters": 77568,
+      "training_seconds": 36.56990290000249,
+      "peak_rss_bytes": 357105664,
+      "teacher_forced": {
+        "answer_byte_nll": 1.2641993769341044,
+        "answer_byte_perplexity": 3.5402571895932833,
+        "byte_accuracy": 0.7049771246360738,
+        "seconds": 0.5224417999997968
+      },
+      "generation": {
+        "exact_match": 0.17476851851851852,
+        "char_similarity": 0.5300166596854525,
+        "termination_rate": 0.9918981481481481,
+        "mean_bytes": 6.16087962962963,
+        "repetition_stops": 7,
+        "seconds": 3.626356400000077,
+        "queries_per_second": 238.25567724120597,
+        "examples": [
+          {
+            "target": "copper",
+            "generated": "titanium",
+            "retrieved_value": 0,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "falcon",
+            "generated": "an",
+            "retrieved_value": 22,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "dragonfly",
+            "generated": "berjay",
+            "retrieved_value": 35,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "copper",
+            "generated": "titanium",
+            "retrieved_value": 0,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "zenith",
+            "generated": "boreal",
+            "retrieved_value": 29,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "cormorant",
+            "generated": "corangor",
+            "retrieved_value": 34,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "iridium",
+            "generated": "tenium",
+            "retrieved_value": 1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "arctic",
+            "generated": "coprer",
+            "retrieved_value": 28,
+            "retrieval_correct": true,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.446950101852417,
+      "prose_perplexity": 11.553057283977305,
+      "parser_accuracy": 0.9997987117552335,
+      "retrieval_accuracy": 0.6793981481481481,
+      "memory_state_bytes": 2370.0,
+      "parser_seconds": 43.951356899997336
+    },
+    {
+      "condition": "edrn_v04_global",
+      "seed": 69713,
+      "parameters": 77568,
+      "training_seconds": 35.34212319999642,
+      "peak_rss_bytes": 357113856,
+      "teacher_forced": {
+        "answer_byte_nll": 1.341272287691633,
+        "answer_byte_perplexity": 3.823905519696667,
+        "byte_accuracy": 0.6489671426590877,
+        "seconds": 0.5259041999997862
+      },
+      "generation": {
+        "exact_match": 0.09722222222222222,
+        "char_similarity": 0.45432088953008287,
+        "termination_rate": 0.9942129629629629,
+        "mean_bytes": 6.052083333333333,
+        "repetition_stops": 5,
+        "seconds": 3.477495799997996,
+        "queries_per_second": 248.45464946370257,
+        "examples": [
+          {
+            "target": "copper",
+            "generated": "coper",
+            "retrieved_value": 0,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "falcon",
+            "generated": "bour",
+            "retrieved_value": 22,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "dragonfly",
+            "generated": "tongont",
+            "retrieved_value": 35,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "copper",
+            "generated": "coper",
+            "retrieved_value": 0,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "zenith",
+            "generated": "tango",
+            "retrieved_value": 24,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "cormorant",
+            "generated": "tongorangorch",
+            "retrieved_value": 34,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "iridium",
+            "generated": "tinium",
+            "retrieved_value": 1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "arctic",
+            "generated": "mistal",
+            "retrieved_value": 23,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.4323951959609986,
+      "prose_perplexity": 11.386121437257577,
+      "parser_accuracy": 0.9997987117552335,
+      "retrieval_accuracy": 0.5717592592592593,
+      "memory_state_bytes": 1426.0,
+      "parser_seconds": 43.951356899997336
+    },
+    {
+      "condition": "edrn_v04_stability_confidence",
+      "seed": 69713,
+      "parameters": 77568,
+      "training_seconds": 35.99183009999979,
+      "peak_rss_bytes": 357109760,
+      "teacher_forced": {
+        "answer_byte_nll": 1.3561014941445104,
+        "answer_byte_perplexity": 3.8810335388067103,
+        "byte_accuracy": 0.6675447109385831,
+        "seconds": 0.6348338999996486
+      },
+      "generation": {
+        "exact_match": 0.09606481481481481,
+        "char_similarity": 0.4568708172584592,
+        "termination_rate": 0.9652777777777778,
+        "mean_bytes": 6.197916666666667,
+        "repetition_stops": 30,
+        "seconds": 4.051180099999328,
+        "queries_per_second": 213.2711897948312,
+        "examples": [
+          {
+            "target": "copper",
+            "generated": "coprer",
+            "retrieved_value": 0,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "falcon",
+            "generated": "bal",
+            "retrieved_value": 22,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "dragonfly",
+            "generated": "stongon",
+            "retrieved_value": 35,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "copper",
+            "generated": "coprer",
+            "retrieved_value": 0,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "zenith",
+            "generated": "tango",
+            "retrieved_value": 24,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "cormorant",
+            "generated": "corant",
+            "retrieved_value": 34,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "iridium",
+            "generated": "tinium",
+            "retrieved_value": 1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "arctic",
+            "generated": "mistral",
+            "retrieved_value": 23,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.4441261291503906,
+      "prose_perplexity": 11.52047778903589,
+      "parser_accuracy": 0.9997987117552335,
+      "retrieval_accuracy": 0.5717592592592593,
+      "memory_state_bytes": 1426.0,
+      "parser_seconds": 43.951356899997336
+    },
+    {
+      "condition": "direct",
+      "seed": 69719,
+      "parameters": 77568,
+      "training_seconds": 33.898819699999876,
+      "peak_rss_bytes": 358117376,
+      "teacher_forced": {
+        "answer_byte_nll": 1.8092778515484598,
+        "answer_byte_perplexity": 6.106036374989981,
+        "byte_accuracy": 0.50125,
+        "seconds": 0.45373230000041076
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.22060743910642863,
+        "termination_rate": 1.0,
+        "mean_bytes": 9.0,
+        "repetition_stops": 0,
+        "seconds": 7.332617199997912,
+        "queries_per_second": 117.82968842287934,
+        "examples": [
+          {
+            "target": "indium",
+            "generated": "thangstan",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "zenith",
+            "generated": "thangstan",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "ptarmigan",
+            "generated": "thangstan",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "rhodium",
+            "generated": "thangstan",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "falcon",
+            "generated": "thangstan",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "kingfisher",
+            "generated": "thangstan",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "uranium",
+            "generated": "thangstan",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "boreal",
+            "generated": "thangstan",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.535199910402298,
+      "prose_perplexity": 12.618953255922683,
+      "parser_accuracy": 1.0,
+      "retrieval_accuracy": null,
+      "memory_state_bytes": 0.0,
+      "parser_seconds": 47.04661370000031
+    },
+    {
+      "condition": "last_write",
+      "seed": 69719,
+      "parameters": 77568,
+      "training_seconds": 39.422777900002984,
+      "peak_rss_bytes": 358174720,
+      "teacher_forced": {
+        "answer_byte_nll": 1.3468895805654701,
+        "answer_byte_perplexity": 3.845445959762406,
+        "byte_accuracy": 0.65125,
+        "seconds": 0.5315709000024071
+      },
+      "generation": {
+        "exact_match": 0.08796296296296297,
+        "char_similarity": 0.4494610229327015,
+        "termination_rate": 0.9467592592592593,
+        "mean_bytes": 8.262731481481481,
+        "repetition_stops": 0,
+        "seconds": 4.238494399996853,
+        "queries_per_second": 203.8459694557203,
+        "examples": [
+          {
+            "target": "indium",
+            "generated": "inium",
+            "retrieved_value": 14,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "zenith",
+            "generated": "seal",
+            "retrieved_value": 30,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "ptarmigan",
+            "generated": "tangan",
+            "retrieved_value": 44,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "rhodium",
+            "generated": "tanium",
+            "retrieved_value": 11,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "falcon",
+            "generated": "ope",
+            "retrieved_value": 25,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "kingfisher",
+            "generated": "harrirer",
+            "retrieved_value": 39,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "uranium",
+            "generated": "irium",
+            "retrieved_value": 6,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "boreal",
+            "generated": "tart",
+            "retrieved_value": 23,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.4542639911174775,
+      "prose_perplexity": 11.63786482405339,
+      "parser_accuracy": 1.0,
+      "retrieval_accuracy": 0.5613425925925926,
+      "memory_state_bytes": 17874.666666666668,
+      "parser_seconds": 47.04661370000031
+    },
+    {
+      "condition": "brn_global",
+      "seed": 69719,
+      "parameters": 77568,
+      "training_seconds": 39.444844400000875,
+      "peak_rss_bytes": 358109184,
+      "teacher_forced": {
+        "answer_byte_nll": 1.2962151890344642,
+        "answer_byte_perplexity": 3.6554353211905557,
+        "byte_accuracy": 0.6863888888888889,
+        "seconds": 0.584698999999091
+      },
+      "generation": {
+        "exact_match": 0.09953703703703703,
+        "char_similarity": 0.5133258906509783,
+        "termination_rate": 0.9386574074074074,
+        "mean_bytes": 7.583333333333333,
+        "repetition_stops": 23,
+        "seconds": 5.1709805999998935,
+        "queries_per_second": 167.08629693950462,
+        "examples": [
+          {
+            "target": "indium",
+            "generated": "inium",
+            "retrieved_value": 14,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "zenith",
+            "generated": "than",
+            "retrieved_value": 30,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "ptarmigan",
+            "generated": "tan",
+            "retrieved_value": 44,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "rhodium",
+            "generated": "mium",
+            "retrieved_value": 11,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "falcon",
+            "generated": "coppe",
+            "retrieved_value": 25,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "kingfisher",
+            "generated": "harrir",
+            "retrieved_value": 39,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "uranium",
+            "generated": "uranium",
+            "retrieved_value": 4,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "boreal",
+            "generated": "tartat",
+            "retrieved_value": 23,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.450006848573685,
+      "prose_perplexity": 11.588426083141545,
+      "parser_accuracy": 1.0,
+      "retrieval_accuracy": 0.6145833333333334,
+      "memory_state_bytes": 2370.0,
+      "parser_seconds": 47.04661370000031
+    },
+    {
+      "condition": "brn_confidence",
+      "seed": 69719,
+      "parameters": 77568,
+      "training_seconds": 39.33818429999883,
+      "peak_rss_bytes": 358166528,
+      "teacher_forced": {
+        "answer_byte_nll": 1.3498646845282227,
+        "answer_byte_perplexity": 3.856903596655114,
+        "byte_accuracy": 0.6722222222222223,
+        "seconds": 0.5886033000024327
+      },
+      "generation": {
+        "exact_match": 0.1087962962962963,
+        "char_similarity": 0.4789556266819539,
+        "termination_rate": 0.9710648148148148,
+        "mean_bytes": 6.731481481481482,
+        "repetition_stops": 0,
+        "seconds": 5.555471599996963,
+        "queries_per_second": 155.52235025384206,
+        "examples": [
+          {
+            "target": "indium",
+            "generated": "inium",
+            "retrieved_value": 14,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "zenith",
+            "generated": "than",
+            "retrieved_value": 30,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "ptarmigan",
+            "generated": "tan",
+            "retrieved_value": 44,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "rhodium",
+            "generated": "rium",
+            "retrieved_value": 11,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "falcon",
+            "generated": "ose",
+            "retrieved_value": 25,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "kingfisher",
+            "generated": "arerirar",
+            "retrieved_value": 39,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "uranium",
+            "generated": "uranium",
+            "retrieved_value": 4,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "boreal",
+            "generated": "tangstar",
+            "retrieved_value": 23,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.4621681809425353,
+      "prose_perplexity": 11.73021722140226,
+      "parser_accuracy": 1.0,
+      "retrieval_accuracy": 0.6145833333333334,
+      "memory_state_bytes": 2370.0,
+      "parser_seconds": 47.04661370000031
+    },
+    {
+      "condition": "edrn_v04_global",
+      "seed": 69719,
+      "parameters": 77568,
+      "training_seconds": 35.344458499999746,
+      "peak_rss_bytes": 358166528,
+      "teacher_forced": {
+        "answer_byte_nll": 1.3634975284889892,
+        "answer_byte_perplexity": 3.9098442071664476,
+        "byte_accuracy": 0.63375,
+        "seconds": 0.5543562000020756
+      },
+      "generation": {
+        "exact_match": 0.02662037037037037,
+        "char_similarity": 0.38006945770842254,
+        "termination_rate": 0.9131944444444444,
+        "mean_bytes": 8.10763888888889,
+        "repetition_stops": 27,
+        "seconds": 3.750703699999576,
+        "queries_per_second": 230.35677278375726,
+        "examples": [
+          {
+            "target": "indium",
+            "generated": "inium",
+            "retrieved_value": 14,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "zenith",
+            "generated": "tangstat",
+            "retrieved_value": 30,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "ptarmigan",
+            "generated": "congspur",
+            "retrieved_value": 41,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "rhodium",
+            "generated": "tanium",
+            "retrieved_value": 15,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "falcon",
+            "generated": "ballis",
+            "retrieved_value": 22,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "kingfisher",
+            "generated": "tharer",
+            "retrieved_value": 40,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "uranium",
+            "generated": "tinium",
+            "retrieved_value": 4,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "boreal",
+            "generated": "tarth",
+            "retrieved_value": 21,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.4539258003234865,
+      "prose_perplexity": 11.633929670761997,
+      "parser_accuracy": 1.0,
+      "retrieval_accuracy": 0.5358796296296297,
+      "memory_state_bytes": 1426.0,
+      "parser_seconds": 47.04661370000031
+    },
+    {
+      "condition": "edrn_v04_stability_confidence",
+      "seed": 69719,
+      "parameters": 77568,
+      "training_seconds": 31.29481869999654,
+      "peak_rss_bytes": 358035456,
+      "teacher_forced": {
+        "answer_byte_nll": 1.413949249588229,
+        "answer_byte_perplexity": 4.112163337786206,
+        "byte_accuracy": 0.6358333333333334,
+        "seconds": 0.4509606000028725
+      },
+      "generation": {
+        "exact_match": 0.04398148148148148,
+        "char_similarity": 0.4044659098156046,
+        "termination_rate": 0.9803240740740741,
+        "mean_bytes": 6.427083333333333,
+        "repetition_stops": 0,
+        "seconds": 3.480816199997207,
+        "queries_per_second": 248.21764504563419,
+        "examples": [
+          {
+            "target": "indium",
+            "generated": "ium",
+            "retrieved_value": 14,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "zenith",
+            "generated": "than",
+            "retrieved_value": 30,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "ptarmigan",
+            "generated": "congsprer",
+            "retrieved_value": 41,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "rhodium",
+            "generated": "tanium",
+            "retrieved_value": 15,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "falcon",
+            "generated": "tallise",
+            "retrieved_value": 22,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "kingfisher",
+            "generated": "ther",
+            "retrieved_value": 40,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "uranium",
+            "generated": "tinium",
+            "retrieved_value": 4,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "boreal",
+            "generated": "tango",
+            "retrieved_value": 21,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.4647569715976716,
+      "prose_perplexity": 11.760623639071135,
+      "parser_accuracy": 1.0,
+      "retrieval_accuracy": 0.5358796296296297,
+      "memory_state_bytes": 1426.0,
+      "parser_seconds": 47.04661370000031
+    },
+    {
+      "condition": "direct",
+      "seed": 69729,
+      "parameters": 77568,
+      "training_seconds": 40.724743099999614,
+      "peak_rss_bytes": 359411712,
+      "teacher_forced": {
+        "answer_byte_nll": 1.8246654628051653,
+        "answer_byte_perplexity": 6.200720300513657,
+        "byte_accuracy": 0.46740179186767744,
+        "seconds": 0.5032987999984471
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.24263362307173578,
+        "termination_rate": 1.0,
+        "mean_bytes": 7.0,
+        "repetition_stops": 0,
+        "seconds": 4.289634400000068,
+        "queries_per_second": 201.41576634129618,
+        "examples": [
+          {
+            "target": "lithium",
+            "generated": "therest",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "foxtrot",
+            "generated": "therest",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "emberfox",
+            "generated": "therest",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "nickel",
+            "generated": "therest",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "isobar",
+            "generated": "therest",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "redstart",
+            "generated": "therest",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "copper",
+            "generated": "therest",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "willowby",
+            "generated": "therest",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.5323511898517608,
+      "prose_perplexity": 12.583056538590224,
+      "parser_accuracy": 0.9994464573268921,
+      "retrieval_accuracy": null,
+      "memory_state_bytes": 0.0,
+      "parser_seconds": 43.486632299998746
+    },
+    {
+      "condition": "last_write",
+      "seed": 69729,
+      "parameters": 77568,
+      "training_seconds": 45.90176900000006,
+      "peak_rss_bytes": 359411712,
+      "teacher_forced": {
+        "answer_byte_nll": 1.329045948986378,
+        "answer_byte_perplexity": 3.7774377995232746,
+        "byte_accuracy": 0.6671261199172984,
+        "seconds": 0.5825915999994322
+      },
+      "generation": {
+        "exact_match": 0.10648148148148148,
+        "char_similarity": 0.45096056011406516,
+        "termination_rate": 0.9976851851851852,
+        "mean_bytes": 6.3657407407407405,
+        "repetition_stops": 2,
+        "seconds": 4.826238800000283,
+        "queries_per_second": 179.02139446559283,
+        "examples": [
+          {
+            "target": "lithium",
+            "generated": "tithium",
+            "retrieved_value": 8,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "foxtrot",
+            "generated": "orarth",
+            "retrieved_value": 18,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "emberfox",
+            "generated": "fister",
+            "retrieved_value": 36,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "nickel",
+            "generated": "selelel",
+            "retrieved_value": 15,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "isobar",
+            "generated": "bar",
+            "retrieved_value": 31,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "redstart",
+            "generated": "stonec",
+            "retrieved_value": 46,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "copper",
+            "generated": "tithium",
+            "retrieved_value": 8,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "willowby",
+            "generated": "willowby",
+            "retrieved_value": 26,
+            "retrieval_correct": true,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.4315338492393495,
+      "prose_perplexity": 11.37631826145806,
+      "parser_accuracy": 0.9994464573268921,
+      "retrieval_accuracy": 0.5925925925925926,
+      "memory_state_bytes": 17905.333333333332,
+      "parser_seconds": 43.486632299998746
+    },
+    {
+      "condition": "brn_global",
+      "seed": 69729,
+      "parameters": 77568,
+      "training_seconds": 43.64414100000067,
+      "peak_rss_bytes": 359407616,
+      "teacher_forced": {
+        "answer_byte_nll": 1.2524418993680566,
+        "answer_byte_perplexity": 3.498876438434528,
+        "byte_accuracy": 0.7075120606478291,
+        "seconds": 1.5394612999989477
+      },
+      "generation": {
+        "exact_match": 0.1712962962962963,
+        "char_similarity": 0.5373351847166459,
+        "termination_rate": 0.9976851851851852,
+        "mean_bytes": 6.597222222222222,
+        "repetition_stops": 2,
+        "seconds": 5.033563099997991,
+        "queries_per_second": 171.64779358787513,
+        "examples": [
+          {
+            "target": "lithium",
+            "generated": "tithium",
+            "retrieved_value": 8,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "foxtrot",
+            "generated": "foxtrot",
+            "retrieved_value": 16,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "emberfox",
+            "generated": "berton",
+            "retrieved_value": 45,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "nickel",
+            "generated": "selelium",
+            "retrieved_value": 15,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "isobar",
+            "generated": "istor",
+            "retrieved_value": 31,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "redstart",
+            "generated": "stonech",
+            "retrieved_value": 46,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "copper",
+            "generated": "copper",
+            "retrieved_value": 0,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "willowby",
+            "generated": "falcon",
+            "retrieved_value": 22,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.4437242805957795,
+      "prose_perplexity": 11.515849231739752,
+      "parser_accuracy": 0.9994464573268921,
+      "retrieval_accuracy": 0.6689814814814815,
+      "memory_state_bytes": 2370.0,
+      "parser_seconds": 43.486632299998746
+    },
+    {
+      "condition": "brn_confidence",
+      "seed": 69729,
+      "parameters": 77568,
+      "training_seconds": 46.88913010000033,
+      "peak_rss_bytes": 359407616,
+      "teacher_forced": {
+        "answer_byte_nll": 1.2937728913707867,
+        "answer_byte_perplexity": 3.6465185531789697,
+        "byte_accuracy": 0.6821502412129565,
+        "seconds": 0.6951965000007476
+      },
+      "generation": {
+        "exact_match": 0.11805555555555555,
+        "char_similarity": 0.5045716539907029,
+        "termination_rate": 0.9976851851851852,
+        "mean_bytes": 6.354166666666667,
+        "repetition_stops": 2,
+        "seconds": 4.310905299997103,
+        "queries_per_second": 200.4219392155473,
+        "examples": [
+          {
+            "target": "lithium",
+            "generated": "ium",
+            "retrieved_value": 8,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "foxtrot",
+            "generated": "fortor",
+            "retrieved_value": 16,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "emberfox",
+            "generated": "cormormormormorm",
+            "retrieved_value": 45,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "nickel",
+            "generated": "tanium",
+            "retrieved_value": 15,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "isobar",
+            "generated": "arorar",
+            "retrieved_value": 31,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "redstart",
+            "generated": "steratch",
+            "retrieved_value": 46,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "copper",
+            "generated": "copper",
+            "retrieved_value": 0,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "willowby",
+            "generated": "altel",
+            "retrieved_value": 22,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.4582992434501647,
+      "prose_perplexity": 11.684921424006623,
+      "parser_accuracy": 0.9994464573268921,
+      "retrieval_accuracy": 0.6689814814814815,
+      "memory_state_bytes": 2370.0,
+      "parser_seconds": 43.486632299998746
+    },
+    {
+      "condition": "edrn_v04_global",
+      "seed": 69729,
+      "parameters": 77568,
+      "training_seconds": 43.07533619999958,
+      "peak_rss_bytes": 359411712,
+      "teacher_forced": {
+        "answer_byte_nll": 1.3433615223815043,
+        "answer_byte_perplexity": 3.8319029070597774,
+        "byte_accuracy": 0.6465885596140593,
+        "seconds": 0.589743799999269
+      },
+      "generation": {
+        "exact_match": 0.08333333333333333,
+        "char_similarity": 0.4143003956023433,
+        "termination_rate": 0.9976851851851852,
+        "mean_bytes": 6.599537037037037,
+        "repetition_stops": 2,
+        "seconds": 3.7004928999995172,
+        "queries_per_second": 233.482409870348,
+        "examples": [
+          {
+            "target": "lithium",
+            "generated": "ium",
+            "retrieved_value": 8,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "foxtrot",
+            "generated": "oralt",
+            "retrieved_value": 16,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "emberfox",
+            "generated": "cormorarm",
+            "retrieved_value": 45,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "nickel",
+            "generated": "urium",
+            "retrieved_value": 4,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "isobar",
+            "generated": "iseral",
+            "retrieved_value": 31,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "redstart",
+            "generated": "starmistar",
+            "retrieved_value": 33,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "copper",
+            "generated": "copper",
+            "retrieved_value": 0,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "willowby",
+            "generated": "coral",
+            "retrieved_value": 22,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.4396195292472838,
+      "prose_perplexity": 11.468676416649352,
+      "parser_accuracy": 0.9994464573268921,
+      "retrieval_accuracy": 0.5659722222222222,
+      "memory_state_bytes": 1426.0,
+      "parser_seconds": 43.486632299998746
+    },
+    {
+      "condition": "edrn_v04_stability_confidence",
+      "seed": 69729,
+      "parameters": 77568,
+      "training_seconds": 31.42566860000079,
+      "peak_rss_bytes": 359411712,
+      "teacher_forced": {
+        "answer_byte_nll": 1.3850215707940083,
+        "answer_byte_perplexity": 3.994912077312726,
+        "byte_accuracy": 0.6372157133011717,
+        "seconds": 0.5183125000003201
+      },
+      "generation": {
+        "exact_match": 0.10416666666666667,
+        "char_similarity": 0.450486880200865,
+        "termination_rate": 0.9826388888888888,
+        "mean_bytes": 7.251157407407407,
+        "repetition_stops": 10,
+        "seconds": 3.057473299999401,
+        "queries_per_second": 282.5862780224996,
+        "examples": [
+          {
+            "target": "lithium",
+            "generated": "lium",
+            "retrieved_value": 8,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "foxtrot",
+            "generated": "fortor",
+            "retrieved_value": 16,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "emberfox",
+            "generated": "cormorarm",
+            "retrieved_value": 45,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "nickel",
+            "generated": "uranium",
+            "retrieved_value": 4,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "isobar",
+            "generated": "forar",
+            "retrieved_value": 31,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "redstart",
+            "generated": "berarcorancharchar",
+            "retrieved_value": 33,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "copper",
+            "generated": "corelium",
+            "retrieved_value": 0,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "willowby",
+            "generated": "coralt",
+            "retrieved_value": 22,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.4507384836673736,
+      "prose_perplexity": 11.596907684684917,
+      "parser_accuracy": 0.9994464573268921,
+      "retrieval_accuracy": 0.5659722222222222,
+      "memory_state_bytes": 1426.0,
+      "parser_seconds": 43.486632299998746
+    }
+  ],
+  "paired": [
+    {
+      "seed": 69701,
+      "edrn_minus_global": 0.015046296296296294,
+      "edrn_minus_brn": -0.012731481481481483,
+      "edrn_minus_direct": 0.1111111111111111
+    },
+    {
+      "seed": 69707,
+      "edrn_minus_global": 0.00347222222222221,
+      "edrn_minus_brn": -0.10300925925925927,
+      "edrn_minus_direct": 0.1111111111111111
+    },
+    {
+      "seed": 69713,
+      "edrn_minus_global": -0.0011574074074074125,
+      "edrn_minus_brn": -0.0787037037037037,
+      "edrn_minus_direct": 0.09606481481481481
+    },
+    {
+      "seed": 69719,
+      "edrn_minus_global": 0.017361111111111112,
+      "edrn_minus_brn": -0.06481481481481481,
+      "edrn_minus_direct": 0.04398148148148148
+    },
+    {
+      "seed": 69729,
+      "edrn_minus_global": 0.020833333333333343,
+      "edrn_minus_brn": -0.013888888888888881,
+      "edrn_minus_direct": 0.10416666666666667
+    }
+  ],
+  "parser_runs": [
+    {
+      "seed": 69701,
+      "seconds": 39.732753299998876,
+      "parameters": 40195
+    },
+    {
+      "seed": 69707,
+      "seconds": 40.0809792,
+      "parameters": 40195
+    },
+    {
+      "seed": 69713,
+      "seconds": 43.951356899997336,
+      "parameters": 40195
+    },
+    {
+      "seed": 69719,
+      "seconds": 47.04661370000031,
+      "parameters": 40195
+    },
+    {
+      "seed": 69729,
+      "seconds": 43.486632299998746,
+      "parameters": 40195
+    }
+  ]
+}

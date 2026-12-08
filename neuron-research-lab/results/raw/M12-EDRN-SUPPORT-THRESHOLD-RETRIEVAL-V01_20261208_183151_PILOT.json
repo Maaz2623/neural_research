@@ -1,0 +1,302 @@
+{
+  "experiment_id": "M12-EDRN-SUPPORT-THRESHOLD-RETRIEVAL-V01-PILOT",
+  "timestamp": "20261208_183151",
+  "config": {
+    "experiment_id": "M12-EDRN-SUPPORT-THRESHOLD-RETRIEVAL-V01",
+    "research_question": "Does EDRN's support threshold cause its retrieval deficit against BRN in the M11 memory bottleneck setting?",
+    "hypothesis": "Lowering the EDRN threshold improves recall of valid revisions, while raising it may reduce noise-driven overwrites; one threshold may improve the accuracy/latency tradeoff over threshold 2.",
+    "seeds": [
+      69901,
+      69907,
+      69913,
+      69919,
+      69929
+    ],
+    "conditions": [
+      "last_write",
+      "brn_global",
+      "edrn_t1",
+      "edrn_t2",
+      "edrn_t3"
+    ],
+    "support_thresholds": [
+      1,
+      2,
+      3
+    ],
+    "episodes_per_seed": 6,
+    "episode_offset": 90000,
+    "noise_rates": [
+      0.15,
+      0.4
+    ],
+    "revision_probability": 0.25,
+    "updates_per_episode": 720,
+    "switch_fraction": 0.5,
+    "evidence_window": 512,
+    "domain_spec": "experiment_configs/m10_edrn_domain_d.json",
+    "heldout_template_variant": "ledger_v2",
+    "parser_augmentation": "balanced_role_paraphrases_v1",
+    "text_config": "experiment_configs/m09_brn_text_relation_memory_v01.json",
+    "parser_config": "experiment_configs/m10_edrn_free_byte_generation_v01r1.json",
+    "protocol": "The learned parser and held-out text episodes are shared per seed across all memory conditions; memory receives parser predictions, not gold tuples. The primary outcome is exact categorical retrieval accuracy. This is a memory-only diagnostic with no decoder training or answer-byte hints.",
+    "decision_rule": "Report all thresholds and paired seed differences. This screening experiment nominates, but does not establish, a threshold; any apparent winner requires a fresh-seed replication and separated revision/noise analysis.",
+    "train_parser_examples": 20000,
+    "parser_epochs": 10,
+    "parser_batch_size": 128,
+    "parser_learning_rate": 0.002,
+    "contexts": 4,
+    "subjects": 12,
+    "relations": 3,
+    "values": 48,
+    "edrn_evidence_window": 512,
+    "_run_exp": "M12-EDRN-SUPPORT-THRESHOLD-RETRIEVAL-V01-PILOT",
+    "_stamp": "20261208_183151",
+    "_config_path": "experiment_configs\\m12_edrn_support_threshold_retrieval_v01.json"
+  },
+  "pilot_only": true,
+  "environment": {
+    "python": "3.11.18 (main, Oct 26 2026, 14:08:50) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.4.6",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "logical_cpus": 8,
+    "threads": 4,
+    "device": "cpu"
+  },
+  "dataset": {
+    "domain": "experiment_configs/m10_edrn_domain_d.json",
+    "heldout_template_variant": "ledger_v2",
+    "episodes_per_seed": 1,
+    "queries_per_episode": 144,
+    "memory_gets_parser_predictions": true
+  },
+  "per_seed": [
+    {
+      "seed": 69901,
+      "parser_seconds": 32.83371430000261,
+      "parser_parameters": 40195,
+      "parser_train_final_loss": 0.013860746630864918,
+      "conditions": {
+        "last_write": {
+          "parser_field_accuracy": 0.9957729468599034,
+          "memory_retrieval_accuracy": 0.5902777777777778,
+          "state_bytes": 17936.0,
+          "parser_seconds_per_episode": 0.11085589999856893,
+          "memory_seconds_per_episode": 0.002133099998900434
+        },
+        "brn_global": {
+          "parser_field_accuracy": 0.9957729468599034,
+          "memory_retrieval_accuracy": 0.625,
+          "state_bytes": 2370.0,
+          "parser_seconds_per_episode": 0.11085589999856893,
+          "memory_seconds_per_episode": 0.011414799999329261
+        },
+        "edrn_t1": {
+          "parser_field_accuracy": 0.9957729468599034,
+          "memory_retrieval_accuracy": 0.5902777777777778,
+          "state_bytes": 1426.0,
+          "parser_seconds_per_episode": 0.11085589999856893,
+          "memory_seconds_per_episode": 0.0026792000026034657
+        },
+        "edrn_t2": {
+          "parser_field_accuracy": 0.9957729468599034,
+          "memory_retrieval_accuracy": 0.5416666666666666,
+          "state_bytes": 1426.0,
+          "parser_seconds_per_episode": 0.11085589999856893,
+          "memory_seconds_per_episode": 0.002522899998439243
+        },
+        "edrn_t3": {
+          "parser_field_accuracy": 0.9957729468599034,
+          "memory_retrieval_accuracy": 0.3611111111111111,
+          "state_bytes": 1426.0,
+          "parser_seconds_per_episode": 0.11085589999856893,
+          "memory_seconds_per_episode": 0.002493500000127824
+        }
+      }
+    }
+  ],
+  "summary": {
+    "last_write": {
+      "memory_retrieval_accuracy": {
+        "mean": 0.5902777777777778,
+        "sd": 0.0,
+        "per_seed": [
+          0.5902777777777778
+        ]
+      },
+      "state_bytes": {
+        "mean": 17936.0,
+        "sd": 0.0,
+        "per_seed": [
+          17936.0
+        ]
+      },
+      "parser_field_accuracy": {
+        "mean": 0.9957729468599034,
+        "sd": 0.0,
+        "per_seed": [
+          0.9957729468599034
+        ]
+      },
+      "memory_seconds_per_episode": {
+        "mean": 0.002133099998900434,
+        "sd": 0.0,
+        "per_seed": [
+          0.002133099998900434
+        ]
+      }
+    },
+    "brn_global": {
+      "memory_retrieval_accuracy": {
+        "mean": 0.625,
+        "sd": 0.0,
+        "per_seed": [
+          0.625
+        ]
+      },
+      "state_bytes": {
+        "mean": 2370.0,
+        "sd": 0.0,
+        "per_seed": [
+          2370.0
+        ]
+      },
+      "parser_field_accuracy": {
+        "mean": 0.9957729468599034,
+        "sd": 0.0,
+        "per_seed": [
+          0.9957729468599034
+        ]
+      },
+      "memory_seconds_per_episode": {
+        "mean": 0.011414799999329261,
+        "sd": 0.0,
+        "per_seed": [
+          0.011414799999329261
+        ]
+      }
+    },
+    "edrn_t1": {
+      "memory_retrieval_accuracy": {
+        "mean": 0.5902777777777778,
+        "sd": 0.0,
+        "per_seed": [
+          0.5902777777777778
+        ]
+      },
+      "state_bytes": {
+        "mean": 1426.0,
+        "sd": 0.0,
+        "per_seed": [
+          1426.0
+        ]
+      },
+      "parser_field_accuracy": {
+        "mean": 0.9957729468599034,
+        "sd": 0.0,
+        "per_seed": [
+          0.9957729468599034
+        ]
+      },
+      "memory_seconds_per_episode": {
+        "mean": 0.0026792000026034657,
+        "sd": 0.0,
+        "per_seed": [
+          0.0026792000026034657
+        ]
+      }
+    },
+    "edrn_t2": {
+      "memory_retrieval_accuracy": {
+        "mean": 0.5416666666666666,
+        "sd": 0.0,
+        "per_seed": [
+          0.5416666666666666
+        ]
+      },
+      "state_bytes": {
+        "mean": 1426.0,
+        "sd": 0.0,
+        "per_seed": [
+          1426.0
+        ]
+      },
+      "parser_field_accuracy": {
+        "mean": 0.9957729468599034,
+        "sd": 0.0,
+        "per_seed": [
+          0.9957729468599034
+        ]
+      },
+      "memory_seconds_per_episode": {
+        "mean": 0.002522899998439243,
+        "sd": 0.0,
+        "per_seed": [
+          0.002522899998439243
+        ]
+      }
+    },
+    "edrn_t3": {
+      "memory_retrieval_accuracy": {
+        "mean": 0.3611111111111111,
+        "sd": 0.0,
+        "per_seed": [
+          0.3611111111111111
+        ]
+      },
+      "state_bytes": {
+        "mean": 1426.0,
+        "sd": 0.0,
+        "per_seed": [
+          1426.0
+        ]
+      },
+      "parser_field_accuracy": {
+        "mean": 0.9957729468599034,
+        "sd": 0.0,
+        "per_seed": [
+          0.9957729468599034
+        ]
+      },
+      "memory_seconds_per_episode": {
+        "mean": 0.002493500000127824,
+        "sd": 0.0,
+        "per_seed": [
+          0.002493500000127824
+        ]
+      }
+    }
+  },
+  "paired_differences": {
+    "brn_global_minus_brn_global": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "per_seed": [
+        0.0
+      ]
+    },
+    "edrn_t1_minus_brn_global": {
+      "mean": -0.03472222222222221,
+      "sd": 0.0,
+      "per_seed": [
+        -0.03472222222222221
+      ]
+    },
+    "edrn_t2_minus_brn_global": {
+      "mean": -0.08333333333333337,
+      "sd": 0.0,
+      "per_seed": [
+        -0.08333333333333337
+      ]
+    },
+    "edrn_t3_minus_brn_global": {
+      "mean": -0.2638888888888889,
+      "sd": 0.0,
+      "per_seed": [
+        -0.2638888888888889
+      ]
+    }
+  }
+}

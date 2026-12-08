@@ -1,0 +1,47 @@
+{
+  "experiment_id": "M11-RELATIONAL-STATE-BYTE-GENERATION-V03-ORACLE-DIAGNOSTIC",
+  "research_question": "Does the persistent-context byte decoder compose answer strings when EDRN's retrieved relation value is replaced by the correct categorical value ID? This is an oracle diagnostic separating memory from decoder limitations.",
+  "success_criterion": "Diagnostic only; not a system comparison. Compare EDRN stability-confidence using predicted memory values with EDRN oracle values using identical decoder/data budget, and report all baselines.",
+  "seeds": [
+    69801,
+    69807,
+    69813,
+    69819,
+    69829
+  ],
+  "source_config": "experiment_configs/m10_edrn_free_byte_generation_v01r1.json",
+  "domain_spec": "experiment_configs/m10_edrn_domain_d.json",
+  "template_variant": "ledger_v2",
+  "train_parser_examples": 20000,
+  "parser_epochs": 10,
+  "parser_batch_size": 128,
+  "parser_learning_rate": 0.002,
+  "train_episodes": 12,
+  "validation_episodes": 3,
+  "test_episodes": 6,
+  "noise_rates": [
+    0.15,
+    0.4
+  ],
+  "revision_probability": 0.25,
+  "updates_per_episode": 720,
+  "steps": 250,
+  "batch_size": 32,
+  "context_length": 128,
+  "hidden_size": 64,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "eval_batches": 40,
+  "generation_max_bytes": 48,
+  "cpu_threads": 4,
+  "routes": [
+    "direct",
+    "last_write",
+    "brn_global",
+    "brn_confidence",
+    "edrn_v04_global",
+    "edrn_v04_stability_confidence",
+    "edrn_oracle"
+  ],
+  "representation": "Same persistent-context relation embedding as M11 V02. edrn_oracle is a diagnostic upper bound: it receives the target categorical value ID in place of EDRN's retrieved value but never receives answer bytes or characters."
+}

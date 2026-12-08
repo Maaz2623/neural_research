@@ -1,0 +1,994 @@
+{
+  "experiment_id": "M11-RELATIONAL-STATE-BYTE-GENERATION-V03-ORACLE-DIAGNOSTIC-PILOT",
+  "timestamp": "20261208_180040",
+  "config": {
+    "experiment_id": "M11-RELATIONAL-STATE-BYTE-GENERATION-V03-ORACLE-DIAGNOSTIC-PILOT",
+    "research_question": "Does the persistent-context byte decoder compose answer strings when EDRN's retrieved relation value is replaced by the correct categorical value ID? This is an oracle diagnostic separating memory from decoder limitations.",
+    "success_criterion": "Diagnostic only; not a system comparison. Compare EDRN stability-confidence using predicted memory values with EDRN oracle values using identical decoder/data budget, and report all baselines.",
+    "seeds": [
+      69801,
+      69807,
+      69813,
+      69819,
+      69829
+    ],
+    "source_config": "experiment_configs/m10_edrn_free_byte_generation_v01r1.json",
+    "domain_spec": "experiment_configs/m10_edrn_domain_d.json",
+    "template_variant": "ledger_v2",
+    "train_parser_examples": 20000,
+    "parser_epochs": 10,
+    "parser_batch_size": 128,
+    "parser_learning_rate": 0.002,
+    "train_episodes": 12,
+    "validation_episodes": 3,
+    "test_episodes": 6,
+    "noise_rates": [
+      0.15,
+      0.4
+    ],
+    "revision_probability": 0.25,
+    "updates_per_episode": 720,
+    "steps": 2,
+    "batch_size": 4,
+    "context_length": 128,
+    "hidden_size": 64,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "eval_batches": 1,
+    "generation_max_bytes": 48,
+    "cpu_threads": 4,
+    "routes": [
+      "direct",
+      "last_write",
+      "brn_global",
+      "brn_confidence",
+      "edrn_v04_global",
+      "edrn_v04_stability_confidence",
+      "edrn_oracle"
+    ],
+    "representation": "Same persistent-context relation embedding as M11 V02. edrn_oracle is a diagnostic upper bound: it receives the target categorical value ID in place of EDRN's retrieved value but never receives answer bytes or characters.",
+    "_stamp": "20261208_180040",
+    "_run_exp": "M11-RELATIONAL-STATE-BYTE-GENERATION-V03-ORACLE-DIAGNOSTIC-PILOT"
+  },
+  "environment": {
+    "python": "3.11.18 (main, Oct 26 2026, 14:08:50) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.4.6",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "device": "cpu",
+    "threads": 4
+  },
+  "runs": [
+    {
+      "condition": "direct",
+      "seed": 62003,
+      "parameters": 77568,
+      "training_seconds": 0.11968879999767523,
+      "peak_rss_bytes": 321814528,
+      "teacher_forced": {
+        "answer_byte_nll": 5.4636260867118835,
+        "answer_byte_perplexity": 235.95145547138102,
+        "byte_accuracy": 0.0,
+        "seconds": 0.16521600000123726
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.04806366477605944,
+        "termination_rate": 0.0,
+        "mean_bytes": 48.0,
+        "repetition_stops": 0,
+        "seconds": 0.8508791999993264,
+        "queries_per_second": 169.2367142129153,
+        "examples": [
+          {
+            "target": "cobalt",
+            "generated": ",aa\u0359\ufffd%P\u000ba\ufffda\u0359\ufffd%P\u000ba\u0359\u0595\ufffd$y\ufffd=!\ufffd@ySkySk\ufffd\ufffdC\u00e08ySyS\ufffd",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "willowby",
+            "generated": ",aa\u0359\ufffd%P\u000ba\ufffda\u0359\ufffd%P\u000ba\u0359\u0595\ufffd$y\ufffd=!\ufffd@ySkySk\ufffd\ufffdC\u00e08ySyS\ufffd",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "dragonfly",
+            "generated": ",aa\u0359\ufffd%P\u000ba\ufffda\u0359\ufffd%P\u000ba\u0359\u0595\ufffd$y\ufffd=!\ufffd@ySkySk\ufffd\ufffdC\u00e08ySyS\ufffd",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "gallium",
+            "generated": ",aa\u0359\ufffd%P\u000ba\ufffda\u0359\ufffd%P\u000ba\u0359\u0595\ufffd$y\ufffd=!\ufffd@ySkySk\ufffd\ufffdC\u00e08ySyS\ufffd",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "delta",
+            "generated": ",aa\u0359\ufffd%P\u000ba\ufffda\u0359\ufffd%P\u000ba\u0359\u0595\ufffd$y\ufffd=!\ufffd@ySkySk\ufffd\ufffdC\u00e08ySyS\ufffd",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "dragonfly",
+            "generated": ",aa\u0359\ufffd%P\u000ba\ufffda\u0359\ufffd%P\u000ba\u0359\u0595\ufffd$y\ufffd=!\ufffd@ySkySk\ufffd\ufffdC\u00e08ySyS\ufffd",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "tungsten",
+            "generated": ",aa\u0359\ufffd%P\u000ba\ufffda\u0359\ufffd%P\u000ba\u0359\u0595\ufffd$y\ufffd=!\ufffd@ySkySk\ufffd\ufffdC\u00e08ySyS\ufffd",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "osprey",
+            "generated": ",aa\u0359\ufffd%P\u000ba\ufffda\u0359\ufffd%P\u000ba\u0359\u0595\ufffd$y\ufffd=!\ufffd@ySkySk\ufffd\ufffdC\u00e08ySyS\ufffd",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          }
+        ]
+      },
+      "prose_nll": 5.470010280609131,
+      "prose_perplexity": 237.46263400914142,
+      "parser_accuracy": 0.37916666666666665,
+      "retrieval_accuracy": null,
+      "memory_state_bytes": 0.0,
+      "parser_seconds": 0.035296800000651274
+    },
+    {
+      "condition": "last_write",
+      "seed": 62003,
+      "parameters": 77568,
+      "training_seconds": 0.12799100000120234,
+      "peak_rss_bytes": 322084864,
+      "teacher_forced": {
+        "answer_byte_nll": 5.382684330145518,
+        "answer_byte_perplexity": 217.60561745213522,
+        "byte_accuracy": 0.005084745762711864,
+        "seconds": 0.1895245999985491
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.03050456207096079,
+        "termination_rate": 0.0,
+        "mean_bytes": 48.0,
+        "repetition_stops": 0,
+        "seconds": 1.1686730000001262,
+        "queries_per_second": 123.216673954121,
+        "examples": [
+          {
+            "target": "cobalt",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "willowby",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "dragonfly",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "gallium",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "delta",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "dragonfly",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "tungsten",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "osprey",
+            "generated": ",aao\ufffdaa\u0359\ufffd%\ufffd\ufffd$y\ufffd=!\ufffd@ySkySk\ufffd\ufffdC\u00e08ySyS\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffdDD\ufffd",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          }
+        ]
+      },
+      "prose_nll": 5.473845481872559,
+      "prose_perplexity": 238.37509962932296,
+      "parser_accuracy": 0.37916666666666665,
+      "retrieval_accuracy": 0.013888888888888888,
+      "memory_state_bytes": 1736.0,
+      "parser_seconds": 0.035296800000651274
+    },
+    {
+      "condition": "brn_global",
+      "seed": 62003,
+      "parameters": 77568,
+      "training_seconds": 0.1554682000023604,
+      "peak_rss_bytes": 322371584,
+      "teacher_forced": {
+        "answer_byte_nll": 5.382684330145518,
+        "answer_byte_perplexity": 217.60561745213522,
+        "byte_accuracy": 0.005084745762711864,
+        "seconds": 0.23722229999839328
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.03050456207096079,
+        "termination_rate": 0.0,
+        "mean_bytes": 48.0,
+        "repetition_stops": 0,
+        "seconds": 1.0692782000005536,
+        "queries_per_second": 134.67028505764492,
+        "examples": [
+          {
+            "target": "cobalt",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "willowby",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "dragonfly",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "gallium",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "delta",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "dragonfly",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "tungsten",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "osprey",
+            "generated": ",aao\ufffdaa\u0359\ufffd%\ufffd\ufffd$y\ufffd=!\ufffd@ySkySk\ufffd\ufffdC\u00e08ySyS\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffdDD\ufffd",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          }
+        ]
+      },
+      "prose_nll": 5.473845481872559,
+      "prose_perplexity": 238.37509962932296,
+      "parser_accuracy": 0.37916666666666665,
+      "retrieval_accuracy": 0.013888888888888888,
+      "memory_state_bytes": 2370.0,
+      "parser_seconds": 0.035296800000651274
+    },
+    {
+      "condition": "brn_confidence",
+      "seed": 62003,
+      "parameters": 77568,
+      "training_seconds": 0.16300450000198907,
+      "peak_rss_bytes": 322531328,
+      "teacher_forced": {
+        "answer_byte_nll": 5.382869395944807,
+        "answer_byte_perplexity": 217.6458925363141,
+        "byte_accuracy": 0.005084745762711864,
+        "seconds": 0.28288030000112485
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.03050456207096079,
+        "termination_rate": 0.0,
+        "mean_bytes": 48.0,
+        "repetition_stops": 0,
+        "seconds": 1.5337036000018998,
+        "queries_per_second": 93.89037099464436,
+        "examples": [
+          {
+            "target": "cobalt",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "willowby",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "dragonfly",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "gallium",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "delta",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "dragonfly",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "tungsten",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "osprey",
+            "generated": ",aao\ufffdaa\u0359\ufffd%\ufffd\ufffd$y\ufffd=!\ufffd@ySkySk\ufffd\ufffdC\u00e08ySyS\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffdDD\ufffd",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          }
+        ]
+      },
+      "prose_nll": 5.473845481872559,
+      "prose_perplexity": 238.37509962932296,
+      "parser_accuracy": 0.37916666666666665,
+      "retrieval_accuracy": 0.013888888888888888,
+      "memory_state_bytes": 2370.0,
+      "parser_seconds": 0.035296800000651274
+    },
+    {
+      "condition": "edrn_v04_global",
+      "seed": 62003,
+      "parameters": 77568,
+      "training_seconds": 0.15165690000139875,
+      "peak_rss_bytes": 322351104,
+      "teacher_forced": {
+        "answer_byte_nll": 5.382684330145518,
+        "answer_byte_perplexity": 217.60561745213522,
+        "byte_accuracy": 0.005084745762711864,
+        "seconds": 0.2146794999971462
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.03050456207096079,
+        "termination_rate": 0.0,
+        "mean_bytes": 48.0,
+        "repetition_stops": 0,
+        "seconds": 1.0072840000029828,
+        "queries_per_second": 142.95868890955637,
+        "examples": [
+          {
+            "target": "cobalt",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "willowby",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "dragonfly",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "gallium",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "delta",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "dragonfly",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "tungsten",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "osprey",
+            "generated": ",aao\ufffdaa\u0359\ufffd%\ufffd\ufffd$y\ufffd=!\ufffd@ySkySk\ufffd\ufffdC\u00e08ySyS\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffdDD\ufffd",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          }
+        ]
+      },
+      "prose_nll": 5.473845481872559,
+      "prose_perplexity": 238.37509962932296,
+      "parser_accuracy": 0.37916666666666665,
+      "retrieval_accuracy": 0.013888888888888888,
+      "memory_state_bytes": 1426.0,
+      "parser_seconds": 0.035296800000651274
+    },
+    {
+      "condition": "edrn_v04_stability_confidence",
+      "seed": 62003,
+      "parameters": 77568,
+      "training_seconds": 0.14881660000173724,
+      "peak_rss_bytes": 322347008,
+      "teacher_forced": {
+        "answer_byte_nll": 5.382684330145518,
+        "answer_byte_perplexity": 217.60561745213522,
+        "byte_accuracy": 0.005084745762711864,
+        "seconds": 0.2484325000004901
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.03050456207096079,
+        "termination_rate": 0.0,
+        "mean_bytes": 48.0,
+        "repetition_stops": 0,
+        "seconds": 1.1451436999996076,
+        "queries_per_second": 125.74841043971105,
+        "examples": [
+          {
+            "target": "cobalt",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "willowby",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "dragonfly",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "gallium",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "delta",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "dragonfly",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "tungsten",
+            "generated": "Ha\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffdHa\ufffd",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "osprey",
+            "generated": ",aao\ufffdaa\u0359\ufffd%\ufffd\ufffd$y\ufffd=!\ufffd@ySkySk\ufffd\ufffdC\u00e08ySyS\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffdDD\ufffd",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          }
+        ]
+      },
+      "prose_nll": 5.473845481872559,
+      "prose_perplexity": 238.37509962932296,
+      "parser_accuracy": 0.37916666666666665,
+      "retrieval_accuracy": 0.013888888888888888,
+      "memory_state_bytes": 1426.0,
+      "parser_seconds": 0.035296800000651274
+    },
+    {
+      "condition": "edrn_oracle",
+      "seed": 62003,
+      "parameters": 77568,
+      "training_seconds": 0.14821239999946556,
+      "peak_rss_bytes": 322359296,
+      "teacher_forced": {
+        "answer_byte_nll": 5.467104951540629,
+        "answer_byte_perplexity": 236.77372814956556,
+        "byte_accuracy": 0.00423728813559322,
+        "seconds": 0.2105833999994502
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.05056717979895479,
+        "termination_rate": 0.0,
+        "mean_bytes": 36.583333333333336,
+        "repetition_stops": 56,
+        "seconds": 0.9995027999975719,
+        "queries_per_second": 144.07163241598707,
+        "examples": [
+          {
+            "target": "cobalt",
+            "generated": "a\ufffda\ufffd\ufffd\ufffd$\ufffdT\ufffd\ufffd\ufffd\ufffd\ufffd8\ufffd\ufffdT\ufffds\u0006========",
+            "retrieved_value": 3,
+            "retrieval_correct": true,
+            "terminated": false
+          },
+          {
+            "target": "willowby",
+            "generated": ",\ufffdRC\\\\\b0\u001f\ufffdy\b\ufffd+V,\ufffd0Ca49\u0019\u0019\u0019\ufffd\ufffd\ufffd\ufffd0V\ufffd\ufffd\ufffd09\u00190\u01a5I'\ufffdH,\ufffd\ufffdC",
+            "retrieved_value": 26,
+            "retrieval_correct": true,
+            "terminated": false
+          },
+          {
+            "target": "dragonfly",
+            "generated": "\ufffdRllH@\b\ufffd\ufffd*\ufffd\ufffdy\ufffd\ufffd\b\ufffdA'\ufffd\ufffd\ufffdy\ufffd\b\ufffd\ufffd*\ufffd\ufffdy\ufffd\b\ufffd\ufffd*\ufffd\ufffdy\ufffd\b\ufffd\ufffd*\ufffd\ufffdy\ufffd",
+            "retrieved_value": 35,
+            "retrieval_correct": true,
+            "terminated": false
+          },
+          {
+            "target": "gallium",
+            "generated": ",aaa\u0004\ufffd08h\ufffdh\ufffdh\ufffdh\ufffd",
+            "retrieved_value": 9,
+            "retrieval_correct": true,
+            "terminated": false
+          },
+          {
+            "target": "delta",
+            "generated": "H\ufffd\ufffd\ufffd\uc5b6\ufffd\ufffd\ufffdl0\ufffd\ufffd\ufffd\ufffdqS8\ufffd\ufffd\u9b7cDD\ufffd`\ufffdWDD\ufffd`\ufffdfA\ufffd\ufffdDD\ufffdDD\ufffd`\ufffd",
+            "retrieved_value": 19,
+            "retrieval_correct": true,
+            "terminated": false
+          },
+          {
+            "target": "dragonfly",
+            "generated": "\ufffdRllH@\b\ufffd\ufffd*\ufffd\ufffdy\ufffd\ufffd\b\ufffdA'\ufffd\ufffd\ufffdy\ufffd\b\ufffd\ufffd*\ufffd\ufffdy\ufffd\b\ufffd\ufffd*\ufffd\ufffdy\ufffd\b\ufffd\ufffd*\ufffd\ufffdy\ufffd",
+            "retrieved_value": 35,
+            "retrieval_correct": true,
+            "terminated": false
+          },
+          {
+            "target": "tungsten",
+            "generated": "a\u0370''\ufffd\ufffd\ufffd\b\bH'''\ufffd\ufffd\ufffd\b\bH@'''\ufffd\ufffd\ufffd\b\bH@'''\ufffd\ufffd\ufffd\b\bH@'''\ufffd\ufffd\ufffd\b",
+            "retrieved_value": 13,
+            "retrieval_correct": true,
+            "terminated": false
+          },
+          {
+            "target": "osprey",
+            "generated": "Ha\ufffdOO\ufffda\ufffda\ufffdOO]O[O\ufffda\ufffda\ufffdOO]O[O\ufffda\ufffda\ufffdOO]O[O\ufffda\ufffda\ufffdOO]O[",
+            "retrieved_value": 18,
+            "retrieval_correct": true,
+            "terminated": false
+          }
+        ]
+      },
+      "prose_nll": 5.475748538970947,
+      "prose_perplexity": 238.82917298146933,
+      "parser_accuracy": 0.37916666666666665,
+      "retrieval_accuracy": 1.0,
+      "memory_state_bytes": 1426.0,
+      "parser_seconds": 0.035296800000651274
+    }
+  ],
+  "parser_runs": [
+    {
+      "seed": 62003,
+      "seconds": 0.035296800000651274,
+      "parameters": 40195
+    }
+  ],
+  "paired": [
+    {
+      "seed": 62003,
+      "edrn_minus_global": 0.0,
+      "edrn_minus_brn": 0.0,
+      "edrn_minus_direct": 0.0
+    }
+  ],
+  "summary": {
+    "direct": {
+      "exact": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "char_similarity": {
+        "mean": 0.04806366477605944,
+        "sd": 0.0
+      },
+      "termination": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "loop_stops": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "throughput": {
+        "mean": 169.2367142129153,
+        "sd": 0.0
+      },
+      "retrieval": {
+        "mean": null,
+        "sd": null
+      },
+      "state_bytes": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "parameters": 77568,
+      "train_seconds": {
+        "mean": 0.11968879999767523,
+        "sd": 0.0
+      },
+      "peak_rss": {
+        "mean": 321814528.0,
+        "sd": 0.0
+      },
+      "prose_ppl": {
+        "mean": 237.46263400914142,
+        "sd": 0.0
+      }
+    },
+    "last_write": {
+      "exact": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "char_similarity": {
+        "mean": 0.03050456207096079,
+        "sd": 0.0
+      },
+      "termination": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "loop_stops": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "throughput": {
+        "mean": 123.216673954121,
+        "sd": 0.0
+      },
+      "retrieval": {
+        "mean": 0.013888888888888888,
+        "sd": 0.0
+      },
+      "state_bytes": {
+        "mean": 1736.0,
+        "sd": 0.0
+      },
+      "parameters": 77568,
+      "train_seconds": {
+        "mean": 0.12799100000120234,
+        "sd": 0.0
+      },
+      "peak_rss": {
+        "mean": 322084864.0,
+        "sd": 0.0
+      },
+      "prose_ppl": {
+        "mean": 238.37509962932296,
+        "sd": 0.0
+      }
+    },
+    "brn_global": {
+      "exact": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "char_similarity": {
+        "mean": 0.03050456207096079,
+        "sd": 0.0
+      },
+      "termination": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "loop_stops": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "throughput": {
+        "mean": 134.67028505764492,
+        "sd": 0.0
+      },
+      "retrieval": {
+        "mean": 0.013888888888888888,
+        "sd": 0.0
+      },
+      "state_bytes": {
+        "mean": 2370.0,
+        "sd": 0.0
+      },
+      "parameters": 77568,
+      "train_seconds": {
+        "mean": 0.1554682000023604,
+        "sd": 0.0
+      },
+      "peak_rss": {
+        "mean": 322371584.0,
+        "sd": 0.0
+      },
+      "prose_ppl": {
+        "mean": 238.37509962932296,
+        "sd": 0.0
+      }
+    },
+    "brn_confidence": {
+      "exact": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "char_similarity": {
+        "mean": 0.03050456207096079,
+        "sd": 0.0
+      },
+      "termination": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "loop_stops": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "throughput": {
+        "mean": 93.89037099464436,
+        "sd": 0.0
+      },
+      "retrieval": {
+        "mean": 0.013888888888888888,
+        "sd": 0.0
+      },
+      "state_bytes": {
+        "mean": 2370.0,
+        "sd": 0.0
+      },
+      "parameters": 77568,
+      "train_seconds": {
+        "mean": 0.16300450000198907,
+        "sd": 0.0
+      },
+      "peak_rss": {
+        "mean": 322531328.0,
+        "sd": 0.0
+      },
+      "prose_ppl": {
+        "mean": 238.37509962932296,
+        "sd": 0.0
+      }
+    },
+    "edrn_v04_global": {
+      "exact": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "char_similarity": {
+        "mean": 0.03050456207096079,
+        "sd": 0.0
+      },
+      "termination": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "loop_stops": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "throughput": {
+        "mean": 142.95868890955637,
+        "sd": 0.0
+      },
+      "retrieval": {
+        "mean": 0.013888888888888888,
+        "sd": 0.0
+      },
+      "state_bytes": {
+        "mean": 1426.0,
+        "sd": 0.0
+      },
+      "parameters": 77568,
+      "train_seconds": {
+        "mean": 0.15165690000139875,
+        "sd": 0.0
+      },
+      "peak_rss": {
+        "mean": 322351104.0,
+        "sd": 0.0
+      },
+      "prose_ppl": {
+        "mean": 238.37509962932296,
+        "sd": 0.0
+      }
+    },
+    "edrn_v04_stability_confidence": {
+      "exact": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "char_similarity": {
+        "mean": 0.03050456207096079,
+        "sd": 0.0
+      },
+      "termination": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "loop_stops": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "throughput": {
+        "mean": 125.74841043971105,
+        "sd": 0.0
+      },
+      "retrieval": {
+        "mean": 0.013888888888888888,
+        "sd": 0.0
+      },
+      "state_bytes": {
+        "mean": 1426.0,
+        "sd": 0.0
+      },
+      "parameters": 77568,
+      "train_seconds": {
+        "mean": 0.14881660000173724,
+        "sd": 0.0
+      },
+      "peak_rss": {
+        "mean": 322347008.0,
+        "sd": 0.0
+      },
+      "prose_ppl": {
+        "mean": 238.37509962932296,
+        "sd": 0.0
+      }
+    },
+    "edrn_oracle": {
+      "exact": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "char_similarity": {
+        "mean": 0.05056717979895479,
+        "sd": 0.0
+      },
+      "termination": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "loop_stops": {
+        "mean": 56.0,
+        "sd": 0.0
+      },
+      "throughput": {
+        "mean": 144.07163241598707,
+        "sd": 0.0
+      },
+      "retrieval": {
+        "mean": 1.0,
+        "sd": 0.0
+      },
+      "state_bytes": {
+        "mean": 1426.0,
+        "sd": 0.0
+      },
+      "parameters": 77568,
+      "train_seconds": {
+        "mean": 0.14821239999946556,
+        "sd": 0.0
+      },
+      "peak_rss": {
+        "mean": 322359296.0,
+        "sd": 0.0
+      },
+      "prose_ppl": {
+        "mean": 238.82917298146933,
+        "sd": 0.0
+      }
+    }
+  },
+  "edrn_global_gate": false,
+  "parser_mean": 0.37916666666666665,
+  "edrn_minus_global": {
+    "mean": 0.0,
+    "sd": 0.0
+  },
+  "edrn_minus_brn": {
+    "mean": 0.0,
+    "sd": 0.0
+  }
+}

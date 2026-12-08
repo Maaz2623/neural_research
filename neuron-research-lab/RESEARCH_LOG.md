@@ -1,4 +1,50 @@
+## 2026-12-08 — M12 EDRN support-threshold retrieval sweep
+
+**Question/hypothesis:** Does EDRN's fixed evidence support threshold explain the retrieval shortfall found by the M11 oracle diagnostic? If threshold 1 helps by reducing revision lag and thresholds 2–3 suppress transient noise, a useful accuracy tradeoff may appear. The benchmark compares last-write, BRN-global, and packed EDRN thresholds 1, 2, and 3 on identical parser-predicted events and held-out queries.
+
+**Protocol:** Five fresh seeds (69901, 69907, 69913, 69919, 69929), six episodes/seed, 720 observations/episode, 144 queries/episode, Domain D, held-out ledger_v2 wording, 15%→40% observation-noise schedule, 25% revision probability, evidence window 512. One parser per seed was shared across all memory routes; parser field accuracy averaged 99.89% ± 0.22%. CPU-only Python/PyTorch versions and configuration are recorded in raw JSON. A one-seed pilot was only a plumbing check and is excluded from these benchmark results.
+
+**Results (mean ± sample SD):** Exact query retrieval: BRN-global 64.88% ± 2.21%; last-write 60.93% ± 0.73%; EDRN threshold 1 60.93% ± 0.73%; EDRN threshold 2 55.25% ± 2.25%; EDRN threshold 3 40.16% ± 1.93%. Threshold 1 equaled last-write on every seed, as expected when every changed observation is committed immediately. Paired vs BRN-global: threshold 1 −3.96 ± 1.93 pp (0/5 positive), threshold 2 −9.63 ± 0.75 pp (0/5), threshold 3 −24.72 ± 0.63 pp (0/5). EDRN state estimate was 1,426 B for all thresholds vs 2,370 B BRN; last-write was about 17,838 B. Measured memory pass time was ~1.95–2.00 ms/episode for EDRN and 8.70 ms for BRN in this implementation. This microbenchmark does not include parser time in those memory timings and does not establish end-to-end throughput advantage.
+
+**Hypothesis decision:** Reject the fixed-threshold-improvement hypothesis on this mixed stream. More confirmation did not deliver a useful noise/accuracy tradeoff in final recall: threshold 2 and 3 increasingly missed revised truths. Threshold 1 is semantically immediate overwrite and therefore reproduces last-write accuracy, not a new retrieval benefit. BRN remains the retrieval-accuracy winner; EDRN retains a smaller state and lower measured memory-pass time, but loses on accuracy. M11's oracle-to-actual gap remains unexplained by a simple threshold change.
+
+**Next experiment:** Query memories at intermediate checkpoints and tag each error as revision lag, noise overwrite, or parser error. Then test one adaptive EDRN rule informed by observed evidence/noise statistics, with its own ablation and fresh seeds against BRN/last-write. Re-run the M11 no-hint generator only if retrieval improves without an unacceptable noise failure.
+
+**Artifacts:** report `experiments/milestone_08/M12-EDRN-SUPPORT-THRESHOLD-RETRIEVAL-V01_20261208_183235.md`; raw `results/raw/M12-EDRN-SUPPORT-THRESHOLD-RETRIEVAL-V01_20261208_183235.json`; graph `results/plots/M12-EDRN-SUPPORT-THRESHOLD-RETRIEVAL-V01_20261208_183235.svg`; config and runner in `experiment_configs/` and `scripts/`; leaderboard `results/leaderboard/edrn_retrieval_threshold.csv`.
+
 # Research log
+
+## 2026-12-08 — M11 V03 oracle retrieval diagnostic
+
+**Question:** Is weak no-hint EDRN answer generation mainly a decoder rendering problem or incorrect memory values? Five fresh paired seeds ran the M11 V02 persistent relation-context byte-GRU on Domain D with direct, last-write, BRN-global/confidence, EDRN-global/stability-confidence routes. A seventh diagnostic condition, EDRN-oracle, used the correct target categorical value ID in place of the value retrieved by EDRN. This oracle still generated answer bytes and never received target characters/bytes. It is not a deployable model or a fair system baseline.
+
+**Results (mean ± sample SD):** Oracle exact answer generation 83.26% ± 4.15%, versus 7.27% ± 1.28% EDRN stability-confidence, 8.36% ± 2.57% EDRN-global, 15.58% ± 2.79% BRN-global, 12.34% ± 2.05% BRN-confidence, 12.52% ± 2.20% last-write, and 0% direct. Oracle used correct IDs on every query; actual EDRN retrieved the correct value 55.63% ± 2.13% of the time. Oracle's paired gain over EDRN stability-confidence was +75.99 percentage points on average and positive on all five seeds. Actual EDRN stability-confidence trailed BRN-confidence by 5.07 ± 1.43 pp (0/5 positive) and was 1.09 ± 2.18 pp below EDRN-global. Parser exact field accuracy averaged 99.94%, so parser failure does not explain the gap.
+
+**Interpretation:** The relational-value-to-byte decoder is capable of rendering the categorical relation representation; it achieved high exactness with correct IDs. The principal measured bottleneck is producing the correct value ID from EDRN memory. The oracle still has ~17% answer errors, so decoder spelling/termination also needs work after retrieval. Repetition stops occurred in all routes; termination averaged 98.3% for EDRN stability and 97.0% for BRN-global. EDRN state remains compact at 1,426 B vs 2,370 B BRN, but EDRN retrieval/generation quality is behind BRN in this benchmark.
+
+**Decision / next experiment:** Stop adding decoder modules for the moment. Run a focused EDRN write/retrieval sweep on the same noisy/revision episode distribution: support thresholds 1, 2, and 3, against fixed BRN and last-write. Decompose retrieval accuracy by correct stable fact, revision lag, transient noise acceptance, and unknown/missing fact if available. Seek retrieval gains without trading away noise robustness or compactness. Then retest the best rule with M11's no-hint generator.
+
+**Artifacts:** report experiments/milestone_08/M11-RELATIONAL-STATE-BYTE-GENERATION-V03-ORACLE-DIAGNOSTIC_20261208_180058.md; raw results/raw/M11-RELATIONAL-STATE-BYTE-GENERATION-V03-ORACLE-DIAGNOSTIC_20261208_180058.json; plot results/plots/M11-RELATIONAL-STATE-BYTE-GENERATION-V03-ORACLE-DIAGNOSTIC_20261208_180058.svg; config experiment_configs/m11_relational_state_generation_v03_oracle.json; runner scripts/run_m11_relational_state_generation_v03_oracle.py.
+
+
+## 2026-12-08 — M11 relation-conditioned byte generation without answer-byte hints
+
+**Research question:** Can the decoder produce an answer byte sequence from a retrieved relation value representation instead of receiving retrieved target bytes position-by-position? We used the same Domain D ledger QA split, Tiny Shakespeare stream, parser, 250 paired QA/text updates, and six memory routes on five paired seeds. The value is communicated as one of 48 learned categorical embeddings; this still explicitly supplies the retrieved value identity, but not its spelling. Thus the experiment tests learned rendering from a relational value representation, not language understanding from raw text alone.
+
+### V01 — relational value at the initial hidden state
+
+A learned value embedding was projected into the GRU initial state before processing the long byte prompt. Across five seeds every route had 0% exact generation: direct, last-write, BRN-global, BRN-confidence, EDRN-global, and EDRN stability-confidence. Retrieval was 61.0% last-write, 65.3% BRN, and 54.0% EDRN. Outputs collapsed to repeated generic fragments. The EDRN-global gate failed completely (+0 pp, positive on 0/5). This hypothesis failed: initial-state-only conditioning did not preserve/use relational identity through the long prompt under this training budget. Design/results report: experiments/milestone_08/M11-RELATIONAL-STATE-BYTE-GENERATION-V01_20261208_170502.md.
+
+### V02 — persistent relational context
+
+**Change:** concatenate the projected value vector to every byte embedding at every recurrent step, not just the initial state. This keeps relation identity available during prompt processing and answer generation, without passing target bytes.
+
+**Results (mean ± sample SD):** BRN-global 16.71% ± 4.93% exact generation; BRN-confidence 14.79% ± 4.50%; last-write 12.57% ± 3.35%; EDRN stability-confidence 9.33% ± 2.83%; EDRN-global 8.22% ± 3.22%; direct 0%. The persistent relation context made answer generation possible and beat direct decoding. EDRN stability-confidence beat direct and EDRN-global, but its gain over EDRN-global was only +1.11 ± 0.95 pp, positive in 4/5, below the predeclared 5 pp gate. It trailed BRN-global by 7.38 pp and BRN-confidence by 5.46 pp. EDRN retrieval was 55.16% vs BRN's 65.09%, explaining a material part of the gap. Newline termination was 98.2% EDRN-confidence and 97.6% BRN-global; repetition stops averaged 10.8 EDRN-confidence, 14.8 BRN-global. Persistent decoder had 77,568 params vs V01's 65,280, and ~35 s/seed decoder train time; EDRN state 1,426 B vs BRN 2,370 B. No overall compute win.
+
+**Interpretation / next decision:** We have a successful proof that a learned relational value vector can condition byte-answer composition without direct answer-byte copying. The strongest route was BRN-global, not EDRN, and exact answer accuracy remains modest. Next add a clearly labeled EDRN oracle-retrieval diagnostic (replace the retrieved value ID with the known target ID for decoder training/evaluation) to separate memory retrieval failure from decoder rendering failure. If oracle generation remains weak, improve decoder/training interface; if strong, focus on EDRN retrieval and confidence.
+
+**Artifacts:** V01 report/raw/plot in experiments/milestone_08, results/raw, results/plots; V02 report experiments/milestone_08/M11-RELATIONAL-STATE-BYTE-GENERATION-V02-PERSISTENT_20261208_173108.md, raw results/raw/M11-RELATIONAL-STATE-BYTE-GENERATION-V02-PERSISTENT_20261208_173108.json, graph results/plots/M11-RELATIONAL-STATE-BYTE-GENERATION-V02-PERSISTENT_20261208_173108.svg; configs experiment_configs/m11_relational_state_generation_v01.json, experiment_configs/m11_relational_state_generation_v02.json; runners scripts/run_m11_relational_state_generation_v01.py, scripts/run_m11_relational_state_generation_v02.py.
+
 
 ## 2026-12-08 — M10 V01R1 independent-domain replication
 

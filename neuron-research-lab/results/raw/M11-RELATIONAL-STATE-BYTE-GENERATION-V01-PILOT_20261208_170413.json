@@ -1,0 +1,864 @@
+{
+  "experiment_id": "M11-RELATIONAL-STATE-BYTE-GENERATION-V01-PILOT",
+  "timestamp": "20261208_170413",
+  "config": {
+    "experiment_id": "M11-RELATIONAL-STATE-BYTE-GENERATION-V01-PILOT",
+    "research_question": "Can a causal byte-GRU compose synthetic fact answers from a retrieved relational value embedding without receiving answer bytes as a per-position hint?",
+    "success_criterion": "Five paired seeds on Domain D. Report all six routes. EDRN stability-confidence must exceed EDRN-global by 5 pp on average and on at least 4/5 seeds, with parser field accuracy >=95%; comparison with BRN-confidence is reported independently.",
+    "seeds": [
+      69601,
+      69607,
+      69613,
+      69619,
+      69629
+    ],
+    "source_config": "experiment_configs/m10_edrn_free_byte_generation_v01r1.json",
+    "domain_spec": "experiment_configs/m10_edrn_domain_d.json",
+    "template_variant": "ledger_v2",
+    "train_parser_examples": 20000,
+    "parser_epochs": 10,
+    "parser_batch_size": 128,
+    "parser_learning_rate": 0.002,
+    "train_episodes": 12,
+    "validation_episodes": 3,
+    "test_episodes": 6,
+    "noise_rates": [
+      0.15,
+      0.4
+    ],
+    "revision_probability": 0.25,
+    "updates_per_episode": 720,
+    "steps": 2,
+    "batch_size": 4,
+    "context_length": 128,
+    "hidden_size": 64,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "eval_batches": 1,
+    "generation_max_bytes": 48,
+    "cpu_threads": 4,
+    "routes": [
+      "direct",
+      "last_write",
+      "brn_global",
+      "brn_confidence",
+      "edrn_v04_global",
+      "edrn_v04_stability_confidence"
+    ],
+    "representation": "Retrieved categorical relation value is mapped through a learned 48-entry embedding and projected into the GRU initial hidden state; no answer-character/byte sequence is passed to the decoder. Confidence-conditioned routes scale the relational embedding using a state-derived confidence scalar. Missing retrieval maps to the zero embedding.",
+    "_stamp": "20261208_170413",
+    "_run_exp": "M11-RELATIONAL-STATE-BYTE-GENERATION-V01-PILOT"
+  },
+  "environment": {
+    "python": "3.11.18 (main, Oct 26 2026, 14:08:50) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.4.6",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "device": "cpu",
+    "threads": 4
+  },
+  "runs": [
+    {
+      "condition": "direct",
+      "seed": 62003,
+      "parameters": 65344,
+      "training_seconds": 0.1309980000005453,
+      "peak_rss_bytes": 321257472,
+      "teacher_forced": {
+        "answer_byte_nll": 5.435447669691509,
+        "answer_byte_perplexity": 229.39551871390833,
+        "byte_accuracy": 0.0211864406779661,
+        "seconds": 0.17892099999880884
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.04683050717814586,
+        "termination_rate": 0.0,
+        "mean_bytes": 17.0,
+        "repetition_stops": 144,
+        "seconds": 0.5743595000021742,
+        "queries_per_second": 250.71405626520482,
+        "examples": [
+          {
+            "target": "cobalt",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "willowby",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "dragonfly",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "gallium",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "delta",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "dragonfly",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "tungsten",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "osprey",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          }
+        ]
+      },
+      "prose_nll": 5.447192192077637,
+      "prose_perplexity": 232.10554233501253,
+      "parser_accuracy": 0.37916666666666665,
+      "retrieval_accuracy": null,
+      "memory_state_bytes": 0.0,
+      "parser_seconds": 0.035708299998077564
+    },
+    {
+      "condition": "last_write",
+      "seed": 62003,
+      "parameters": 65344,
+      "training_seconds": 0.13320609999937005,
+      "peak_rss_bytes": 320614400,
+      "teacher_forced": {
+        "answer_byte_nll": 5.435447669691509,
+        "answer_byte_perplexity": 229.39551871390833,
+        "byte_accuracy": 0.0211864406779661,
+        "seconds": 0.16134370000145282
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.04683050717814586,
+        "termination_rate": 0.0,
+        "mean_bytes": 17.0,
+        "repetition_stops": 144,
+        "seconds": 0.5802879000002577,
+        "queries_per_second": 248.1526842106066,
+        "examples": [
+          {
+            "target": "cobalt",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "willowby",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "dragonfly",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "gallium",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "delta",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "dragonfly",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "tungsten",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "osprey",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          }
+        ]
+      },
+      "prose_nll": 5.447192192077637,
+      "prose_perplexity": 232.10554233501253,
+      "parser_accuracy": 0.37916666666666665,
+      "retrieval_accuracy": 0.013888888888888888,
+      "memory_state_bytes": 1736.0,
+      "parser_seconds": 0.035708299998077564
+    },
+    {
+      "condition": "brn_global",
+      "seed": 62003,
+      "parameters": 65344,
+      "training_seconds": 0.12571630000093137,
+      "peak_rss_bytes": 322564096,
+      "teacher_forced": {
+        "answer_byte_nll": 5.435447669691509,
+        "answer_byte_perplexity": 229.39551871390833,
+        "byte_accuracy": 0.0211864406779661,
+        "seconds": 0.2015447999983735
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.04683050717814586,
+        "termination_rate": 0.0,
+        "mean_bytes": 17.0,
+        "repetition_stops": 144,
+        "seconds": 0.5775639999992563,
+        "queries_per_second": 249.3230187480269,
+        "examples": [
+          {
+            "target": "cobalt",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "willowby",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "dragonfly",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "gallium",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "delta",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "dragonfly",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "tungsten",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "osprey",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          }
+        ]
+      },
+      "prose_nll": 5.447192192077637,
+      "prose_perplexity": 232.10554233501253,
+      "parser_accuracy": 0.37916666666666665,
+      "retrieval_accuracy": 0.013888888888888888,
+      "memory_state_bytes": 2370.0,
+      "parser_seconds": 0.035708299998077564
+    },
+    {
+      "condition": "brn_confidence",
+      "seed": 62003,
+      "parameters": 65344,
+      "training_seconds": 0.16244519999963813,
+      "peak_rss_bytes": 320614400,
+      "teacher_forced": {
+        "answer_byte_nll": 5.435447653134664,
+        "answer_byte_perplexity": 229.39551491584217,
+        "byte_accuracy": 0.0211864406779661,
+        "seconds": 0.2598212999982934
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.04683050717814586,
+        "termination_rate": 0.0,
+        "mean_bytes": 17.0,
+        "repetition_stops": 144,
+        "seconds": 0.9111970999983896,
+        "queries_per_second": 158.03386556021138,
+        "examples": [
+          {
+            "target": "cobalt",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "willowby",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "dragonfly",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "gallium",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "delta",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "dragonfly",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "tungsten",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "osprey",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          }
+        ]
+      },
+      "prose_nll": 5.447192192077637,
+      "prose_perplexity": 232.10554233501253,
+      "parser_accuracy": 0.37916666666666665,
+      "retrieval_accuracy": 0.013888888888888888,
+      "memory_state_bytes": 2370.0,
+      "parser_seconds": 0.035708299998077564
+    },
+    {
+      "condition": "edrn_v04_global",
+      "seed": 62003,
+      "parameters": 65344,
+      "training_seconds": 0.21706749999793828,
+      "peak_rss_bytes": 320598016,
+      "teacher_forced": {
+        "answer_byte_nll": 5.435447669691509,
+        "answer_byte_perplexity": 229.39551871390833,
+        "byte_accuracy": 0.0211864406779661,
+        "seconds": 0.28399090000311844
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.04683050717814586,
+        "termination_rate": 0.0,
+        "mean_bytes": 17.0,
+        "repetition_stops": 144,
+        "seconds": 0.8149802000007185,
+        "queries_per_second": 176.691409189908,
+        "examples": [
+          {
+            "target": "cobalt",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "willowby",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "dragonfly",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "gallium",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "delta",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "dragonfly",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "tungsten",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "osprey",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          }
+        ]
+      },
+      "prose_nll": 5.447192192077637,
+      "prose_perplexity": 232.10554233501253,
+      "parser_accuracy": 0.37916666666666665,
+      "retrieval_accuracy": 0.013888888888888888,
+      "memory_state_bytes": 1426.0,
+      "parser_seconds": 0.035708299998077564
+    },
+    {
+      "condition": "edrn_v04_stability_confidence",
+      "seed": 62003,
+      "parameters": 65344,
+      "training_seconds": 0.17656279999937396,
+      "peak_rss_bytes": 320737280,
+      "teacher_forced": {
+        "answer_byte_nll": 5.435447669691509,
+        "answer_byte_perplexity": 229.39551871390833,
+        "byte_accuracy": 0.0211864406779661,
+        "seconds": 0.28363330000138376
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.04683050717814586,
+        "termination_rate": 0.0,
+        "mean_bytes": 17.0,
+        "repetition_stops": 144,
+        "seconds": 0.7148875999992015,
+        "queries_per_second": 201.43026680020864,
+        "examples": [
+          {
+            "target": "cobalt",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "willowby",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "dragonfly",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "gallium",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "delta",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "dragonfly",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "tungsten",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "osprey",
+            "generated": "\u01671%<\ufffd\ufffd\ufffd\ufffd9((eeeee",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          }
+        ]
+      },
+      "prose_nll": 5.447192192077637,
+      "prose_perplexity": 232.10554233501253,
+      "parser_accuracy": 0.37916666666666665,
+      "retrieval_accuracy": 0.013888888888888888,
+      "memory_state_bytes": 1426.0,
+      "parser_seconds": 0.035708299998077564
+    }
+  ],
+  "parser_runs": [
+    {
+      "seed": 62003,
+      "seconds": 0.035708299998077564,
+      "parameters": 40195
+    }
+  ],
+  "paired": [
+    {
+      "seed": 62003,
+      "edrn_minus_global": 0.0,
+      "edrn_minus_brn": 0.0,
+      "edrn_minus_direct": 0.0
+    }
+  ],
+  "summary": {
+    "direct": {
+      "exact": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "char_similarity": {
+        "mean": 0.04683050717814586,
+        "sd": 0.0
+      },
+      "termination": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "loop_stops": {
+        "mean": 144.0,
+        "sd": 0.0
+      },
+      "throughput": {
+        "mean": 250.71405626520482,
+        "sd": 0.0
+      },
+      "retrieval": {
+        "mean": NaN,
+        "sd": 0.0
+      },
+      "state_bytes": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "parameters": 65344,
+      "train_seconds": {
+        "mean": 0.1309980000005453,
+        "sd": 0.0
+      },
+      "peak_rss": {
+        "mean": 321257472.0,
+        "sd": 0.0
+      },
+      "prose_ppl": {
+        "mean": 232.10554233501253,
+        "sd": 0.0
+      }
+    },
+    "last_write": {
+      "exact": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "char_similarity": {
+        "mean": 0.04683050717814586,
+        "sd": 0.0
+      },
+      "termination": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "loop_stops": {
+        "mean": 144.0,
+        "sd": 0.0
+      },
+      "throughput": {
+        "mean": 248.1526842106066,
+        "sd": 0.0
+      },
+      "retrieval": {
+        "mean": 0.013888888888888888,
+        "sd": 0.0
+      },
+      "state_bytes": {
+        "mean": 1736.0,
+        "sd": 0.0
+      },
+      "parameters": 65344,
+      "train_seconds": {
+        "mean": 0.13320609999937005,
+        "sd": 0.0
+      },
+      "peak_rss": {
+        "mean": 320614400.0,
+        "sd": 0.0
+      },
+      "prose_ppl": {
+        "mean": 232.10554233501253,
+        "sd": 0.0
+      }
+    },
+    "brn_global": {
+      "exact": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "char_similarity": {
+        "mean": 0.04683050717814586,
+        "sd": 0.0
+      },
+      "termination": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "loop_stops": {
+        "mean": 144.0,
+        "sd": 0.0
+      },
+      "throughput": {
+        "mean": 249.3230187480269,
+        "sd": 0.0
+      },
+      "retrieval": {
+        "mean": 0.013888888888888888,
+        "sd": 0.0
+      },
+      "state_bytes": {
+        "mean": 2370.0,
+        "sd": 0.0
+      },
+      "parameters": 65344,
+      "train_seconds": {
+        "mean": 0.12571630000093137,
+        "sd": 0.0
+      },
+      "peak_rss": {
+        "mean": 322564096.0,
+        "sd": 0.0
+      },
+      "prose_ppl": {
+        "mean": 232.10554233501253,
+        "sd": 0.0
+      }
+    },
+    "brn_confidence": {
+      "exact": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "char_similarity": {
+        "mean": 0.04683050717814586,
+        "sd": 0.0
+      },
+      "termination": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "loop_stops": {
+        "mean": 144.0,
+        "sd": 0.0
+      },
+      "throughput": {
+        "mean": 158.03386556021138,
+        "sd": 0.0
+      },
+      "retrieval": {
+        "mean": 0.013888888888888888,
+        "sd": 0.0
+      },
+      "state_bytes": {
+        "mean": 2370.0,
+        "sd": 0.0
+      },
+      "parameters": 65344,
+      "train_seconds": {
+        "mean": 0.16244519999963813,
+        "sd": 0.0
+      },
+      "peak_rss": {
+        "mean": 320614400.0,
+        "sd": 0.0
+      },
+      "prose_ppl": {
+        "mean": 232.10554233501253,
+        "sd": 0.0
+      }
+    },
+    "edrn_v04_global": {
+      "exact": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "char_similarity": {
+        "mean": 0.04683050717814586,
+        "sd": 0.0
+      },
+      "termination": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "loop_stops": {
+        "mean": 144.0,
+        "sd": 0.0
+      },
+      "throughput": {
+        "mean": 176.691409189908,
+        "sd": 0.0
+      },
+      "retrieval": {
+        "mean": 0.013888888888888888,
+        "sd": 0.0
+      },
+      "state_bytes": {
+        "mean": 1426.0,
+        "sd": 0.0
+      },
+      "parameters": 65344,
+      "train_seconds": {
+        "mean": 0.21706749999793828,
+        "sd": 0.0
+      },
+      "peak_rss": {
+        "mean": 320598016.0,
+        "sd": 0.0
+      },
+      "prose_ppl": {
+        "mean": 232.10554233501253,
+        "sd": 0.0
+      }
+    },
+    "edrn_v04_stability_confidence": {
+      "exact": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "char_similarity": {
+        "mean": 0.04683050717814586,
+        "sd": 0.0
+      },
+      "termination": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "loop_stops": {
+        "mean": 144.0,
+        "sd": 0.0
+      },
+      "throughput": {
+        "mean": 201.43026680020864,
+        "sd": 0.0
+      },
+      "retrieval": {
+        "mean": 0.013888888888888888,
+        "sd": 0.0
+      },
+      "state_bytes": {
+        "mean": 1426.0,
+        "sd": 0.0
+      },
+      "parameters": 65344,
+      "train_seconds": {
+        "mean": 0.17656279999937396,
+        "sd": 0.0
+      },
+      "peak_rss": {
+        "mean": 320737280.0,
+        "sd": 0.0
+      },
+      "prose_ppl": {
+        "mean": 232.10554233501253,
+        "sd": 0.0
+      }
+    }
+  },
+  "edrn_global_gate": false,
+  "parser_mean": 0.37916666666666665,
+  "edrn_minus_global": {
+    "mean": 0.0,
+    "sd": 0.0
+  },
+  "edrn_minus_brn": {
+    "mean": 0.0,
+    "sd": 0.0
+  }
+}
