@@ -119,7 +119,7 @@ EDRN V0.5 adds a pending source ID: repeated candidate statements from the same 
 
 ## Immediate work item
 
-Test **EDRN V0.5 across sequential documents**, including source reliability changes, source-ID reuse, trusted-source corruption and multiple revisions of the same key. Follow with a matched byte-decoder integration test against BRN and last-write. Keep source/trust metadata assumptions explicit; do not imply the parser learned provenance. Compare update accuracy, false updates, retention, state, runtime and generated-text quality separately. Do not combine BRN and EDRN until component-level effects are understood.
+Remove position-wise answer-byte hints. Condition the decoder on retrieved relational state and generate the answer sequence itself. Keep direct, EDRN-global and BRN-confidence controls, and score parser/retrieval errors, exact answer, repetition/termination, prose quality, runtime, persistent state and process RAM separately.
 
 ## Decision rules
 
@@ -145,3 +145,7 @@ Each stage gets a versioned config, runner, raw per-seed results, report, and pl
 ### Stage 1a result record
 
 M09-BRN-TEXT-RELATION-MEMORY-V01: [report](../experiments/milestone_08/M09-BRN-TEXT-RELATION-MEMORY-V01_20261205_122430.md), [raw per-seed results](../results/raw/M09-BRN-TEXT-RELATION-MEMORY-V01_20261205_122430.json), [graph](../results/plots/M09-BRN-TEXT-RELATION-MEMORY-V01_20261205_122430.svg). The learned parser and memory retrieval path worked on controlled English templates; connecting memory to a learned answer decoder remains the next step.
+
+### M10 independent-domain replication — V01R1 Domain D
+
+Five fresh paired seeds used disjoint entities, contexts, relation labels and answer values, with held-out ledger templates and matched compute. EDRN stability-confidence scored 24.14% ± 2.80% exact byte-generated fact answers vs 15.95% ± 1.57% BRN-confidence; paired gain +8.19 ± 3.73 pp (5/5), and +24.05 ± 2.96 pp vs EDRN-global (5/5). Parser field accuracy was 99.65%. This independently reproduces the M10 direction. The critical interface still supplies retrieved answer bytes position-wise, so next remove that direct copy signal and require generation from relational state. Several final-seed outputs repeated fragments to the byte cap. Report: experiments/milestone_08/M10-EDRN-FREE-BYTE-GENERATION-V01R1-DOMAIN-D_20261208_160535.md.

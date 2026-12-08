@@ -6,7 +6,7 @@ spans; ordinary prose bytes receive no memory route. All events consumed by
 memory are predicted by the learned parser.
 """
 from __future__ import annotations
-import argparse, csv, importlib.util, json, math, platform, random, sys, time
+import argparse, csv, difflib, importlib.util, json, math, platform, random, sys, time
 from datetime import datetime, timezone
 from pathlib import Path
 import numpy as np
@@ -17,7 +17,7 @@ import torch.nn.functional as F
 from torch.nn.utils.rnn import pack_padded_sequence, pad_packed_sequence
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-EXP='M09-BRN-BYTE-LM-V01'
+EXP='M10-EDRN-FREE-BYTE-GENERATION-V01'
 
 def load_module(name,path):
     spec=importlib.util.spec_from_file_location(name,path);mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);return mod
@@ -196,6 +196,36 @@ def candidate_exact_accuracy(model,rows,condition,batch_size):
         pred=scores.argmax(dim=1).tolist();hits+=sum(int(p==r['target_value']) for p,r in zip(pred,rr));total+=B
     return hits/max(1,total)
 
+def free_generation_eval(model,rows,condition,cfg):
+    """Greedy autoregressive answer generation; no candidate list is exposed."""
+    model.eval();batch_size=cfg['batch_size'];max_new=cfg.get('generation_max_bytes',24)
+    exact=terminated=generated_total=0;similarities=[];examples=[];start_t=time.perf_counter()
+    with torch.no_grad():
+        for start in range(0,len(rows),batch_size):
+            rr=rows[start:start+batch_size];B=len(rr);lengths=[len(r['prompt']) for r in rr];width=max(lengths)
+            px=torch.zeros((B,width),dtype=torch.long)
+            for i,r in enumerate(rr):px[i,:lengths[i]]=torch.tensor(list(r['prompt']),dtype=torch.long)+1
+            packed=pack_padded_sequence(model.emb(px),lengths,batch_first=True,enforce_sorted=False)
+            _,hidden=model.rnn(packed);logits=model.head(hidden[-1]);active=[True]*B;finished=[False]*B;outputs=[bytearray() for _ in rr]
+            for step in range(max_new):
+                hints=torch.tensor([r['hint'][step] if active[i] and step<len(r['hint']) else -1 for i,r in enumerate(rr)],dtype=torch.long)
+                confidence=torch.tensor([r['confidence'] for r in rr],dtype=logits.dtype)
+                routed=model.route(logits,hints if condition!='direct' else None,confidence if condition!='direct' else None)
+                tokens=routed.argmax(dim=-1)
+                for i,token in enumerate(tokens.tolist()):
+                    if not active[i]:continue
+                    if token==10:finished[i]=True;active[i]=False
+                    else:outputs[i].append(token)
+                if not any(active):break
+                step_input=(tokens+1).unsqueeze(1);step_out,hidden=model.rnn(model.emb(step_input),hidden);logits=model.head(step_out[:,0])
+            for i,(r,out) in enumerate(zip(rr,outputs)):
+                target=bytes(r['target']).decode('utf-8',errors='replace').strip();pred=out.decode('utf-8',errors='replace').strip()
+                hit=int(pred.casefold()==target.casefold());exact+=hit;terminated+=int(finished[i]);generated_total+=len(out)
+                similarities.append(difflib.SequenceMatcher(None,pred.casefold(),target.casefold()).ratio())
+                if len(examples)<6:examples.append({'prompt':r['prompt'].decode('utf-8',errors='replace'),'target':target,'generated':pred,'terminated':bool(finished[i])})
+    elapsed=time.perf_counter()-start_t;n=max(1,len(rows))
+    return {'normalized_exact_match':exact/n,'char_similarity':float(np.mean(similarities)) if similarities else 0.,'newline_termination_rate':terminated/n,'mean_generated_bytes':generated_total/n,'seconds':elapsed,'queries_per_second':n/max(elapsed,1e-9),'examples':examples}
+
 def train_condition(condition,cfg,seed,train_rows,valid_rows,train_bytes,valid_bytes,parser_params,parser_time):
     torch.manual_seed(seed+990000);gate={'direct':'none','last_write':'global','brn_global':'global','brn_confidence':'confidence','edrn_v04_global':'global','edrn_v04_stability_confidence':'confidence'}[condition]
     model=ByteGRU(cfg['hidden_size'],gate);params=sum(p.numel() for p in model.parameters());opt=torch.optim.AdamW(model.parameters(),lr=cfg['learning_rate'],weight_decay=cfg['weight_decay']);g=torch.Generator().manual_seed(seed+110000)
@@ -206,17 +236,17 @@ def train_condition(condition,cfg,seed,train_rows,valid_rows,train_bytes,valid_b
         xb,yb=byte_batch(train_bytes,cfg,g);opt.zero_grad(set_to_none=True);ltext=batch_loss(model,xb,yb);ltext.backward();nn.utils.clip_grad_norm_(model.parameters(),1.);opt.step();nbytes+=yb.numel()
         if step%25==0:peak=max(peak,psutil.Process().memory_info().rss)
     train_s=time.perf_counter()-t0;peak=max(peak,psutil.Process().memory_info().rss)
-    text_nll,text_acc=shakespeare_eval(model,valid_bytes,cfg,seed);qa=qa_eval(model,valid_rows,condition,cfg,seed)
+    text_nll,text_acc=shakespeare_eval(model,valid_bytes,cfg,seed);qa=qa_eval(model,valid_rows,condition,cfg,seed);freegen=free_generation_eval(model,valid_rows,condition,cfg)
     ckdir=ROOT/'checkpoints'/cfg.get('_run_exp',EXP)/cfg['_stamp'];ckdir.mkdir(parents=True,exist_ok=True);torch.save({'model':model.state_dict(),'seed':seed,'condition':condition,'config':cfg},ckdir/f'{condition}_seed_{seed}.pt')
     gate_out={'copy_scale':float(model.copy_scale.detach()) if gate=='global' else None,'w0':float(model.w0.detach()) if gate=='confidence' else None,'w1':float(model.w1.detach()) if gate=='confidence' else None}
-    return {'condition':condition,'seed':seed,'decoder_parameters':params,'parser_parameters':parser_params,'total_trainable_parameters':params+parser_params,'training_seconds':train_s,'parser_training_seconds':parser_time,'train_target_bytes':nbytes,'peak_rss_bytes':peak,'shakespeare_validation_nll':text_nll,'shakespeare_validation_perplexity':math.exp(text_nll),'shakespeare_byte_accuracy':text_acc,'qa':qa,'gate':gate_out}
+    return {'condition':condition,'seed':seed,'decoder_parameters':params,'parser_parameters':parser_params,'total_trainable_parameters':params+parser_params,'training_seconds':train_s,'parser_training_seconds':parser_time,'train_target_bytes':nbytes,'peak_rss_bytes':peak,'shakespeare_validation_nll':text_nll,'shakespeare_validation_perplexity':math.exp(text_nll),'shakespeare_byte_accuracy':text_acc,'qa':qa,'free_generation':freegen,'gate':gate_out}
 
 def stats(xs):
     if not xs:return {'mean':None,'sd':None,'per_seed':[]}
     return {'mean':float(np.mean(xs)),'sd':float(np.std(xs,ddof=1)) if len(xs)>1 else 0.,'per_seed':[float(x) for x in xs]}
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--pilot',action='store_true',help='Run a tiny plumbing check; results are not benchmark evidence.');ap.add_argument('--config',default='experiment_configs/m09_brn_byte_lm_v01.json');args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--pilot',action='store_true',help='Run a tiny plumbing check; results are not benchmark evidence.');ap.add_argument('--config',default='experiment_configs/m10_edrn_free_byte_generation_v01.json');args=ap.parse_args()
     config_path=Path(args.config);config_path=config_path if config_path.is_absolute() else ROOT/config_path
     cfg=json.loads(config_path.read_text(encoding='utf-8-sig'));txtcfg=json.loads((ROOT/cfg['text_config']).read_text(encoding='utf-8-sig'))
     domain_path=ROOT/cfg.get('domain_spec',cfg['text_config']);domain=json.loads(domain_path.read_text(encoding='utf-8-sig'))
@@ -248,7 +278,7 @@ def main():
         for condition in conditions:
             rec=train_condition(condition,cfg,seed,splits['train'][condition],splits['test'][condition],train_bytes,valid_bytes,parser_params,parser_time);rec['parser_field_accuracy']=splitstats['test'][condition]['parser_field_accuracy'];rec['memory_retrieval_accuracy']=splitstats['test'][condition]['memory_retrieval_accuracy'];rec['memory_state_bytes']=splitstats['test'][condition]['state_bytes'];rec['parser_seconds_per_episode']=splitstats['test'][condition]['parser_seconds_per_episode'];rec['memory_seconds_per_episode']=splitstats['test'][condition]['memory_seconds_per_episode'];records.append(rec);seed_records.append(rec)
             print(json.dumps({k:v for k,v in rec.items() if k!='gate'}),flush=True)
-        by={r['condition']:r for r in seed_records};paired.append({'seed':seed,'confidence_minus_global':by['brn_confidence']['qa']['exact_answer_accuracy']-by['brn_global']['qa']['exact_answer_accuracy'],'confidence_minus_lastwrite':by['brn_confidence']['qa']['exact_answer_accuracy']-by['last_write']['qa']['exact_answer_accuracy'],'confidence_minus_direct':by['brn_confidence']['qa']['exact_answer_accuracy']-by['direct']['qa']['exact_answer_accuracy'],'confidence_minus_global_nll':by['brn_global']['qa']['answer_byte_nll']-by['brn_confidence']['qa']['answer_byte_nll'],'edrn_minus_confidence':by['edrn_v04_global']['qa']['exact_answer_accuracy']-by['brn_confidence']['qa']['exact_answer_accuracy'],'edrn_minus_brn_global':by['edrn_v04_global']['qa']['exact_answer_accuracy']-by['brn_global']['qa']['exact_answer_accuracy'],'edrn_minus_lastwrite':by['edrn_v04_global']['qa']['exact_answer_accuracy']-by['last_write']['qa']['exact_answer_accuracy'],'edrn_minus_direct':by['edrn_v04_global']['qa']['exact_answer_accuracy']-by['direct']['qa']['exact_answer_accuracy'],'edrn_stability_minus_edrn_global':by['edrn_v04_stability_confidence']['qa']['exact_answer_accuracy']-by['edrn_v04_global']['qa']['exact_answer_accuracy'],'edrn_stability_minus_brn_confidence':by['edrn_v04_stability_confidence']['qa']['exact_answer_accuracy']-by['brn_confidence']['qa']['exact_answer_accuracy']})
+        by={r['condition']:r for r in seed_records};paired.append({'seed':seed,'confidence_minus_global':by['brn_confidence']['qa']['exact_answer_accuracy']-by['brn_global']['qa']['exact_answer_accuracy'],'confidence_minus_lastwrite':by['brn_confidence']['qa']['exact_answer_accuracy']-by['last_write']['qa']['exact_answer_accuracy'],'confidence_minus_direct':by['brn_confidence']['qa']['exact_answer_accuracy']-by['direct']['qa']['exact_answer_accuracy'],'confidence_minus_global_nll':by['brn_global']['qa']['answer_byte_nll']-by['brn_confidence']['qa']['answer_byte_nll'],'edrn_minus_confidence':by['edrn_v04_global']['qa']['exact_answer_accuracy']-by['brn_confidence']['qa']['exact_answer_accuracy'],'edrn_minus_brn_global':by['edrn_v04_global']['qa']['exact_answer_accuracy']-by['brn_global']['qa']['exact_answer_accuracy'],'edrn_minus_lastwrite':by['edrn_v04_global']['qa']['exact_answer_accuracy']-by['last_write']['qa']['exact_answer_accuracy'],'edrn_minus_direct':by['edrn_v04_global']['qa']['exact_answer_accuracy']-by['direct']['qa']['exact_answer_accuracy'],'edrn_stability_minus_edrn_global':by['edrn_v04_stability_confidence']['qa']['exact_answer_accuracy']-by['edrn_v04_global']['qa']['exact_answer_accuracy'],'edrn_stability_minus_brn_confidence':by['edrn_v04_stability_confidence']['qa']['exact_answer_accuracy']-by['brn_confidence']['qa']['exact_answer_accuracy'],'free_edrn_stability_minus_global':by['edrn_v04_stability_confidence']['free_generation']['normalized_exact_match']-by['edrn_v04_global']['free_generation']['normalized_exact_match'],'free_edrn_stability_minus_direct':by['edrn_v04_stability_confidence']['free_generation']['normalized_exact_match']-by['direct']['free_generation']['normalized_exact_match'],'free_edrn_stability_minus_brn_confidence':by['edrn_v04_stability_confidence']['free_generation']['normalized_exact_match']-by['brn_confidence']['free_generation']['normalized_exact_match']})
         partial_dir=ROOT/'results/raw';partial_dir.mkdir(parents=True,exist_ok=True)
         partial={'experiment_id':run_exp,'timestamp':stamp,'completed_seeds':[x['seed'] for x in parser_records],'config':cfg,'parser_runs':parser_records,'runs':records,'paired':paired}
         (partial_dir/f'{run_exp}_PARTIAL_{stamp}.json').write_text(json.dumps(partial,indent=2),encoding='utf-8')
@@ -259,12 +289,13 @@ def main():
         summary[condition]={
             'answer_byte_accuracy':stats([r['qa']['answer_byte_accuracy'] for r in rr]),'exact_answer_accuracy':stats([r['qa']['exact_answer_accuracy'] for r in rr]),'answer_byte_nll':stats([r['qa']['answer_byte_nll'] for r in rr]),'answer_byte_perplexity':stats([r['qa']['answer_byte_perplexity'] for r in rr]),
             'shakespeare_nll':stats([r['shakespeare_validation_nll'] for r in rr]),'shakespeare_perplexity':stats([r['shakespeare_validation_perplexity'] for r in rr]),'shakespeare_byte_accuracy':stats([r['shakespeare_byte_accuracy'] for r in rr]),
-            'training_seconds':stats([r['training_seconds'] for r in rr]),'peak_rss_bytes':stats([r['peak_rss_bytes'] for r in rr]),'total_parameters':rr[0]['total_trainable_parameters'],'memory_state_bytes':stats([r['memory_state_bytes'] for r in rr]),'parser_accuracy':stats([r['parser_field_accuracy'] for r in rr]),'memory_retrieval_accuracy':stats([r['memory_retrieval_accuracy'] for r in rr if r['memory_retrieval_accuracy'] is not None]),'decoder_inference_seconds':stats([r['qa']['seconds'] for r in rr])}
+            'training_seconds':stats([r['training_seconds'] for r in rr]),'peak_rss_bytes':stats([r['peak_rss_bytes'] for r in rr]),'total_parameters':rr[0]['total_trainable_parameters'],'memory_state_bytes':stats([r['memory_state_bytes'] for r in rr]),'parser_accuracy':stats([r['parser_field_accuracy'] for r in rr]),'memory_retrieval_accuracy':stats([r['memory_retrieval_accuracy'] for r in rr if r['memory_retrieval_accuracy'] is not None]),'decoder_inference_seconds':stats([r['qa']['seconds'] for r in rr]),'free_generation_exact_match':stats([r['free_generation']['normalized_exact_match'] for r in rr]),'free_generation_char_similarity':stats([r['free_generation']['char_similarity'] for r in rr]),'free_generation_termination_rate':stats([r['free_generation']['newline_termination_rate'] for r in rr]),'free_generation_mean_bytes':stats([r['free_generation']['mean_generated_bytes'] for r in rr]),'free_generation_seconds':stats([r['free_generation']['seconds'] for r in rr]),'free_generation_queries_per_second':stats([r['free_generation']['queries_per_second'] for r in rr])}
     pg=stats([x['confidence_minus_global'] for x in paired]);edpg=stats([x['edrn_minus_confidence'] for x in paired]);threshold=cfg['success_thresholds'];criterion=bool(pg['mean']>=threshold['min_gain_over_brn_global'] and sum(x>0 for x in pg['per_seed'])>=threshold['min_positive_seeds'] and summary['brn_confidence']['parser_accuracy']['mean']>=threshold['min_parser_accuracy'])
     edrn_gate=bool(edpg['mean']>=-cfg['edrn_noninferiority_margin'] and summary['edrn_v04_global']['memory_state_bytes']['mean']<summary['brn_confidence']['memory_state_bytes']['mean'] and summary['brn_confidence']['parser_accuracy']['mean']>=threshold['min_parser_accuracy'])
-    stpg=stats([x['edrn_stability_minus_edrn_global'] for x in paired]);stability_wins=sum(x>0 for x in stpg['per_seed']);run_lookup={c:{r['seed']:r for r in records if r['condition']==c} for c in conditions};ppl_ratios=[run_lookup['edrn_v04_stability_confidence'][seed]['shakespeare_validation_perplexity']/run_lookup['edrn_v04_global'][seed]['shakespeare_validation_perplexity'] for seed in sorted(run_lookup['edrn_v04_stability_confidence'])]
+    stpg=stats([x['edrn_stability_minus_edrn_global'] for x in paired]);stability_wins=sum(x>0 for x in stpg['per_seed']);free_delta=stats([x['free_edrn_stability_minus_global'] for x in paired]);free_wins=sum(x>0 for x in free_delta['per_seed']);run_lookup={c:{r['seed']:r for r in records if r['condition']==c} for c in conditions};ppl_ratios=[run_lookup['edrn_v04_stability_confidence'][seed]['shakespeare_validation_perplexity']/run_lookup['edrn_v04_global'][seed]['shakespeare_validation_perplexity'] for seed in sorted(run_lookup['edrn_v04_stability_confidence'])]
     stability_criterion=bool(stpg['mean']>0 and stability_wins>=4 and np.mean(ppl_ratios)<=1.02 and summary['edrn_v04_stability_confidence']['parser_accuracy']['mean']>=threshold['min_parser_accuracy'])
-    out={'experiment_id':run_exp,'timestamp':stamp,'config':cfg,'pilot_only':bool(args.pilot),'environment':{'python':sys.version,'torch':torch.__version__,'numpy':np.__version__,'platform':platform.platform(),'cpu':platform.processor(),'logical_cpus':8,'threads':cfg['cpu_threads'],'device':'cpu'},'dataset':{'path':cfg['shakespeare_dataset'],'domain_spec':str(domain_path.relative_to(ROOT)),'bytes':len(corpus),'train_bytes':split,'validation_bytes':len(corpus)-split,'split':cfg['shakespeare_split'],'task':'same Tiny Shakespeare stream plus parser-derived controlled relational QA; QA and prose metrics remain separate'},'parser_runs':parser_records,'runs':records,'paired':paired,'summary':summary,'criterion_met':False if args.pilot else criterion,'edrn_noninferiority_gate_met':False if args.pilot else edrn_gate,'edrn_stability_confidence_criterion_met':False if args.pilot else stability_criterion,'edrn_stability_confidence_perplexity_ratio_mean':float(np.mean(ppl_ratios))}
+    generation_criterion=bool(free_delta['mean']>=cfg['generation_success_thresholds']['min_gain_over_edrn_global'] and free_wins>=cfg['generation_success_thresholds']['min_positive_seeds'] and summary['edrn_v04_stability_confidence']['parser_accuracy']['mean']>=threshold['min_parser_accuracy'])
+    out={'experiment_id':run_exp,'timestamp':stamp,'config':cfg,'pilot_only':bool(args.pilot),'environment':{'python':sys.version,'torch':torch.__version__,'numpy':np.__version__,'platform':platform.platform(),'cpu':platform.processor(),'logical_cpus':8,'threads':cfg['cpu_threads'],'device':'cpu'},'dataset':{'path':cfg['shakespeare_dataset'],'domain_spec':str(domain_path.relative_to(ROOT)),'bytes':len(corpus),'train_bytes':split,'validation_bytes':len(corpus)-split,'split':cfg['shakespeare_split'],'task':'same Tiny Shakespeare stream plus parser-derived controlled relational QA; QA and prose metrics remain separate'},'parser_runs':parser_records,'runs':records,'paired':paired,'summary':summary,'criterion_met':False if args.pilot else criterion,'edrn_noninferiority_gate_met':False if args.pilot else edrn_gate,'edrn_stability_confidence_criterion_met':False if args.pilot else stability_criterion,'edrn_stability_confidence_perplexity_ratio_mean':float(np.mean(ppl_ratios)),'free_generation_criterion_met':False if args.pilot else generation_criterion,'free_generation_paired_gain':free_delta}
     rawdir=ROOT/'results/raw';rawdir.mkdir(parents=True,exist_ok=True);rawpath=rawdir/f'{run_exp}_{stamp}.json';rawpath.write_text(json.dumps(out,indent=2),encoding='utf-8')
     write_report(out,rawpath)
     print('RAW_RESULT='+str(rawpath),flush=True)
@@ -273,9 +304,9 @@ def write_report(out,rawpath):
     exp=out['experiment_id'];stamp=out['timestamp'];stem=f'{exp}_{stamp}';S=out['summary'];conds=('direct','last_write','brn_global','brn_confidence','edrn_v04_global','edrn_v04_stability_confidence')
     rows=[]
     for c in conds:
-        s=S[c];rows.append(f"| {c.replace('_',' ')} | {s['exact_answer_accuracy']['mean']:.3f} ± {s['exact_answer_accuracy']['sd']:.3f} | {s['answer_byte_accuracy']['mean']:.3f} | {s['answer_byte_nll']['mean']:.3f} | {s['shakespeare_perplexity']['mean']:.2f} ± {s['shakespeare_perplexity']['sd']:.2f} | {s['total_parameters']:,} | {s['training_seconds']['mean']:.1f} | {s['peak_rss_bytes']['mean']/1e6:.1f} | {s['memory_state_bytes']['mean']:.0f} |")
+        s=S[c];rows.append(f"| {c.replace('_',' ')} | {s['free_generation_exact_match']['mean']:.3f} ± {s['free_generation_exact_match']['sd']:.3f} | {s['free_generation_char_similarity']['mean']:.3f} | {s['free_generation_termination_rate']['mean']:.3f} | {s['exact_answer_accuracy']['mean']:.3f} | {s['shakespeare_perplexity']['mean']:.2f} ± {s['shakespeare_perplexity']['sd']:.2f} | {s['training_seconds']['mean']:.1f} | {s['free_generation_queries_per_second']['mean']:.1f} | {s['memory_state_bytes']['mean']:.0f} |")
     diffs=[]
-    for label,key in [('confidence minus BRN global','confidence_minus_global'),('confidence minus last-write','confidence_minus_lastwrite'),('confidence minus no-memory','confidence_minus_direct'),('EDRN V0.4 minus confidence BRN','edrn_minus_confidence'),('EDRN V0.4 minus BRN global','edrn_minus_brn_global'),('EDRN V0.4 minus last-write','edrn_minus_lastwrite'),('EDRN V0.4 minus no-memory','edrn_minus_direct'),('EDRN stability-confidence minus EDRN global','edrn_stability_minus_edrn_global'),('EDRN stability-confidence minus BRN confidence','edrn_stability_minus_brn_confidence')]:
+    for label,key in [('free EDRN stability-confidence minus EDRN global','free_edrn_stability_minus_global'),('free EDRN stability-confidence minus direct','free_edrn_stability_minus_direct'),('free EDRN stability-confidence minus BRN confidence','free_edrn_stability_minus_brn_confidence'),('candidate-ranking diagnostic: EDRN stability-confidence minus EDRN global','edrn_stability_minus_edrn_global')]:
         vals=[p[key] for p in out['paired']];mean=float(np.mean(vals));sd=float(np.std(vals,ddof=1));wins=sum(v>0 for v in vals)
         diffs.append(f"- **{label}:** {mean*100:+.2f} ± {sd*100:.2f} percentage points; positive on {wins}/{len(vals)} seeds; per-seed `{[round(v*100,2) for v in vals]}`")
     diffs='\n'.join(diffs)
@@ -284,51 +315,51 @@ def write_report(out,rawpath):
     prose_sd=float(np.std(prose_delta,ddof=1)) if len(prose_delta)>1 else 0.0
     bars='';top=84;scale=260
     for i,c in enumerate(conds):
-        s=S[c]['exact_answer_accuracy'];x=115+i*165;h=s['mean']*scale;bars+=f'<rect x="{x}" y="{top+scale-h:.1f}" width="72" height="{h:.1f}" fill="{["#597c98","#c77942","#286c88","#6d5c9c","#3f8c6b","#d18a28"][i]}"/><text x="{x-25}" y="{top+scale+22}" font-size="9">{c.replace("_"," ")}</text><text x="{x+12}" y="{top+scale-h-8}" font-size="12">{s["mean"]*100:.1f}%</text>'
-    graph=ROOT/'results/plots'/f'{stem}.svg';graph.parent.mkdir(parents=True,exist_ok=True);graph.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="1170" height="430"><rect width="100%" height="100%" fill="white"/><text x="24" y="30" font-size="20">Relational memory routes in a byte decoder</text><text x="20" y="200" font-size="12" transform="rotate(-90 20 200)">Exact candidate answer selection</text><line x1="90" y1="{top+scale}" x2="1130" y2="{top+scale}" stroke="#444"/>{bars}<text x="24" y="405" font-size="12">Five paired seeds; held-out templates; ± sample SD in report. Shakespeare perplexity reported separately.</text></svg>',encoding='utf-8')
-    report=f'''# {exp} — byte decoder and relational memory integration
+        s=S[c]['free_generation_exact_match'];x=115+i*165;h=s['mean']*scale;bars+=f'<rect x="{x}" y="{top+scale-h:.1f}" width="72" height="{h:.1f}" fill="{["#597c98","#c77942","#286c88","#6d5c9c","#3f8c6b","#d18a28"][i]}"/><text x="{x-25}" y="{top+scale+22}" font-size="9">{c.replace("_"," ")}</text><text x="{x+12}" y="{top+scale-h-8}" font-size="12">{s["mean"]*100:.1f}%</text>'
+    graph=ROOT/'results/plots'/f'{stem}.svg';graph.parent.mkdir(parents=True,exist_ok=True);graph.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="1170" height="430"><rect width="100%" height="100%" fill="white"/><text x="24" y="30" font-size="20">Unconstrained byte answer generation</text><text x="20" y="200" font-size="12" transform="rotate(-90 20 200)">Exact generated answer match</text><line x1="90" y1="{top+scale}" x2="1130" y2="{top+scale}" stroke="#444"/>{bars}<text x="24" y="405" font-size="12">Five paired seeds; greedy decoding; no candidate list at generation time.</text></svg>',encoding='utf-8')
+    report=f'''# {exp} — unconstrained byte generation with relational memory
 
-- **Research question:** Does a state-derived stability-confidence hint improve EDRN V0.4 memory routing in a causal byte decoder, compared with EDRN's binary/global route, BRN, last-write, and no-memory controls?
-- **Hypothesis:** Event confirmation may offer a compact memory with useful retrieval, but single-stream revisions and noise may reduce its answer quality. BRN confidence routing is retained as the strongest prior reference.
+- **Research question:** Does stability-confidence EDRN improve factual answers when the byte decoder generates autoregressively without answer candidates?
+- **Hypothesis:** A pending-revision signal will help the decoder decide when to copy retrieved bytes; BRN-confidence remains the reference.
 - **Predeclared criterion:** {out['config']['primary_success_criterion']}
 - **Seeds:** {out['config']['seeds']}; all conditions share parser, generated episodes, byte batches, decoder initialization, and optimizer schedule within each seed.
 - **Training:** each update has one answer-span batch and one Tiny Shakespeare next-byte batch ({out['config']['steps']} paired updates; CPU PyTorch {out['environment']['torch']}, {out['config']['cpu_threads']} threads). Parser predictions, never gold tuples, drive memory writes/reads.
-- **Memory route:** retrieved value is rendered as its answer bytes. At answer positions, a learned scalar or confidence-conditioned logit bias is applied to the retrieved candidate byte. No memory route is used for ordinary Shakespeare bytes.
+- **Memory route:** retrieved value is rendered as a position-wise byte hint. During free generation, the decoder receives the hint byte for the current output position and feeds its own previous output back as input. No answer candidate list is exposed to the generator.
 - **Conditions:** direct/no memory; last-write + global scalar; BRN + global scalar/confidence gate; EDRN V0.4 + global scalar; EDRN V0.4 + learned decoder gate conditioned on a state-derived stability hint (1.0 with no live pending revision, 0.5 with a live pending revision; 0 when no value is available). This two-level confidence is a hand-designed uncertainty proxy, not a calibrated probability.
-- **Evaluation split:** chronological 90/10 Tiny Shakespeare bytes; generated held-out question templates and fresh episodes for controlled QA. Fact domain: `{out['config'].get('fact_domain','default')}`; text lexicon: `{out['config'].get('domain_spec','default')}`; held-out template variant: `{out['config'].get('heldout_template_variant','original')}`. Exact answer selection ranks all 48 candidate strings by length-normalized causal byte log-likelihood. Metrics are separated because the synthetic QA and prose streams test different capabilities.
+- **Evaluation split:** generated held-out queries in `{out['config'].get('fact_domain','default')}` with template family `{out['config'].get('heldout_template_variant','original')}`. Greedy answer generation is capped at {out['config'].get('generation_max_bytes',24)} bytes and stops at newline. The prior 48-candidate ranking metric is secondary only and does not guide free generation.
 
 ## Results (mean ± sample SD across seeds)
 
-| Condition | Exact answer selection | QA byte accuracy | QA byte NLL | Shakespeare byte perplexity | Total params | Train s/seed | Sampled training RSS MB | State B |
+| Condition | Free exact match | Character similarity | Newline stop rate | Candidate diagnostic | Shakespeare PPL | Train s/seed | Generation queries/s | State B |
 |---|---:|---:|---:|---:|---:|---:|---:|
 {chr(10).join(rows)}
 
-![Five-seed answer-byte comparison.](/D:/projects/NEURAL_RESEARCH/neuron-research-lab/results/plots/{stem}.svg)
+![Unconstrained generation exact-match comparison.](/D:/projects/NEURAL_RESEARCH/neuron-research-lab/results/plots/{stem}.svg)
 
 ## Paired effects
 
 {diffs}
 
-BRN confidence replication criterion met: **{out['criterion_met']}**. The prior EDRN-global non-inferiority gate against BRN confidence: **{out['edrn_noninferiority_gate_met']}**. New EDRN stability-confidence criterion met: **{out.get('edrn_stability_confidence_criterion_met', False)}** (mean paired gain {np.mean([p['edrn_stability_minus_edrn_global'] for p in out['paired']])*100:+.2f} pp, positive on {sum(p['edrn_stability_minus_edrn_global']>0 for p in out['paired'])}/{len(out['paired'])} seeds; mean prose-perplexity ratio vs EDRN-global {out.get('edrn_stability_confidence_perplexity_ratio_mean',float('nan')):.3f}; parser threshold {S['edrn_v04_stability_confidence']['parser_accuracy']['mean']*100:.2f}%). BRN retrieved the correct relation value on {S['brn_confidence']['memory_retrieval_accuracy']['mean']*100:.2f}% of test queries. EDRN global and stability-confidence routes use identical memory retrievals; the gain tests decoder routing from a pending-revision signal.
+Free-generation criterion met: **{out['free_generation_criterion_met']}**. EDRN stability-confidence free exact match averaged {S['edrn_v04_stability_confidence']['free_generation_exact_match']['mean']*100:.2f}% ± {S['edrn_v04_stability_confidence']['free_generation_exact_match']['sd']*100:.2f}%; EDRN-global was {S['edrn_v04_global']['free_generation_exact_match']['mean']*100:.2f}%; BRN-confidence was {S['brn_confidence']['free_generation_exact_match']['mean']*100:.2f}%. Paired improvement over EDRN-global was {out['free_generation_paired_gain']['mean']*100:+.2f} ± {out['free_generation_paired_gain']['sd']*100:.2f} pp, positive on {sum(v>0 for v in out['free_generation_paired_gain']['per_seed'])}/{len(out['paired'])} seeds. Parser field accuracy averaged {S['edrn_v04_stability_confidence']['parser_accuracy']['mean']*100:.2f}%. Both EDRN conditions use identical retrieved values; this isolates state-confidence routing during generation.
 
-Confidence routing's estimated state was {S['brn_confidence']['memory_state_bytes']['mean']:.0f} B vs {S['last_write']['memory_state_bytes']['mean']:.0f} B for last-write. Confidence decoder training averaged {S['brn_confidence']['training_seconds']['mean']:.1f} s/seed vs {S['brn_global']['training_seconds']['mean']:.1f} s for BRN-global; candidate-ranking inference averaged {S['brn_confidence']['decoder_inference_seconds']['mean']:.2f} s/test set vs {S['brn_global']['decoder_inference_seconds']['mean']:.2f} s. There is no total speed win. RSS is process RSS sampled periodically during decoder training, not a per-model isolated peak. Parser training averaged {np.mean([p['training_seconds'] for p in out['parser_runs']]):.1f} s/seed and was common to all conditions.
+EDRN state was {S['edrn_v04_stability_confidence']['memory_state_bytes']['mean']:.0f} B vs {S['brn_confidence']['memory_state_bytes']['mean']:.0f} B for BRN. Free-generation throughput for EDRN stability-confidence was {S['edrn_v04_stability_confidence']['free_generation_queries_per_second']['mean']:.1f} queries/s; this measures prompts/answers per second in this small task, not token or byte throughput for an LLM. Parser training averaged {np.mean([p['training_seconds'] for p in out['parser_runs']]):.1f} s/seed and was common to all conditions.
 
-Shakespeare byte perplexity measures ordinary prose prediction; answer-byte accuracy/NLL and constrained candidate selection measure controlled fact recall. They are separate capabilities. Confidence BRN's prose perplexity was {S['brn_confidence']['shakespeare_perplexity']['mean']:.2f} ± {S['brn_confidence']['shakespeare_perplexity']['sd']:.2f}; its paired difference from BRN-global was {np.mean(prose_delta):+.3f} ± {prose_sd:.3f}. This descriptive difference is not a preregistered prose-improvement claim. This is evidence for memory-assisted answer generation in a closed-vocabulary synthetic setting, not unrestricted generation, general language understanding, or overall LM superiority. The historical Tiny Shakespeare baseline used smaller decoders and a different target-byte budget, so it is context rather than a matched external comparison.
+Free exactness and character similarity measure controlled fact-answer generation; Shakespeare PPL measures ordinary prose prediction. They are separate capabilities. This is still a small synthetic domain and byte-GRU decoder, not a comparison against a Transformer language model.
 
 ## Reproduction
 
-- Config: `{out['config'].get('_config_path','experiment_configs/m09_brn_byte_lm_v01.json')}`
-- Runner: `scripts/run_m09_edrn_byte_lm_v01.py`
+- Config: `{out['config'].get('_config_path','experiment_configs/m10_edrn_free_byte_generation_v01.json')}`
+- Runner: `scripts/run_m10_edrn_free_byte_generation_v01.py`
 - Raw per-seed result: `results/raw/{rawpath.name}`
-- Re-run: `.venv\\Scripts\\python.exe scripts\\run_m09_edrn_byte_lm_v01.py --config {out['config'].get('_config_path','experiment_configs/m09_edrn_byte_lm_v03.json')}`
+- Re-run: `.venv\\Scripts\\python.exe scripts\\run_m10_edrn_free_byte_generation_v01.py --config {out['config'].get('_config_path','experiment_configs/m10_edrn_free_byte_generation_v01.json')}`
 '''
     rep=ROOT/'experiments/milestone_08'/f'{stem}.md';rep.write_text(report,encoding='utf-8')
     board=ROOT/'results/leaderboard'/((('brn_byte_lm_'+exp.lower().replace('-','_')+'.csv') if exp!=EXP else ('brn_byte_lm_pilot.csv' if out.get('pilot_only') else 'brn_byte_lm.csv')));board.parent.mkdir(parents=True,exist_ok=True)
-    fields=['experiment','condition','qa_answer_byte_accuracy_mean','qa_answer_byte_accuracy_sd','qa_answer_byte_nll','shakespeare_perplexity_mean','shakespeare_perplexity_sd','total_parameters','training_seconds','peak_rss_bytes','memory_state_bytes','parser_accuracy','memory_retrieval_accuracy','decoder_inference_seconds']
+    fields=['experiment','condition','free_generation_exact_match_mean','free_generation_exact_match_sd','free_generation_character_similarity','free_generation_termination_rate','free_generation_queries_per_second','candidate_diagnostic_exact_match','shakespeare_perplexity_mean','total_parameters','training_seconds','memory_state_bytes','parser_accuracy','memory_retrieval_accuracy']
     with board.open('w',newline='',encoding='utf-8') as f:
         w=csv.DictWriter(f,fieldnames=fields);w.writeheader()
         for c in conds:
-            s=out['summary'][c];w.writerow({'experiment':exp,'condition':c,'qa_answer_byte_accuracy_mean':s['answer_byte_accuracy']['mean'],'qa_answer_byte_accuracy_sd':s['answer_byte_accuracy']['sd'],'qa_answer_byte_nll':s['answer_byte_nll']['mean'],'shakespeare_perplexity_mean':s['shakespeare_perplexity']['mean'],'shakespeare_perplexity_sd':s['shakespeare_perplexity']['sd'],'total_parameters':s['total_parameters'],'training_seconds':s['training_seconds']['mean'],'peak_rss_bytes':s['peak_rss_bytes']['mean'],'memory_state_bytes':s['memory_state_bytes']['mean'],'parser_accuracy':s['parser_accuracy']['mean'],'memory_retrieval_accuracy':'' if c=='direct' else s['memory_retrieval_accuracy']['mean'],'decoder_inference_seconds':s['decoder_inference_seconds']['mean']})
+            s=out['summary'][c];w.writerow({'experiment':exp,'condition':c,'free_generation_exact_match_mean':s['free_generation_exact_match']['mean'],'free_generation_exact_match_sd':s['free_generation_exact_match']['sd'],'free_generation_character_similarity':s['free_generation_char_similarity']['mean'],'free_generation_termination_rate':s['free_generation_termination_rate']['mean'],'free_generation_queries_per_second':s['free_generation_queries_per_second']['mean'],'candidate_diagnostic_exact_match':s['exact_answer_accuracy']['mean'],'shakespeare_perplexity_mean':s['shakespeare_perplexity']['mean'],'total_parameters':s['total_parameters'],'training_seconds':s['training_seconds']['mean'],'memory_state_bytes':s['memory_state_bytes']['mean'],'parser_accuracy':s['parser_accuracy']['mean'],'memory_retrieval_accuracy':'' if c=='direct' else s['memory_retrieval_accuracy']['mean']})
     print('REPORT='+str(rep));print('PLOT='+str(graph));print('LEADERBOARD='+str(board))
 
 if __name__=='__main__':main()
