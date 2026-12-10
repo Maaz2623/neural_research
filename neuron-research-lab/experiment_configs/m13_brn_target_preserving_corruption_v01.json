@@ -1,0 +1,53 @@
+{
+  "experiment_id": "M13-BRN-TARGET-PRESERVING-CORRUPTION-V01",
+  "research_question": "Can target-preserving corrupted value inputs train robustness to BRN retrieval errors, and what corruption rate preserves clean-value rendering?",
+  "hypothesis": "Train on clean values most of the time while replacing value inputs with observed BRN errors at rates 10%, 25%, and 40%; moderate exposure may preserve clean spelling while improving tolerance.",
+  "seeds": [
+    70301,
+    70307,
+    70313
+  ],
+  "source_config": "experiment_configs/m10_edrn_free_byte_generation_v01r1.json",
+  "domain_spec": "experiment_configs/m10_edrn_domain_d.json",
+  "template_variant": "ledger_v2",
+  "train_parser_examples": 20000,
+  "parser_epochs": 10,
+  "parser_batch_size": 128,
+  "parser_learning_rate": 0.002,
+  "train_episodes": 12,
+  "test_episodes": 6,
+  "noise_rates": [
+    0.15,
+    0.4
+  ],
+  "revision_probability": 0.25,
+  "updates_per_episode": 720,
+  "steps": 250,
+  "batch_size": 32,
+  "context_length": 128,
+  "hidden_size": 64,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "eval_batches": 40,
+  "generation_max_bytes": 48,
+  "cpu_threads": 4,
+  "baseline_routes": [
+    "direct",
+    "last_write",
+    "brn_global",
+    "brn_confidence",
+    "edrn_v04_stability_confidence"
+  ],
+  "brn_training_variants": [
+    "brn_global_retrieved",
+    "brn_clean_value_warmstart",
+    "brn_half_clean_half_retrieved"
+  ],
+  "mixed_clean_fraction": 0.5,
+  "evaluation_rule": "Every BRN training variant is evaluated using actual brn_global memory retrieval on held-out episodes. Clean target value IDs are used only to construct decoder training inputs for the named supervised diagnostics; target answer characters/bytes remain ordinary teacher-forced training labels and no oracle IDs, answers, or candidate lists are supplied at evaluation.",
+  "primary_metric": "normalized exact free-generation answer match",
+  "decision_rule": "Compare each corruption rate against clean-only, 80/20 mix, 50/50 mix, and standard BRN retrieval across three paired screening seeds. Promote only if exact generation improves over standard BRN and is within 5 pp of clean-only; replicate promising rates.",
+  "primary_success_criterion": "Screen corruption rates for Pareto gains in exact generation vs actual BRN retrieval; report every rate and paired seed.",
+  "leaderboard_file": "m13_brn_target_preserving_corruption_v01.csv",
+  "corruption": "For the selected fraction, replace clean target value ID with actual wrong BRN retrieved ID; if the BRN retrieval is correct or unavailable, sample a different categorical value. Answer byte targets remain correct."
+}

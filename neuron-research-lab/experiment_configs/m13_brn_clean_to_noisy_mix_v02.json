@@ -1,0 +1,54 @@
+{
+  "experiment_id": "M13-BRN-CLEAN-TO-NOISY-MIX-V02",
+  "research_question": "Does increasing clean value-to-byte supervision from 50% to 80% while retaining 20% retrieved-ID exposure improve noisy-retrieval robustness?",
+  "hypothesis": "An 80/20 clean/retrieved training mixture preserves spelling fluency while teaching tolerance to BRN retrieval errors; should improve over both 50/50 mixed and retrieved-only and approach clean-only.",
+  "seeds": [
+    70201,
+    70207,
+    70213,
+    70219,
+    70229
+  ],
+  "source_config": "experiment_configs/m10_edrn_free_byte_generation_v01r1.json",
+  "domain_spec": "experiment_configs/m10_edrn_domain_d.json",
+  "template_variant": "ledger_v2",
+  "train_parser_examples": 20000,
+  "parser_epochs": 10,
+  "parser_batch_size": 128,
+  "parser_learning_rate": 0.002,
+  "train_episodes": 12,
+  "test_episodes": 6,
+  "noise_rates": [
+    0.15,
+    0.4
+  ],
+  "revision_probability": 0.25,
+  "updates_per_episode": 720,
+  "steps": 250,
+  "batch_size": 32,
+  "context_length": 128,
+  "hidden_size": 64,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "eval_batches": 40,
+  "generation_max_bytes": 48,
+  "cpu_threads": 4,
+  "baseline_routes": [
+    "direct",
+    "last_write",
+    "brn_global",
+    "brn_confidence",
+    "edrn_v04_stability_confidence"
+  ],
+  "brn_training_variants": [
+    "brn_global_retrieved",
+    "brn_clean_value_warmstart",
+    "brn_half_clean_half_retrieved"
+  ],
+  "mixed_clean_fraction": 0.5,
+  "evaluation_rule": "Every BRN training variant is evaluated using actual brn_global memory retrieval on held-out episodes. Clean target value IDs are used only to construct decoder training inputs for the named supervised diagnostics; target answer characters/bytes remain ordinary teacher-forced training labels and no oracle IDs, answers, or candidate lists are supplied at evaluation.",
+  "primary_metric": "normalized exact free-generation answer match",
+  "decision_rule": "Compare fresh paired seeds; keep 80/20 only if it improves exact generation over 50/50 by at least 5 pp and is positive in at least 4/5 seeds, with prose PPL within 2% of standard BRN.",
+  "primary_success_criterion": "On five paired seeds, 80/20 beats 50/50 by >=5 pp on average and >=4/5 seeds; report relative clean-only and standard retrieved controls.",
+  "leaderboard_file": "m13_brn_clean_to_noisy_mix_v02.csv"
+}

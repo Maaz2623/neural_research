@@ -1,0 +1,1446 @@
+{
+  "experiment_id": "M13-BRN-SUPERVISED-RELATIONAL-BYTE-GENERATION-V01-PILOT",
+  "timestamp": "20261210_112034",
+  "config": {
+    "experiment_id": "M13-BRN-SUPERVISED-RELATIONAL-BYTE-GENERATION-V01-PILOT",
+    "research_question": "Does explicit low-confidence marking of corrupted retrieval inputs let a byte decoder preserve clean value rendering while learning to discount unreliable memory?",
+    "hypothesis": "A 25% corruption condition with confidence=0.05 teaches the confidence-routed decoder to ignore wrong retrieved IDs, improving over unmarked corruption and standard BRN training.",
+    "seeds": [
+      70401,
+      70407,
+      70413
+    ],
+    "source_config": "experiment_configs/m10_edrn_free_byte_generation_v01r1.json",
+    "domain_spec": "experiment_configs/m10_edrn_domain_d.json",
+    "template_variant": "ledger_v2",
+    "train_parser_examples": 20000,
+    "parser_epochs": 10,
+    "parser_batch_size": 128,
+    "parser_learning_rate": 0.002,
+    "train_episodes": 12,
+    "test_episodes": 6,
+    "noise_rates": [
+      0.15,
+      0.4
+    ],
+    "revision_probability": 0.25,
+    "updates_per_episode": 720,
+    "steps": 2,
+    "batch_size": 4,
+    "context_length": 128,
+    "hidden_size": 64,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "eval_batches": 1,
+    "generation_max_bytes": 48,
+    "cpu_threads": 4,
+    "baseline_routes": [
+      "direct",
+      "last_write",
+      "brn_global",
+      "brn_confidence",
+      "edrn_v04_stability_confidence"
+    ],
+    "brn_training_variants": [
+      "brn_global_retrieved",
+      "brn_clean_value_warmstart",
+      "brn_half_clean_half_retrieved"
+    ],
+    "mixed_clean_fraction": 0.5,
+    "evaluation_rule": "Every BRN training variant is evaluated using actual brn_global memory retrieval on held-out episodes. Clean target value IDs are used only to construct decoder training inputs for the named supervised diagnostics; target answer characters/bytes remain ordinary teacher-forced training labels and no oracle IDs, answers, or candidate lists are supplied at evaluation.",
+    "primary_metric": "normalized exact free-generation answer match",
+    "decision_rule": "Treat as screening. Report all conditions and each seed. Replicate any gain on fresh seeds.",
+    "primary_success_criterion": "Three-seed screen: uncertainty-marked corruption improves exact generation over 25% unmarked corruption and standard BRN, without >2% prose perplexity regression vs clean warmstart.",
+    "leaderboard_file": "m13_brn_explicit_uncertainty_v01.csv",
+    "corruption": "25% of training inputs receive an incorrect value ID and explicit confidence 0.05; remaining examples receive correct value ID and confidence 1.0. Model uses confidence-routed value embedding; evaluation uses actual BRN confidence scores.",
+    "_stamp": "20261210_112034",
+    "_config_path": "experiment_configs\\m13_brn_explicit_uncertainty_v01.json",
+    "pilot_only": true
+  },
+  "completed_seeds": [
+    70401
+  ],
+  "runs": [
+    {
+      "condition": "direct",
+      "seed": 70401,
+      "parameters": 77568,
+      "training_seconds": 0.19824789999984205,
+      "peak_rss_bytes": 321400832,
+      "teacher_forced": {
+        "answer_byte_nll": 5.4644659294022455,
+        "answer_byte_perplexity": 236.14970081233673,
+        "byte_accuracy": 0.03130016051364366,
+        "seconds": 0.32846579999932146
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.043717596494177585,
+        "termination_rate": 0.0,
+        "mean_bytes": 48.0,
+        "repetition_stops": 0,
+        "seconds": 1.2460136999998213,
+        "queries_per_second": 115.56855273743832,
+        "examples": [
+          {
+            "target": "iridium",
+            "generated": "f\ufffde-/\ufffd\ufffdY\ufffd\ufffd\ufffd\ufffd\u0017(i\ufffd\u0017\ufffd\ufffdd\ufffd($\ufffd3D\ufffd\ufffd\ufffd\ufffd\ufffd\u0012\ufffd$\ufffd\ufffd\ufffd\u0012\ufffd$\ufffd3\u0017\u06db\ufffdf\ufffd",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "falcon",
+            "generated": "f\ufffde-/\ufffd\ufffdY\ufffd\ufffd\ufffd\ufffd\u0017(i\ufffd\u0017\ufffd\ufffdd\ufffd($\ufffd3D\ufffd\ufffd\ufffd\ufffd\ufffd\u0012\ufffd$\ufffd\ufffd\ufffd\u0012\ufffd$\ufffd3\u0017\u06db\ufffdf\ufffd",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "turnstone",
+            "generated": "f\ufffde-/\ufffd\ufffdY\ufffd\ufffd\ufffd\ufffd\u0017(i\ufffd\u0017\ufffd\ufffdd\ufffd($\ufffd3D\ufffd\ufffd\ufffd\ufffd\ufffd\u0012\ufffd$\ufffd\ufffd\ufffd\u0012\ufffd$\ufffd3\u0017\u06db\ufffdf\ufffd",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "silicon",
+            "generated": "f\ufffde-/\ufffd\ufffdY\ufffd\ufffd\ufffd\ufffd\u0017(i\ufffd\u0017\ufffd\ufffdd\ufffd($\ufffd3D\ufffd\ufffd\ufffd\ufffd\ufffd\u0012\ufffd$\ufffd\ufffd\ufffd\u0012\ufffd$\ufffd3\u0017\u06db\ufffdf\ufffd",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "kilo",
+            "generated": "f\ufffde-/\ufffd\ufffdY\ufffd\ufffd\ufffd\ufffd\u0017(i\ufffd\u0017\ufffd\ufffdd\ufffd($\ufffd3D\ufffd\ufffd\ufffd\ufffd\ufffd\u0012\ufffd$\ufffd\ufffd\ufffd\u0012\ufffd$\ufffd3\u0017\u06db\ufffdf\ufffd",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "nuthatch",
+            "generated": "f\ufffde-/\ufffd\ufffdY\ufffd\ufffd\ufffd\ufffd\u0017(i\ufffd\u0017\ufffd\ufffdd\ufffd($\ufffd3D\ufffd\ufffd\ufffd\ufffd\ufffd\u0012\ufffd$\ufffd\ufffd\ufffd\u0012\ufffd$\ufffd3\u0017\u06db\ufffdf\ufffd",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "selenium",
+            "generated": "f\ufffde-/\ufffd\ufffdY\ufffd\ufffd\ufffd\ufffd\u0017(i\ufffd\u0017\ufffd\ufffdd\ufffd($\ufffd3D\ufffd\ufffd\ufffd\ufffd\ufffd\u0012\ufffd$\ufffd\ufffd\ufffd\u0012\ufffd$\ufffd3\u0017\u06db\ufffdf\ufffd",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "arctic",
+            "generated": "f\ufffde-/\ufffd\ufffdY\ufffd\ufffd\ufffd\ufffd\u0017(i\ufffd\u0017\ufffd\ufffdd\ufffd($\ufffd3D\ufffd\ufffd\ufffd\ufffd\ufffd\u0012\ufffd$\ufffd\ufffd\ufffd\u0012\ufffd$\ufffd3\u0017\u06db\ufffdf\ufffd",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          }
+        ]
+      },
+      "prose_nll": 5.531883239746094,
+      "prose_perplexity": 252.61920586508305,
+      "model_route": "direct",
+      "training_value_source": "direct",
+      "evaluation_memory_route": "direct",
+      "retrieval_accuracy": null,
+      "memory_state_bytes": 0.0,
+      "parser_accuracy": 0.32222222222222224,
+      "parser_training_seconds": 0.057906899999579764,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "last_write",
+      "seed": 70401,
+      "parameters": 77568,
+      "training_seconds": 0.1741626000002725,
+      "peak_rss_bytes": 321880064,
+      "teacher_forced": {
+        "answer_byte_nll": 5.402790516614914,
+        "answer_byte_perplexity": 222.0251173336596,
+        "byte_accuracy": 0.05778491171749599,
+        "seconds": 0.2809632000007696
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.07669479873536779,
+        "termination_rate": 0.4513888888888889,
+        "mean_bytes": 32.65277777777778,
+        "repetition_stops": 0,
+        "seconds": 1.2643661000001885,
+        "queries_per_second": 113.89106367212672,
+        "examples": [
+          {
+            "target": "iridium",
+            "generated": "iiiiiececeecee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "falcon",
+            "generated": "qqqO\ufffdqqO?\ufffdqqO?\ufffdqqO?\ufffdqqO?\ufffdqqO?\ufffdqqO?\ufffdqqO?\ufffdqqO?\ufffdqqO",
+            "retrieved_value": 9,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "turnstone",
+            "generated": "iiiiiececeecee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "silicon",
+            "generated": "]\u0006Y\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\u0006\ufffd\ufffdO\u0006O\u0006y\ufffd\ufffdO\u0006O\u0000\ufffd\ufffd\ufffd/O]\u0006O\u0006y\ufffd\ufffdO\u0006O\u0000\ufffd\ufffd\ufffd/O]\u0006O",
+            "retrieved_value": 6,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "kilo",
+            "generated": "iiiiiececeecee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "nuthatch",
+            "generated": "iiiiiececeecee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "selenium",
+            "generated": "iiiiiececeecee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "arctic",
+            "generated": "iiiiiececeecee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 5.538157939910889,
+      "prose_perplexity": 254.20929909982186,
+      "model_route": "last_write",
+      "training_value_source": "last_write",
+      "evaluation_memory_route": "last_write",
+      "retrieval_accuracy": 0.006944444444444444,
+      "memory_state_bytes": 1736.0,
+      "parser_accuracy": 0.32222222222222224,
+      "parser_training_seconds": 0.057906899999579764,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_global_retrieved",
+      "seed": 70401,
+      "parameters": 77568,
+      "training_seconds": 0.20064060000004247,
+      "peak_rss_bytes": 322183168,
+      "teacher_forced": {
+        "answer_byte_nll": 5.4092271659109326,
+        "answer_byte_perplexity": 223.4588243334951,
+        "byte_accuracy": 0.04975922953451043,
+        "seconds": 0.3561103000001822
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.06860149909780852,
+        "termination_rate": 0.4513888888888889,
+        "mean_bytes": 18.65277777777778,
+        "repetition_stops": 53,
+        "seconds": 1.1088468999996621,
+        "queries_per_second": 129.86463685838314,
+        "examples": [
+          {
+            "target": "iridium",
+            "generated": "iiiiiececeecee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "falcon",
+            "generated": "\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "turnstone",
+            "generated": "iiiiiececeecee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "silicon",
+            "generated": "]\u0006Y\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\u0006\ufffd\ufffdO\u0006O\u0006y\ufffd\ufffdO\u0006O\u0000\ufffd\ufffd\ufffd/O]\u0006O\u0006y\ufffd\ufffdO\u0006O\u0000\ufffd\ufffd\ufffd/O]\u0006O",
+            "retrieved_value": 6,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "kilo",
+            "generated": "iiiiiececeecee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "nuthatch",
+            "generated": "iiiiiececeecee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "selenium",
+            "generated": "iiiiiececeecee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "arctic",
+            "generated": "iiiiiececeecee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 5.538157939910889,
+      "prose_perplexity": 254.20929909982186,
+      "model_route": "brn_global",
+      "training_value_source": "retrieved",
+      "evaluation_memory_route": "brn_global",
+      "retrieval_accuracy": 0.0,
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.32222222222222224,
+      "parser_training_seconds": 0.057906899999579764,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_confidence",
+      "seed": 70401,
+      "parameters": 77568,
+      "training_seconds": 0.1656020999998873,
+      "peak_rss_bytes": 322469888,
+      "teacher_forced": {
+        "answer_byte_nll": 5.409042924642563,
+        "answer_byte_perplexity": 223.41765778867617,
+        "byte_accuracy": 0.05056179775280899,
+        "seconds": 0.23448889999963285
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.10256361882961808,
+        "termination_rate": 0.4097222222222222,
+        "mean_bytes": 23.73611111111111,
+        "repetition_stops": 53,
+        "seconds": 0.9105637000002389,
+        "queries_per_second": 158.14379598040446,
+        "examples": [
+          {
+            "target": "iridium",
+            "generated": "iiiiiececeecee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "falcon",
+            "generated": "\ufffd\ufffdD\ufffde]L\ufffd?\ufffd\ufffdO?\ufffd\ufffdO",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "turnstone",
+            "generated": "iiiiiececeece\u0001eecee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "silicon",
+            "generated": "\ufffd]\ufffd\ufffd\ufffd\ufffd\ufffd\ufffdkh\u0006\ufffd\ufffde]\u0006\ufffd\ufffde]L\u0006\ufffd\ufffdO\u0006\ufffdOM\ufffd\ufffd\ufffde]L\u0006\ufffd\ufffdO\u0006\ufffdOM\ufffd\ufffd\ufffde]",
+            "retrieved_value": 6,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "kilo",
+            "generated": "iiiiiececeece\u0001eecee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "nuthatch",
+            "generated": "iiiiiececeecee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "selenium",
+            "generated": "iiiiiececeece\u0001eecee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "arctic",
+            "generated": "iiiiiececeece\u0001eecee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 5.538149356842041,
+      "prose_perplexity": 254.20711721326964,
+      "model_route": "brn_confidence",
+      "training_value_source": "brn_confidence",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.0,
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.32222222222222224,
+      "parser_training_seconds": 0.057906899999579764,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "edrn_stability_confidence",
+      "seed": 70401,
+      "parameters": 77568,
+      "training_seconds": 0.13818090000040684,
+      "peak_rss_bytes": 322072576,
+      "teacher_forced": {
+        "answer_byte_nll": 5.41282441218694,
+        "answer_byte_perplexity": 224.26410829115224,
+        "byte_accuracy": 0.052969502407704656,
+        "seconds": 0.21200020000014774
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.10830033516612175,
+        "termination_rate": 0.4097222222222222,
+        "mean_bytes": 21.819444444444443,
+        "repetition_stops": 56,
+        "seconds": 0.8383266000000731,
+        "queries_per_second": 171.77076332778591,
+        "examples": [
+          {
+            "target": "iridium",
+            "generated": "iiiiiececeecee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "falcon",
+            "generated": "\ufffd\ufffdD\ufffde]L\ufffd?\ufffd\ufffdO?\ufffd\ufffdO",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "turnstone",
+            "generated": "iiiiiececeecee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "silicon",
+            "generated": "/\ufffd\ufffd\ufffd\u0017D\ufffd9\ufffdee]Dh\ufffd\ufffd\u07a8\u0017\ufffd\ufffd\ufffd\u0017\ufffd\ufffd",
+            "retrieved_value": 20,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "kilo",
+            "generated": "iiiiiececeecee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "nuthatch",
+            "generated": "iiiiiececeecee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "selenium",
+            "generated": "iiiiiececeecee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "arctic",
+            "generated": "iiiiiececeecee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 5.538157939910889,
+      "prose_perplexity": 254.20929909982186,
+      "model_route": "edrn_v04_stability_confidence",
+      "training_value_source": "edrn_v04_stability_confidence",
+      "evaluation_memory_route": "edrn_v04_stability_confidence",
+      "retrieval_accuracy": 0.0,
+      "memory_state_bytes": 1426.0,
+      "parser_accuracy": 0.32222222222222224,
+      "parser_training_seconds": 0.057906899999579764,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_clean_value_warmstart",
+      "seed": 70401,
+      "parameters": 77568,
+      "training_seconds": 0.1381493999997474,
+      "peak_rss_bytes": 322084864,
+      "teacher_forced": {
+        "answer_byte_nll": 5.447745104630788,
+        "answer_byte_perplexity": 232.23391188832392,
+        "byte_accuracy": 0.023274478330658106,
+        "seconds": 0.21362559999943187
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.03537757519298574,
+        "termination_rate": 0.0,
+        "mean_bytes": 32.013888888888886,
+        "repetition_stops": 64,
+        "seconds": 0.9474106999996366,
+        "queries_per_second": 151.99321688055164,
+        "examples": [
+          {
+            "target": "iridium",
+            "generated": "/iie/eC/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "falcon",
+            "generated": "\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "turnstone",
+            "generated": "/iie/eC/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "silicon",
+            "generated": "]\u0006Y\ufffdt/\ufffd\ufffd\ufffdt\ufffd/]\ufffd\ufffd\ufffd\ufffdt\ufffd/]\ufffd\ufffd\ufffd\ufffdt\ufffd/]\ufffd\ufffd\ufffd\ufffdt\ufffd/]\ufffd\ufffd\ufffd\ufffdt\ufffd/]\ufffd\ufffd\ufffd",
+            "retrieved_value": 6,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "kilo",
+            "generated": "/iie/eC/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "nuthatch",
+            "generated": "/iie/eC/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "selenium",
+            "generated": "/iie/eC/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "arctic",
+            "generated": "/iie/eC/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          }
+        ]
+      },
+      "prose_nll": 5.538736343383789,
+      "prose_perplexity": 254.35637717239834,
+      "model_route": "brn_global",
+      "training_value_source": "clean",
+      "evaluation_memory_route": "brn_global",
+      "retrieval_accuracy": 0.0,
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.32222222222222224,
+      "parser_training_seconds": 0.057906899999579764,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_half_clean_half_retrieved",
+      "seed": 70401,
+      "parameters": 77568,
+      "training_seconds": 0.1388317000000825,
+      "peak_rss_bytes": 322252800,
+      "teacher_forced": {
+        "answer_byte_nll": 5.412916147046619,
+        "answer_byte_perplexity": 224.2846820713094,
+        "byte_accuracy": 0.05056179775280899,
+        "seconds": 0.24578180000025895
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.03330892566031566,
+        "termination_rate": 0.0,
+        "mean_bytes": 34.0,
+        "repetition_stops": 64,
+        "seconds": 1.120839199999864,
+        "queries_per_second": 128.4751639664436,
+        "examples": [
+          {
+            "target": "iridium",
+            "generated": "iiiiececeeceeceeceeceeceeceeceeceeceeceeceeceece",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "falcon",
+            "generated": "\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "turnstone",
+            "generated": "iiiiececeeceeceeceeceeceeceeceeceeceeceeceeceece",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "silicon",
+            "generated": "]\u0006Y\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\u0006\ufffd\ufffdO\u0006\ufffdO\u0006O\u0000\ufffd\ufffd\ufffd/O]\u0006O\u0006y\ufffd\ufffdO\u0006O\u0000\ufffd\ufffd\ufffd/O]\u0006O\u0006y\ufffd\ufffd",
+            "retrieved_value": 6,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "kilo",
+            "generated": "iiiiececeeceeceeceeceeceeceeceeceeceeceeceeceece",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "nuthatch",
+            "generated": "iiiiececeeceeceeceeceeceeceeceeceeceeceeceeceece",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "selenium",
+            "generated": "iiiiececeeceeceeceeceeceeceeceeceeceeceeceeceece",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "arctic",
+            "generated": "iiiiececeeceeceeceeceeceeceeceeceeceeceeceeceece",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          }
+        ]
+      },
+      "prose_nll": 5.5378031730651855,
+      "prose_perplexity": 254.11913006406974,
+      "model_route": "brn_global",
+      "training_value_source": "mixed",
+      "evaluation_memory_route": "brn_global",
+      "retrieval_accuracy": 0.0,
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.32222222222222224,
+      "parser_training_seconds": 0.057906899999579764,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_80clean_20retrieved",
+      "seed": 70401,
+      "parameters": 77568,
+      "training_seconds": 0.2041378000003533,
+      "peak_rss_bytes": 322277376,
+      "teacher_forced": {
+        "answer_byte_nll": 5.417981114652422,
+        "answer_byte_perplexity": 225.42355847179894,
+        "byte_accuracy": 0.048956661316211875,
+        "seconds": 0.2669471999997768
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.03357031144801724,
+        "termination_rate": 0.0,
+        "mean_bytes": 34.13194444444444,
+        "repetition_stops": 53,
+        "seconds": 1.0514892999999574,
+        "queries_per_second": 136.9486118403733,
+        "examples": [
+          {
+            "target": "iridium",
+            "generated": "iiiiiececeeceeceeceeceeceeceeceeceeceeceeceeceec",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "falcon",
+            "generated": "\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "turnstone",
+            "generated": "iiiiiececeeceeceeceeceeceeceeceeceeceeceeceeceec",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "silicon",
+            "generated": "]\u0006Y\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\u0006\ufffd\ufffdO\u0006\ufffdO\u0006O\u0000\ufffd\ufffd\ufffd/O]\u0006O\u0006y\ufffd\ufffdO\u0006O\u0000\ufffd\ufffd\ufffd/O]\u0006O\u0006y\ufffd\ufffd",
+            "retrieved_value": 6,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "kilo",
+            "generated": "iiiiiececeeceeceeceeceeceeceeceeceeceeceeceeceec",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "nuthatch",
+            "generated": "iiiiiececeeceeceeceeceeceeceeceeceeceeceeceeceec",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "selenium",
+            "generated": "iiiiiececeeceeceeceeceeceeceeceeceeceeceeceeceec",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "arctic",
+            "generated": "iiiiiececeeceeceeceeceeceeceeceeceeceeceeceeceec",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          }
+        ]
+      },
+      "prose_nll": 5.537159442901611,
+      "prose_perplexity": 253.95559855563573,
+      "model_route": "brn_global",
+      "training_value_source": "mixed80",
+      "evaluation_memory_route": "brn_global",
+      "retrieval_accuracy": 0.0,
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.32222222222222224,
+      "parser_training_seconds": 0.057906899999579764,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_corrupt_10",
+      "seed": 70401,
+      "parameters": 77568,
+      "training_seconds": 0.13828269999976328,
+      "peak_rss_bytes": 322183168,
+      "teacher_forced": {
+        "answer_byte_nll": 5.431618875927395,
+        "answer_byte_perplexity": 228.5188898687918,
+        "byte_accuracy": 0.045746388443017656,
+        "seconds": 0.21848700000009558
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.03577389749543418,
+        "termination_rate": 0.0,
+        "mean_bytes": 34.076388888888886,
+        "repetition_stops": 53,
+        "seconds": 0.9560660999995889,
+        "queries_per_second": 150.61720104923907,
+        "examples": [
+          {
+            "target": "iridium",
+            "generated": "iiiieceeceeceeceeceeceeceeceeceeceeceeceeceeceec",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "falcon",
+            "generated": "\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "turnstone",
+            "generated": "iiiieceeceeceeceeceeceeceeceeceeceeceeceeceeceec",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "silicon",
+            "generated": "]\u0006Y\ufffd\ufffd\ufffd\ufffdt\ufffd\ufffd\ufffd\u0006\ufffd\ufffdO\u0006\ufffdO\u0006O\u0000\ufffd\ufffd\ufffd/O]\u0006O\u0006y\ufffd\ufffdO\u0006O\u0000\ufffd\ufffd\ufffd/O]\u0006O\u0006y\ufffd",
+            "retrieved_value": 6,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "kilo",
+            "generated": "iiiieceeceeceeceeceeceeceeceeceeceeceeceeceeceec",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "nuthatch",
+            "generated": "iiiieceeceeceeceeceeceeceeceeceeceeceeceeceeceec",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "selenium",
+            "generated": "iiiieceeceeceeceeceeceeceeceeceeceeceeceeceeceec",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "arctic",
+            "generated": "iiiieceeceeceeceeceeceeceeceeceeceeceeceeceeceec",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          }
+        ]
+      },
+      "prose_nll": 5.537874698638916,
+      "prose_perplexity": 254.13730673068397,
+      "model_route": "brn_global",
+      "training_value_source": "corrupt10",
+      "evaluation_memory_route": "brn_global",
+      "retrieval_accuracy": 0.0,
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.32222222222222224,
+      "parser_training_seconds": 0.057906899999579764,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_corrupt_25",
+      "seed": 70401,
+      "parameters": 77568,
+      "training_seconds": 0.19810659999984637,
+      "peak_rss_bytes": 322215936,
+      "teacher_forced": {
+        "answer_byte_nll": 5.451696124341753,
+        "answer_byte_perplexity": 233.15328769171265,
+        "byte_accuracy": 0.02247191011235955,
+        "seconds": 0.35502919999998994
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.03182196202684532,
+        "termination_rate": 0.0,
+        "mean_bytes": 34.13194444444444,
+        "repetition_stops": 53,
+        "seconds": 1.3776457000003575,
+        "queries_per_second": 104.52614921235745,
+        "examples": [
+          {
+            "target": "iridium",
+            "generated": "/iiie/C/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "falcon",
+            "generated": "\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "turnstone",
+            "generated": "/iiie/C/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "silicon",
+            "generated": "]\u0006Y\ufffd\ufffdqO/\ufffdO\ufffd]\u0006\ufffd\ufffde]\u0006\ufffd\ufffde]\u0006\ufffd\ufffde]\u0006\ufffd\ufffde]\u0006\ufffd\ufffde]\u0006\ufffd\ufffde]\u0006\ufffd\ufffde]\u0006",
+            "retrieved_value": 6,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "kilo",
+            "generated": "/iiie/C/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "nuthatch",
+            "generated": "/iiie/C/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "selenium",
+            "generated": "/iiie/C/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "arctic",
+            "generated": "/iiie/C/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/e/eC/",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          }
+        ]
+      },
+      "prose_nll": 5.539206027984619,
+      "prose_perplexity": 254.47587250624147,
+      "model_route": "brn_global",
+      "training_value_source": "corrupt25",
+      "evaluation_memory_route": "brn_global",
+      "retrieval_accuracy": 0.0,
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.32222222222222224,
+      "parser_training_seconds": 0.057906899999579764,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_corrupt_40",
+      "seed": 70401,
+      "parameters": 77568,
+      "training_seconds": 0.156910899999275,
+      "peak_rss_bytes": 322383872,
+      "teacher_forced": {
+        "answer_byte_nll": 5.433262189229329,
+        "answer_byte_perplexity": 228.89472672453036,
+        "byte_accuracy": 0.028089887640449437,
+        "seconds": 0.2801253999996334
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.03448817380905832,
+        "termination_rate": 0.0,
+        "mean_bytes": 34.291666666666664,
+        "repetition_stops": 55,
+        "seconds": 1.4037841999997909,
+        "queries_per_second": 102.57986946998082,
+        "examples": [
+          {
+            "target": "iridium",
+            "generated": "/iiece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001e",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "falcon",
+            "generated": "\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "turnstone",
+            "generated": "/iiece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001e",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "silicon",
+            "generated": "]\u0006Y\ufffdt\ufffd/]\ufffd\ufffd\ufffd\ufffdt\ufffd/]\ufffd\ufffd\ufffd\ufffdt\ufffd/]\ufffd\ufffd\ufffd\ufffdt\ufffd/]\ufffd\ufffd\ufffd\ufffdt\ufffd/]\ufffd\ufffd\ufffd\ufffdt\ufffd/]",
+            "retrieved_value": 6,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "kilo",
+            "generated": "/iiece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001e",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "nuthatch",
+            "generated": "/iiece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001e",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "selenium",
+            "generated": "/iiece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001e",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "arctic",
+            "generated": "/iiece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001e",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          }
+        ]
+      },
+      "prose_nll": 5.537963390350342,
+      "prose_perplexity": 254.15984760293455,
+      "model_route": "brn_global",
+      "training_value_source": "corrupt40",
+      "evaluation_memory_route": "brn_global",
+      "retrieval_accuracy": 0.0,
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.32222222222222224,
+      "parser_training_seconds": 0.057906899999579764,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_uncertainty_25",
+      "seed": 70401,
+      "parameters": 77568,
+      "training_seconds": 0.1793112999994264,
+      "peak_rss_bytes": 322146304,
+      "teacher_forced": {
+        "answer_byte_nll": 5.449544390042623,
+        "answer_byte_perplexity": 232.65214312396563,
+        "byte_accuracy": 0.02247191011235955,
+        "seconds": 0.28986990000066726
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.10057486123862974,
+        "termination_rate": 0.4305555555555556,
+        "mean_bytes": 24.6875,
+        "repetition_stops": 58,
+        "seconds": 1.0460437000001548,
+        "queries_per_second": 137.66155276302385,
+        "examples": [
+          {
+            "target": "iridium",
+            "generated": "/iie/eC/e/eC/e/eC/e/eC/e",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "falcon",
+            "generated": "\ufffd\ufffdD\ufffde]L\ufffd\ufffdqO\ufffd\u0012\ufffd\ufffd?\ufffd\ufffdO?\ufffd\ufffdO",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "turnstone",
+            "generated": "/iie/eC/e/eC/e",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "silicon",
+            "generated": "/\ufffd\ufffd\ufffdt\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffdOM\ufffd\ufffd\u0004/\ufffdO\ufffd",
+            "retrieved_value": 6,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "kilo",
+            "generated": "/iie/eC/e/eC/e",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "nuthatch",
+            "generated": "/iie/eC/e/eC/e/eC/e/eC/e",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "selenium",
+            "generated": "/iie/eC/e/eC/e",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "arctic",
+            "generated": "/iie/eC/e/eC/e",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 5.5365986824035645,
+      "prose_perplexity": 253.8132302087111,
+      "model_route": "brn_confidence",
+      "training_value_source": "uncertainty25",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.0,
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.32222222222222224,
+      "parser_training_seconds": 0.057906899999579764,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_calibrated_confidence",
+      "seed": 70401,
+      "parameters": 77568,
+      "training_seconds": 0.15062889999990148,
+      "peak_rss_bytes": 322408448,
+      "teacher_forced": {
+        "answer_byte_nll": 5.42891487148073,
+        "answer_byte_perplexity": 227.90180844588517,
+        "byte_accuracy": 0.0449438202247191,
+        "seconds": 0.2644006000000445
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.07841532956967819,
+        "termination_rate": 0.0625,
+        "mean_bytes": 34.145833333333336,
+        "repetition_stops": 53,
+        "seconds": 1.1921959000001152,
+        "queries_per_second": 120.78551855444738,
+        "examples": [
+          {
+            "target": "iridium",
+            "generated": "iiiiecece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eec",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "falcon",
+            "generated": "\ufffd\ufffdD\ufffde]L\ufffd?\ufffd\ufffdO?\ufffd\ufffdO",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "turnstone",
+            "generated": "iiiiecece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eec",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "silicon",
+            "generated": "/\ufffd\ufffd\ufffdt\ufffd\ufffd\ufffd/3\ufffd\ufffdqO\ufffd",
+            "retrieved_value": 6,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "kilo",
+            "generated": "iiiiecece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eec",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "nuthatch",
+            "generated": "iiiiecece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eec",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "selenium",
+            "generated": "iiiiecece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eec",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "arctic",
+            "generated": "iiiiecece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eece\u0001eec",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          }
+        ]
+      },
+      "prose_nll": 5.535342693328857,
+      "prose_perplexity": 253.49464367703553,
+      "model_route": "brn_confidence",
+      "training_value_source": "calibrated",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.0,
+      "confidence_calibration": {
+        "edges": [
+          0.0,
+          0.1,
+          0.2,
+          0.30000000000000004,
+          0.4,
+          0.5,
+          0.6000000000000001,
+          0.7000000000000001,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "reliability": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "bin_counts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bin_correct": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "heldout_calibration_episodes": []
+      },
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.32222222222222224,
+      "parser_training_seconds": 0.057906899999579764,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_hard_confidence_gate",
+      "seed": 70401,
+      "parameters": 77568,
+      "training_seconds": 0.18436090000068361,
+      "peak_rss_bytes": 322310144,
+      "teacher_forced": {
+        "answer_byte_nll": 5.4092271659109326,
+        "answer_byte_perplexity": 223.4588243334951,
+        "byte_accuracy": 0.04975922953451043,
+        "seconds": 0.2786033000002135
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.06860149909780852,
+        "termination_rate": 0.4513888888888889,
+        "mean_bytes": 18.65277777777778,
+        "repetition_stops": 53,
+        "seconds": 0.9300271000001885,
+        "queries_per_second": 154.83419784216053,
+        "examples": [
+          {
+            "target": "iridium",
+            "generated": "iiiiiececeecee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "falcon",
+            "generated": "\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "turnstone",
+            "generated": "iiiiiececeecee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "silicon",
+            "generated": "]\u0006Y\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\u0006\ufffd\ufffdO\u0006O\u0006y\ufffd\ufffdO\u0006O\u0000\ufffd\ufffd\ufffd/O]\u0006O\u0006y\ufffd\ufffdO\u0006O\u0000\ufffd\ufffd\ufffd/O]\u0006O",
+            "retrieved_value": 6,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "kilo",
+            "generated": "iiiiiececeecee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "nuthatch",
+            "generated": "iiiiiececeecee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "selenium",
+            "generated": "iiiiiececeecee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "arctic",
+            "generated": "iiiiiececeecee",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 5.538157939910889,
+      "prose_perplexity": 254.20929909982186,
+      "model_route": "brn_confidence",
+      "training_value_source": "calibrated_hard",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.0,
+      "confidence_calibration": {
+        "edges": [
+          0.0,
+          0.1,
+          0.2,
+          0.30000000000000004,
+          0.4,
+          0.5,
+          0.6000000000000001,
+          0.7000000000000001,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "reliability": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "bin_counts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bin_correct": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "heldout_calibration_episodes": []
+      },
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.32222222222222224,
+      "parser_training_seconds": 0.057906899999579764,
+      "parser_parameters": 40195
+    }
+  ],
+  "parser_runs": [
+    {
+      "seed": 70401,
+      "seconds": 0.057906899999579764,
+      "parameters": 40195,
+      "final_loss": 8.831632137298584
+    }
+  ],
+  "paired": [
+    {
+      "seed": 70401,
+      "brn_clean_minus_retrieved": 0.0,
+      "brn_mixed_minus_retrieved": 0.0,
+      "brn_retrieved_minus_direct": 0.0,
+      "brn_retrieved_minus_edrn": 0.0
+    }
+  ]
+}

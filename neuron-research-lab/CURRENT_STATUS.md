@@ -1,8 +1,52 @@
 # Current status
 
-## Active resume point — 2026-12-08
+## Active resume point — 2026-12-09
 
-**Latest cycle — M12 EDRN support-threshold retrieval sweep:** Five fresh seeds tested the same Domain D held-out episodes and learned-parser predictions across last-write, BRN-global, and packed EDRN thresholds 1/2/3. Parser field accuracy was 99.89% ± 0.22%. Mean exact retrieval: BRN-global 64.88% ± 2.21%; last-write 60.93% ± 0.73%; EDRN threshold 1 60.93% ± 0.73%; threshold 2 55.25% ± 2.25%; threshold 3 40.16% ± 1.93%. Threshold 1 exactly matched last-write on all five seeds because it immediately commits each changed observation; it did not beat BRN (−3.96 ± 1.93 pp, 0/5 wins). Threshold 2 trailed BRN by 9.63 ± 0.75 pp; threshold 3 by 24.72 ± 0.63 pp. EDRN state estimate was 1,426 B vs BRN 2,370 B, with measured memory pass ~1.97–2.00 ms/episode vs BRN ~8.70 ms; parser/runtime inclusion and this small CPU task limit generalization of the timing. The fixed support-threshold hypothesis failed: higher confirmation counts add stale-revision lag, and threshold 1 collapses to last-write semantics, while BRN's adaptive posterior wins on this mixed noise/revision stream. This is a retrieval-only synthetic benchmark, not a language-model result. Artifacts: `experiments/milestone_08/M12-EDRN-SUPPORT-THRESHOLD-RETRIEVAL-V01_20261208_183235.md`, matching raw JSON and SVG, config `experiment_configs/m12_edrn_support_threshold_retrieval_v01.json`, runner `scripts/run_m12_edrn_support_threshold_retrieval_v01.py`, leaderboard `results/leaderboard/edrn_retrieval_threshold.csv`. **Next:** instrument a follow-up to separate correct-revision lag from noise-induced overwrites at intermediate checkpoints; use the error decomposition to design one adaptive rule, then compare it with BRN on fresh seeds before reconnecting memory to the decoder.
+**M13 explicit uncertainty V01 complete (three-seed screen):** 25% incorrect value inputs marked confidence 0.05 reached 32.37% ± 8.69%; same corruption unmarked 26.12% ± 9.49%. It recovers ~6 pp but remains below 50/50 39.74%, 80/20 49.73%, and clean-only 56.91%; prose PPL 11.47 vs 11.00 clean-only. Weak high-variance effect, not a breakthrough. Next: calibrate confidence using actual BRN error likelihoods and assess whether a learned gate improves robust answer generation. Report: `experiments/milestone_08/M13-BRN-EXPLICIT-UNCERTAINTY-V01_20261209_223323.md`.
+
+# Current status
+
+## Active resume point — 2026-12-09
+
+**M13 corruption V01 complete (negative):** three paired seeds showed clean-only 50.81% ± 3.87%; 80/20 44.06% ± 1.95%; 10% target-preserving wrong-ID corruption 42.01% ± 2.31%; 25% 24.61%; 40% 14.85%; standard BRN 16.20%. Corrupted input with correct byte targets hurts, increasingly with corruption. Next try explicit memory uncertainty signaling rather than silently replacing a clean value with a wrong one. Report: `experiments/milestone_08/M13-BRN-TARGET-PRESERVING-CORRUPTION-V01_20261209_194128.md`.
+
+# Current status
+
+## Active resume point — 2026-12-09
+
+**M13 V02 clean/retrieved exposure experiment complete:** across five fresh paired seeds, 80/20 clean/retrieved scored 48.84% ± 3.35% exact answers; 50/50 scored 39.38% ± 4.48%; clean-only scored 54.93% ± 3.69%; standard BRN retrieved 19.91% ± 3.10%. The 80/20 mixture improves on 50/50 but does not beat clean-only. Keep as a robustness option, not a replacement. Raw completed; automatic plot step failed for missing color map and report reconstructed. Report: `experiments/milestone_08/M13-BRN-CLEAN-TO-NOISY-MIX-V02_20261209_125026.md`. Next: reduce reliance on clean IDs with retrieval-corruption augmentation/confidence-aware sampling.
+
+# Current status
+
+## Active resume point — 2026-12-09
+
+**M10 BRN natural-text side-channel V01 complete (screening):** 3 seeds × 6 controls completed; held-out parser accuracy 98.19%. BRN confidence exact synthetic free answers 3.41%; direct 0%; EDRN stability confidence 5.50%. Shakespeare PPL direct 13.88, BRN confidence 13.45, EDRN confidence 12.96. Memory was applied to factual answer positions, not ordinary prose. The raw runner crashed only in report finalization due config key mismatch; all 18 records are preserved and report reconstructed. Do not claim BRN improves prose. Next: repair config gate, integrate BRN-retrieved natural-document context into prose continuation, compare matched byte LMs. Report: `experiments/milestone_08/M10-BRN-NATURAL-TEXT-SIDECHANNEL-V01_20261209_123612.md`.
+
+# Current status
+
+## Active resume point — 2026-12-09
+
+**Natural text memory probe V01 complete (negative):** a 4-byte causal n-gram cache degraded the matched tiny GRU on Tiny Shakespeare, NLL 3.4595 ± 0.0202 vs 3.3771 ± 0.0101, worsening on all three seeds. Reject simple cache-logit bias at this budget. This is an associative baseline screen, not BRN. Next: test relational fact-memory side channel in causal byte generation while measuring prose loss separately. Report: `experiments/milestone_08/NATURAL-TEXT-MEMORY-PROBE-V01_20261209_123235.md`.
+
+## Active resume point — 2026-12-09
+
+**M10 V01R1 fresh-domain unconstrained byte generation complete:** five paired seeds; EDRN stability-confidence 24.14% ± 2.80% exact answers vs 0.09% EDRN-global and 15.95% BRN-confidence. Paired improvement +24.05 ± 2.96 pp vs EDRN-global and +8.19 ± 3.73 pp vs BRN-confidence, 5/5. Parser accuracy 99.65%. The no-candidate-list synthetic answer-generation gate passed. Natural-text generation remains untested. Next resume: build the natural-text relational byte-LM integration with matched byte baselines. Report: `experiments/milestone_08/M10-EDRN-FREE-BYTE-GENERATION-V01R1-DOMAIN-D_20261209_115842.md`; roadmap: `RESEARCH_ROADMAP.md`.
+
+## Active resume point — 2026-12-09
+
+**Language-facing copy-gate confirmation:** M08 V03 fresh five-seed run passed its criterion: BRN+copy 48.98% vs plain BRN 26.57% (+22.36 ± 14.25 pp, positive 5/5); gated last-write matched BRN+copy on average. This is controlled answer classification, not open-ended generation. Next: causal byte continuation with unconstrained decoding and separate prose/factual metrics. Report: `experiments/milestone_08/M08-BRN-LANGUAGE-BRIDGE-V03-COPY-GATE-CONFIRM_20261209_114624.md`.
+
+## Active resume point — 2026-12-09
+
+**CBRM V01 milestone result:** Compositional Byte Relation Memory was implemented and tested on five paired seeds with four held-out spellings, 48 relation slots, repeated queries, and isolated conflicting writes. Exact retrieval was 91.67% for CBRM and EDRN, ~68.83% mean for last-write, and 91.67% for categorical memory on the seen-value subset. CBRM estimated state was 9,496 B. This establishes that byte-string memory can retain unseen spellings after observation, not infer novel values; the EDRN tie means CBRM did not beat the strongest control. Query wording and neural language generation remain open. Report: `experiments/milestone_04/CBRM-COMPOSITIONAL-TRANSFER-V01_20261209_113653.md`; runner: `scripts/run_cbrm_compositional_transfer_v01.py`.
+
+## Active resume point — 2026-12-09
+
+**M13 BRN-supervised relational byte generation reproduced on five fresh seeds.** Clean-value warmstart reached 52.36% ± 5.85% exact synthetic answer generation vs 19.14% ± 1.58% standard BRN-global (+33.22 ± 4.97 pp, 5/5); 50/50 clean/retrieved training scored 36.23%. BRN retrieval was 63.59% ± 3.84%. Warmstart decoder training took 42.6 vs 35.3 s/seed. This is a replicated fixed-vocabulary synthetic QA result, not open-ended language-model evidence.
+
+**Roadmap checkpoint:** COMPLETE — trainable byte-LM baseline exists; COMPLETE — parser/BRN controlled-text pipeline; COMPLETE — BRN-conditioned synthetic answer generation and fresh-seed replication. PENDING — compositional transfer to held-out value spellings and wording (next); PENDING — BRN-backed natural-text model with matched LM baselines; PENDING — multi-document continual learning; PENDING — efficiency/scale comparison.
+
+**Next experiment:** test a compositional value encoder on held-out lexical combinations and query wording, keeping fixed-ID BRN, direct, last-write, BRN-confidence, and EDRN controls. Roadmap: `RESEARCH_ROADMAP.md`; detailed gates/history: `docs/ROADMAP_TO_LANGUAGE_GENERATION.md`. M13 report/raw/graph: `experiments/milestone_08/M13-BRN-SUPERVISED-RELATIONAL-BYTE-GENERATION-V01R1-FRESH-SEEDS_20261208_214000.md` and matching result files.
 
 ## Prior resume notes
 

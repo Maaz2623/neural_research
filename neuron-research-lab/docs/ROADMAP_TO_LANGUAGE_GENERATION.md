@@ -1,36 +1,55 @@
-# Research Roadmap — Toward Language Generation with BRN
+# Roadmap to a BRN-backed language-generation model
 
-**Roadmap owner:** Neuron Research Lab  
-**Updated:** 2026-12-08
-**Ultimate objective:** build a model that learns and generates language, while testing whether the BRN relational memory provides measurable benefits in learning, retention, or efficiency.
+Updated 2026-12-09. This living plan uses **COMPLETE**, **IN PROGRESS**, and **PENDING** labels. The compact roadmap also appears in every research response in this chat.
 
-This is an evidence-gated roadmap, not a promise of dates or a claim that BRN will win. Relational memory and source-aware EDRN remain competing memory candidates; neither has shown a general text-generation gain. The RNN/GRU/LSTM/Transformer comparison is a fixed decoder reference.
+## How far we are
 
-## Where we are
+We are not starting from zero: M09 established trainable Tiny Shakespeare byte-LM baselines, and M13 connected BRN to a byte-GRU that generates answers from retrieved relational values without answer-byte hints. M13's five-seed fresh reproduction reached 52.36% ± 5.85% exact synthetic answers, compared with 19.14% ± 1.58% for standard BRN-global training. This is meaningful progress for controlled fact-answer generation.
 
-- The lab has reproducible experiment configs, runners, per-seed result records, checkpoints, reports, and plots.
-- Confidence-aware relational-memory routing has fresh-seed-confirmed results on **synthetic structured-recall tasks**. A new EDRN stable/pending confidence route is the current candidate, but its slight pooled lead over BRN-confidence needs validation on a different fact domain and query templates. No condition has yet shown a reliable natural-text generation gain.
-- A small causal byte predictor has been trained on Tiny Shakespeare. In M09 V02, four roughly parameter-matched models were trained for 250 updates across three seeds. Transformer validation perplexity was 20.66 ± 0.59; all samples were still mostly garbled. BRN was not part of that run.
-- We therefore have a language-model training path and a promising memory component, but not yet a BRN-augmented language model.
+We have **not** yet demonstrated a BRN-backed model that learns broad language from text and generates useful open-ended passages. M13 trained a fixed categorical value-ID-to-spelling map using clean synthetic value IDs; its test used the same value vocabulary and template family. The immediate missing capability is compositional transfer to unseen spellings/word combinations. After that we need a real-text BRN integration test, long-context/multi-document retention, and fair matched comparisons.
 
-**Latest transfer gate:** M09 V05R1 evaluated stability-confidence EDRN with a parser that passed a new-domain held-out gate (99.69% mean field accuracy). Exact candidate selection was 35.7% ± 3.8% for EDRN-confidence, 34.3% ± 4.1% BRN-confidence, and 4.5% ± 2.3% EDRN-global. EDRN-confidence beat its global control on 5/5 seeds and BRN-confidence on 4/5 (+1.48 ± 3.23 pp), with lower estimated memory state (1,426 B vs 2,370 B). This supports transfer to a second synthetic fact domain and different query wording; it remains candidate-ranked QA. **Next:** test unconstrained byte continuation so the model must generate a response without a supplied answer list. Score fact correctness separately from prose perplexity. Report: [M09 V05R1](../experiments/milestone_08/M09-EDRN-BYTE-LM-V05R1-PARSER-AUGMENT_20261208_145755.md); [architecture/interface design](../architectures/experimental/edrn_stability_confidence_decoder_v01.md).
+## Milestones and status
 
-## Evidence map
-
-| Capability | Current evidence | Status |
+| Milestone | Status | Exit evidence |
 |---|---|---|
-| Store and retrieve structured changing facts | Synthetic online relational-memory experiments | Demonstrated on controlled tasks |
-| Adjust to changing reliability of information sources | EDRN V0.6 source score fell after independent correction and recovered with new corroboration | Mechanism shown on synthetic tuples; memory cost and collusion remain open |
-| Help a decoder use memory | Confidence-aware BRN routing beat its memory controls on synthetic answer retrieval | Confirmed on that task only |
-| Parse relationships from text | Earlier generated-template parser experiments | Prototype; needs stronger wording and noise tests |
-| Predict bytes in real text | Tiny Shakespeare RNN/GRU/LSTM/Transformer baseline | Training works; outputs remain weak |
-| BRN improves text loss or generation | No direct matched experiment yet | **Open — immediate target** |
-| Continuously learn from documents without forgetting | No real-text demonstration | Open |
-| Beat strong language models on quality and efficiency | No evidence | Long-term objective |
+| Reproducible byte-LM baseline and experiment records | **COMPLETE** | Tiny Shakespeare RNN/GRU/LSTM/Transformer baselines and reproducible experiment artifacts exist. |
+| Parser → BRN → controlled text retrieval | **COMPLETE for synthetic text** | Parser and BRN work on generated fact statements and held-out templates; natural document ingestion remains open. |
+| BRN-conditioned byte answer generation | **COMPLETE for fixed-vocabulary synthetic QA** | M13 fresh-seed replication: 52.36% ± 5.85% vs 19.14% ± 1.58% standard BRN-global, +33.22 ± 4.97 pp, positive on 5/5 seeds. |
+| Compositional value/wording transfer | **PENDING — next** | Generalize to held-out value spellings/combinations and query wording; compare fixed-ID and compositional BRN paths under paired seeds. |
+| BRN-backed natural-text byte model | **PENDING** | Train and evaluate on a real text corpus; report language loss, free-form samples, memory-grounded fact accuracy, and matched RNN/GRU/Transformer baselines separately. |
+| Continual multi-document language learning | **PENDING** | Measure retention, forgetting, revisions, contradictions, and update cost over document streams. |
+| Matched efficiency/scale and useful-model claim | **PENDING** | Fresh-seed and held-out-text reproduction under parameter, training-compute, and inference-compute budgets. |
+
+## Current M13 baseline comparison
+
+| Route | Exact synthetic answer generation |
+|---|---:|
+| BRN + clean-value warmstart | **52.36% ± 5.85%** |
+| BRN + 50/50 clean/retrieved training | 36.23% ± 4.88% |
+| Standard BRN-global | 19.14% ± 1.58% |
+| Last-write | 15.44% ± 3.27% |
+| BRN-confidence | 14.98% ± 1.48% |
+| EDRN stability-confidence | 7.20% ± 1.20% |
+| Direct | 0.00% |
+
+BRN retrieval was 63.59% ± 3.84%; clean warmstart trained for 42.6 vs 35.3 seconds/seed for standard BRN. Conventional byte-LM cross-entropy scores from M09 are not directly comparable to these synthetic exact-answer scores; M13 also has a larger decoder and a different training mix.
+
+## Next gate: compositional transfer
+
+Test whether BRN-retrieved value content can support held-out spelling combinations and query wording instead of relying on a fixed category-ID lookup. Preserve fixed-ID BRN as an ablation, alongside direct, last-write, BRN-global, BRN-confidence, and EDRN. Use identical seeds/data/budgets, parser-accuracy gate ≥95%, and report exact generation, retrieval, prose loss, parameters, state, and runtime. Set the held-out generation threshold in the experiment config before execution. If transfer passes, move to a small real-text byte model with BRN updates from documents and held-out language metrics.
+
+## Definitions of distance to the goal
+
+- **Trainable byte-level LM:** **COMPLETE as a baseline.** Small conventional models train and generate byte sequences; output quality is weak at the tested budget.
+- **BRN-based controlled language-generation prototype:** **COMPLETE in a narrow synthetic QA setting.**
+- **BRN-backed general language-generation model:** **PENDING.** Needs lexical transfer, real-text integration, fluent held-out generation, and matched baseline evaluation.
+- **Useful LLM-scale replacement or companion:** **LONG-TERM PENDING.** No evidence yet on broad language quality, scaling, or overall efficiency.
+
+## Historical research records
 
 ## Research path
 
-### Stage 1 — Make BRN language-facing (in progress)
+### Stage 1 — Make BRN language-facing (COMPLETE for controlled synthetic text; natural text PENDING)
 
 **Question:** Can a learned text parser turn statements into relation events, and can confidence-aware BRN use those events to answer later questions?
 
@@ -56,7 +75,7 @@ Use the same decoder and data for no memory, last-write memory, BRN with a globa
 
 **Predeclared initial gate:** evaluate five paired seeds on fresh test templates. Require at least 95% parser field exact match on the in-domain split; BRN end-to-end answer accuracy must exceed no-memory by at least 5 percentage points on average and be positive on at least 4/5 seeds; BRN must be within 2 points of last-write on held-out paraphrases while using less memory state. Report every condition even if the gate fails. If the parser misses its gate, fix the text interface before interpreting the memory result.
 
-### Stage 2 — Stress the relational update rule
+### Stage 2 — Stress the relational update rule (COMPLETE on several synthetic protocols; natural-document transfer PENDING)
 
 After Stage 1 passes its parser gate, vary one factor at a time:
 
@@ -70,7 +89,7 @@ After Stage 1 passes its parser gate, vary one factor at a time:
 
 Measure learning-before/after accuracy, forgetting, revision lag, false updates, backward/forward transfer, memory, and compute. Keep the no-memory, last-write, and BRN controls paired on identical streams. Only introduce replay or other continual-learning baselines when they address a specific failure in this stage.
 
-### Stage 3 — Connect BRN to byte-level language modeling (initial integration complete)
+### Stage 3 — Connect BRN to byte-level language modeling (initial controlled integration COMPLETE; open-ended language model PENDING)
 
 Use the Stage 1 parser and memory in a causal byte decoder. Train and evaluate the same corpus and split with:
 
@@ -83,17 +102,17 @@ Initially test passages with explicit recurring facts and later questions or con
 
 **Measures:** validation cross-entropy and byte perplexity, exact fact-answer accuracy, generation samples, bytes/tokens per second, training and inference time, parameters, memory state, and peak memory. Separate ordinary next-byte quality from fact-retention accuracy; do not collapse them into a single score.
 
-### Stage 4 — Continual learning across documents
+### Stage 4 — Continual learning across documents (synthetic mechanism tests COMPLETE; language-document evaluation PENDING)
 
 Feed documents sequentially, with relationships introduced, revised, contradicted, and revisited. Test whether BRN can update stored knowledge without retraining the full decoder and without damaging earlier language behavior. Compare against the fixed decoder, replay, and a simple key-value memory on identical document order and budget.
 
 Require fresh-seed replication and at least one held-out text source before making broad claims. Report forgetting and update cost alongside language loss.
 
-### Stage 5 — Efficiency and scale
+### Stage 5 — Efficiency and scale (PENDING)
 
 Only optimize the variants that show an accuracy or retention benefit. Profile the actual hot path; then evaluate sparse writes, batching, precision, state compression, and conditional routing. Test equal-parameter, equal-training-budget, and equal-inference-budget settings where feasible. Maintain a Pareto view across language loss, recall, throughput, parameter count, and memory.
 
-### Stage 6 — Broader language feasibility
+### Stage 6 — Broader language feasibility (PENDING)
 
 Progress from byte prediction and controlled relational text to a larger small corpus, longer contexts, multi-document retention, and unseen-text generalization. Compare against appropriately sized RNN/GRU/LSTM/Transformer decoders. A small successful prototype is not an LLM; any claim of language-model improvement must follow matched evaluation and independent replication.
 
@@ -117,9 +136,9 @@ Five fresh paired seeds compared last-write, BRN V0.11 and packed EDRN V0.4 acro
 
 EDRN V0.5 adds a pending source ID: repeated candidate statements from the same ID do not increase support; a distinct source confirms and commits. An explicit trusted flag can authorize a one-shot update. Five paired seeds tested six controlled protocols with a 100%-accurate shared parser. V0.5 reached 100% revised-key accuracy for same-document independent sources, delayed independent corroboration, and trusted one-shot revisions; it rejected 100% of repeated same-source noise. It did not update untrusted one-shot or same-source repeated revisions (0% revision accuracy). It also accepted two-source coordinated false noise, showing provenance is not truth validation. The preregistered gate passed. Estimated state was 2,082 B vs 1,426 B V0.4, 2,370 B BRN and 17,936 B last-write. Source and trust metadata were supplied externally, not inferred from text; the test used one update transaction and is not a language-model evaluation. Next: sequential documents with source reliability changes and trusted-source errors, then integrate with the byte decoder. Report/raw/graph: `experiments/milestone_03/M03-EDRN-PROVENANCE-V01_20261208_122433.md`, `results/raw/M03-EDRN-PROVENANCE-V01_20261208_122433.json`, `results/plots/M03-EDRN-PROVENANCE-V01_20261208_122433.svg`.
 
-## Immediate work item
+## Immediate work item — PENDING: compositional value transfer
 
-Run an EDRN support-threshold sweep against BRN and last-write on matched noisy/revision streams; measure stable-fact accuracy, revision delay, noise acceptance, memory and compute. Then test the best retrieval rule in the no-hint decoder.
+Test a compositional value encoder with held-out spellings/word combinations and held-out query wording. Compare it to the fixed-ID BRN route that currently leads M13, plus direct, last-write, BRN-confidence, and EDRN. Only after transfer passes should we begin a BRN-backed real-text byte-LM evaluation.
 
 ## Decision rules
 
@@ -162,3 +181,13 @@ Five fresh seeds compared actual memory against correct value IDs using the same
 ### M12 — EDRN threshold retrieval diagnosis
 
 A five-seed retrieval-only sweep on Domain D compared last-write, BRN-global, and EDRN support thresholds 1/2/3 using the same parser predictions and held-out streams. BRN-global scored 64.88% ± 2.21%; last-write and threshold 1 both scored 60.93% ± 0.73%; threshold 2 55.25% ± 2.25%; threshold 3 40.16% ± 1.93%. Threshold 1 matched last-write exactly on every seed; thresholds 2/3 incurred increasingly damaging revision lag. The fixed-threshold improvement hypothesis failed, though EDRN retained lower estimated memory and memory-pass time. Next: checkpoint and classify revision-lag vs noise-overwrite errors, then test a single adaptive rule against BRN. Report: `experiments/milestone_08/M12-EDRN-SUPPORT-THRESHOLD-RETRIEVAL-V01_20261208_183235.md`.
+
+
+## M13 — BRN-supervised relational byte generation
+
+A decoder-training intervention kept BRN as the primary memory and evaluated every BRN variant using actual retrieved value IDs; no answer-byte hints or oracle test IDs were used. Five paired seeds gave 53.47% ± 5.13% exact answers for clean-value warmstart, 39.05% ± 6.59% for a 50/50 clean/retrieved mix, and 19.21% ± 4.44% for standard BRN training. Clean warmstart beat standard BRN on all five seeds (+34.26 ± 7.07 pp). Tiny Shakespeare PPL was 11.24 vs 11.47; training took 35.7 vs 33.0 seconds/seed. This indicates a strong value-to-byte supervision signal, but remains synthetic short-answer generation and needs fresh-seed/domain replication. Full method: `experiments/milestone_08/M13-BRN-SUPERVISED-RELATIONAL-BYTE-GENERATION-V01_20261208_210708.md`; design `architectures/experimental/brn_supervised_relational_byte_generation_v01.md`.
+
+
+### M13 V01R1 fresh-seed replication
+
+The clean-value BRN warmstart repeated on five fresh seeds: 52.36% ± 5.85% exact generation vs 19.14% ± 1.58% standard BRN, paired gain +33.22 ± 4.97 pp (5/5); mixed training scored 36.23%. BRN retrieval was 63.59%. Decoder training cost rose to 42.6 vs 35.3 s/seed. This supports a repeatable synthetic supervised signal, but the vocabulary and templates are unchanged and the value encoder is a fixed ID lookup. Next, test compositional value representations and lexical/template transfer. Full report: `experiments/milestone_08/M13-BRN-SUPERVISED-RELATIONAL-BYTE-GENERATION-V01R1-FRESH-SEEDS_20261208_214000.md`.

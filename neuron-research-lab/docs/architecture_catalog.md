@@ -73,3 +73,13 @@ Using the M11 V02 persistent-context decoder, an oracle categorical value ID yie
 ## EDRN support-threshold sweep (M12)
 
 On five fresh Domain D seeds with a shared held-out parser, BRN-global achieved 64.88% ± 2.21% exact retrieval; last-write and EDRN threshold 1 both scored 60.93% ± 0.73%; threshold 2 scored 55.25% ± 2.25%; threshold 3 scored 40.16% ± 1.93%. Threshold 1 exactly matched last-write on every seed because it commits each changed observation immediately. Higher fixed thresholds incur revision lag and did not improve final accuracy on this mixed noise/revision stream. EDRN uses 1,426 B vs BRN 2,370 B and was faster in this CPU memory-pass microbenchmark, but it did not beat BRN on accuracy. This is a retrieval-only synthetic diagnostic. See M12 versioned report and raw results.
+
+
+## M13 — BRN-supervised relational byte generation
+
+A decoder-training intervention kept BRN as the primary memory and evaluated every BRN variant using actual retrieved value IDs; no answer-byte hints or oracle test IDs were used. Five paired seeds gave 53.47% ± 5.13% exact answers for clean-value warmstart, 39.05% ± 6.59% for a 50/50 clean/retrieved mix, and 19.21% ± 4.44% for standard BRN training. Clean warmstart beat standard BRN on all five seeds (+34.26 ± 7.07 pp). Tiny Shakespeare PPL was 11.24 vs 11.47; training took 35.7 vs 33.0 seconds/seed. This indicates a strong value-to-byte supervision signal, but remains synthetic short-answer generation and needs fresh-seed/domain replication. Full method: `experiments/milestone_08/M13-BRN-SUPERVISED-RELATIONAL-BYTE-GENERATION-V01_20261208_210708.md`; design `architectures/experimental/brn_supervised_relational_byte_generation_v01.md`.
+
+
+### M13 V01R1 fresh-seed replication
+
+The clean-value BRN warmstart repeated on five fresh seeds: 52.36% ± 5.85% exact generation vs 19.14% ± 1.58% standard BRN, paired gain +33.22 ± 4.97 pp (5/5); mixed training scored 36.23%. BRN retrieval was 63.59%. Decoder training cost rose to 42.6 vs 35.3 s/seed. This supports a repeatable synthetic supervised signal, but the vocabulary and templates are unchanged and the value encoder is a fixed ID lookup. Next, test compositional value representations and lexical/template transfer. Full report: `experiments/milestone_08/M13-BRN-SUPERVISED-RELATIONAL-BYTE-GENERATION-V01R1-FRESH-SEEDS_20261208_214000.md`.
