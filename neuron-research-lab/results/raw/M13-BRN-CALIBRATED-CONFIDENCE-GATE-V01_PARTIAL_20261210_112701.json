@@ -1,0 +1,1573 @@
+{
+  "experiment_id": "M13-BRN-CALIBRATED-CONFIDENCE-GATE-V01",
+  "timestamp": "20261210_112701",
+  "config": {
+    "experiment_id": "M13-BRN-CALIBRATED-CONFIDENCE-GATE-V01",
+    "research_question": "Can a retrieval confidence signal calibrated on disjoint training episodes improve free answer generation under actual BRN retrieval?",
+    "hypothesis": "A 25% corruption condition with confidence=0.05 teaches the confidence-routed decoder to ignore wrong retrieved IDs, improving over unmarked corruption and standard BRN training.",
+    "seeds": [
+      70501,
+      70507,
+      70513
+    ],
+    "source_config": "experiment_configs/m10_edrn_free_byte_generation_v01r1.json",
+    "domain_spec": "experiment_configs/m10_edrn_domain_d.json",
+    "template_variant": "ledger_v2",
+    "train_parser_examples": 20000,
+    "parser_epochs": 10,
+    "parser_batch_size": 128,
+    "parser_learning_rate": 0.002,
+    "train_episodes": 12,
+    "test_episodes": 6,
+    "noise_rates": [
+      0.15,
+      0.4
+    ],
+    "revision_probability": 0.25,
+    "updates_per_episode": 720,
+    "steps": 250,
+    "batch_size": 32,
+    "context_length": 128,
+    "hidden_size": 64,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "eval_batches": 40,
+    "generation_max_bytes": 48,
+    "cpu_threads": 4,
+    "baseline_routes": [
+      "direct",
+      "last_write",
+      "brn_global",
+      "brn_confidence",
+      "edrn_v04_stability_confidence"
+    ],
+    "brn_training_variants": [
+      "brn_global_retrieved",
+      "brn_clean_value_warmstart",
+      "brn_half_clean_half_retrieved"
+    ],
+    "mixed_clean_fraction": 0.5,
+    "evaluation_rule": "Every BRN training variant is evaluated using actual brn_global memory retrieval on held-out episodes. Clean target value IDs are used only to construct decoder training inputs for the named supervised diagnostics; target answer characters/bytes remain ordinary teacher-forced training labels and no oracle IDs, answers, or candidate lists are supplied at evaluation.",
+    "primary_metric": "normalized exact free-generation answer match",
+    "decision_rule": "Three-seed screening only; report each paired seed and prose perplexity. Calibration uses held-out training episodes only; evaluation episodes are never used to fit calibration.",
+    "primary_success_criterion": "Calibrated confidence improves exact generation over ordinary BRN confidence on all or nearly all paired seeds with no >2% mean prose perplexity regression.",
+    "leaderboard_file": "m13_brn_calibrated_confidence_gate_v01.csv",
+    "corruption": "25% of training inputs receive an incorrect value ID and explicit confidence 0.05; remaining examples receive correct value ID and confidence 1.0. Model uses confidence-routed value embedding; evaluation uses actual BRN confidence scores.",
+    "conditions": [
+      [
+        "brn_confidence",
+        "brn_confidence",
+        null
+      ],
+      [
+        "brn_uncertainty_25",
+        "brn_confidence",
+        "uncertainty25"
+      ],
+      [
+        "brn_calibrated_confidence",
+        "brn_confidence",
+        "calibrated"
+      ],
+      [
+        "brn_hard_confidence_gate",
+        "brn_confidence",
+        "calibrated_hard"
+      ]
+    ],
+    "calibration_bins": 10,
+    "calibration_prior": 2.0,
+    "paired_comparisons": [
+      [
+        "brn_calibrated_confidence",
+        "brn_confidence"
+      ],
+      [
+        "brn_hard_confidence_gate",
+        "brn_confidence"
+      ],
+      [
+        "brn_uncertainty_25",
+        "brn_confidence"
+      ],
+      [
+        "brn_calibrated_confidence",
+        "brn_uncertainty_25"
+      ]
+    ],
+    "primary_comparison_key": "brn_calibrated_confidence_minus_brn_confidence",
+    "primary_candidate": "brn_calibrated_confidence",
+    "primary_baseline": "brn_confidence",
+    "primary_min_gain": 0.02,
+    "primary_min_positive_seeds": 3,
+    "_stamp": "20261210_112701",
+    "_config_path": "experiment_configs\\m13_brn_calibrated_confidence_gate_v01.json",
+    "pilot_only": false
+  },
+  "completed_seeds": [
+    70501,
+    70507,
+    70513
+  ],
+  "runs": [
+    {
+      "condition": "brn_confidence",
+      "seed": 70501,
+      "parameters": 77568,
+      "training_seconds": 33.71729069999947,
+      "peak_rss_bytes": 365473792,
+      "teacher_forced": {
+        "answer_byte_nll": 1.346191486619689,
+        "answer_byte_perplexity": 3.84276241401157,
+        "byte_accuracy": 0.6709668469968095,
+        "seconds": 0.5301988999999594
+      },
+      "generation": {
+        "exact_match": 0.125,
+        "char_similarity": 0.5057712045163184,
+        "termination_rate": 0.9571759259259259,
+        "mean_bytes": 7.293981481481482,
+        "repetition_stops": 19,
+        "seconds": 3.8087279999999737,
+        "queries_per_second": 226.84738841944238,
+        "examples": [
+          {
+            "target": "cobalt",
+            "generated": "selingst",
+            "retrieved_value": 9,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "foxtrot",
+            "generated": "sones",
+            "retrieved_value": 22,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "kingfisher",
+            "generated": "tirest",
+            "retrieved_value": 37,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "iridium",
+            "generated": "inium",
+            "retrieved_value": 6,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "eclipse",
+            "generated": "elise",
+            "retrieved_value": 25,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "amberjack",
+            "generated": "amerjack",
+            "retrieved_value": 32,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "ball",
+            "retrieved_value": 3,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "sequoia",
+            "generated": "tot tot",
+            "retrieved_value": 16,
+            "retrieval_correct": false,
+            "terminated": false
+          }
+        ]
+      },
+      "prose_nll": 2.4446878254413607,
+      "prose_perplexity": 11.52695061639157,
+      "model_route": "brn_confidence",
+      "training_value_source": "brn_confidence",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.6168981481481481,
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.9984903381642513,
+      "parser_training_seconds": 38.65601409999999,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_uncertainty_25",
+      "seed": 70501,
+      "parameters": 77568,
+      "training_seconds": 34.98681930000021,
+      "peak_rss_bytes": 366370816,
+      "teacher_forced": {
+        "answer_byte_nll": 1.3180514406067905,
+        "answer_byte_perplexity": 3.7361342004276072,
+        "byte_accuracy": 0.6935774726036898,
+        "seconds": 0.5379602000002706
+      },
+      "generation": {
+        "exact_match": 0.30092592592592593,
+        "char_similarity": 0.6107383200320482,
+        "termination_rate": 0.9618055555555556,
+        "mean_bytes": 7.366898148148148,
+        "repetition_stops": 22,
+        "seconds": 3.8900857999997243,
+        "queries_per_second": 222.1030703230405,
+        "examples": [
+          {
+            "target": "cobalt",
+            "generated": "gallium",
+            "retrieved_value": 9,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "foxtrot",
+            "generated": "falllium",
+            "retrieved_value": 22,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "kingfisher",
+            "generated": "firecrecre",
+            "retrieved_value": 37,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "iridium",
+            "generated": "irium",
+            "retrieved_value": 6,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "eclipse",
+            "generated": "eclilise",
+            "retrieved_value": 25,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "amberjack",
+            "generated": "amberjack",
+            "retrieved_value": 32,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "all",
+            "retrieved_value": 3,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "sequoia",
+            "generated": "tot tot",
+            "retrieved_value": 16,
+            "retrieval_correct": false,
+            "terminated": false
+          }
+        ]
+      },
+      "prose_nll": 2.4589291334152223,
+      "prose_perplexity": 11.69228395730358,
+      "model_route": "brn_confidence",
+      "training_value_source": "uncertainty25",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.6168981481481481,
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.9984903381642513,
+      "parser_training_seconds": 38.65601409999999,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_calibrated_confidence",
+      "seed": 70501,
+      "parameters": 77568,
+      "training_seconds": 34.40672899999936,
+      "peak_rss_bytes": 366415872,
+      "teacher_forced": {
+        "answer_byte_nll": 1.3468638369123693,
+        "answer_byte_perplexity": 3.845346965209846,
+        "byte_accuracy": 0.6719378554584547,
+        "seconds": 0.6678194999994957
+      },
+      "generation": {
+        "exact_match": 0.11921296296296297,
+        "char_similarity": 0.5099893320445774,
+        "termination_rate": 0.9513888888888888,
+        "mean_bytes": 7.086805555555555,
+        "repetition_stops": 30,
+        "seconds": 3.748523600000226,
+        "queries_per_second": 230.4907457431902,
+        "examples": [
+          {
+            "target": "cobalt",
+            "generated": "selingst",
+            "retrieved_value": 9,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "foxtrot",
+            "generated": "songon",
+            "retrieved_value": 22,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "kingfisher",
+            "generated": "tirest",
+            "retrieved_value": 37,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "iridium",
+            "generated": "inium",
+            "retrieved_value": 6,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "eclipse",
+            "generated": "ellise",
+            "retrieved_value": 25,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "amberjack",
+            "generated": "amerjack",
+            "retrieved_value": 32,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "ball",
+            "retrieved_value": 3,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "sequoia",
+            "generated": "tot tot",
+            "retrieved_value": 16,
+            "retrieval_correct": false,
+            "terminated": false
+          }
+        ]
+      },
+      "prose_nll": 2.4457297682762147,
+      "prose_perplexity": 11.538967299255185,
+      "model_route": "brn_confidence",
+      "training_value_source": "calibrated",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.6168981481481481,
+      "confidence_calibration": {
+        "edges": [
+          0.0,
+          0.1,
+          0.2,
+          0.30000000000000004,
+          0.4,
+          0.5,
+          0.6000000000000001,
+          0.7000000000000001,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "reliability": [
+          0.2,
+          0.5,
+          0.5,
+          0.41379310344827586,
+          0.41836734693877553,
+          0.5576923076923077,
+          0.5428571428571428,
+          0.5,
+          0.5,
+          0.9364161849710982
+        ],
+        "bin_counts": [
+          3.0,
+          0.0,
+          0.0,
+          27.0,
+          96.0,
+          102.0,
+          33.0,
+          0.0,
+          0.0,
+          171.0
+        ],
+        "bin_correct": [
+          0.0,
+          0.0,
+          0.0,
+          11.0,
+          40.0,
+          57.0,
+          18.0,
+          0.0,
+          0.0,
+          161.0
+        ],
+        "heldout_calibration_episodes": [
+          9,
+          10,
+          11
+        ]
+      },
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.9984903381642513,
+      "parser_training_seconds": 38.65601409999999,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_hard_confidence_gate",
+      "seed": 70501,
+      "parameters": 77568,
+      "training_seconds": 40.897687399999995,
+      "peak_rss_bytes": 366456832,
+      "teacher_forced": {
+        "answer_byte_nll": 1.4412006281868175,
+        "answer_byte_perplexity": 4.225766346663741,
+        "byte_accuracy": 0.6462754889721182,
+        "seconds": 0.8366519000001063
+      },
+      "generation": {
+        "exact_match": 0.12152777777777778,
+        "char_similarity": 0.46023045921872413,
+        "termination_rate": 0.7337962962962963,
+        "mean_bytes": 6.62037037037037,
+        "repetition_stops": 230,
+        "seconds": 6.940131299999848,
+        "queries_per_second": 124.49332190588655,
+        "examples": [
+          {
+            "target": "cobalt",
+            "generated": "the the",
+            "retrieved_value": 9,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "foxtrot",
+            "generated": "sone",
+            "retrieved_value": 22,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "kingfisher",
+            "generated": "the the",
+            "retrieved_value": 37,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "iridium",
+            "generated": "irium",
+            "retrieved_value": 6,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "eclipse",
+            "generated": "elilise",
+            "retrieved_value": 25,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "amberjack",
+            "generated": "amberjack",
+            "retrieved_value": 32,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "tall",
+            "retrieved_value": 3,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "sequoia",
+            "generated": "the the",
+            "retrieved_value": 16,
+            "retrieval_correct": false,
+            "terminated": false
+          }
+        ]
+      },
+      "prose_nll": 2.48796124458313,
+      "prose_perplexity": 12.036711177883383,
+      "model_route": "brn_confidence",
+      "training_value_source": "calibrated_hard",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.6168981481481481,
+      "confidence_calibration": {
+        "edges": [
+          0.0,
+          0.1,
+          0.2,
+          0.30000000000000004,
+          0.4,
+          0.5,
+          0.6000000000000001,
+          0.7000000000000001,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "reliability": [
+          0.2,
+          0.5,
+          0.5,
+          0.41379310344827586,
+          0.41836734693877553,
+          0.5576923076923077,
+          0.5428571428571428,
+          0.5,
+          0.5,
+          0.9364161849710982
+        ],
+        "bin_counts": [
+          3.0,
+          0.0,
+          0.0,
+          27.0,
+          96.0,
+          102.0,
+          33.0,
+          0.0,
+          0.0,
+          171.0
+        ],
+        "bin_correct": [
+          0.0,
+          0.0,
+          0.0,
+          11.0,
+          40.0,
+          57.0,
+          18.0,
+          0.0,
+          0.0,
+          161.0
+        ],
+        "heldout_calibration_episodes": [
+          9,
+          10,
+          11
+        ]
+      },
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.9984903381642513,
+      "parser_training_seconds": 38.65601409999999,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_confidence",
+      "seed": 70507,
+      "parameters": 77568,
+      "training_seconds": 35.40437279999969,
+      "peak_rss_bytes": 357130240,
+      "teacher_forced": {
+        "answer_byte_nll": 1.299046620450638,
+        "answer_byte_perplexity": 3.665800102257593,
+        "byte_accuracy": 0.6939313984168866,
+        "seconds": 0.6697543999998743
+      },
+      "generation": {
+        "exact_match": 0.17592592592592593,
+        "char_similarity": 0.5687036866347697,
+        "termination_rate": 0.9907407407407407,
+        "mean_bytes": 6.756944444444445,
+        "repetition_stops": 0,
+        "seconds": 4.925436300000001,
+        "queries_per_second": 175.41593218858597,
+        "examples": [
+          {
+            "target": "titanium",
+            "generated": "tinium",
+            "retrieved_value": 2,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "zenith",
+            "generated": "tango",
+            "retrieved_value": 24,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "nuthatch",
+            "generated": "thatch",
+            "retrieved_value": 42,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "cobal",
+            "retrieved_value": 3,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "willowby",
+            "generated": "willowby",
+            "retrieved_value": 26,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "stonechat",
+            "generated": "tonechat",
+            "retrieved_value": 46,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "cobal",
+            "retrieved_value": 3,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "willowby",
+            "generated": "willowby",
+            "retrieved_value": 26,
+            "retrieval_correct": true,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.4329181551933288,
+      "prose_perplexity": 11.392077471829515,
+      "model_route": "brn_confidence",
+      "training_value_source": "brn_confidence",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.6388888888888888,
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.9971316425120773,
+      "parser_training_seconds": 42.116372800000136,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_uncertainty_25",
+      "seed": 70507,
+      "parameters": 77568,
+      "training_seconds": 36.813427999999476,
+      "peak_rss_bytes": 357253120,
+      "teacher_forced": {
+        "answer_byte_nll": 1.2804585134403572,
+        "answer_byte_perplexity": 3.5982892113503797,
+        "byte_accuracy": 0.7051798361338703,
+        "seconds": 0.5402713000003132
+      },
+      "generation": {
+        "exact_match": 0.3414351851851852,
+        "char_similarity": 0.6510271937015035,
+        "termination_rate": 0.9907407407407407,
+        "mean_bytes": 6.763888888888889,
+        "repetition_stops": 5,
+        "seconds": 3.7581697999994503,
+        "queries_per_second": 229.89913867120276,
+        "examples": [
+          {
+            "target": "titanium",
+            "generated": "titanium",
+            "retrieved_value": 2,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "zenith",
+            "generated": "tango",
+            "retrieved_value": 24,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "nuthatch",
+            "generated": "nuthatch",
+            "retrieved_value": 42,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "talt",
+            "retrieved_value": 3,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "willowby",
+            "generated": "willowby",
+            "retrieved_value": 26,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "stonechat",
+            "generated": "stonechat",
+            "retrieved_value": 46,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "talt",
+            "retrieved_value": 3,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "willowby",
+            "generated": "willowby",
+            "retrieved_value": 26,
+            "retrieval_correct": true,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.445151674747467,
+      "prose_perplexity": 11.532298624675581,
+      "model_route": "brn_confidence",
+      "training_value_source": "uncertainty25",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.6388888888888888,
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.9971316425120773,
+      "parser_training_seconds": 42.116372800000136,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_calibrated_confidence",
+      "seed": 70507,
+      "parameters": 77568,
+      "training_seconds": 36.84555030000047,
+      "peak_rss_bytes": 357244928,
+      "teacher_forced": {
+        "answer_byte_nll": 1.316818010613874,
+        "answer_byte_perplexity": 3.7315287812621745,
+        "byte_accuracy": 0.6835161783085683,
+        "seconds": 0.5243394000008266
+      },
+      "generation": {
+        "exact_match": 0.13541666666666666,
+        "char_similarity": 0.5555505546821882,
+        "termination_rate": 0.9861111111111112,
+        "mean_bytes": 7.005787037037037,
+        "repetition_stops": 2,
+        "seconds": 3.6181574000002,
+        "queries_per_second": 238.79558141941317,
+        "examples": [
+          {
+            "target": "titanium",
+            "generated": "tinium",
+            "retrieved_value": 2,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "zenith",
+            "generated": "tango",
+            "retrieved_value": 24,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "nuthatch",
+            "generated": "thatch",
+            "retrieved_value": 42,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "cobal",
+            "retrieved_value": 3,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "willowby",
+            "generated": "willowby",
+            "retrieved_value": 26,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "stonechat",
+            "generated": "tonechat",
+            "retrieved_value": 46,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "cobal",
+            "retrieved_value": 3,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "willowby",
+            "generated": "willowby",
+            "retrieved_value": 26,
+            "retrieval_correct": true,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.4341793060302734,
+      "prose_perplexity": 11.406453663235117,
+      "model_route": "brn_confidence",
+      "training_value_source": "calibrated",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.6388888888888888,
+      "confidence_calibration": {
+        "edges": [
+          0.0,
+          0.1,
+          0.2,
+          0.30000000000000004,
+          0.4,
+          0.5,
+          0.6000000000000001,
+          0.7000000000000001,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "reliability": [
+          0.25,
+          0.5,
+          0.5,
+          0.3170731707317073,
+          0.39603960396039606,
+          0.49074074074074076,
+          0.5357142857142857,
+          0.5,
+          0.5,
+          0.9074074074074074
+        ],
+        "bin_counts": [
+          2.0,
+          0.0,
+          0.0,
+          39.0,
+          99.0,
+          106.0,
+          26.0,
+          0.0,
+          0.0,
+          160.0
+        ],
+        "bin_correct": [
+          0.0,
+          0.0,
+          0.0,
+          12.0,
+          39.0,
+          52.0,
+          14.0,
+          0.0,
+          0.0,
+          146.0
+        ],
+        "heldout_calibration_episodes": [
+          9,
+          10,
+          11
+        ]
+      },
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.9971316425120773,
+      "parser_training_seconds": 42.116372800000136,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_hard_confidence_gate",
+      "seed": 70507,
+      "parameters": 77568,
+      "training_seconds": 33.53449470000123,
+      "peak_rss_bytes": 357208064,
+      "teacher_forced": {
+        "answer_byte_nll": 1.5145335989417854,
+        "answer_byte_perplexity": 4.54729976675857,
+        "byte_accuracy": 0.6158866824052215,
+        "seconds": 0.5286402999990969
+      },
+      "generation": {
+        "exact_match": 0.052083333333333336,
+        "char_similarity": 0.4552155037829851,
+        "termination_rate": 0.9907407407407407,
+        "mean_bytes": 7.297453703703703,
+        "repetition_stops": 8,
+        "seconds": 3.569953299998815,
+        "queries_per_second": 242.01997264229948,
+        "examples": [
+          {
+            "target": "titanium",
+            "generated": "tilium",
+            "retrieved_value": 2,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "zenith",
+            "generated": "tingster",
+            "retrieved_value": 24,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "nuthatch",
+            "generated": "thatch",
+            "retrieved_value": 42,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "cobal",
+            "retrieved_value": 3,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "willowby",
+            "generated": "blowby",
+            "retrieved_value": 26,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "stonechat",
+            "generated": "tonechat",
+            "retrieved_value": 46,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "cobal",
+            "retrieved_value": 3,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "willowby",
+            "generated": "blowby",
+            "retrieved_value": 26,
+            "retrieval_correct": true,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.4794126093387603,
+      "prose_perplexity": 11.934252290277405,
+      "model_route": "brn_confidence",
+      "training_value_source": "calibrated_hard",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.6388888888888888,
+      "confidence_calibration": {
+        "edges": [
+          0.0,
+          0.1,
+          0.2,
+          0.30000000000000004,
+          0.4,
+          0.5,
+          0.6000000000000001,
+          0.7000000000000001,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "reliability": [
+          0.25,
+          0.5,
+          0.5,
+          0.3170731707317073,
+          0.39603960396039606,
+          0.49074074074074076,
+          0.5357142857142857,
+          0.5,
+          0.5,
+          0.9074074074074074
+        ],
+        "bin_counts": [
+          2.0,
+          0.0,
+          0.0,
+          39.0,
+          99.0,
+          106.0,
+          26.0,
+          0.0,
+          0.0,
+          160.0
+        ],
+        "bin_correct": [
+          0.0,
+          0.0,
+          0.0,
+          12.0,
+          39.0,
+          52.0,
+          14.0,
+          0.0,
+          0.0,
+          146.0
+        ],
+        "heldout_calibration_episodes": [
+          9,
+          10,
+          11
+        ]
+      },
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.9971316425120773,
+      "parser_training_seconds": 42.116372800000136,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_confidence",
+      "seed": 70513,
+      "parameters": 77568,
+      "training_seconds": 34.82560670000021,
+      "peak_rss_bytes": 358535168,
+      "teacher_forced": {
+        "answer_byte_nll": 1.2929450174172719,
+        "answer_byte_perplexity": 3.6435009447198565,
+        "byte_accuracy": 0.6952539550374688,
+        "seconds": 0.5458433000003424
+      },
+      "generation": {
+        "exact_match": 0.1400462962962963,
+        "char_similarity": 0.4821167129034812,
+        "termination_rate": 0.9745370370370371,
+        "mean_bytes": 6.386574074074074,
+        "repetition_stops": 18,
+        "seconds": 4.285706599999685,
+        "queries_per_second": 201.60036153666317,
+        "examples": [
+          {
+            "target": "tellurium",
+            "generated": "tellurium",
+            "retrieved_value": 10,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "kilo",
+            "generated": "kilon",
+            "retrieved_value": 17,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "ptarmigan",
+            "generated": "thangan",
+            "retrieved_value": 44,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "titanium",
+            "generated": "titanium",
+            "retrieved_value": 2,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "quartzite",
+            "generated": "tanium",
+            "retrieved_value": 23,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "nuthatch",
+            "generated": "thatch",
+            "retrieved_value": 42,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "silicon",
+            "generated": "inium",
+            "retrieved_value": 6,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "arctic",
+            "generated": "arctic",
+            "retrieved_value": 28,
+            "retrieval_correct": true,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.443317121267319,
+      "prose_perplexity": 11.511161400711732,
+      "model_route": "brn_confidence",
+      "training_value_source": "brn_confidence",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.6296296296296297,
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.9998490338164251,
+      "parser_training_seconds": 38.03435289999834,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_uncertainty_25",
+      "seed": 70513,
+      "parameters": 77568,
+      "training_seconds": 33.64329309999994,
+      "peak_rss_bytes": 358531072,
+      "teacher_forced": {
+        "answer_byte_nll": 1.2781815967970975,
+        "answer_byte_perplexity": 3.5901055270768465,
+        "byte_accuracy": 0.7014987510407993,
+        "seconds": 0.5438063000001421
+      },
+      "generation": {
+        "exact_match": 0.31712962962962965,
+        "char_similarity": 0.5838627657497723,
+        "termination_rate": 0.9537037037037037,
+        "mean_bytes": 7.260416666666667,
+        "repetition_stops": 22,
+        "seconds": 3.9970759000007092,
+        "queries_per_second": 216.15801691427643,
+        "examples": [
+          {
+            "target": "tellurium",
+            "generated": "tellurium",
+            "retrieved_value": 10,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "kilo",
+            "generated": "kilililicon",
+            "retrieved_value": 17,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "ptarmigan",
+            "generated": "tangstart",
+            "retrieved_value": 44,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "titanium",
+            "generated": "titanium",
+            "retrieved_value": 2,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "quartzite",
+            "generated": "theral",
+            "retrieved_value": 23,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "nuthatch",
+            "generated": "ber",
+            "retrieved_value": 42,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "silicon",
+            "generated": "isium",
+            "retrieved_value": 6,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "arctic",
+            "generated": "arctic",
+            "retrieved_value": 28,
+            "retrieval_correct": true,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.4499221086502074,
+      "prose_perplexity": 11.587444122408263,
+      "model_route": "brn_confidence",
+      "training_value_source": "uncertainty25",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.6296296296296297,
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.9998490338164251,
+      "parser_training_seconds": 38.03435289999834,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_calibrated_confidence",
+      "seed": 70513,
+      "parameters": 77568,
+      "training_seconds": 36.31400519999988,
+      "peak_rss_bytes": 358539264,
+      "teacher_forced": {
+        "answer_byte_nll": 1.3009554459540933,
+        "answer_byte_perplexity": 3.6728041576164268,
+        "byte_accuracy": 0.691368304190952,
+        "seconds": 0.5556883999997808
+      },
+      "generation": {
+        "exact_match": 0.125,
+        "char_similarity": 0.477642444540706,
+        "termination_rate": 0.9675925925925926,
+        "mean_bytes": 6.350694444444445,
+        "repetition_stops": 23,
+        "seconds": 3.8124124000005395,
+        "queries_per_second": 226.6281580659736,
+        "examples": [
+          {
+            "target": "tellurium",
+            "generated": "tellurium",
+            "retrieved_value": 10,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "kilo",
+            "generated": "kilon",
+            "retrieved_value": 17,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "ptarmigan",
+            "generated": "thangant",
+            "retrieved_value": 44,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "titanium",
+            "generated": "titanium",
+            "retrieved_value": 2,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "quartzite",
+            "generated": "tanium",
+            "retrieved_value": 23,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "nuthatch",
+            "generated": "thatch",
+            "retrieved_value": 42,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "silicon",
+            "generated": "inium",
+            "retrieved_value": 6,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "arctic",
+            "generated": "arctic",
+            "retrieved_value": 28,
+            "retrieval_correct": true,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.4439949333667754,
+      "prose_perplexity": 11.518966450067554,
+      "model_route": "brn_confidence",
+      "training_value_source": "calibrated",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.6296296296296297,
+      "confidence_calibration": {
+        "edges": [
+          0.0,
+          0.1,
+          0.2,
+          0.30000000000000004,
+          0.4,
+          0.5,
+          0.6000000000000001,
+          0.7000000000000001,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "reliability": [
+          0.5,
+          0.5,
+          0.5,
+          0.36363636363636365,
+          0.41964285714285715,
+          0.4806201550387597,
+          0.7333333333333333,
+          0.5,
+          0.5,
+          0.9485714285714286
+        ],
+        "bin_counts": [
+          0.0,
+          0.0,
+          0.0,
+          9.0,
+          110.0,
+          127.0,
+          13.0,
+          0.0,
+          0.0,
+          173.0
+        ],
+        "bin_correct": [
+          0.0,
+          0.0,
+          0.0,
+          3.0,
+          46.0,
+          61.0,
+          10.0,
+          0.0,
+          0.0,
+          165.0
+        ],
+        "heldout_calibration_episodes": [
+          9,
+          10,
+          11
+        ]
+      },
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.9998490338164251,
+      "parser_training_seconds": 38.03435289999834,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_hard_confidence_gate",
+      "seed": 70513,
+      "parameters": 77568,
+      "training_seconds": 36.1335354999992,
+      "peak_rss_bytes": 358522880,
+      "teacher_forced": {
+        "answer_byte_nll": 1.4784837360666305,
+        "answer_byte_perplexity": 4.386289863084968,
+        "byte_accuracy": 0.6207327227310575,
+        "seconds": 0.5242192000005161
+      },
+      "generation": {
+        "exact_match": 0.04976851851851852,
+        "char_similarity": 0.3498778483795792,
+        "termination_rate": 0.9594907407407407,
+        "mean_bytes": 4.987268518518518,
+        "repetition_stops": 35,
+        "seconds": 3.463024199998472,
+        "queries_per_second": 249.49291431471408,
+        "examples": [
+          {
+            "target": "tellurium",
+            "generated": "tellurium",
+            "retrieved_value": 10,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "kilo",
+            "generated": "ther",
+            "retrieved_value": 17,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "ptarmigan",
+            "generated": "ther",
+            "retrieved_value": 44,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "titanium",
+            "generated": "ther",
+            "retrieved_value": 2,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "quartzite",
+            "generated": "ther",
+            "retrieved_value": 23,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "nuthatch",
+            "generated": "ther",
+            "retrieved_value": 42,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "silicon",
+            "generated": "ther",
+            "retrieved_value": 6,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "arctic",
+            "generated": "arctic",
+            "retrieved_value": 28,
+            "retrieval_correct": true,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.4833379685878754,
+      "prose_perplexity": 11.981190582445475,
+      "model_route": "brn_confidence",
+      "training_value_source": "calibrated_hard",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.6296296296296297,
+      "confidence_calibration": {
+        "edges": [
+          0.0,
+          0.1,
+          0.2,
+          0.30000000000000004,
+          0.4,
+          0.5,
+          0.6000000000000001,
+          0.7000000000000001,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "reliability": [
+          0.5,
+          0.5,
+          0.5,
+          0.36363636363636365,
+          0.41964285714285715,
+          0.4806201550387597,
+          0.7333333333333333,
+          0.5,
+          0.5,
+          0.9485714285714286
+        ],
+        "bin_counts": [
+          0.0,
+          0.0,
+          0.0,
+          9.0,
+          110.0,
+          127.0,
+          13.0,
+          0.0,
+          0.0,
+          173.0
+        ],
+        "bin_correct": [
+          0.0,
+          0.0,
+          0.0,
+          3.0,
+          46.0,
+          61.0,
+          10.0,
+          0.0,
+          0.0,
+          165.0
+        ],
+        "heldout_calibration_episodes": [
+          9,
+          10,
+          11
+        ]
+      },
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.9998490338164251,
+      "parser_training_seconds": 38.03435289999834,
+      "parser_parameters": 40195
+    }
+  ],
+  "parser_runs": [
+    {
+      "seed": 70501,
+      "seconds": 38.65601409999999,
+      "parameters": 40195,
+      "final_loss": 0.013009579442916024
+    },
+    {
+      "seed": 70507,
+      "seconds": 42.116372800000136,
+      "parameters": 40195,
+      "final_loss": 0.013766667710700233
+    },
+    {
+      "seed": 70513,
+      "seconds": 38.03435289999834,
+      "parameters": 40195,
+      "final_loss": 0.0131715271965998
+    }
+  ],
+  "paired": [
+    {
+      "seed": 70501,
+      "brn_calibrated_confidence_minus_brn_confidence": -0.005787037037037035,
+      "brn_hard_confidence_gate_minus_brn_confidence": -0.0034722222222222238,
+      "brn_uncertainty_25_minus_brn_confidence": 0.17592592592592593,
+      "brn_calibrated_confidence_minus_brn_uncertainty_25": -0.18171296296296297
+    },
+    {
+      "seed": 70507,
+      "brn_calibrated_confidence_minus_brn_confidence": -0.04050925925925927,
+      "brn_hard_confidence_gate_minus_brn_confidence": -0.12384259259259259,
+      "brn_uncertainty_25_minus_brn_confidence": 0.16550925925925924,
+      "brn_calibrated_confidence_minus_brn_uncertainty_25": -0.20601851851851852
+    },
+    {
+      "seed": 70513,
+      "brn_calibrated_confidence_minus_brn_confidence": -0.015046296296296308,
+      "brn_hard_confidence_gate_minus_brn_confidence": -0.09027777777777779,
+      "brn_uncertainty_25_minus_brn_confidence": 0.17708333333333334,
+      "brn_calibrated_confidence_minus_brn_uncertainty_25": -0.19212962962962965
+    }
+  ]
+}

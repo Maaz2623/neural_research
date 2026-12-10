@@ -178,10 +178,10 @@ def main():
     report.write_text(f'''# {exp}
 
 - Date/time: {cfg['_stamp']}; seeds: {seeds}; CPU-only PyTorch {torch.__version__}; hardware/platform are recorded in raw JSON.
-- Research question: can BRN support language-facing answer generation if the decoder learns a clean relational-value-to-byte mapping before it is tested against actual BRN retrieval?
+- Research question: {cfg.get('research_question', 'BRN relational byte-generation training ablation')}
 - Architecture change: BRN remains the external memory. Decoder consumes one learned 48-way relation-value embedding throughout recurrent byte decoding; no answer spelling is supplied.
 - Training conditions: {', '.join(names)}.
-- Evaluation firewall: every BRN decoder is tested on held-out queries using BRN-global's actual retrieved categorical IDs. Clean IDs are a training-only supervised ablation; no clean IDs, answer characters/bytes, or candidate lists reach evaluation.
+- Evaluation firewall: all routes are evaluated on held-out queries with actual memory retrieval and no answer characters/bytes or candidate lists supplied at evaluation. Training rows in `brn_uncertainty_25` use the correct target value ID for 75% of examples and intentionally wrong IDs for 25%; this condition includes privileged clean-value supervision.
 - Shared task: Domain D fact statements and ledger-style queries, parser-predicted memory events, same Tiny Shakespeare prose batches and training budget across routes. Seeds are paired.
 
 ## Results (mean Â± sample SD, {len(seeds)} seeds)
@@ -198,7 +198,7 @@ def main():
 
 ## Interpretation
 
-The primary contrast is `{primary_key}` (candidate vs baseline). Confidence calibration uses only reserved training episodes; the decoder is trained on the remaining training episodes, and evaluation uses held-out episodes with actual BRN retrieval. Report retrieval, generation, prose perplexity, compute, and state separately. The parameter count is {summary[names[0]]['parameters']} decoder parameters plus {summary[names[0]]['parameters_total_including_parser']-summary[names[0]]['parameters']} parser parameters. Peak RSS includes Python/the ML stack and does not equal per-model allocation. The predeclared screening gate was **{screen_met}**. Fresh-domain/template replication is still required.
+The primary contrast is `{primary_key}` (candidate vs baseline). Confidence calibration uses only reserved training episodes; the decoder is trained on the remaining training episodes, and evaluation uses held-out episodes with actual BRN retrieval. The marked-corruption condition also uses target-correct IDs on 75% of training examples, so any advantage over actual-retrieval-only training is confounded by clean-value supervision. Report retrieval, generation, prose perplexity, compute, and state separately. The parameter count is {summary[names[0]]['parameters']} decoder parameters plus {summary[names[0]]['parameters_total_including_parser']-summary[names[0]]['parameters']} parser parameters. Peak RSS includes Python/the ML stack and does not equal per-model allocation. The predeclared screening gate was **{screen_met}**. Fresh-domain/template replication is still required.
 
 ## Reproduction
 
