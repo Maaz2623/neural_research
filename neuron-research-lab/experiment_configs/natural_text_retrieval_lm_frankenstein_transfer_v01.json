@@ -1,0 +1,55 @@
+{
+  "experiment_id": "NATURAL-TEXT-RETRIEVAL-LM-FRANKENSTEIN-TRANSFER-V01",
+  "dataset": "datasets/generated/frankenstein_byte/frankenstein.txt",
+  "split_fraction": 0.9,
+  "seeds": [
+    1901,
+    1907,
+    1913,
+    1919,
+    1921
+  ],
+  "steps": 120,
+  "batch_size": 16,
+  "context_length": 96,
+  "hidden_size": 24,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0,
+  "eval_batches": 10000,
+  "ngram_order": 4,
+  "fixed_mix": 0.2,
+  "gate_hidden": 16,
+  "cpu_threads": 2,
+  "routes": [
+    "gru_no_retrieval",
+    "gru_fixed_retrieval_mix_020",
+    "gru_fixed_retrieval_mix_093",
+    "gru_learned_quality_gate"
+  ],
+  "training_exclusion": "For each training query position, subtract that position\u2019s observed next byte from the matching memory count so the query cannot retrieve its own label.",
+  "validation_retrieval": "The retrieval index contains only training bytes. Validation prefixes are causal; the current/future validation target is never inserted into the index.",
+  "primary_comparison": "Fixed lambda 0.93 minus no retrieval validation NLL.",
+  "paired_comparisons": [
+    [
+      "gru_fixed_retrieval_mix_093",
+      "gru_no_retrieval"
+    ],
+    [
+      "gru_learned_quality_gate",
+      "gru_fixed_retrieval_mix_093"
+    ],
+    [
+      "gru_learned_quality_gate",
+      "gru_no_retrieval"
+    ],
+    [
+      "gru_fixed_retrieval_mix_093",
+      "gru_fixed_retrieval_mix_020"
+    ]
+  ],
+  "primary_comparison_key": "gru_fixed_retrieval_mix_093_minus_gru_no_retrieval_nll",
+  "primary_min_gain": 0.01,
+  "primary_min_negative_seeds": 4,
+  "research_question": "Does causal order-4 byte retrieval and learned interpolation transfer to a third prose corpus when scoring the full held-out tail?",
+  "decision_rule": "Five fresh seeds; full chronological 10% validation tail; compare plain GRU, fixed lambda 0.20, fixed lambda 0.93 and learned gate. Report end-to-end time and index cost."
+}
