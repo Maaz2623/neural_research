@@ -1,0 +1,55 @@
+{
+  "experiment_id": "NATURAL-TEXT-GATED-RETRIEVAL-LM-V02-ADAPTIVE-VS-FIXED-GATE",
+  "dataset": "datasets/generated/tiny_shakespeare_byte/tiny_shakespeare.txt",
+  "split_fraction": 0.9,
+  "seeds": [
+    1701,
+    1707,
+    1713,
+    1719,
+    1721
+  ],
+  "steps": 120,
+  "batch_size": 16,
+  "context_length": 96,
+  "hidden_size": 24,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0,
+  "eval_batches": 30,
+  "ngram_order": 4,
+  "fixed_mix": 0.2,
+  "gate_hidden": 16,
+  "cpu_threads": 2,
+  "routes": [
+    "gru_no_retrieval",
+    "gru_fixed_retrieval_mix_020",
+    "gru_fixed_retrieval_mix_093",
+    "gru_learned_quality_gate"
+  ],
+  "training_exclusion": "For each training query position, subtract that position\u2019s observed next byte from the matching memory count so the query cannot retrieve its own label.",
+  "validation_retrieval": "The retrieval index contains only training bytes. Validation prefixes are causal; the current/future validation target is never inserted into the index.",
+  "primary_comparison": "Learned quality gate minus fixed lambda 0.93 validation NLL.",
+  "paired_comparisons": [
+    [
+      "gru_learned_quality_gate",
+      "gru_fixed_retrieval_mix_093"
+    ],
+    [
+      "gru_learned_quality_gate",
+      "gru_fixed_retrieval_mix_020"
+    ],
+    [
+      "gru_fixed_retrieval_mix_093",
+      "gru_fixed_retrieval_mix_020"
+    ],
+    [
+      "gru_learned_quality_gate",
+      "gru_no_retrieval"
+    ]
+  ],
+  "primary_comparison_key": "gru_learned_quality_gate_minus_gru_fixed_retrieval_mix_093_nll",
+  "primary_min_gain": 0.01,
+  "primary_min_negative_seeds": 4,
+  "research_question": "Does the learned retrieval-quality gate outperform a fixed interpolation chosen from the previous discovery run, or did it learn an almost constant high retrieval weight?",
+  "decision_rule": "Five fresh paired seeds; compare learned gate against no retrieval, fixed lambda 0.2 and fixed lambda 0.93 (the discovery-run learned gate averaged 0.928 on hits). The 0.93 value is locked before this fresh-seed run."
+}

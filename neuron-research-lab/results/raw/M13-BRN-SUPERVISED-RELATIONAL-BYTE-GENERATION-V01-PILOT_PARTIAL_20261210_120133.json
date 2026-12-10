@@ -1,0 +1,490 @@
+{
+  "experiment_id": "M13-BRN-SUPERVISED-RELATIONAL-BYTE-GENERATION-V01-PILOT",
+  "timestamp": "20261210_120133",
+  "config": {
+    "experiment_id": "M13-BRN-SUPERVISED-RELATIONAL-BYTE-GENERATION-V01-PILOT",
+    "research_question": "Can an explicit learned reliability channel improve a confidence-scaled relational byte decoder when training uses actual BRN retrievals plus matched synthetic corruption without oracle-clean values?",
+    "hypothesis": "Adding a small confidence-feature projection alongside the value embedding improves free answer generation over scalar amplitude confidence under identical retrieved/corrupted IDs.",
+    "seeds": [
+      70701,
+      70707,
+      70713
+    ],
+    "source_config": "experiment_configs/m10_edrn_free_byte_generation_v01r1.json",
+    "domain_spec": "experiment_configs/m13_brn_domain_f.json",
+    "template_variant": "dispatch_v05",
+    "train_parser_examples": 20000,
+    "parser_epochs": 10,
+    "parser_batch_size": 128,
+    "parser_learning_rate": 0.002,
+    "train_episodes": 12,
+    "test_episodes": 6,
+    "noise_rates": [
+      0.15,
+      0.4
+    ],
+    "revision_probability": 0.25,
+    "updates_per_episode": 720,
+    "steps": 2,
+    "batch_size": 4,
+    "context_length": 128,
+    "hidden_size": 64,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "eval_batches": 1,
+    "generation_max_bytes": 48,
+    "cpu_threads": 4,
+    "baseline_routes": [
+      "direct",
+      "last_write",
+      "brn_global",
+      "brn_confidence",
+      "edrn_v04_stability_confidence"
+    ],
+    "brn_training_variants": [
+      "actual_retrieval",
+      "actual_retrieval_plus_matched_corruption_unmarked",
+      "actual_retrieval_plus_matched_corruption_marked",
+      "same_marked_data_with_explicit_reliability_channel"
+    ],
+    "mixed_clean_fraction": 0.5,
+    "evaluation_rule": "Held-out episodes use actual BRN confidence values; target characters/bytes and candidate list are never supplied. Corrupted training variants have exactly matched IDs; only training confidence differs. The explicit-channel variant adds three scalar reliability features [c,c^2,has_value] projected to the hidden representation.",
+    "primary_metric": "normalized exact free-generation answer match",
+    "decision_rule": "Three-seed screening on a fresh domain and held-out wording. Standard BRN actual-retrieval condition plus matched unmarked/marked corruption controls. Do not interpret synthetic QA as language-model superiority.",
+    "primary_success_criterion": "The explicit reliability channel improves exact answer generation by >=2 pp over scalar confidence on all three paired seeds while mean prose PPL is no more than 2% worse. No target value IDs are substituted into training inputs; both corruption arms share exact values and differ only in confidence markers.",
+    "leaderboard_file": "m13_brn_explicit_reliability_channel_v01.csv",
+    "corruption": "25% of actual BRN retrieval inputs are replaced by a random value ID known not to equal the target, with identical corruption decisions and IDs across marked and unmarked arms. The marked arm changes confidence to 0.05 only on corrupted rows. Uncorrupted rows preserve actual retrieved value and confidence. No oracle-clean value input is introduced.",
+    "conditions": [
+      [
+        "brn_confidence",
+        "brn_confidence",
+        null
+      ],
+      [
+        "brn_corrupt_actual_25_unmarked",
+        "brn_confidence",
+        "actual_corrupt_unmarked"
+      ],
+      [
+        "brn_corrupt_actual_25_marked",
+        "brn_confidence",
+        "actual_corrupt_marked"
+      ],
+      [
+        "brn_corrupt_actual_25_marked_explicit",
+        "brn_confidence_explicit",
+        "actual_corrupt_marked"
+      ]
+    ],
+    "calibration_bins": 10,
+    "calibration_prior": 2.0,
+    "paired_comparisons": [
+      [
+        "brn_corrupt_actual_25_marked",
+        "brn_corrupt_actual_25_unmarked"
+      ],
+      [
+        "brn_corrupt_actual_25_marked_explicit",
+        "brn_corrupt_actual_25_marked"
+      ],
+      [
+        "brn_corrupt_actual_25_marked_explicit",
+        "brn_corrupt_actual_25_unmarked"
+      ],
+      [
+        "brn_corrupt_actual_25_marked",
+        "brn_confidence"
+      ]
+    ],
+    "primary_comparison_key": "brn_corrupt_actual_25_marked_explicit_minus_brn_corrupt_actual_25_marked",
+    "primary_candidate": "brn_corrupt_actual_25_marked_explicit",
+    "primary_baseline": "brn_corrupt_actual_25_marked",
+    "primary_min_gain": 0.02,
+    "primary_min_positive_seeds": 3,
+    "_stamp": "20261210_120133",
+    "_config_path": "experiment_configs\\m13_brn_explicit_reliability_channel_v01.json",
+    "pilot_only": true
+  },
+  "completed_seeds": [
+    70701
+  ],
+  "runs": [
+    {
+      "condition": "brn_confidence",
+      "seed": 70701,
+      "parameters": 77568,
+      "training_seconds": 0.15169040000000678,
+      "peak_rss_bytes": 321097728,
+      "teacher_forced": {
+        "answer_byte_nll": 5.47832746969329,
+        "answer_byte_perplexity": 239.44589176876633,
+        "byte_accuracy": 0.01630837657524092,
+        "seconds": 0.24228690000018105
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.03799538085839978,
+        "termination_rate": 0.0,
+        "mean_bytes": 35.86805555555556,
+        "repetition_stops": 106,
+        "seconds": 1.1296007999990252,
+        "queries_per_second": 127.47866325884708,
+        "examples": [
+          {
+            "target": "redclay",
+            "generated": "\u000e\u000e\f\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\u0016",
+            "retrieved_value": 45,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "westmark",
+            "generated": "\ufffdtttttttt",
+            "retrieved_value": 29,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "mothwing",
+            "generated": "\ufffdttttN\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\ufffdF]\ufffdl\ufffd;\u0003\ufffd\ufffd\ufffd\u0017I\ufffd;\f\ufffd\ufffd\ud3een\ufffd\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\u0016\u0016\u0016",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "cloudstone",
+            "generated": "\u000e\f\f\ufffd\ufffd\ufffd\ufffd00J/n\ufffdl\u001cl\ufffd;\ufffd\u001cl\u001cl\ufffd;\ufffd\ufffd\u001cl\u0000tttttttt",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "highring",
+            "generated": "\u000e\f\f\ufffd\ufffd\ufffd\ufffd00J/n\ufffdl\u001cl\ufffd;\ufffd\u001cl\u001cl\ufffd;\ufffd\ufffd\u001cl\u0000tttttttt",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "dunestone",
+            "generated": "\u000e\f\f\ufffd\ufffd\ufffd\ufffd00J/n\ufffdl\u001cl\ufffd;\ufffd\u001cl\u001cl\ufffd;\ufffd\ufffd\u001cl\u0000tttttttt",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "keystone",
+            "generated": "\u000e\u000e\f\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\u0016",
+            "retrieved_value": 45,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "westmark",
+            "generated": "\u000e\u000e\f\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\u0016",
+            "retrieved_value": 45,
+            "retrieval_correct": false,
+            "terminated": false
+          }
+        ]
+      },
+      "prose_nll": 5.522322177886963,
+      "prose_perplexity": 250.2154077539076,
+      "model_route": "brn_confidence",
+      "training_value_source": "brn_confidence",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.020833333333333332,
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.26666666666666666,
+      "parser_training_seconds": 0.046334000000570086,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_corrupt_actual_25_unmarked",
+      "seed": 70701,
+      "parameters": 77568,
+      "training_seconds": 0.15654749999885098,
+      "peak_rss_bytes": 321560576,
+      "teacher_forced": {
+        "answer_byte_nll": 5.47847917675972,
+        "answer_byte_perplexity": 239.48222015814233,
+        "byte_accuracy": 0.01630837657524092,
+        "seconds": 0.28986340000119526
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.03537814401900292,
+        "termination_rate": 0.0,
+        "mean_bytes": 38.611111111111114,
+        "repetition_stops": 39,
+        "seconds": 1.3072510000001785,
+        "queries_per_second": 110.1548210710723,
+        "examples": [
+          {
+            "target": "redclay",
+            "generated": "\u000e\u000e\f\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\u0016",
+            "retrieved_value": 45,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "westmark",
+            "generated": "\ufffdtttttttt",
+            "retrieved_value": 29,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "mothwing",
+            "generated": "\ufffdttttN\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\u0016\u0016\u0016",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "cloudstone",
+            "generated": "\u000e\f\f\ufffd\ufffd\ufffd\ufffd00J/n\ufffdl\u001cl\u001cl\u001c\ufffd\ufffd\u028d\ufffd\u0016\u0016\u0016\ufffd\ufffd\u0016h\ufffdl\u001cl\ufffd;\ufffd\ufffd\u001cl\u0000tttttt",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "highring",
+            "generated": "\u000e\f\f\ufffd\ufffd\ufffd\ufffd00J/n\ufffdl\u001cl\u001cl\u001c\ufffd\ufffd\u028d\ufffd\u0016\u0016\u0016\ufffd\ufffd\u0016h\ufffdl\u001cl\ufffd;\ufffd\ufffd\u001cl\u0000tttttt",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "dunestone",
+            "generated": "\u000e\f\f\ufffd\ufffd\ufffd\ufffd00J/n\ufffdl\u001cl\u001cl\u001c\ufffd\ufffd\u028d\ufffd\u0016\u0016\u0016\ufffd\ufffd\u0016h\ufffdl\u001cl\ufffd;\ufffd\ufffd\u001cl\u0000tttttt",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "keystone",
+            "generated": "\u000e\u000e\f\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\u0016",
+            "retrieved_value": 45,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "westmark",
+            "generated": "\u000e\u000e\f\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\u0016",
+            "retrieved_value": 45,
+            "retrieval_correct": false,
+            "terminated": false
+          }
+        ]
+      },
+      "prose_nll": 5.521829605102539,
+      "prose_perplexity": 250.09218880344665,
+      "model_route": "brn_confidence",
+      "training_value_source": "actual_corrupt_unmarked",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.020833333333333332,
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.26666666666666666,
+      "parser_training_seconds": 0.046334000000570086,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_corrupt_actual_25_marked",
+      "seed": 70701,
+      "parameters": 77568,
+      "training_seconds": 0.2612946999997803,
+      "peak_rss_bytes": 321753088,
+      "teacher_forced": {
+        "answer_byte_nll": 5.477028691106373,
+        "answer_byte_perplexity": 239.1351064361661,
+        "byte_accuracy": 0.01630837657524092,
+        "seconds": 0.4496755000000121
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.03546511187576232,
+        "termination_rate": 0.0,
+        "mean_bytes": 33.486111111111114,
+        "repetition_stops": 106,
+        "seconds": 1.6243125000000873,
+        "queries_per_second": 88.65289160798324,
+        "examples": [
+          {
+            "target": "redclay",
+            "generated": "\u000e\u000e\f\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016",
+            "retrieved_value": 45,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "westmark",
+            "generated": "\ufffdtttttttt",
+            "retrieved_value": 29,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "mothwing",
+            "generated": "\ufffdttttN\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\u0016\u0016\u0016",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "cloudstone",
+            "generated": "\u000e\fl\u001cl\u001c\ufffd\ufffd\u028d\ufffd\u0016\u0016\u0016\ufffd\ufffd\u0016h\ufffdl\u001cl\ufffd;\ufffd\ufffd\u001cl\u0000tttttttt",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "highring",
+            "generated": "\u000e\fl\u001cl\u001c\ufffd\ufffd\u028d\ufffd\u0016\u0016\u0016\ufffd\ufffd\u0016h\ufffdl\u001cl\ufffd;\ufffd\ufffd\u001cl\u0000tttttttt",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "dunestone",
+            "generated": "\u000e\fl\u001cl\u001c\ufffd\ufffd\u028d\ufffd\u0016\u0016\u0016\ufffd\ufffd\u0016h\ufffdl\u001cl\ufffd;\ufffd\ufffd\u001cl\u0000tttttttt",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "keystone",
+            "generated": "\u000e\u000e\f\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016",
+            "retrieved_value": 45,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "westmark",
+            "generated": "\u000e\u000e\f\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016\u0016\ufffd\ufffd\u0016\u0016\u0016\u0016",
+            "retrieved_value": 45,
+            "retrieval_correct": false,
+            "terminated": false
+          }
+        ]
+      },
+      "prose_nll": 5.521615028381348,
+      "prose_perplexity": 250.03853059868433,
+      "model_route": "brn_confidence",
+      "training_value_source": "actual_corrupt_marked",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.020833333333333332,
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.26666666666666666,
+      "parser_training_seconds": 0.046334000000570086,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_corrupt_actual_25_marked_explicit",
+      "seed": 70701,
+      "parameters": 77824,
+      "training_seconds": 0.2876999000000069,
+      "peak_rss_bytes": 321667072,
+      "teacher_forced": {
+        "answer_byte_nll": 5.43137601017952,
+        "answer_byte_perplexity": 228.46339719660764,
+        "byte_accuracy": 0.03187546330615271,
+        "seconds": 0.4070171000003029
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.022165560001980566,
+        "termination_rate": 0.1875,
+        "mean_bytes": 36.895833333333336,
+        "repetition_stops": 12,
+        "seconds": 1.4965640999998868,
+        "queries_per_second": 96.22040245386809,
+        "examples": [
+          {
+            "target": "redclay",
+            "generated": "\ufffd\ufffd\ufffd#\u0016\u0016\ufffd\ufffdl\u001cll\u001cll\u001cll\u001cll\u001cll\u001cll\u001cll\u001cll\u001cll\u001cll\u001cll\u001cll\u001cll",
+            "retrieved_value": 45,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "westmark",
+            "generated": "\ufffd\u000b\ufffd",
+            "retrieved_value": 29,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "mothwing",
+            "generated": "\ufffd,,\u0315\ufffd\ufffdT\u0016r\ufffd\u0016\u0016r\ufffd\u0016",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "cloudstone",
+            "generated": "\ufffdl\u001cl\u001cll\u001cl\u001cll\u001cl\u001cll\u001cl\u001cll\u001cl\u001cll\u001cl\u001cll\u001cl\u001cll\u001cl\u001cll\u001cl\u001cll",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "highring",
+            "generated": "\ufffdl\u001cl\u001cll\u001cl\u001cll\u001cl\u001cll\u001cl\u001cll\u001cl\u001cll\u001cl\u001cll\u001cl\u001cll\u001cl\u001cll\u001cl\u001cll",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "dunestone",
+            "generated": "\ufffdl\u001cl\u001cll\u001cl\u001cll\u001cl\u001cll\u001cl\u001cll\u001cl\u001cll\u001cl\u001cll\u001cl\u001cll\u001cl\u001cll\u001cl\u001cll",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "keystone",
+            "generated": "\ufffd\ufffd\ufffd#\u0016\u0016\ufffd\ufffdl\u001cll\u001cll\u001cll\u001cll\u001cll\u001cll\u001cll\u001cll\u001cll\u001cll\u001cll\u001cll\u001cll",
+            "retrieved_value": 45,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "westmark",
+            "generated": "\ufffd\ufffd\ufffd#\u0016\u0016\ufffd\ufffdl\u001cll\u001cll\u001cll\u001cll\u001cll\u001cll\u001cll\u001cll\u001cll\u001cll\u001cll\u001cll\u001cll",
+            "retrieved_value": 45,
+            "retrieval_correct": false,
+            "terminated": false
+          }
+        ]
+      },
+      "prose_nll": 5.515206336975098,
+      "prose_perplexity": 248.4412345719833,
+      "model_route": "brn_confidence_explicit",
+      "training_value_source": "actual_corrupt_marked",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.020833333333333332,
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.26666666666666666,
+      "parser_training_seconds": 0.046334000000570086,
+      "parser_parameters": 40195
+    }
+  ],
+  "parser_runs": [
+    {
+      "seed": 70701,
+      "seconds": 0.046334000000570086,
+      "parameters": 40195,
+      "final_loss": 8.823676586151123
+    }
+  ],
+  "paired": [
+    {
+      "seed": 70701,
+      "brn_corrupt_actual_25_marked_minus_brn_corrupt_actual_25_unmarked": 0.0,
+      "brn_corrupt_actual_25_marked_explicit_minus_brn_corrupt_actual_25_marked": 0.0,
+      "brn_corrupt_actual_25_marked_explicit_minus_brn_corrupt_actual_25_unmarked": 0.0,
+      "brn_corrupt_actual_25_marked_minus_brn_confidence": 0.0
+    }
+  ]
+}

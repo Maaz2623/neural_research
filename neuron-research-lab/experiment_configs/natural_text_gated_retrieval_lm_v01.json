@@ -1,0 +1,29 @@
+{
+  "experiment_id": "NATURAL-TEXT-GATED-RETRIEVAL-LM-V01",
+  "dataset": "datasets/generated/tiny_shakespeare_byte/tiny_shakespeare.txt",
+  "split_fraction": 0.9,
+  "seeds": [
+    1501,
+    1509,
+    1517
+  ],
+  "steps": 120,
+  "batch_size": 16,
+  "context_length": 96,
+  "hidden_size": 24,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0,
+  "eval_batches": 30,
+  "ngram_order": 4,
+  "fixed_mix": 0.2,
+  "gate_hidden": 16,
+  "cpu_threads": 2,
+  "routes": [
+    "gru_no_retrieval",
+    "gru_fixed_retrieval_mix",
+    "gru_learned_quality_gate"
+  ],
+  "training_exclusion": "For each training query position, subtract that position\u2019s observed next byte from the matching memory count so the query cannot retrieve its own label.",
+  "validation_retrieval": "The retrieval index contains only training bytes. Validation prefixes are causal; the current/future validation target is never inserted into the index.",
+  "primary_comparison": "gru_learned_quality_gate minus gru_no_retrieval validation NLL; fixed retrieval is a control."
+}

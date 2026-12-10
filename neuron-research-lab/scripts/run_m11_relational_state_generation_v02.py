@@ -23,22 +23,32 @@ class RelationalStateByteGRU(nn.Module):
         self.head=nn.Linear(hidden,256)
         self.value_embedding=nn.Embedding(49,hidden,padding_idx=0)
         self.value_projection=nn.Linear(hidden,hidden,bias=False)
+        self.confidence_projection=nn.Sequential(nn.Linear(3,hidden),nn.Tanh()) if route=='brn_confidence_explicit' else None
         self.route=route
 
     def encode(self,values,confidence):
         if self.route=='direct':
             scale=torch.zeros_like(confidence)
-        elif self.route in ('brn_confidence','edrn_v04_stability_confidence'):
+        elif self.route in ('brn_confidence','brn_confidence_explicit','brn_confidence_late','edrn_v04_stability_confidence'):
             scale=confidence
         else:
             scale=(values>=0).to(confidence.dtype)
         ids=(values+1).clamp(0,48)
         memory=self.value_embedding(ids)*scale[:,None]
+        if self.route=='brn_confidence_explicit':
+            c=confidence.clamp(0.,1.)
+            reliability=torch.stack([c,c.square(),(values>=0).to(c.dtype)],dim=-1)
+            return torch.tanh(self.value_projection(memory)+self.confidence_projection(reliability))
         return torch.tanh(self.value_projection(memory))
 
-    def forward(self,x,values,confidence):
+    def forward(self,x,values,confidence,memory_mask=None):
         context=self.encode(values,confidence)
-        recurrent_input=torch.cat([self.emb(x),context[:,None,:].expand(-1,x.shape[1],-1)],dim=-1)
+        if self.route=='brn_confidence_late':
+            active=torch.ones(x.shape,dtype=context.dtype,device=context.device) if memory_mask is None else memory_mask.to(context.dtype)
+            injected=context[:,None,:]*active[:,:,None]
+        else:
+            injected=context[:,None,:].expand(-1,x.shape[1],-1)
+        recurrent_input=torch.cat([self.emb(x),injected],dim=-1)
         z,_=self.rnn(recurrent_input)
         return self.head(z)
 
@@ -71,8 +81,17 @@ def generate(model,rows,cfg):
             values=torch.tensor([int(r['memory_value']) for r in rr]);conf=torch.tensor([float(r['confidence']) for r in rr])
             context=model.encode(values,conf);states=[];logits=[]
             for i,L in enumerate(lens):
-                rel=context[i:i+1,None,:].expand(1,L,-1);inp=torch.cat([model.emb(x[i:i+1,:L]),rel],dim=-1)
-                out,state=model.rnn(inp);states.append(state);logits.append(model.head(out[:,-1]))
+                if model.route=='brn_confidence_late':
+                    state=None
+                    if L>1:
+                        pre=torch.cat([model.emb(x[i:i+1,:L-1]),torch.zeros((1,L-1,context.shape[-1]))],dim=-1)
+                        _,state=model.rnn(pre)
+                    last=torch.cat([model.emb(x[i:i+1,L-1:L]),context[i:i+1,None,:]],dim=-1)
+                    out,state=model.rnn(last,state)
+                else:
+                    rel=context[i:i+1,None,:].expand(1,L,-1);inp=torch.cat([model.emb(x[i:i+1,:L]),rel],dim=-1)
+                    out,state=model.rnn(inp)
+                states.append(state);logits.append(model.head(out[:,-1]))
             h=torch.cat(states,dim=1);logits=torch.cat(logits,0);active=[True]*B;finished=[False]*B;outputs=[bytearray() for _ in rr]
             for step in range(cap):
                 token=logits.argmax(-1)
@@ -95,7 +114,7 @@ def teacher_metrics(model,rows,cfg):
     with torch.no_grad():
         for st in range(0,len(rows),cfg['batch_size']):
             x,y,mask,v,c,chosen=batch_rows(rows,range(st,min(st+cfg['batch_size'],len(rows))))
-            logits=model(x,v,c);raw=F.cross_entropy(logits.flatten(0,1),y.flatten(),reduction='none',ignore_index=-100).reshape_as(y)
+            logits=model(x,v,c,memory_mask=mask if model.route=='brn_confidence_late' else None);raw=F.cross_entropy(logits.flatten(0,1),y.flatten(),reduction='none',ignore_index=-100).reshape_as(y)
             for i,r in enumerate(chosen):
                 a=len(r['prompt'])-1;b=a+len(r['target']);losses.append(float(raw[i,a:b].mean()));pred=logits[i,a:b].argmax(-1);tar=torch.tensor(r['target']);tok_ok+=int((pred==tar).sum());tok_n+=len(tar)
     return {'answer_byte_nll':float(np.mean(losses)),'answer_byte_perplexity':math.exp(float(np.mean(losses))),'byte_accuracy':tok_ok/max(1,tok_n),'seconds':time.perf_counter()-t0}
@@ -105,7 +124,7 @@ def train_one(route,cfg,seed,tr,te,train_bytes,valid_bytes):
     process=psutil.Process();peak=process.memory_info().rss;t0=time.perf_counter()
     for step in range(cfg['steps']):
         idx=torch.randint(0,len(tr),(cfg['batch_size'],),generator=g);x,y,mask,v,c,_=batch_rows(tr,idx)
-        logits=model(x,v,c);yy=y.clone();yy[~mask]=-100;loss=F.cross_entropy(logits.flatten(0,1),yy.flatten(),ignore_index=-100)
+        logits=model(x,v,c,memory_mask=mask if route=='brn_confidence_late' else None);yy=y.clone();yy[~mask]=-100;loss=F.cross_entropy(logits.flatten(0,1),yy.flatten(),ignore_index=-100)
         opt.zero_grad(set_to_none=True);loss.backward();nn.utils.clip_grad_norm_(model.parameters(),1.);opt.step()
         xt,yt=text_batch(train_bytes,cfg,g);lt=F.cross_entropy(model(xt,torch.full((len(xt),),-1),torch.zeros(len(xt))).flatten(0,1),yt.flatten());opt.zero_grad(set_to_none=True);lt.backward();nn.utils.clip_grad_norm_(model.parameters(),1.);opt.step()
         if step%25==0:peak=max(peak,process.memory_info().rss)

@@ -83,3 +83,14 @@ A decoder-training intervention kept BRN as the primary memory and evaluated eve
 ### M13 V01R1 fresh-seed replication
 
 The clean-value BRN warmstart repeated on five fresh seeds: 52.36% ± 5.85% exact generation vs 19.14% ± 1.58% standard BRN, paired gain +33.22 ± 4.97 pp (5/5); mixed training scored 36.23%. BRN retrieval was 63.59%. Decoder training cost rose to 42.6 vs 35.3 s/seed. This supports a repeatable synthetic supervised signal, but the vocabulary and templates are unchanged and the value encoder is a fixed ID lookup. Next, test compositional value representations and lexical/template transfer. Full report: `experiments/milestone_08/M13-BRN-SUPERVISED-RELATIONAL-BYTE-GENERATION-V01R1-FRESH-SEEDS_20261208_214000.md`.
+
+
+## Recent M13 decoder variants
+
+- `architectures/experimental/brn_explicit_reliability_channel_v01.md`: separate reliability feature projection; screened and rejected for factual generation due lower answer exactness.
+- `architectures/experimental/brn_late_memory_injection_v01.md`: memory supplied only at answer boundary; mixed small result, primary gate failed.
+
+
+## Natural-text retrieval LM
+
+The order-4 causal byte retrieval model and its current evidence are documented in `architectures/experimental/causal_ngram_retrieval_lm_v01.md`. It lowers held-out NLL on two small prose corpora, but external retrieval costs make it slower than a plain GRU; no neuron-level efficiency result has been established.

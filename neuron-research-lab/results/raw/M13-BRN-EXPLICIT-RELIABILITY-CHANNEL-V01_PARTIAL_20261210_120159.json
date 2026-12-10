@@ -1,0 +1,1238 @@
+{
+  "experiment_id": "M13-BRN-EXPLICIT-RELIABILITY-CHANNEL-V01",
+  "timestamp": "20261210_120159",
+  "config": {
+    "experiment_id": "M13-BRN-EXPLICIT-RELIABILITY-CHANNEL-V01",
+    "research_question": "Can an explicit learned reliability channel improve a confidence-scaled relational byte decoder when training uses actual BRN retrievals plus matched synthetic corruption without oracle-clean values?",
+    "hypothesis": "Adding a small confidence-feature projection alongside the value embedding improves free answer generation over scalar amplitude confidence under identical retrieved/corrupted IDs.",
+    "seeds": [
+      70701,
+      70707,
+      70713
+    ],
+    "source_config": "experiment_configs/m10_edrn_free_byte_generation_v01r1.json",
+    "domain_spec": "experiment_configs/m13_brn_domain_f.json",
+    "template_variant": "dispatch_v05",
+    "train_parser_examples": 20000,
+    "parser_epochs": 10,
+    "parser_batch_size": 128,
+    "parser_learning_rate": 0.002,
+    "train_episodes": 12,
+    "test_episodes": 6,
+    "noise_rates": [
+      0.15,
+      0.4
+    ],
+    "revision_probability": 0.25,
+    "updates_per_episode": 720,
+    "steps": 250,
+    "batch_size": 32,
+    "context_length": 128,
+    "hidden_size": 64,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "eval_batches": 40,
+    "generation_max_bytes": 48,
+    "cpu_threads": 4,
+    "baseline_routes": [
+      "direct",
+      "last_write",
+      "brn_global",
+      "brn_confidence",
+      "edrn_v04_stability_confidence"
+    ],
+    "brn_training_variants": [
+      "actual_retrieval",
+      "actual_retrieval_plus_matched_corruption_unmarked",
+      "actual_retrieval_plus_matched_corruption_marked",
+      "same_marked_data_with_explicit_reliability_channel"
+    ],
+    "mixed_clean_fraction": 0.5,
+    "evaluation_rule": "Held-out episodes use actual BRN confidence values; target characters/bytes and candidate list are never supplied. Corrupted training variants have exactly matched IDs; only training confidence differs. The explicit-channel variant adds three scalar reliability features [c,c^2,has_value] projected to the hidden representation.",
+    "primary_metric": "normalized exact free-generation answer match",
+    "decision_rule": "Three-seed screening on a fresh domain and held-out wording. Standard BRN actual-retrieval condition plus matched unmarked/marked corruption controls. Do not interpret synthetic QA as language-model superiority.",
+    "primary_success_criterion": "The explicit reliability channel improves exact answer generation by >=2 pp over scalar confidence on all three paired seeds while mean prose PPL is no more than 2% worse. No target value IDs are substituted into training inputs; both corruption arms share exact values and differ only in confidence markers.",
+    "leaderboard_file": "m13_brn_explicit_reliability_channel_v01.csv",
+    "corruption": "25% of actual BRN retrieval inputs are replaced by a random value ID known not to equal the target, with identical corruption decisions and IDs across marked and unmarked arms. The marked arm changes confidence to 0.05 only on corrupted rows. Uncorrupted rows preserve actual retrieved value and confidence. No oracle-clean value input is introduced.",
+    "conditions": [
+      [
+        "brn_confidence",
+        "brn_confidence",
+        null
+      ],
+      [
+        "brn_corrupt_actual_25_unmarked",
+        "brn_confidence",
+        "actual_corrupt_unmarked"
+      ],
+      [
+        "brn_corrupt_actual_25_marked",
+        "brn_confidence",
+        "actual_corrupt_marked"
+      ],
+      [
+        "brn_corrupt_actual_25_marked_explicit",
+        "brn_confidence_explicit",
+        "actual_corrupt_marked"
+      ]
+    ],
+    "calibration_bins": 10,
+    "calibration_prior": 2.0,
+    "paired_comparisons": [
+      [
+        "brn_corrupt_actual_25_marked",
+        "brn_corrupt_actual_25_unmarked"
+      ],
+      [
+        "brn_corrupt_actual_25_marked_explicit",
+        "brn_corrupt_actual_25_marked"
+      ],
+      [
+        "brn_corrupt_actual_25_marked_explicit",
+        "brn_corrupt_actual_25_unmarked"
+      ],
+      [
+        "brn_corrupt_actual_25_marked",
+        "brn_confidence"
+      ]
+    ],
+    "primary_comparison_key": "brn_corrupt_actual_25_marked_explicit_minus_brn_corrupt_actual_25_marked",
+    "primary_candidate": "brn_corrupt_actual_25_marked_explicit",
+    "primary_baseline": "brn_corrupt_actual_25_marked",
+    "primary_min_gain": 0.02,
+    "primary_min_positive_seeds": 3,
+    "_stamp": "20261210_120159",
+    "_config_path": "experiment_configs\\m13_brn_explicit_reliability_channel_v01.json",
+    "pilot_only": false
+  },
+  "completed_seeds": [
+    70701,
+    70707,
+    70713
+  ],
+  "runs": [
+    {
+      "condition": "brn_confidence",
+      "seed": 70701,
+      "parameters": 77568,
+      "training_seconds": 41.927059599998756,
+      "peak_rss_bytes": 365162496,
+      "teacher_forced": {
+        "answer_byte_nll": 1.5517074404353346,
+        "answer_byte_perplexity": 4.719521608999814,
+        "byte_accuracy": 0.573037927149831,
+        "seconds": 0.6155634999995527
+      },
+      "generation": {
+        "exact_match": 0.10185185185185185,
+        "char_similarity": 0.4319868085199111,
+        "termination_rate": 0.9837962962962963,
+        "mean_bytes": 6.578703703703703,
+        "repetition_stops": 8,
+        "seconds": 4.183118900000409,
+        "queries_per_second": 206.54445179646115,
+        "examples": [
+          {
+            "target": "redclay",
+            "generated": "sune",
+            "retrieved_value": 10,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "westmark",
+            "generated": "sparrone",
+            "retrieved_value": 35,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "mothwing",
+            "generated": "sparrone",
+            "retrieved_value": 35,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "cloudstone",
+            "generated": "sparrone",
+            "retrieved_value": 35,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "highring",
+            "generated": "hing",
+            "retrieved_value": 24,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "sparrow",
+            "generated": "sparrone",
+            "retrieved_value": 35,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "seafrost",
+            "generated": "seast",
+            "retrieved_value": 9,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "westmark",
+            "generated": "ferned",
+            "retrieved_value": 32,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.434764486551285,
+      "prose_perplexity": 11.413130451105234,
+      "model_route": "brn_confidence",
+      "training_value_source": "brn_confidence",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.48032407407407407,
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.9861614331723028,
+      "parser_training_seconds": 36.42393099999936,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_corrupt_actual_25_unmarked",
+      "seed": 70701,
+      "parameters": 77568,
+      "training_seconds": 31.63444460000028,
+      "peak_rss_bytes": 366051328,
+      "teacher_forced": {
+        "answer_byte_nll": 1.5804277243161644,
+        "answer_byte_perplexity": 4.857032838057576,
+        "byte_accuracy": 0.5573914131931406,
+        "seconds": 0.4857021999996505
+      },
+      "generation": {
+        "exact_match": 0.020833333333333332,
+        "char_similarity": 0.34039483752783545,
+        "termination_rate": 0.9907407407407407,
+        "mean_bytes": 6.055555555555555,
+        "repetition_stops": 0,
+        "seconds": 3.2249623000006977,
+        "queries_per_second": 267.9101085925293,
+        "examples": [
+          {
+            "target": "redclay",
+            "generated": "stone",
+            "retrieved_value": 10,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "westmark",
+            "generated": "stone",
+            "retrieved_value": 35,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "mothwing",
+            "generated": "stone",
+            "retrieved_value": 35,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "cloudstone",
+            "generated": "storern",
+            "retrieved_value": 35,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "highring",
+            "generated": "stone",
+            "retrieved_value": 24,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "sparrow",
+            "generated": "storern",
+            "retrieved_value": 35,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "seafrost",
+            "generated": "searse",
+            "retrieved_value": 9,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "westmark",
+            "generated": "searn",
+            "retrieved_value": 32,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.4438965559005736,
+      "prose_perplexity": 11.517833299074109,
+      "model_route": "brn_confidence",
+      "training_value_source": "actual_corrupt_unmarked",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.48032407407407407,
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.9861614331723028,
+      "parser_training_seconds": 36.42393099999936,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_corrupt_actual_25_marked",
+      "seed": 70701,
+      "parameters": 77568,
+      "training_seconds": 32.08758179999859,
+      "peak_rss_bytes": 366698496,
+      "teacher_forced": {
+        "answer_byte_nll": 1.592309953092977,
+        "answer_byte_perplexity": 4.91508945132624,
+        "byte_accuracy": 0.5641507072224309,
+        "seconds": 0.4863342000007833
+      },
+      "generation": {
+        "exact_match": 0.024305555555555556,
+        "char_similarity": 0.3905226237905229,
+        "termination_rate": 0.9872685185185185,
+        "mean_bytes": 6.1782407407407405,
+        "repetition_stops": 0,
+        "seconds": 3.276459099999556,
+        "queries_per_second": 263.6993088056912,
+        "examples": [
+          {
+            "target": "redclay",
+            "generated": "sune",
+            "retrieved_value": 10,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "westmark",
+            "generated": "sparrone",
+            "retrieved_value": 35,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "mothwing",
+            "generated": "sparrone",
+            "retrieved_value": 35,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "cloudstone",
+            "generated": "sparrone",
+            "retrieved_value": 35,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "highring",
+            "generated": "shing",
+            "retrieved_value": 24,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "sparrow",
+            "generated": "sparrone",
+            "retrieved_value": 35,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "seafrost",
+            "generated": "stone",
+            "retrieved_value": 9,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "westmark",
+            "generated": "seerned",
+            "retrieved_value": 32,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.4535089492797852,
+      "prose_perplexity": 11.629081065679648,
+      "model_route": "brn_confidence",
+      "training_value_source": "actual_corrupt_marked",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.48032407407407407,
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.9861614331723028,
+      "parser_training_seconds": 36.42393099999936,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_corrupt_actual_25_marked_explicit",
+      "seed": 70701,
+      "parameters": 77824,
+      "training_seconds": 32.10856889999923,
+      "peak_rss_bytes": 366821376,
+      "teacher_forced": {
+        "answer_byte_nll": 1.5207619271068662,
+        "answer_byte_perplexity": 4.5757102249577795,
+        "byte_accuracy": 0.5772937789460508,
+        "seconds": 0.6199790000009671
+      },
+      "generation": {
+        "exact_match": 0.005787037037037037,
+        "char_similarity": 0.33389443575733746,
+        "termination_rate": 0.9814814814814815,
+        "mean_bytes": 5.46412037037037,
+        "repetition_stops": 16,
+        "seconds": 3.566207099998792,
+        "queries_per_second": 242.27420779917486,
+        "examples": [
+          {
+            "target": "redclay",
+            "generated": "stone",
+            "retrieved_value": 10,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "westmark",
+            "generated": "store",
+            "retrieved_value": 35,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "mothwing",
+            "generated": "store",
+            "retrieved_value": 35,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "cloudstone",
+            "generated": "store",
+            "retrieved_value": 35,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "highring",
+            "generated": "stone",
+            "retrieved_value": 24,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "sparrow",
+            "generated": "store",
+            "retrieved_value": 35,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "seafrost",
+            "generated": "stone",
+            "retrieved_value": 9,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "westmark",
+            "generated": "stone",
+            "retrieved_value": 32,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.3848277032375336,
+      "prose_perplexity": 10.857191844752688,
+      "model_route": "brn_confidence_explicit",
+      "training_value_source": "actual_corrupt_marked",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.48032407407407407,
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.9861614331723028,
+      "parser_training_seconds": 36.42393099999936,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_confidence",
+      "seed": 70707,
+      "parameters": 77568,
+      "training_seconds": 33.039577600000484,
+      "peak_rss_bytes": 357380096,
+      "teacher_forced": {
+        "answer_byte_nll": 1.4866279663035162,
+        "answer_byte_perplexity": 4.422158681312486,
+        "byte_accuracy": 0.6104202934593385,
+        "seconds": 0.4960895000003802
+      },
+      "generation": {
+        "exact_match": 0.03356481481481482,
+        "char_similarity": 0.41818920728690934,
+        "termination_rate": 0.9872685185185185,
+        "mean_bytes": 6.118055555555555,
+        "repetition_stops": 6,
+        "seconds": 3.224247900001501,
+        "queries_per_second": 267.9694697171386,
+        "examples": [
+          {
+            "target": "deepopal",
+            "generated": "seepal",
+            "retrieved_value": 13,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "northline",
+            "generated": "lone",
+            "retrieved_value": 18,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "saltreed",
+            "generated": "seed",
+            "retrieved_value": 43,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "keystone",
+            "generated": "stone",
+            "retrieved_value": 0,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "stillair",
+            "generated": "stillair",
+            "retrieved_value": 31,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "ashbark",
+            "generated": "shing",
+            "retrieved_value": 42,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "stormglass",
+            "generated": "storst",
+            "retrieved_value": 14,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "quietband",
+            "generated": "balustin",
+            "retrieved_value": 20,
+            "retrieval_correct": true,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.4318244993686675,
+      "prose_perplexity": 11.379625270399924,
+      "model_route": "brn_confidence",
+      "training_value_source": "brn_confidence",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.6053240740740741,
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.993407809983897,
+      "parser_training_seconds": 37.19996610000089,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_corrupt_actual_25_unmarked",
+      "seed": 70707,
+      "parameters": 77568,
+      "training_seconds": 33.54339220000111,
+      "peak_rss_bytes": 358322176,
+      "teacher_forced": {
+        "answer_byte_nll": 1.565467433590028,
+        "answer_byte_perplexity": 4.784911041385185,
+        "byte_accuracy": 0.5721213628450634,
+        "seconds": 0.5200986999989254
+      },
+      "generation": {
+        "exact_match": 0.010416666666666666,
+        "char_similarity": 0.36962318086651597,
+        "termination_rate": 0.9930555555555556,
+        "mean_bytes": 5.637731481481482,
+        "repetition_stops": 4,
+        "seconds": 3.5613549999998213,
+        "queries_per_second": 242.60428965942552,
+        "examples": [
+          {
+            "target": "deepopal",
+            "generated": "seal",
+            "retrieved_value": 13,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "northline",
+            "generated": "stone",
+            "retrieved_value": 18,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "saltreed",
+            "generated": "seed",
+            "retrieved_value": 43,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "keystone",
+            "generated": "stone",
+            "retrieved_value": 0,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "stillair",
+            "generated": "stillain",
+            "retrieved_value": 31,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "ashbark",
+            "generated": "stone",
+            "retrieved_value": 42,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "stormglass",
+            "generated": "storn",
+            "retrieved_value": 14,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "quietband",
+            "generated": "stone",
+            "retrieved_value": 20,
+            "retrieval_correct": true,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.433048927783966,
+      "prose_perplexity": 11.393567340728131,
+      "model_route": "brn_confidence",
+      "training_value_source": "actual_corrupt_unmarked",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.6053240740740741,
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.993407809983897,
+      "parser_training_seconds": 37.19996610000089,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_corrupt_actual_25_marked",
+      "seed": 70707,
+      "parameters": 77568,
+      "training_seconds": 31.161871000000247,
+      "peak_rss_bytes": 358342656,
+      "teacher_forced": {
+        "answer_byte_nll": 1.556994371323122,
+        "answer_byte_perplexity": 4.744539469144635,
+        "byte_accuracy": 0.5890325789604576,
+        "seconds": 0.5049218000003748
+      },
+      "generation": {
+        "exact_match": 0.020833333333333332,
+        "char_similarity": 0.3972188400424124,
+        "termination_rate": 0.9895833333333334,
+        "mean_bytes": 6.309027777777778,
+        "repetition_stops": 0,
+        "seconds": 3.3017211999995197,
+        "queries_per_second": 261.6816949899118,
+        "examples": [
+          {
+            "target": "deepopal",
+            "generated": "seepal",
+            "retrieved_value": 13,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "northline",
+            "generated": "stone",
+            "retrieved_value": 18,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "saltreed",
+            "generated": "sal",
+            "retrieved_value": 43,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "keystone",
+            "generated": "stone",
+            "retrieved_value": 0,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "stillair",
+            "generated": "stillain",
+            "retrieved_value": 31,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "ashbark",
+            "generated": "stone",
+            "retrieved_value": 42,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "stormglass",
+            "generated": "storn",
+            "retrieved_value": 14,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "quietband",
+            "generated": "barsting",
+            "retrieved_value": 20,
+            "retrieval_correct": true,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.4711776793003084,
+      "prose_perplexity": 11.836378104246311,
+      "model_route": "brn_confidence",
+      "training_value_source": "actual_corrupt_marked",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.6053240740740741,
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.993407809983897,
+      "parser_training_seconds": 37.19996610000089,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_corrupt_actual_25_marked_explicit",
+      "seed": 70707,
+      "parameters": 77824,
+      "training_seconds": 34.390380200000436,
+      "peak_rss_bytes": 358412288,
+      "teacher_forced": {
+        "answer_byte_nll": 1.5096123040550284,
+        "answer_byte_perplexity": 4.524976139299614,
+        "byte_accuracy": 0.587913454364586,
+        "seconds": 0.5174733000003471
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.36569195286838047,
+        "termination_rate": 0.9953703703703703,
+        "mean_bytes": 5.430555555555555,
+        "repetition_stops": 4,
+        "seconds": 3.447362200000498,
+        "queries_per_second": 250.62640647387593,
+        "examples": [
+          {
+            "target": "deepopal",
+            "generated": "stone",
+            "retrieved_value": 13,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "northline",
+            "generated": "brine",
+            "retrieved_value": 18,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "saltreed",
+            "generated": "sear",
+            "retrieved_value": 43,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "keystone",
+            "generated": "stone",
+            "retrieved_value": 0,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "stillair",
+            "generated": "stillarin",
+            "retrieved_value": 31,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "ashbark",
+            "generated": "stone",
+            "retrieved_value": 42,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "stormglass",
+            "generated": "storn",
+            "retrieved_value": 14,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "quietband",
+            "generated": "stone",
+            "retrieved_value": 20,
+            "retrieval_correct": true,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.3849011778831484,
+      "prose_perplexity": 10.857989602382974,
+      "model_route": "brn_confidence_explicit",
+      "training_value_source": "actual_corrupt_marked",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.6053240740740741,
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.993407809983897,
+      "parser_training_seconds": 37.19996610000089,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_confidence",
+      "seed": 70713,
+      "parameters": 77568,
+      "training_seconds": 36.334672000000865,
+      "peak_rss_bytes": 375824384,
+      "teacher_forced": {
+        "answer_byte_nll": 1.404711970369573,
+        "answer_byte_perplexity": 4.074353037845239,
+        "byte_accuracy": 0.6472267030648964,
+        "seconds": 0.5429201999995712
+      },
+      "generation": {
+        "exact_match": 0.0625,
+        "char_similarity": 0.4658933934300109,
+        "termination_rate": 0.9791666666666666,
+        "mean_bytes": 7.076388888888889,
+        "repetition_stops": 3,
+        "seconds": 3.8936467000003177,
+        "queries_per_second": 221.899947933111,
+        "examples": [
+          {
+            "target": "ironwood",
+            "generated": "ard",
+            "retrieved_value": 4,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "northline",
+            "generated": "store",
+            "retrieved_value": 26,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "ashbark",
+            "generated": "stond",
+            "retrieved_value": 42,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "stormglass",
+            "generated": "storstond",
+            "retrieved_value": 14,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "stonepath",
+            "generated": "stone",
+            "retrieved_value": 23,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "wildfig",
+            "generated": "sildfig",
+            "retrieved_value": 46,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "sunmetal",
+            "generated": "stone",
+            "retrieved_value": 10,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "stonepath",
+            "generated": "stone",
+            "retrieved_value": 23,
+            "retrieval_correct": true,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.410159432888031,
+      "prose_perplexity": 11.135736406159628,
+      "model_route": "brn_confidence",
+      "training_value_source": "brn_confidence",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.6585648148148148,
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.9983393719806763,
+      "parser_training_seconds": 39.986189600000216,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_corrupt_actual_25_unmarked",
+      "seed": 70713,
+      "parameters": 77568,
+      "training_seconds": 35.13813029999983,
+      "peak_rss_bytes": 375693312,
+      "teacher_forced": {
+        "answer_byte_nll": 1.5176177884417552,
+        "answer_byte_perplexity": 4.561346150672952,
+        "byte_accuracy": 0.5693014021590768,
+        "seconds": 0.5962717000002158
+      },
+      "generation": {
+        "exact_match": 0.006944444444444444,
+        "char_similarity": 0.33452093690392415,
+        "termination_rate": 0.9965277777777778,
+        "mean_bytes": 5.693287037037037,
+        "repetition_stops": 3,
+        "seconds": 3.798367600000347,
+        "queries_per_second": 227.46613571575355,
+        "examples": [
+          {
+            "target": "ironwood",
+            "generated": "sarke",
+            "retrieved_value": 4,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "northline",
+            "generated": "sark",
+            "retrieved_value": 26,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "ashbark",
+            "generated": "stone",
+            "retrieved_value": 42,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "stormglass",
+            "generated": "stond",
+            "retrieved_value": 14,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "stonepath",
+            "generated": "stone",
+            "retrieved_value": 23,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "wildfig",
+            "generated": "sildmoss",
+            "retrieved_value": 46,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "sunmetal",
+            "generated": "stone",
+            "retrieved_value": 10,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "stonepath",
+            "generated": "stone",
+            "retrieved_value": 23,
+            "retrieval_correct": true,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.413391333818436,
+      "prose_perplexity": 11.171784223120861,
+      "model_route": "brn_confidence",
+      "training_value_source": "actual_corrupt_unmarked",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.6585648148148148,
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.9983393719806763,
+      "parser_training_seconds": 39.986189600000216,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_corrupt_actual_25_marked",
+      "seed": 70713,
+      "parameters": 77568,
+      "training_seconds": 33.79485550000027,
+      "peak_rss_bytes": 375828480,
+      "teacher_forced": {
+        "answer_byte_nll": 1.4781342434386413,
+        "answer_byte_perplexity": 4.384757154964291,
+        "byte_accuracy": 0.6106216652190098,
+        "seconds": 0.575223100000585
+      },
+      "generation": {
+        "exact_match": 0.027777777777777776,
+        "char_similarity": 0.41178821686259276,
+        "termination_rate": 0.9907407407407407,
+        "mean_bytes": 5.956018518518518,
+        "repetition_stops": 5,
+        "seconds": 3.9532895000011194,
+        "queries_per_second": 218.55217028749232,
+        "examples": [
+          {
+            "target": "ironwood",
+            "generated": "stond",
+            "retrieved_value": 4,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "northline",
+            "generated": "store",
+            "retrieved_value": 26,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "ashbark",
+            "generated": "arbal",
+            "retrieved_value": 42,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "stormglass",
+            "generated": "storstond",
+            "retrieved_value": 14,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "stonepath",
+            "generated": "stone",
+            "retrieved_value": 23,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "wildfig",
+            "generated": "sing",
+            "retrieved_value": 46,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "sunmetal",
+            "generated": "stone",
+            "retrieved_value": 10,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "stonepath",
+            "generated": "stone",
+            "retrieved_value": 23,
+            "retrieval_correct": true,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.443718761205673,
+      "prose_perplexity": 11.515785671450844,
+      "model_route": "brn_confidence",
+      "training_value_source": "actual_corrupt_marked",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.6585648148148148,
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.9983393719806763,
+      "parser_training_seconds": 39.986189600000216,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_corrupt_actual_25_marked_explicit",
+      "seed": 70713,
+      "parameters": 77824,
+      "training_seconds": 37.27196410000033,
+      "peak_rss_bytes": 360620032,
+      "teacher_forced": {
+        "answer_byte_nll": 1.4521428663973455,
+        "answer_byte_perplexity": 4.272259594853965,
+        "byte_accuracy": 0.6200521156471026,
+        "seconds": 0.6617951999996876
+      },
+      "generation": {
+        "exact_match": 0.01273148148148148,
+        "char_similarity": 0.40514634067104394,
+        "termination_rate": 0.9918981481481481,
+        "mean_bytes": 5.579861111111111,
+        "repetition_stops": 7,
+        "seconds": 3.3808494999993854,
+        "queries_per_second": 255.55707226842162,
+        "examples": [
+          {
+            "target": "ironwood",
+            "generated": "aring",
+            "retrieved_value": 4,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "northline",
+            "generated": "stone",
+            "retrieved_value": 26,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "ashbark",
+            "generated": "barbark",
+            "retrieved_value": 42,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "stormglass",
+            "generated": "storglass",
+            "retrieved_value": 14,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "stonepath",
+            "generated": "stone",
+            "retrieved_value": 23,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "wildfig",
+            "generated": "sildming",
+            "retrieved_value": 46,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "sunmetal",
+            "generated": "stone",
+            "retrieved_value": 10,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "stonepath",
+            "generated": "stone",
+            "retrieved_value": 23,
+            "retrieval_correct": true,
+            "terminated": true
+          }
+        ]
+      },
+      "prose_nll": 2.3696690499782562,
+      "prose_perplexity": 10.69385256766895,
+      "model_route": "brn_confidence_explicit",
+      "training_value_source": "actual_corrupt_marked",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.6585648148148148,
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.9983393719806763,
+      "parser_training_seconds": 39.986189600000216,
+      "parser_parameters": 40195
+    }
+  ],
+  "parser_runs": [
+    {
+      "seed": 70701,
+      "seconds": 36.42393099999936,
+      "parameters": 40195,
+      "final_loss": 0.013431153022891777
+    },
+    {
+      "seed": 70707,
+      "seconds": 37.19996610000089,
+      "parameters": 40195,
+      "final_loss": 0.013280244401780663
+    },
+    {
+      "seed": 70713,
+      "seconds": 39.986189600000216,
+      "parameters": 40195,
+      "final_loss": 0.013333092218229346
+    }
+  ],
+  "paired": [
+    {
+      "seed": 70701,
+      "brn_corrupt_actual_25_marked_minus_brn_corrupt_actual_25_unmarked": 0.0034722222222222238,
+      "brn_corrupt_actual_25_marked_explicit_minus_brn_corrupt_actual_25_marked": -0.018518518518518517,
+      "brn_corrupt_actual_25_marked_explicit_minus_brn_corrupt_actual_25_unmarked": -0.015046296296296295,
+      "brn_corrupt_actual_25_marked_minus_brn_confidence": -0.0775462962962963
+    },
+    {
+      "seed": 70707,
+      "brn_corrupt_actual_25_marked_minus_brn_corrupt_actual_25_unmarked": 0.010416666666666666,
+      "brn_corrupt_actual_25_marked_explicit_minus_brn_corrupt_actual_25_marked": -0.020833333333333332,
+      "brn_corrupt_actual_25_marked_explicit_minus_brn_corrupt_actual_25_unmarked": -0.010416666666666666,
+      "brn_corrupt_actual_25_marked_minus_brn_confidence": -0.012731481481481486
+    },
+    {
+      "seed": 70713,
+      "brn_corrupt_actual_25_marked_minus_brn_corrupt_actual_25_unmarked": 0.020833333333333332,
+      "brn_corrupt_actual_25_marked_explicit_minus_brn_corrupt_actual_25_marked": -0.015046296296296295,
+      "brn_corrupt_actual_25_marked_explicit_minus_brn_corrupt_actual_25_unmarked": 0.005787037037037037,
+      "brn_corrupt_actual_25_marked_minus_brn_confidence": -0.034722222222222224
+    }
+  ]
+}

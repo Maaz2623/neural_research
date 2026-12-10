@@ -63,6 +63,18 @@ def matched_corruption_rows(rows,seed,fraction=.25,mark_uncertain=False):
         out.append(r)
     return out
 
+def actual_retrieval_corruption_rows(rows,seed,fraction=.25,mark_uncertain=False):
+    """Corrupt actual retrievals in place; no target-clean ID is injected."""
+    rng=random.Random(seed+482917);out=[]
+    for row in rows:
+        r=dict(row);target=int(r['target_value']);corrupt=rng.random()<fraction
+        if corrupt:
+            r['memory_value']=rng.choice([v for v in range(48) if v!=target])
+            if mark_uncertain:r['confidence']=0.05
+        r['synthetic_corruption']=bool(corrupt)
+        out.append(r)
+    return out
+
 def fit_confidence_calibrator(rows, bins=10, prior=2.0):
     """Fit a smoothed empirical P(retrieval correct | reported confidence)."""
     edges=np.linspace(0.,1.,bins+1);counts=np.zeros(bins);correct=np.zeros(bins)
@@ -96,6 +108,9 @@ def main():
     if cfg.get('template_variant','ledger_v2')=='fieldnotes_v04':
         txt.FACT_HELDOUT=[lambda c,s,r,v:f"{c} docket: {s} // classification {r} — {v}.",lambda c,s,r,v:f"{s} reports {v} as {r} within {c}."]
         txt.QUERY_HELDOUT=[lambda c,s,r:f"{c} index: retrieve {r} linked with {s}.",lambda c,s,r:f"for {s}, what value is registered for {r} at {c}?"]
+    elif cfg.get('template_variant')=='dispatch_v05':
+        txt.FACT_HELDOUT=[lambda c,s,r,v:f"dispatch record :: {s} @ {c} carries {r} = {v}.",lambda c,s,r,v:f"{c} registry lists {v} under {r} for {s}."]
+        txt.QUERY_HELDOUT=[lambda c,s,r:f"lookup {s} {r} / {c}; respond with stored value.",lambda c,s,r:f"which {r} is filed for {s} at {c}?"]
     else:
         txt.FACT_HELDOUT=[lambda c,s,r,v:f"ledger entry: {s} | {r} => {v} | site: {c}.",lambda c,s,r,v:f"at site {c}, record for {s} lists {r} as {v}."]
         txt.QUERY_HELDOUT=[lambda c,s,r:f"ledger lookup / site {c} / {s} / {r} ?",lambda c,s,r:f"retrieve the recorded {r} for {s} at {c}."]
@@ -132,7 +147,9 @@ def main():
         hard_test=calibrated_rows(datasets['test']['brn_confidence'],calibrator,hard=True)
         seed_runs=[]
         for name,model_route,mode in conditions:
-            if mode in ('matched_marked','matched_unmarked'):
+            if mode in ('actual_corrupt_marked','actual_corrupt_unmarked'):
+                tr=actual_retrieval_corruption_rows(dec_rows,seed,.25,mark_uncertain=(mode=='actual_corrupt_marked'))
+            elif mode in ('matched_marked','matched_unmarked'):
                 tr=matched_corruption_rows(dec_rows,seed,.25,mark_uncertain=(mode=='matched_marked'))
             elif mode=="clean":tr=value_rows(train_brn,mode,seed,cfg["mixed_clean_fraction"])
             elif mode in ("corrupt10","corrupt25","corrupt40"):tr=corrupted_clean_rows(train_brn,seed,int(mode[7:])/100.)
@@ -142,10 +159,10 @@ def main():
             elif mode=="retrieved":tr=train_brn
             elif model_route=="direct":tr=datasets["train"]["direct"]
             elif model_route=="last_write":tr=datasets["train"]["last_write"]
-            elif model_route=="brn_confidence":tr=dec_rows
+            elif model_route in ("brn_confidence","brn_confidence_late"):tr=dec_rows
             else:tr=datasets["train"]["edrn_v04_stability_confidence"]
             local=cfg.copy();local["_run_exp"]=f"{cfg['experiment_id']}-{name}"
-            evaluation_route="brn_global" if name in ("brn_clean_value_warmstart","brn_half_clean_half_retrieved") else model_route
+            evaluation_route="brn_global" if name in ("brn_clean_value_warmstart","brn_half_clean_half_retrieved") else ("brn_confidence" if model_route in ('brn_confidence_explicit','brn_confidence_late') else model_route)
             te=calibrated_test if mode=="calibrated" else hard_test if mode=="calibrated_hard" else datasets["test"].get(evaluation_route,test_brn)
             rec=m11.train_one(model_route,local,seed,tr,te,train_bytes,valid_bytes)
             rec["condition"]=name;rec["model_route"]=model_route;rec["training_value_source"]=mode or model_route;rec["evaluation_memory_route"]=evaluation_route
@@ -180,7 +197,7 @@ def main():
     raw={"experiment_id":cfg["experiment_id"],"timestamp":cfg["_stamp"],"config":cfg,"pilot_only":args.pilot,"environment":{"python":sys.version,"torch":torch.__version__,"numpy":np.__version__,"platform":platform.platform(),"cpu":platform.processor(),"device":"cpu","threads":cfg["cpu_threads"]},"dataset":{"domain":cfg["domain_spec"],"heldout_templates":cfg["template_variant"],"train_bytes":cut,"validation_bytes":len(corpus)-cut,"decoder_inputs_at_evaluation":"actual retrieved value IDs for all BRN variants; no oracle target IDs, answer bytes, or candidates"},"runs":records,"parser_runs":parser_rows,"paired":paired,"summary":summary,"paired_effects":effects,"decision_rule_screen_met":screen_met}
     stem=cfg["experiment_id"]+"_"+cfg["_stamp"]+("_PILOT" if args.pilot else "");rawpath=ROOT/"results/raw"/f"{stem}.json";rawpath.write_text(json.dumps(raw,indent=2),encoding="utf-8")
     if args.pilot:print(f"PILOT_RAW={rawpath}");return
-    order=names;cols={"direct":"#596b7a","last_write":"#9b7d55","brn_global_retrieved":"#2563eb","brn_confidence":"#60a5fa","edrn_stability_confidence":"#d97706","brn_clean_value_warmstart":"#059669","brn_half_clean_half_retrieved":"#7c3aed","brn_80clean_20retrieved":"#14b8a6","brn_corrupt_10":"#f97316","brn_corrupt_25":"#dc2626","brn_corrupt_40":"#9333ea","brn_uncertainty_25":"#0f766e","brn_calibrated_confidence":"#0891b2","brn_hard_confidence_gate":"#be123c","brn_corrupt_25_unmarked":"#64748b","brn_corrupt_25_marked":"#10b981"}
+    order=names;cols={"direct":"#596b7a","last_write":"#9b7d55","brn_global_retrieved":"#2563eb","brn_confidence":"#60a5fa","edrn_stability_confidence":"#d97706","brn_clean_value_warmstart":"#059669","brn_half_clean_half_retrieved":"#7c3aed","brn_80clean_20retrieved":"#14b8a6","brn_corrupt_10":"#f97316","brn_corrupt_25":"#dc2626","brn_corrupt_40":"#9333ea","brn_uncertainty_25":"#0f766e","brn_calibrated_confidence":"#0891b2","brn_hard_confidence_gate":"#be123c","brn_corrupt_25_unmarked":"#64748b","brn_corrupt_25_marked":"#10b981","brn_corrupt_actual_25_unmarked":"#64748b","brn_corrupt_actual_25_marked":"#10b981","brn_corrupt_actual_25_marked_explicit":"#d97706","brn_confidence_late":"#7c3aed","brn_actual_late":"#7c3aed","brn_corrupt_actual_25_late":"#d97706","brn_confidence_static":"#60a5fa","brn_corrupt_actual_25_static":"#64748b"}
     W,H=1200,500;left,right,top,bottom=80,30,65,100;ch=H-top-bottom;maxval=max(.4,max(summary[n]["exact"]["mean"]+summary[n]["exact"]["sd"] for n in order)*1.2);bits=[]
     for i,n in enumerate(order):
         x=left+(i+.5)*(W-left-right)/len(order);v=summary[n]["exact"]["mean"];sd=summary[n]["exact"]["sd"];y=top+ch*(1-v/maxval);bh=ch*v/maxval;er=ch*sd/maxval
@@ -189,7 +206,8 @@ def main():
     grid=[]
     for j in range(5):
         v=maxval*j/4;y=top+ch*(1-v/maxval);grid.append(f'<line x1="{left}" x2="{W-right}" y1="{y:.1f}" y2="{y:.1f}" stroke="#e5e7eb"/><text x="{left-10}" y="{y+4:.1f}" font-size="12" text-anchor="end">{v*100:.0f}%</text>')
-    plot=ROOT/"results/plots"/f"{stem}.svg";plot.parent.mkdir(parents=True,exist_ok=True);plot.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}"><rect width="100%" height="100%" fill="white"/><text x="{W/2}" y="30" text-anchor="middle" font-size="20" font-family="Arial">BRN relational byte generation (mean Â± SD, {len(seeds)} seeds)</text>{"".join(grid)}{"".join(bits)}<text x="{W/2}" y="{H-18}" text-anchor="middle" font-size="12">Held-out fieldnotes_v04 queries; answer values are not supplied at evaluation</text></svg>',encoding="utf-8")
+    template_name=cfg.get("template_variant","configured")
+    plot=ROOT/"results/plots"/f"{stem}.svg";plot.parent.mkdir(parents=True,exist_ok=True);plot.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}"><rect width="100%" height="100%" fill="white"/><text x="{W/2}" y="30" text-anchor="middle" font-size="20" font-family="Arial">BRN relational byte generation (mean Â± SD, {len(seeds)} seeds)</text>{"".join(grid)}{"".join(bits)}<text x="{W/2}" y="{H-18}" text-anchor="middle" font-size="12">Held-out {template_name} queries; answer values are not supplied at evaluation</text></svg>',encoding="utf-8")
     rowlines=[]
     for n in order:
         retrieval=summary[n]["retrieval"]["mean"]
@@ -201,10 +219,10 @@ def main():
 
 - Date/time: {cfg['_stamp']}; seeds: {seeds}; CPU-only PyTorch {torch.__version__}; hardware/platform are recorded in raw JSON.
 - Research question: {cfg.get('research_question', 'BRN relational byte-generation training ablation')}
-- Architecture change: BRN remains the external memory. Decoder consumes one learned 48-way relation-value embedding throughout recurrent byte decoding; no answer spelling is supplied.
+- Architecture change: {cfg.get('architecture_change', 'BRN remains the external memory; decoder consumes a learned relation-value embedding during recurrent byte generation; no answer spelling is supplied.')}
 - Training conditions: {', '.join(names)}.
-- Evaluation firewall: all routes are evaluated on held-out queries with actual memory retrieval and no answer characters/bytes or candidate lists supplied at evaluation. Training rows in `brn_uncertainty_25` use the correct target value ID for 75% of examples and intentionally wrong IDs for 25%; this condition includes privileged clean-value supervision.
-- Shared task: Domain D fact statements and ledger-style queries, parser-predicted memory events, same Tiny Shakespeare prose batches and training budget across routes. Seeds are paired.
+- Evaluation firewall: {cfg.get('evaluation_rule', 'Evaluation uses held-out actual retrieval; no answer characters/bytes or candidate lists are supplied.')}
+- Shared task: {cfg.get('domain_description', 'Parser-predicted relational memory events and the same Tiny Shakespeare byte corpus; seeds are paired.')}
 
 ## Results (mean Â± sample SD, {len(seeds)} seeds)
 
@@ -220,7 +238,7 @@ def main():
 
 ## Interpretation
 
-The primary contrast is `{primary_key}` (candidate vs baseline). Confidence calibration uses only reserved training episodes; the decoder is trained on the remaining training episodes, and evaluation uses held-out episodes with actual BRN retrieval. The marked-corruption condition also uses target-correct IDs on 75% of training examples, so any advantage over actual-retrieval-only training is confounded by clean-value supervision. Report retrieval, generation, prose perplexity, compute, and state separately. The parameter count is {summary[names[0]]['parameters']} decoder parameters plus {summary[names[0]]['parameters_total_including_parser']-summary[names[0]]['parameters']} parser parameters. Peak RSS includes Python/the ML stack and does not equal per-model allocation. The predeclared screening gate was **{screen_met}**. Fresh-domain/template replication is still required.
+The primary contrast is `{primary_key}` (candidate vs baseline). {cfg.get('report_interpretation', 'Evaluation uses held-out episodes with actual retrieval. Report retrieval, generation, prose perplexity, compute, and memory separately; no language-model superiority claim is made.')} The parameter count is {summary[names[0]]['parameters']} decoder parameters plus {summary[names[0]]['parameters_total_including_parser']-summary[names[0]]['parameters']} parser parameters. Peak RSS includes Python/the ML stack and does not equal per-model allocation. The predeclared screening gate was **{screen_met}**. Fresh-domain/template replication is still required.
 
 ## Reproduction
 

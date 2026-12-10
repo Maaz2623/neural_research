@@ -1,0 +1,59 @@
+{
+  "experiment_id": "NATURAL-TEXT-RETRIEVAL-LM-ALICE-TRANSFER-V01",
+  "dataset": "datasets/generated/alice_byte/alice.txt",
+  "split_fraction": 0.9,
+  "seeds": [
+    1801,
+    1807,
+    1813,
+    1819,
+    1821
+  ],
+  "steps": 120,
+  "batch_size": 16,
+  "context_length": 96,
+  "hidden_size": 24,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0,
+  "eval_batches": 40,
+  "ngram_order": 4,
+  "fixed_mix": 0.2,
+  "gate_hidden": 16,
+  "cpu_threads": 2,
+  "routes": [
+    "gru_no_retrieval",
+    "gru_fixed_retrieval_mix_020",
+    "gru_fixed_retrieval_mix_093",
+    "gru_learned_quality_gate"
+  ],
+  "training_exclusion": "For each training query position, subtract that position\u2019s observed next byte from the matching memory count so the query cannot retrieve its own label.",
+  "validation_retrieval": "The retrieval index contains only training bytes. Validation prefixes are causal; the current/future validation target is never inserted into the index.",
+  "primary_comparison": "Fixed lambda 0.93 minus no retrieval validation NLL.",
+  "paired_comparisons": [
+    [
+      "gru_learned_quality_gate",
+      "gru_fixed_retrieval_mix_093"
+    ],
+    [
+      "gru_learned_quality_gate",
+      "gru_fixed_retrieval_mix_020"
+    ],
+    [
+      "gru_fixed_retrieval_mix_093",
+      "gru_fixed_retrieval_mix_020"
+    ],
+    [
+      "gru_learned_quality_gate",
+      "gru_no_retrieval"
+    ],
+    [
+      "gru_fixed_retrieval_mix_093",
+      "gru_no_retrieval"
+    ]
+  ],
+  "primary_comparison_key": "gru_fixed_retrieval_mix_093_minus_gru_no_retrieval_nll",
+  "primary_min_gain": 0.01,
+  "primary_min_negative_seeds": 4,
+  "research_question": "Does the fixed high-weight training-only causal byte retrieval gain transfer to a different prose corpus?",
+  "decision_rule": "Five fresh paired seeds on a separately sourced chronological corpus; compare no retrieval, fixed lambda 0.20, fixed lambda 0.93, and learned quality gate."
+}

@@ -1,0 +1,104 @@
+{
+  "experiment_id": "M13-BRN-EXPLICIT-RELIABILITY-CHANNEL-V01",
+  "research_question": "Can an explicit learned reliability channel improve a confidence-scaled relational byte decoder when training uses actual BRN retrievals plus matched synthetic corruption without oracle-clean values?",
+  "hypothesis": "Adding a small confidence-feature projection alongside the value embedding improves free answer generation over scalar amplitude confidence under identical retrieved/corrupted IDs.",
+  "seeds": [
+    70701,
+    70707,
+    70713
+  ],
+  "source_config": "experiment_configs/m10_edrn_free_byte_generation_v01r1.json",
+  "domain_spec": "experiment_configs/m13_brn_domain_f.json",
+  "template_variant": "dispatch_v05",
+  "train_parser_examples": 20000,
+  "parser_epochs": 10,
+  "parser_batch_size": 128,
+  "parser_learning_rate": 0.002,
+  "train_episodes": 12,
+  "test_episodes": 6,
+  "noise_rates": [
+    0.15,
+    0.4
+  ],
+  "revision_probability": 0.25,
+  "updates_per_episode": 720,
+  "steps": 250,
+  "batch_size": 32,
+  "context_length": 128,
+  "hidden_size": 64,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "eval_batches": 40,
+  "generation_max_bytes": 48,
+  "cpu_threads": 4,
+  "baseline_routes": [
+    "direct",
+    "last_write",
+    "brn_global",
+    "brn_confidence",
+    "edrn_v04_stability_confidence"
+  ],
+  "brn_training_variants": [
+    "actual_retrieval",
+    "actual_retrieval_plus_matched_corruption_unmarked",
+    "actual_retrieval_plus_matched_corruption_marked",
+    "same_marked_data_with_explicit_reliability_channel"
+  ],
+  "mixed_clean_fraction": 0.5,
+  "evaluation_rule": "Held-out episodes use actual BRN confidence values; target characters/bytes and candidate list are never supplied. Corrupted training variants have exactly matched IDs; only training confidence differs. The explicit-channel variant adds three scalar reliability features [c,c^2,has_value] projected to the hidden representation.",
+  "primary_metric": "normalized exact free-generation answer match",
+  "decision_rule": "Three-seed screening on a fresh domain and held-out wording. Standard BRN actual-retrieval condition plus matched unmarked/marked corruption controls. Do not interpret synthetic QA as language-model superiority.",
+  "primary_success_criterion": "Explicit reliability channel improves exact free answer generation by at least 2 percentage points over the scalar marked route on each of 3 paired seeds while prose PPL is at most 2% worse.",
+  "leaderboard_file": "m13_brn_explicit_reliability_channel_v01.csv",
+  "corruption": "25% of actual BRN retrieval inputs are replaced by a random value ID known not to equal the target, with identical corruption decisions and IDs across marked and unmarked arms. The marked arm changes confidence to 0.05 only on corrupted rows. Uncorrupted rows preserve actual retrieved value and confidence. No oracle-clean value input is introduced.",
+  "conditions": [
+    [
+      "brn_confidence",
+      "brn_confidence",
+      null
+    ],
+    [
+      "brn_corrupt_actual_25_unmarked",
+      "brn_confidence",
+      "actual_corrupt_unmarked"
+    ],
+    [
+      "brn_corrupt_actual_25_marked",
+      "brn_confidence",
+      "actual_corrupt_marked"
+    ],
+    [
+      "brn_corrupt_actual_25_marked_explicit",
+      "brn_confidence_explicit",
+      "actual_corrupt_marked"
+    ]
+  ],
+  "calibration_bins": 10,
+  "calibration_prior": 2.0,
+  "paired_comparisons": [
+    [
+      "brn_corrupt_actual_25_marked",
+      "brn_corrupt_actual_25_unmarked"
+    ],
+    [
+      "brn_corrupt_actual_25_marked_explicit",
+      "brn_corrupt_actual_25_marked"
+    ],
+    [
+      "brn_corrupt_actual_25_marked_explicit",
+      "brn_corrupt_actual_25_unmarked"
+    ],
+    [
+      "brn_corrupt_actual_25_marked",
+      "brn_confidence"
+    ]
+  ],
+  "primary_comparison_key": "brn_corrupt_actual_25_marked_explicit_minus_brn_corrupt_actual_25_marked",
+  "primary_candidate": "brn_corrupt_actual_25_marked_explicit",
+  "primary_baseline": "brn_corrupt_actual_25_marked",
+  "primary_min_gain": 0.02,
+  "primary_min_positive_seeds": 3,
+  "architecture_change": "Scalar confidence scales the value embedding as before. The experimental route adds a learned projection of [confidence, confidence^2, has_value] to the memory context; this tests whether reliability needs a separate representational channel.",
+  "domain_description": "Domain F dispatch records and held-out dispatch_v05 queries, parsed into the same relational BRN; same Tiny Shakespeare prose batches and update budget. Seeds are paired.",
+  "report_interpretation": "The explicit reliability projection did not improve exact fact answers; prose perplexity was lower, but factual generation collapsed. Confidence marking over scalar-only routing gained just 1.16 pp on average and missed the 2 pp criterion. All corrupted-data routes use actual retrieval values for 75% of training rows and injected wrong IDs for 25%; no oracle target value ID replaces a retrieval. This is a synthetic QA screen, not a natural-language result."
+}
