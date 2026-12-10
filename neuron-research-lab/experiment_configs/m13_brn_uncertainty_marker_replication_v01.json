@@ -1,0 +1,91 @@
+{
+  "experiment_id": "M13-BRN-UNCERTAINTY-MARKER-REPLICATION-V01",
+  "research_question": "Does setting confidence low only on intentionally corrupted value IDs improve byte answer generation when the marked and unmarked models see identical training values and the same clean-target fraction, in an independent domain and held-out template family?",
+  "hypothesis": "For identical training value IDs (75% correct target IDs, 25% incorrect IDs), confidence=0.05 on corrupted examples improves exact generation versus confidence=1.0 on all examples.",
+  "seeds": [
+    70601,
+    70607,
+    70613
+  ],
+  "source_config": "experiment_configs/m10_edrn_free_byte_generation_v01r1.json",
+  "domain_spec": "experiment_configs/m13_brn_domain_e.json",
+  "template_variant": "fieldnotes_v04",
+  "train_parser_examples": 20000,
+  "parser_epochs": 10,
+  "parser_batch_size": 128,
+  "parser_learning_rate": 0.002,
+  "train_episodes": 12,
+  "test_episodes": 6,
+  "noise_rates": [
+    0.15,
+    0.4
+  ],
+  "revision_probability": 0.25,
+  "updates_per_episode": 720,
+  "steps": 250,
+  "batch_size": 32,
+  "context_length": 128,
+  "hidden_size": 64,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "eval_batches": 40,
+  "generation_max_bytes": 48,
+  "cpu_threads": 4,
+  "baseline_routes": [
+    "direct",
+    "last_write",
+    "brn_global",
+    "brn_confidence",
+    "edrn_v04_stability_confidence"
+  ],
+  "brn_training_variants": [
+    "actual_retrieval_control",
+    "matched_corrupt_25_unmarked",
+    "matched_corrupt_25_marked"
+  ],
+  "mixed_clean_fraction": 0.5,
+  "evaluation_rule": "Primary comparison differs only in confidence on the exact same corrupted training rows; evaluation uses actual BRN confidence retrieval with no answer characters/bytes or candidate list.",
+  "primary_metric": "normalized exact free-generation answer match",
+  "decision_rule": "Three paired fresh-seed screening run in a new domain and held-out template family. Marked and unmarked corruption arms must receive exactly the same constructed value IDs, with only confidence differing (0.05 vs 1.0 on corrupted rows). Both have the same 75% oracle-correct target IDs and 25% wrong IDs. Standard BRN confidence on actual retrieval is contextual, not the primary causal comparator.",
+  "primary_success_criterion": "Marked arm improves exact generation >=3 percentage points over unmarked arm on all three paired seeds and has <=2% mean prose perplexity regression. Both arms must use identical values and target-clean proportions.",
+  "leaderboard_file": "m13_brn_uncertainty_marker_replication_v01.csv",
+  "corruption": "For the matched marker contrast, both arms use the same value IDs: 75% correct target IDs and 25% incorrect IDs. Marker arm confidence=0.05 only on corrupted rows; unmarked arm confidence=1.0 on every row. Standard BRN confidence control uses actual retrieval values.",
+  "conditions": [
+    [
+      "brn_confidence",
+      "brn_confidence",
+      null
+    ],
+    [
+      "brn_corrupt_25_unmarked",
+      "brn_confidence",
+      "matched_unmarked"
+    ],
+    [
+      "brn_corrupt_25_marked",
+      "brn_confidence",
+      "matched_marked"
+    ]
+  ],
+  "calibration_bins": 10,
+  "calibration_prior": 2.0,
+  "paired_comparisons": [
+    [
+      "brn_corrupt_25_marked",
+      "brn_corrupt_25_unmarked"
+    ],
+    [
+      "brn_corrupt_25_marked",
+      "brn_confidence"
+    ],
+    [
+      "brn_corrupt_25_unmarked",
+      "brn_confidence"
+    ]
+  ],
+  "primary_comparison_key": "brn_corrupt_25_marked_minus_brn_corrupt_25_unmarked",
+  "primary_candidate": "brn_corrupt_25_marked",
+  "primary_baseline": "brn_corrupt_25_unmarked",
+  "primary_min_gain": 0.03,
+  "primary_min_positive_seeds": 3
+}

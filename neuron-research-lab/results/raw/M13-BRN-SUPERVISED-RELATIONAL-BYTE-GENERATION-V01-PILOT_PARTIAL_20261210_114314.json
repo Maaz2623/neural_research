@@ -1,0 +1,389 @@
+{
+  "experiment_id": "M13-BRN-SUPERVISED-RELATIONAL-BYTE-GENERATION-V01-PILOT",
+  "timestamp": "20261210_114314",
+  "config": {
+    "experiment_id": "M13-BRN-SUPERVISED-RELATIONAL-BYTE-GENERATION-V01-PILOT",
+    "research_question": "Does setting confidence low only on intentionally corrupted value IDs improve byte answer generation when the marked and unmarked models see identical training values and the same clean-target fraction, in an independent domain and held-out template family?",
+    "hypothesis": "For identical training value IDs (75% correct target IDs, 25% incorrect IDs), confidence=0.05 on corrupted examples improves exact generation versus confidence=1.0 on all examples.",
+    "seeds": [
+      70601,
+      70607,
+      70613
+    ],
+    "source_config": "experiment_configs/m10_edrn_free_byte_generation_v01r1.json",
+    "domain_spec": "experiment_configs/m13_brn_domain_e.json",
+    "template_variant": "fieldnotes_v04",
+    "train_parser_examples": 20000,
+    "parser_epochs": 10,
+    "parser_batch_size": 128,
+    "parser_learning_rate": 0.002,
+    "train_episodes": 12,
+    "test_episodes": 6,
+    "noise_rates": [
+      0.15,
+      0.4
+    ],
+    "revision_probability": 0.25,
+    "updates_per_episode": 720,
+    "steps": 2,
+    "batch_size": 4,
+    "context_length": 128,
+    "hidden_size": 64,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "eval_batches": 1,
+    "generation_max_bytes": 48,
+    "cpu_threads": 4,
+    "baseline_routes": [
+      "direct",
+      "last_write",
+      "brn_global",
+      "brn_confidence",
+      "edrn_v04_stability_confidence"
+    ],
+    "brn_training_variants": [
+      "brn_global_retrieved",
+      "brn_clean_value_warmstart",
+      "brn_half_clean_half_retrieved"
+    ],
+    "mixed_clean_fraction": 0.5,
+    "evaluation_rule": "Every BRN training variant is evaluated using actual brn_global memory retrieval on held-out episodes. Clean target value IDs are used only to construct decoder training inputs for the named supervised diagnostics; target answer characters/bytes remain ordinary teacher-forced training labels and no oracle IDs, answers, or candidate lists are supplied at evaluation.",
+    "primary_metric": "normalized exact free-generation answer match",
+    "decision_rule": "Three paired fresh-seed screening run in a new domain and held-out template family. Marked and unmarked corruption arms must receive exactly the same constructed value IDs, with only confidence differing (0.05 vs 1.0 on corrupted rows). Both have the same 75% oracle-correct target IDs and 25% wrong IDs. Standard BRN confidence on actual retrieval is contextual, not the primary causal comparator.",
+    "primary_success_criterion": "Marked arm improves exact answer generation by at least 3 percentage points over the paired unmarked arm on all three seeds, with no more than 2% mean prose perplexity regression.",
+    "leaderboard_file": "m13_brn_uncertainty_marker_replication_v01.csv",
+    "corruption": "25% of training inputs receive an incorrect value ID and explicit confidence 0.05; remaining examples receive correct value ID and confidence 1.0. Model uses confidence-routed value embedding; evaluation uses actual BRN confidence scores.",
+    "conditions": [
+      [
+        "brn_confidence",
+        "brn_confidence",
+        null
+      ],
+      [
+        "brn_corrupt_25_unmarked",
+        "brn_confidence",
+        "matched_unmarked"
+      ],
+      [
+        "brn_corrupt_25_marked",
+        "brn_confidence",
+        "matched_marked"
+      ]
+    ],
+    "calibration_bins": 10,
+    "calibration_prior": 2.0,
+    "paired_comparisons": [
+      [
+        "brn_corrupt_25_marked",
+        "brn_corrupt_25_unmarked"
+      ],
+      [
+        "brn_corrupt_25_marked",
+        "brn_confidence"
+      ],
+      [
+        "brn_corrupt_25_unmarked",
+        "brn_confidence"
+      ]
+    ],
+    "primary_comparison_key": "brn_corrupt_25_marked_minus_brn_corrupt_25_unmarked",
+    "primary_candidate": "brn_corrupt_25_marked",
+    "primary_baseline": "brn_corrupt_25_unmarked",
+    "primary_min_gain": 0.03,
+    "primary_min_positive_seeds": 3,
+    "_stamp": "20261210_114314",
+    "_config_path": "experiment_configs\\m13_brn_uncertainty_marker_replication_v01.json",
+    "pilot_only": true
+  },
+  "completed_seeds": [
+    70601
+  ],
+  "runs": [
+    {
+      "condition": "brn_confidence",
+      "seed": 70601,
+      "parameters": 77568,
+      "training_seconds": 0.1396654000000126,
+      "peak_rss_bytes": 320823296,
+      "teacher_forced": {
+        "answer_byte_nll": 5.464380188120736,
+        "answer_byte_perplexity": 236.1294539023714,
+        "byte_accuracy": 0.00933786078098472,
+        "seconds": 0.23440539999864995
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.04120559589525043,
+        "termination_rate": 0.034722222222222224,
+        "mean_bytes": 29.131944444444443,
+        "repetition_stops": 67,
+        "seconds": 1.0789303999990807,
+        "queries_per_second": 133.46551362360603,
+        "examples": [
+          {
+            "target": "jadeite",
+            "generated": "Baaaaaaaa",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "vantage",
+            "generated": "3Z\ufffd`\u000bB\ufffd\ufffd)\ufffd\ufffdi\ufffdsB\ufffd  B TTg\ufffdBaaaa\u00188\ufffd\ufffdZ\ufffdBv6\ufffd\ufffd\ufffd\ufffdiB6",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "foxglove",
+            "generated": "B   B",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "jadeite",
+            "generated": "3Z\ufffd`\u000bB\ufffd\ufffd)\ufffd\ufffdi\ufffdsB\ufffd  B TTg\ufffdBaaaa\u00188\ufffd\ufffdZ\ufffdBv6\ufffd\ufffd\ufffd\ufffdiB6",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "vantage",
+            "generated": "B   B",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "yarrow",
+            "generated": "\u0016~\ufffd\ufffd\u0388\ufffd\ufffd\ufffdB \u0016~\ufffd\ufffd\u0388\ufffd\ufffd\ufffdB \u0016~\ufffd\ufffd\u0388\ufffd\ufffd\ufffdB \u0016~\ufffd\ufffd\u0388\ufffd\ufffd\ufffdB \u0016~\ufffd\ufffd",
+            "retrieved_value": 13,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "topaz",
+            "generated": "Baaaaaaaa",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "daybreak",
+            "generated": "3Z\ufffd`\u000bB\ufffd\ufffd)\ufffd\ufffdi\ufffdsB\ufffd  B TTg\ufffdBaaaa\u00188\ufffd\ufffdZ\ufffdBv6\ufffd\ufffd\ufffd\ufffdiB6",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          }
+        ]
+      },
+      "prose_nll": 5.472332000732422,
+      "prose_perplexity": 238.01459628807459,
+      "model_route": "brn_confidence",
+      "training_value_source": "brn_confidence",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.027777777777777776,
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.3263888888888889,
+      "parser_training_seconds": 0.03820170000108192,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_corrupt_25_unmarked",
+      "seed": 70601,
+      "parameters": 77568,
+      "training_seconds": 0.18630060000032245,
+      "peak_rss_bytes": 321835008,
+      "teacher_forced": {
+        "answer_byte_nll": 5.478125370211071,
+        "answer_byte_perplexity": 239.3975047676791,
+        "byte_accuracy": 0.013582342954159592,
+        "seconds": 0.33822499999951106
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.03975297113593876,
+        "termination_rate": 0.034722222222222224,
+        "mean_bytes": 29.104166666666668,
+        "repetition_stops": 85,
+        "seconds": 1.5048129000006156,
+        "queries_per_second": 95.69295956988479,
+        "examples": [
+          {
+            "target": "jadeite",
+            "generated": "B  B  B  B  Baaaaaaaa",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "vantage",
+            "generated": "3Z\ufffd`\u000bB\ufffd\ufffd)\ufffd\ufffdi\ufffdsB\ufffd  B TTg\ufffdBaaaaaaaa",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "foxglove",
+            "generated": "B   B",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "jadeite",
+            "generated": "3Z\ufffd`\u000bB\ufffd\ufffd)\ufffd\ufffdi\ufffdsB\ufffd  B TTg\ufffdBaaaaaaaa",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "vantage",
+            "generated": "B   B",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "yarrow",
+            "generated": "\u0016~\ufffd\ufffd\u0388\ufffd\ufffd\ufffdB \u0016~\ufffd\ufffd\u0388\ufffd\ufffd\ufffdB \u0016~\ufffd\ufffd\u0388\ufffd\ufffd\ufffdB \u0016~\ufffd\ufffd\u0388\ufffd\ufffd\ufffdB \u0016~\ufffd\ufffd",
+            "retrieved_value": 13,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "topaz",
+            "generated": "B  B  B  B  Baaaaaaaa",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "daybreak",
+            "generated": "3Z\ufffd`\u000bB\ufffd\ufffd)\ufffd\ufffdi\ufffdsB\ufffd  B TTg\ufffdBaaaaaaaa",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          }
+        ]
+      },
+      "prose_nll": 5.473730087280273,
+      "prose_perplexity": 238.34759401892018,
+      "model_route": "brn_confidence",
+      "training_value_source": "matched_unmarked",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.027777777777777776,
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.3263888888888889,
+      "parser_training_seconds": 0.03820170000108192,
+      "parser_parameters": 40195
+    },
+    {
+      "condition": "brn_corrupt_25_marked",
+      "seed": 70601,
+      "parameters": 77568,
+      "training_seconds": 0.20737600000029488,
+      "peak_rss_bytes": 321830912,
+      "teacher_forced": {
+        "answer_byte_nll": 5.48528070251147,
+        "answer_byte_perplexity": 241.11661653947658,
+        "byte_accuracy": 0.011035653650254669,
+        "seconds": 0.5077845999985584
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.031067713508597668,
+        "termination_rate": 0.034722222222222224,
+        "mean_bytes": 35.388888888888886,
+        "repetition_stops": 54,
+        "seconds": 1.4371757999997499,
+        "queries_per_second": 100.19651040605127,
+        "examples": [
+          {
+            "target": "jadeite",
+            "generated": "B  B  B  B  B  B  B  B  B  B  B  B  B  B  B  B",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "vantage",
+            "generated": "3Z\ufffd`\u000bB\ufffd\ufffd)\ufffd\ufffdi\ufffdsB\ufffd  B TTg\ufffdBaaaaaaaa",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "foxglove",
+            "generated": "B   B",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "jadeite",
+            "generated": "3Z\ufffd`\u000bB\ufffd\ufffd)\ufffd\ufffdi\ufffdsB\ufffd  B TTg\ufffdBaaaaaaaa",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "vantage",
+            "generated": "B   B",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "yarrow",
+            "generated": "\u0016~\ufffd\ufffd\u0388\ufffd\ufffd\ufffdB \u0016~\ufffd\ufffd\u0388\ufffd\ufffd\ufffdB \u0016~\ufffd\ufffd\u0388\ufffd\ufffd\ufffdB \u0016~\ufffd\ufffd\u0388\ufffd\ufffd\ufffdB \u0016~\ufffd\ufffd",
+            "retrieved_value": 13,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "topaz",
+            "generated": "B  B  B  B  B  B  B  B  B  B  B  B  B  B  B  B",
+            "retrieved_value": 17,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "daybreak",
+            "generated": "3Z\ufffd`\u000bB\ufffd\ufffd)\ufffd\ufffdi\ufffdsB\ufffd  B TTg\ufffdBaaaaaaaa",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": false
+          }
+        ]
+      },
+      "prose_nll": 5.474018573760986,
+      "prose_perplexity": 238.41636399663255,
+      "model_route": "brn_confidence",
+      "training_value_source": "matched_marked",
+      "evaluation_memory_route": "brn_confidence",
+      "retrieval_accuracy": 0.027777777777777776,
+      "memory_state_bytes": 2370.0,
+      "parser_accuracy": 0.3263888888888889,
+      "parser_training_seconds": 0.03820170000108192,
+      "parser_parameters": 40195
+    }
+  ],
+  "parser_runs": [
+    {
+      "seed": 70601,
+      "seconds": 0.03820170000108192,
+      "parameters": 40195,
+      "final_loss": 8.8407621383667
+    }
+  ],
+  "paired": [
+    {
+      "seed": 70601,
+      "brn_corrupt_25_marked_minus_brn_corrupt_25_unmarked": 0.0,
+      "brn_corrupt_25_marked_minus_brn_confidence": 0.0,
+      "brn_corrupt_25_unmarked_minus_brn_confidence": 0.0
+    }
+  ]
+}
