@@ -222,6 +222,46 @@ class PackedFlatBackoffIndexV02(PackedFlatBackoffIndex):
         self.last_backoff_hits=backoff_hits
         return torch.from_numpy(dist),torch.from_numpy(stats)
 
+class PackedFlatBackoffIndexV03(PackedFlatBackoffIndexV02):
+    """V02 plus cached entropy/top-1 share for no-exclusion inference lookups."""
+    def build(self,data):
+        elapsed=super().build(data);self.cached_stats={n:{} for n in self.tables}
+        log256=math.log(256.)
+        for n,table in self.tables.items():
+            cache=self.cached_stats[n]
+            for key,packed in table.items():
+                start=packed>>41;length=(packed>>32)&511;total=packed&0xffffffff
+                entropy=0.;top=0
+                for idx in range(start,start+length):
+                    count=self.count_values[idx];prob=count/total;top=max(top,count)
+                    if count!=total:entropy-=prob*math.log(prob)/log256
+                cache[key]=(entropy,top/total)
+        return elapsed
+    @property
+    def estimated_payload_bytes(self):
+        return super().estimated_payload_bytes+sum(len(t)*48 for t in self.cached_stats.values())
+    def features(self,positions,stream,exclude_current=False,backoff=False):
+        if exclude_current:
+            return super().features(positions,stream,exclude_current=True,backoff=backoff)
+        npos=len(positions);dist=np.zeros((npos,256),dtype=np.float32);stats=np.zeros((npos,4),dtype=np.float32);backoff_hits=0
+        candidate_orders=range(self.order,self.min_backoff_order-1,-1) if backoff else (self.order,)
+        for j,pos in enumerate(positions):
+            pos=int(pos)
+            if pos<self.order:continue
+            selected=None;selected_order=self.order;selected_key=0
+            for n in candidate_orders:
+                key=self._key(stream,pos,n);packed=self.tables[n].get(key)
+                if packed is not None:
+                    selected=(packed>>41,(packed>>32)&511,packed&0xffffffff);selected_order=n;selected_key=key;break
+            if selected is None:continue
+            start,length,total=selected
+            if selected_order<self.order:backoff_hits+=1
+            for idx in range(start,start+length):dist[j,self.labels[idx]]=self.count_values[idx]/total
+            entropy,top_share=self.cached_stats[selected_order][selected_key]
+            stats[j]=[math.log1p(total),entropy,top_share,1.]
+        self.last_backoff_hits=backoff_hits
+        return torch.from_numpy(dist),torch.from_numpy(stats)
+
 class RetrievalGRU(nn.Module):
     def __init__(self,hidden,route,gate_hidden,fixed_mix):
         super().__init__();self.backbone=RecurrentBaseline(256,hidden,cell='gru');self.route=route;self.fixed_mix=fixed_mix
@@ -274,7 +314,7 @@ def main():
     if primary_key not in comparison_keys: raise ValueError(f'Primary comparison {primary_key!r} must appear in paired_comparisons before training starts')
     torch.set_num_threads(cfg['cpu_threads']);torch.set_num_interop_threads(1)
     raw=(ROOT/cfg['dataset']).read_bytes();cut=int(cfg['split_fraction']*len(raw));train=list(raw[:cut]);valid=list(raw[cut:]);stream=train+valid
-    process=psutil.Process();rss_before_index=process.memory_info().rss;index_impl=cfg.get('index_implementation');index_cls=PackedFlatBackoffIndexV02 if index_impl=='packed_flat_backoff_v02' else (PackedFlatBackoffIndex if index_impl=='packed_flat_backoff_v01' else (PackedBackoffNgramIndex if index_impl=='packed_backoff_v01' else (PackedNgramIndex if index_impl=='packed_v01' else TrainingOnlyNgramIndex)));index=index_cls(cfg['ngram_order'],cfg.get('backoff_min_order',1)) if index_impl in ('packed_backoff_v01','packed_flat_backoff_v01','packed_flat_backoff_v02') else index_cls(cfg['ngram_order']);index_s=index.build(train);rss_after_index=process.memory_info().rss;index_rss_delta=max(0,rss_after_index-rss_before_index);records=[];key_bytes=index.key_bytes if index.key_bytes is not None else cfg['ngram_order']*8;index_bytes=index.estimated_payload_bytes if hasattr(index,'estimated_payload_bytes') else sum(64+key_bytes+len(v)*32 for v in index.counts.values())
+    process=psutil.Process();rss_before_index=process.memory_info().rss;index_impl=cfg.get('index_implementation');index_cls=PackedFlatBackoffIndexV03 if index_impl=='packed_flat_backoff_v03' else (PackedFlatBackoffIndexV02 if index_impl=='packed_flat_backoff_v02' else (PackedFlatBackoffIndex if index_impl=='packed_flat_backoff_v01' else (PackedBackoffNgramIndex if index_impl=='packed_backoff_v01' else (PackedNgramIndex if index_impl=='packed_v01' else TrainingOnlyNgramIndex))));index=index_cls(cfg['ngram_order'],cfg.get('backoff_min_order',1)) if index_impl in ('packed_backoff_v01','packed_flat_backoff_v01','packed_flat_backoff_v02','packed_flat_backoff_v03') else index_cls(cfg['ngram_order']);index_s=index.build(train);rss_after_index=process.memory_info().rss;index_rss_delta=max(0,rss_after_index-rss_before_index);records=[];key_bytes=index.key_bytes if index.key_bytes is not None else cfg['ngram_order']*8;index_bytes=index.estimated_payload_bytes if hasattr(index,'estimated_payload_bytes') else sum(64+key_bytes+len(v)*32 for v in index.counts.values())
     if hasattr(index,'short_counts') and not hasattr(index,'estimated_payload_bytes'):index_bytes+=sum(64+key_bytes+len(v)*32 for table in index.short_counts.values() for v in table.values())
     stamp=datetime.now().astimezone().strftime('%Y%m%d_%H%M%S');cfg['_stamp']=stamp;cfg['_config_path']=str(cp.relative_to(ROOT))
     for seed in cfg['seeds']:

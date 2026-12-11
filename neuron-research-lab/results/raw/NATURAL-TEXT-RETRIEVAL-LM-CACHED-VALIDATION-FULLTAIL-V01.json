@@ -1,0 +1,120 @@
+{
+  "experiment_id": "NATURAL-TEXT-RETRIEVAL-LM-CACHED-VALIDATION-FULLTAIL-V01",
+  "date": "2026-12-11",
+  "design": {
+    "holdout": "exhaustive chronological validation tail (positions begin at split+4)",
+    "corpora": [
+      "Frankenstein",
+      "Alice"
+    ],
+    "routes": [
+      "exact order 4",
+      "4\u21923\u21922\u21921 backoff"
+    ],
+    "alternating_repeats": 7,
+    "feature_parity": "V02 vs V03, no target exclusion"
+  },
+  "results": [
+    {
+      "corpus": "frankenstein",
+      "route": "exact_order4",
+      "implementation": "v02",
+      "evaluated_positions": 42886,
+      "lookup_seconds_mean": 0.23231882857154623,
+      "lookup_seconds_sd": 0.008180630043882876,
+      "positions_per_second": 184599.7600095189,
+      "paired_speed_ratio_v03_over_v02": 1.0,
+      "dist_max_abs_error": 0.0,
+      "stats_max_abs_error": 0.0
+    },
+    {
+      "corpus": "frankenstein",
+      "route": "exact_order4",
+      "implementation": "v03_cached",
+      "evaluated_positions": 42886,
+      "lookup_seconds_mean": 0.15885095714267145,
+      "lookup_seconds_sd": 0.0033937942120427604,
+      "positions_per_second": 269976.33990635694,
+      "paired_speed_ratio_v03_over_v02": 1.462495616963075,
+      "dist_max_abs_error": 0.0,
+      "stats_max_abs_error": 0.0
+    },
+    {
+      "corpus": "frankenstein",
+      "route": "backoff",
+      "implementation": "v02",
+      "evaluated_positions": 42886,
+      "lookup_seconds_mean": 0.23598021428551874,
+      "lookup_seconds_sd": 0.01134278917463124,
+      "positions_per_second": 181735.57528899895,
+      "paired_speed_ratio_v03_over_v02": 1.0,
+      "dist_max_abs_error": 0.0,
+      "stats_max_abs_error": 0.0
+    },
+    {
+      "corpus": "frankenstein",
+      "route": "backoff",
+      "implementation": "v03_cached",
+      "evaluated_positions": 42886,
+      "lookup_seconds_mean": 0.164003600000277,
+      "lookup_seconds_sd": 0.0076338790217072156,
+      "positions_per_second": 261494.25988165848,
+      "paired_speed_ratio_v03_over_v02": 1.4388721606423285,
+      "dist_max_abs_error": 0.0,
+      "stats_max_abs_error": 0.0
+    },
+    {
+      "corpus": "alice",
+      "route": "exact_order4",
+      "implementation": "v02",
+      "evaluated_positions": 15444,
+      "lookup_seconds_mean": 0.07251975714279979,
+      "lookup_seconds_sd": 0.002468932184867935,
+      "positions_per_second": 212962.6547092398,
+      "paired_speed_ratio_v03_over_v02": 1.0,
+      "dist_max_abs_error": 0.0,
+      "stats_max_abs_error": 0.0
+    },
+    {
+      "corpus": "alice",
+      "route": "exact_order4",
+      "implementation": "v03_cached",
+      "evaluated_positions": 15444,
+      "lookup_seconds_mean": 0.05315119999990462,
+      "lookup_seconds_sd": 0.001388368554709094,
+      "positions_per_second": 290567.2872866034,
+      "paired_speed_ratio_v03_over_v02": 1.3644048891263025,
+      "dist_max_abs_error": 0.0,
+      "stats_max_abs_error": 0.0
+    },
+    {
+      "corpus": "alice",
+      "route": "backoff",
+      "implementation": "v02",
+      "evaluated_positions": 15444,
+      "lookup_seconds_mean": 0.08415411428567106,
+      "lookup_seconds_sd": 0.006583697231591008,
+      "positions_per_second": 183520.43903134103,
+      "paired_speed_ratio_v03_over_v02": 1.0,
+      "dist_max_abs_error": 0.0,
+      "stats_max_abs_error": 0.0
+    },
+    {
+      "corpus": "alice",
+      "route": "backoff",
+      "implementation": "v03_cached",
+      "evaluated_positions": 15444,
+      "lookup_seconds_mean": 0.060430728571450994,
+      "lookup_seconds_sd": 0.0020258918181979444,
+      "positions_per_second": 255565.3450667834,
+      "paired_speed_ratio_v03_over_v02": 1.3925715654109718,
+      "dist_max_abs_error": 0.0,
+      "stats_max_abs_error": 0.0
+    }
+  ],
+  "notes": [
+    "Lookup time is feature generation only and excludes neural forward passes.",
+    "Arrays are generated for the full validation tail on each repeat.",
+    "No model training was run."
+  ]
+}

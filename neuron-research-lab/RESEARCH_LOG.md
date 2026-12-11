@@ -877,3 +877,65 @@ Retrieval quality is a meaningful control variable: the kNN-LM analysis “You C
 - **Index-only screen:** one fresh subprocess per corpus/index, RSS sampled every 5ms. Counter vs V02 peak RSS delta was 13.32 vs 14.24 MB on Frankenstein and 9.15 vs 9.13 MB on Alice. Payload estimates were 5.43 vs 4.03 MB and 3.59 vs 2.88 MB. V02 matched Counter features and backoff hit counts on sampled Frankenstein positions across exact/backoff and exclusion on/off. Timing is exploratory due sampler overhead and one sample per condition.
 - **Decision:** V02 merits isolated lookup benchmarking, not a general efficiency claim. Repeat memory/build measurements and alternate lookup timing before full model training.
 - **Artifacts:** `scripts/benchmark_flat_backoff_indexes_v02.py`; raw `results/raw/NATURAL-TEXT-RETRIEVAL-LM-FLAT-BACKOFF-INDEX-SCREEN-V02.json`; comparison report `experiments/milestone_08/NATURAL-TEXT-RETRIEVAL-LM-FLAT-BACKOFF-REPRESENTATION-COMPARE-V01.md`.
+
+
+## 2026-12-11 — Repeated V02 build and alternating lookup benchmark
+
+- **Question:** Does order-by-order flat V02 reproducibly reduce index memory without unacceptable lookup regression?
+- **Design:** Three fresh-process builds per corpus/index, 20 ms peak RSS sampling, plus six warmed deterministic shuffled-order lookup repeats at 1,200 positions per corpus. Feature parity checked for exact/backoff with exclusion on/off.
+- **Results:** V02 peak RSS delta was 13.52 MB vs Counter 13.41 MB on Frankenstein and 9.12 vs 9.14 MB on Alice. Estimated payload was 4.03 vs 5.43 MB and 2.88 vs 3.59 MB. V02 build averaged 1.438±0.119 vs 2.024±0.678s on Frankenstein; Alice .689±.081 vs .525±.009s. V02 backoff throughput was 10.3% lower on Frankenstein and 13.4% lower on Alice; exact-only was 6.0% and 11.4% lower. Feature outputs matched exactly in all checks.
+- **Decision:** V02 improves payload accounting and keeps peak RSS near baseline, but its slower lookup prevents an efficiency claim. Defer Alice LM training.
+- **Next:** profile feature generation and try a count-slice optimization; repeat alternating lookup before model-level evaluation.
+- **Artifacts:** `scripts/repeat_benchmark_flat_backoff_v02.py`, `results/raw/NATURAL-TEXT-RETRIEVAL-LM-FLAT-BACKOFF-INDEX-REPEAT-V02.json`, and `experiments/milestone_08/NATURAL-TEXT-RETRIEVAL-LM-FLAT-BACKOFF-INDEX-REPEAT-V02.md`.
+
+
+## 2026-12-11 — V02 feature-generation profile
+
+- **Question:** Why is the flat V02 lookup path slower despite comparable memory and identical features?
+- **Method:** cProfile on three calls over 5,000 Frankenstein positions, Counter reference then V02; warm-up call excluded from profile.
+- **Observation:** Counter took 0.219s cumulative (0.073s/call), V02 0.227s (0.076s/call) under the profiler. Both spent nearly all time inside per-position feature generation. Across 15,000 positions, `max` ran 118,239 times, `math.log` 115,878 times, and packed key generation 15,000 times. Profile overhead makes absolute times unsuitable, but the dominant work is the same for both indices; flat storage does not remove the inner-loop entropy/top-1 calculations.
+- **Hypothesis for next cycle:** Precomputing entropy and top-1 share per context could reduce validation lookup work, while the training path with target exclusion must continue computing adjusted statistics dynamically. Measure added index memory against lookup speed and verify feature/NLL parity.
+- **Decision:** Do not launch Alice LM training with V02 yet; its lookup regression remains and there is no LM-level question that requires another run at this stage.
+## 2026-12-11 — Cached validation entropy/top-1 statistics V01
+
+- **Question/hypothesis:** Can cached per-context entropy and top-1 share remove repeated scalar calculations during validation lookup while retaining exact training-time target exclusion?
+- **Implementation:** Added `PackedFlatBackoffIndexV03` over V02. Build caches `(entropy, top1_share)` by context for each order. No-exclusion lookup uses cached statistics; `exclude_current=True` delegates to V02's dynamic path.
+- **Design:** Seven alternating timing repeats over 4,000 evenly spaced validation positions per corpus, on Frankenstein and Alice, with exact order-4 and 4→3→2→1 backoff. Compared V02 and V03. Also checked 1,500 sampled training positions/corpus with target exclusion.
+- **Results:** Distributions and statistics matched exactly (max absolute error 0) for all validation routes; target-exclusion features also matched exactly. V03 throughput was 1.35–1.38× V02 across the four corpus/route combinations. Build overhead was ~0.04–0.06 s. Estimated additional payload was 1.19 MB Alice and 1.64 MB Frankenstein, assuming 48 bytes per cached context.
+- **Hypothesis status:** Lookup-speed hypothesis supported in isolated feature-generation timing on both corpora. Actual RSS and end-to-end language-model performance remain unmeasured. Python dictionary overhead may make the payload estimate optimistic.
+- **Decision:** Keep V03 experimental; do not switch default until fresh-process peak RSS and model-level inference cost are measured.
+- **Next:** repeated fresh-process RSS comparison V02/V03. Continue to full-tail inference evaluation only if memory impact is acceptable.
+- **Artifacts:** implementation in `scripts/run_natural_text_gated_retrieval_lm_v01.py`; runner `scripts/benchmark_cached_validation_stats_v01.py`; report `experiments/milestone_08/NATURAL-TEXT-RETRIEVAL-LM-CACHED-VALIDATION-STATS-V01.md`; raw result `results/raw/NATURAL-TEXT-RETRIEVAL-LM-CACHED-VALIDATION-STATS-V01.json`.
+
+## 2026-12-11 — Cached validation statistics: fresh-process RSS and exhaustive holdout
+
+- **Question:** Does V03's lookup speedup persist on full held-out tails, and what measured process-memory cost does its metadata add?
+- **RSS design:** Five fresh subprocesses per corpus/index; module and source data loaded before baseline; 5 ms RSS sampling during build.
+- **RSS results (mean ± SD):** Frankenstein V02 11.05 ± 0.73 MB peak RSS delta, V03 13.20 ± 0.62 MB (+2.15 MB); Alice V02 7.66 ± 0.78 MB, V03 8.53 ± 0.08 MB (+0.86 MB). Build time: Frankenstein 1.034 vs 1.044 s; Alice 0.398 vs 0.482 s.
+- **Full-tail design:** Seven alternating repeats, all 42,886 eligible Frankenstein and 15,444 Alice validation positions; exact order-4 and full backoff routes.
+- **Full-tail results:** V03/V02 speed ratios were 1.46× and 1.44× on Frankenstein exact/backoff, and 1.36× and 1.39× on Alice. Feature distributions and statistics matched exactly across all held-out positions.
+- **Interpretation:** Cached metadata reduces isolated index feature time with a modest but measurable RSS increase on both corpora. It is not yet an end-to-end LM efficiency result. Project's default Python 3.13 lacks PyTorch, preventing model/checkpoint evaluation; do not claim NLL parity beyond feature parity or switch the default index.
+- **Next:** locate/use a project interpreter with PyTorch and compare V02/V03 with identical trained checkpoints, exhaustive heldout NLL, end-to-end throughput, and process RSS. If unavailable, configure the documented CPU environment before proceeding.
+- **Artifacts:** runners `scripts/benchmark_cached_validation_rss_v01.py` and `scripts/benchmark_cached_validation_fulltail_v01.py`; raw JSON under matching experiment IDs; reports `experiments/milestone_08/NATURAL-TEXT-RETRIEVAL-LM-CACHED-VALIDATION-STATS-RSS-V01.md` and `...CACHED-VALIDATION-FULLTAIL-V01.md`.
+
+## 2026-12-11 — Cached validation statistics V03, matched model-level evaluation
+
+- **Question:** Does the index-only lookup improvement survive complete GRU evaluation?
+- **Design:** Reused five saved fixed λ=.93 GRU checkpoints per corpus (Frankenstein seeds 2003–2027; Alice seeds 2101–2129). Compared V02/V03 on every eligible validation byte, exact order-4 and 4→3→2→1 backoff. Three alternating repeats per condition; no training. PyTorch 2.15.0+cpu, Python 3.11.18, 2 threads.
+- **Results:** NLL was exactly identical per seed for V02 and V03 in all four corpus/route combinations. Mean paired throughput ratios V03/V02: Frankenstein exact 1.030 ± 0.091 (3/5 faster), Frankenstein backoff 1.069 ± 0.029 (5/5), Alice exact 1.070 ± 0.053 (5/5), Alice backoff 1.080 ± 0.108 (4/5). This is smaller than the 1.36–1.46× isolated feature-generation speedup. Separate fresh-process index-build RSS deltas: +2.15 MB Frankenstein, +0.86 MB Alice; end-to-end peak RSS not isolated in this run.
+- **Interpretation:** Feature cache preserves outputs and modestly improves model-level evaluation speed in these reused checkpoint runs. Throughput is variable, especially exact Frankenstein and Alice backoff. The speed increase does not establish total system efficiency over plain GRU after index construction and RAM are included.
+- **Decision:** Keep V03 experimental; V02 remains reference. Do not promote to default on these timings alone.
+- **Next:** one independent fresh-process model-level timing/RSS reproduction with alternating implementation order; then stop micro-optimizing this retrieval index unless speed scales to matter. Return to representation research.
+- **Artifacts:** runner `scripts/evaluate_cached_validation_model_v01.py`; raw `results/raw/NATURAL-TEXT-RETRIEVAL-LM-CACHED-VALIDATION-MODEL-V01.json`; report `experiments/milestone_08/NATURAL-TEXT-RETRIEVAL-LM-CACHED-VALIDATION-MODEL-V01.md`.
+
+## 2026-12-11 — Cached validation statistics V03, independent-process reproduction
+
+- **Question:** Does the V03 end-to-end speed effect reproduce when index construction and full model evaluation run in fresh isolated processes?
+- **Design:** Three fresh-process paired replicates per corpus; index order alternated. Each process sampled RSS through build and full-tail evaluation, using five reused checkpoint seeds and three timing repeats per seed/route. Exact λ=.93 and 4→3→2→1 backoff λ=.93. CPU PyTorch 2.15.0+cpu, two threads; no training.
+- **NLL:** V03 minus V02 was exactly zero on all 15 paired seed/runtime evaluations in each of four route/corpus combinations.
+- **Throughput:** Frankenstein exact 1.121 ± 0.143 V03/V02, 14/15 faster; Frankenstein backoff 1.114 ± 0.102, 15/15; Alice exact 1.072 ± 0.073, 13/15; Alice backoff 1.060 ± 0.096, 12/15.
+- **Peak RSS:** Full process delta V02→V03 was 20.27→21.84 MB Frankenstein (+1.58 MB) and 17.08→18.39 MB Alice (+1.31 MB). Mean build time increased 0.120 s and 0.060 s, respectively.
+- **Decision:** Promote V03 as optional `packed_flat_backoff_v03` in the runner; keep V02 as default/reference. The evidence supports a modest, reproducible inference-speed tradeoff for extra process memory/build time. This is still external retrieval implementation work, not a new neuron representation or efficiency win over plain GRU.
+- **Next:** Return to architecture research, prioritizing continual learning under distribution shift with matched recurrent/replay baselines; avoid further index micro-optimization unless a concrete bottleneck warrants it.
+- **Artifacts:** runner `scripts/repeat_cached_validation_model_freshproc_v01.py`; raw result `results/raw/NATURAL-TEXT-RETRIEVAL-LM-CACHED-VALIDATION-MODEL-FRESH-PROC-V01.json`; report `experiments/milestone_08/NATURAL-TEXT-RETRIEVAL-LM-CACHED-VALIDATION-MODEL-FRESH-PROC-V01.md`.
+

@@ -1,0 +1,150 @@
+{
+  "experiment_id": "NATURAL-TEXT-RETRIEVAL-LM-CACHED-VALIDATION-STATS-V01",
+  "date": "2026-12-11",
+  "design": {
+    "index": "PackedFlatBackoffIndexV02 vs V03 cached entropy/top-1 stats",
+    "corpora": [
+      "Frankenstein",
+      "Alice"
+    ],
+    "orders": "4\u21923\u21922\u21921 backoff on/off",
+    "lookup_repeats": 7,
+    "positions_per_corpus": 4000,
+    "target_exclusion": "1,500 sampled training positions per corpus; V03 delegates to exact V02 path"
+  },
+  "results": [
+    {
+      "corpus": "frankenstein",
+      "backoff": false,
+      "implementation": "v02",
+      "positions": 4000,
+      "build_seconds": 0.9893500999996832,
+      "lookup_seconds_mean": 0.021367728571411653,
+      "lookup_seconds_sd": 0.0012551741390582174,
+      "positions_per_second": 187198.18471260846,
+      "estimated_payload_bytes": 4033142,
+      "cached_stat_entries": 0,
+      "dist_max_abs_error": 0.0,
+      "stats_max_abs_error": 0.0
+    },
+    {
+      "corpus": "frankenstein",
+      "backoff": false,
+      "implementation": "v03_cached",
+      "positions": 4000,
+      "build_seconds": 1.0469422999995004,
+      "lookup_seconds_mean": 0.015856385714479466,
+      "lookup_seconds_sd": 0.0009234875734118103,
+      "positions_per_second": 252264.29730120325,
+      "estimated_payload_bytes": 5670326,
+      "cached_stat_entries": 34108,
+      "dist_max_abs_error": 0.0,
+      "stats_max_abs_error": 0.0
+    },
+    {
+      "corpus": "frankenstein",
+      "backoff": true,
+      "implementation": "v02",
+      "positions": 4000,
+      "build_seconds": 0.985198099999252,
+      "lookup_seconds_mean": 0.02135587142843828,
+      "lookup_seconds_sd": 0.000544069676072235,
+      "positions_per_second": 187302.1203280635,
+      "estimated_payload_bytes": 4033142,
+      "cached_stat_entries": 0,
+      "dist_max_abs_error": 0.0,
+      "stats_max_abs_error": 0.0
+    },
+    {
+      "corpus": "frankenstein",
+      "backoff": true,
+      "implementation": "v03_cached",
+      "positions": 4000,
+      "build_seconds": 1.0307052000007388,
+      "lookup_seconds_mean": 0.015485800000013634,
+      "lookup_seconds_sd": 0.000506054565673377,
+      "positions_per_second": 258301.15331442215,
+      "estimated_payload_bytes": 5670326,
+      "cached_stat_entries": 34108,
+      "dist_max_abs_error": 0.0,
+      "stats_max_abs_error": 0.0
+    },
+    {
+      "corpus": "frankenstein",
+      "backoff": "training_exclusion_parity",
+      "implementation": "v03_vs_v02",
+      "positions": 1500,
+      "dist_max_abs_error": 0.0,
+      "stats_max_abs_error": 0.0
+    },
+    {
+      "corpus": "alice",
+      "backoff": false,
+      "implementation": "v02",
+      "positions": 4000,
+      "build_seconds": 0.37545460000001185,
+      "lookup_seconds_mean": 0.018769599999879056,
+      "lookup_seconds_sd": 0.0009350440044472109,
+      "positions_per_second": 213110.561760814,
+      "estimated_payload_bytes": 2883235,
+      "cached_stat_entries": 0,
+      "dist_max_abs_error": 0.0,
+      "stats_max_abs_error": 0.0
+    },
+    {
+      "corpus": "alice",
+      "backoff": false,
+      "implementation": "v03_cached",
+      "positions": 4000,
+      "build_seconds": 0.4170392999994874,
+      "lookup_seconds_mean": 0.01374781428564477,
+      "lookup_seconds_sd": 0.0003808121822285426,
+      "positions_per_second": 290955.34147393383,
+      "estimated_payload_bytes": 4076995,
+      "cached_stat_entries": 24870,
+      "dist_max_abs_error": 0.0,
+      "stats_max_abs_error": 0.0
+    },
+    {
+      "corpus": "alice",
+      "backoff": true,
+      "implementation": "v02",
+      "positions": 4000,
+      "build_seconds": 0.39287920000060694,
+      "lookup_seconds_mean": 0.01948987142869945,
+      "lookup_seconds_sd": 0.00016576028581065928,
+      "positions_per_second": 205234.8069423318,
+      "estimated_payload_bytes": 2883235,
+      "cached_stat_entries": 0,
+      "dist_max_abs_error": 0.0,
+      "stats_max_abs_error": 0.0
+    },
+    {
+      "corpus": "alice",
+      "backoff": true,
+      "implementation": "v03_cached",
+      "positions": 4000,
+      "build_seconds": 0.4093838999997388,
+      "lookup_seconds_mean": 0.014479899999969348,
+      "lookup_seconds_sd": 0.000573687356871645,
+      "positions_per_second": 276245.0016925854,
+      "estimated_payload_bytes": 4076995,
+      "cached_stat_entries": 24870,
+      "dist_max_abs_error": 0.0,
+      "stats_max_abs_error": 0.0
+    },
+    {
+      "corpus": "alice",
+      "backoff": "training_exclusion_parity",
+      "implementation": "v03_vs_v02",
+      "positions": 1500,
+      "dist_max_abs_error": 0.0,
+      "stats_max_abs_error": 0.0
+    }
+  ],
+  "notes": [
+    "Lookup timing is isolated feature generation, not end-to-end LM inference.",
+    "Estimated payload uses an approximate 48 bytes per cached context entry; actual RSS not sampled in this first prototype.",
+    "No model training was performed."
+  ]
+}
