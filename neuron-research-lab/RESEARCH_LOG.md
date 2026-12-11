@@ -986,3 +986,40 @@ Retrieval quality is a meaningful control variable: the kNN-LM analysis “You C
 - **Hypothesis status:** Partially supports that matching the revision prior sharpens V0.7's forecasts under rate shift. It does not beat the full BRN; repeated false evidence causes V0.7 to promote a false candidate. No established baseline beaten.
 - **Decision and next:** keep V0.7 exploratory, not a replacement. Try V0.8 with online shared rate estimation and specifically guard against repeated reports that do not imply independent evidence. Compare against fixed V0.7, last-write, and the rate-matched BRN oracle on fresh seeds; no language claim.
 - **Artifacts:** runner `scripts/run_m03_two_hypothesis_prior_shift_v02.py`; report/raw/plot under matching `M03-TWO-HYPOTHESIS-PRIOR-SHIFT-V02_V01` names. V01 pilot files remain preserved.
+
+
+## 2026-12-12 — M03 online reliability transfer V01 (sparse conflict stream)
+
+- **Question:** Do existing online-noise estimators and adaptive event memory transfer to V0.7 prior-shift cases?
+- **Design:** Five fresh seeds; low/base/high change and independent/recurring noise cases; corrected startup mapping; all methods share events. Compared last-write, EDRN V0.4, BRN V0.6 fixed and oracle, BRN V0.7 noise grid, BRN V0.8 score-gradient, AEM V0.9, and EDRN V0.7 fixed/oracle. Adaptive Bayesian controls were given the true revision hazard and estimated noise.
+- **Results:** On the conflict-only stream, grid BRN inferred noise near .55 across independent schedules while score-gradient inferred about .38–.43, far above generator rates. Both were much worse than rate-oracle BRN proper scores; AEM did not beat last-write. EDRN V0.7 fixed prior beat last-write Brier on low changes (paired −.196 ± .018, 5/5) and narrowly on base changes (−.017 ± .018, 4/5), with state 626 B vs 4,112 B; full BRN remained better.
+- **Interpretation/limitation:** The stream only emitted revisions and noise after initialization, without ordinary stable observations. It did not contain enough repeat evidence for the adaptive noise models to identify their event mixture. This is a sampling limitation for rate adaptation, not a clean failure of the estimators.
+- **Artifacts:** `scripts/run_m03_online_reliability_transfer_v01.py`; report/raw/plot `M03-ONLINE-RELIABILITY-TRANSFER-V01_V01`.
+
+## 2026-12-12 — M03 online reliability transfer V02 (full coverage)
+
+- **Change:** Repeated the adaptive model comparison on fresh seeds with one observation per key per stage, so stable keys provide ordinary redundant observations. No architecture changes.
+- **Results:** BRN V0.7 noise grid estimated base independent noise .076 ± .003 vs generated .075, and matched oracle BRN Brier (.100 vs .100). At low change it matched oracle Brier (.092); at high change it trailed slightly (.115 vs .113). The grid method cost ~11.4 KB and ~0.0138 s per stream vs oracle BRN 1.75 KB and ~0.0019 s. Gradient BRN tracked noise but had worse base/high proper scores.
+- **Candidate comparison:** Fixed-prior EDRN V0.7 beat last-write Brier on low and base independent-noise streams (paired −.067 ± .001 and −.021 ± .002, 5/5), with equal MAP accuracy and ~626 B vs ~4,112 B state; update/query time was about twice as high. Full BRN remained better on proper scores. EDRN V0.7 failed to improve high-change Brier, and recurring false reports remained difficult. AEM V0.9 did not outperform the established controls.
+- **Decision:** A narrow proper-score/state advantage over last-write is reproducible on low/base schedules, but there is no overall baseline win. Continue as an experimental representation and challenge it with source-pattern variation and repeated-versus-independent corroboration.
+- **Artifacts:** `scripts/run_m03_online_reliability_transfer_v02.py`, `scripts/plot_m03_online_reliability_transfer_v02.py`; report/raw/SVG under `M03-ONLINE-RELIABILITY-TRANSFER-V02_V01`.
+
+
+## 2026-12-12 — M03 source-pattern transfer V01–V03
+
+- **V01 question/design:** Test source-aware EDRN V0.5/V0.6 on the full-coverage stream with one-shot revisions; source 1 supplies stable facts, true revisions have a fresh source, independent noise has fresh IDs, persistent false reports use source 2. Five fresh seeds across low/base/high changes and recurrence.
+- **V01 result:** Source-aware models had near-zero immediate revised-key accuracy because they correctly waited for a distinct corroborating source. This exposes latency under one-shot changes; it is not evidence that provenance helps immediate adaptation. The runner/report/raw/plot are preserved under `M03-SOURCE-PATTERN-TRANSFER-V01_V01`.
+- **V02 design/result:** Added a second independent source confirmation to true revisions. Provenance V0.5 and reputation V0.6 reached 100% late accuracy and zero Brier under one-source persistent false reports, vs last-write/source-blind 90.6% and .188, 5/5 seeds. V0.5 used ~738 B; V0.6 used ~6–13 KB and showed no accuracy gain over V0.5. This result is conditional on the source pattern.
+- **V03 collusion test:** Two identities alternated the same false value. Both V0.5 and V0.6 were fooled and fell to the same 90.6%/.188 as last-write. Different-source confirmation alone is insufficient; reputation's corroboration path also accepts unknown identities.
+- **Hypothesis:** Source metadata helps under explicitly distinct reliable/false source patterns, but unweighted cross-source corroboration is vulnerable to collusion. No source IDs were inferred from content.
+- **Artifacts:** V01/V02/V03 reports/raw/SVG and corresponding runners under `M03-SOURCE-PATTERN-TRANSFER-V0x_V01`; shared plotter `scripts/plot_m03_source_pattern_transfer.py`.
+
+## 2026-12-12 — M03 trusted-source corroboration V07/V08
+
+- **Hypothesis:** Requiring an established source to confirm a candidate will block colluding unknown IDs while retaining true changes confirmed by the established stable source.
+- **V07 gate result:** Five fresh seeds; perfect late score across one-source recurrence and two-source collusion, plus low/base/high independent schedules. It stopped unknown identities from mutually confirming, but its reputation map stored transient source IDs, using roughly 5.9–11.9 KB.
+- **V08 compact change:** Keep reputation only for IDs attached to stable relation slots; transient candidate sources cannot create trust records. This reduces memory growth to active stable sources.
+- **V08 result:** Matched the V07 gate's 100% accuracy/zero Brier across every tested scenario, including collusion. State was ~1.6 KB vs ~6–12 KB for V07 gate and ~4.1 KB last-write. Runtime was ~0.0016 s vs ~0.00025 s for last-write, so it is still slower despite compact state. V0.5 remains smaller/faster but fails collusion.
+- **Decision/limits:** Keep V0.8 as a source-aware candidate, not a general winner. It assumes explicit source IDs and that the established source remains reliable; source reversal has not been tested. The pattern supplies a known trusted source for true revisions and unknown sources for attacks.
+- **Next:** Test reliability reversal/source turnover, including how many contradictory trusted confirmations are required to stop trusting a formerly reliable source. Preserve V0.5/V0.7/V0.8 and BRN/last-write controls.
+- **Artifacts:** Architecture `architectures/experimental/edrn_source_reputation_v07_trusted_corroboration.py` and `...v08_compact_registry.py` with matching docs. Runners `scripts/run_m03_source_pattern_transfer_v04.py` and `_v05.py`; reports/raw/SVG under matching `M03-SOURCE-PATTERN-TRANSFER-V04/V05_V01` names.

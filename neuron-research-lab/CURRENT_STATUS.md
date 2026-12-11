@@ -2,19 +2,23 @@
 
 ## Active resume point — 2026-12-12
 
-**M03 V0.7 prior-shift sensitivity V02 completed after correcting a stream bug:** the initial V01 pilot had no clean map initialization, so its stable-key scores were invalid for the intended memory question. V01 raw results are preserved and explicitly marked as an invalid pilot. V02 presents one clean initial observation per key, then five change/noise stages; recurring-noise keys are unchanged throughout and receive the same wrong report each stage. Five seeds per condition, 32 keys, 12 values; late metrics average stages 4–6 within seed.
+**M03 source-aware memory cycle complete through EDRN V0.8.** V0.5 provenance memory helped when true revisions had independent confirmation and recurring false reports used one source, but alternating two false source IDs fooled it. V0.6 source reputation had the same collusion weakness and much larger state. V0.7's trusted-source gate blocked the collusion stream but stored transient IDs, reaching ~6–12 KB state.
 
-**Results:** Accuracy was identical among last-write, BRN V0.6, and both V0.7 variants within every scenario. On independent-noise schedules, V0.7’s rate-matched prior improved Brier over its fixed prior under low change (0.308 vs 0.356; paired −0.047 ± 0.020, 5/5 seeds) and high change (0.232 vs 0.263; −0.031 ± 0.005, 5/5). The full BRN remained better than V0.7 on Brier/NLL in every independent-noise scenario: e.g. base Brier 0.253 vs 0.275 and NLL 0.44 vs 1.96. Both V0.7 variants used ~626 B estimated state vs BRN ~1,753 B. Under recurring false reports, last-write, BRN, and V0.7 all had 90.6% accuracy; last-write Brier was 0.188 vs BRN 0.251 and V0.7 0.256. V0.7’s extra repeat evidence incorrectly promotes persistent false reports. Hard EDRN V0.4 failed one-shot revisions (20–69% accuracy, depending on change rate). No new candidate beat an established baseline.
+**V0.8 compact trusted-source registry:** stores reputation only for sources currently attached to stable facts. On five fresh seeds across low/base/high change, independent one-off noise, single-source recurrence, and two-source collusion, it matched V0.7's gate: 100% accuracy and zero Brier in every condition. In the collusion condition, V0.5/V0.6 returned to 90.6% accuracy and Brier .188; V0.8 retained 100%/0. It used ~1.6 KB estimated state vs ~6–12 KB for V0.7 gate and ~4.1 KB for last-write. Its measured Python update/query time was about 6× last-write, and it requires explicit source IDs. The source 1 / collusion identities are supplied by the synthetic protocol, so this is a narrow conditional result—not learned source inference or a broad baseline win.
 
-**Hypothesis status:** partial support for the narrower claim that scenario-matched priors improve V0.7 proper scores when the change rate differs from its default; the effect appears only on low/high schedules. The compressed posterior still loses to the full BRN, and recurrent false evidence is a clear failure. The recurring-noise case is deliberately adversarial and synthetic. **Decision:** retain V0.7 only as a lower-state exploratory representation; do not promote it.
+**Decision:** retain V0.8 as a source-aware research candidate; V0.5 remains the simpler/cheaper control when no collusion threat is modeled. V0.8's registry is smaller but its speed and source-turnover behavior remain concerns.
 
-**Next experiment:** V0.8 should estimate shared change/noise rates online from conflicts without access to scenario labels, then test whether calibration gains survive held-out low/base/high schedules and recurring reports. Compare fixed V0.7, adaptive V0.8, rate-matched BRN oracle control, and last-write on fresh seeds. Track paired proper-score differences and state cost; reject if adaptive rates amplify recurring noise.
+**Next experiment:** test source reliability reversal and turnover. After source 1 earns trust, make it unreliable while another source becomes consistently correct; vary reversal timing and corroboration order. Compare V0.8, V0.7 gate, V0.5, BRN, last-write, and source-blind V0.7. Measure adaptation delay, false commits, proper scores, state, and runtime. This directly tests whether reputation can be revised rather than merely accumulated.
 
-Report: `experiments/milestone_03/M03-TWO-HYPOTHESIS-PRIOR-SHIFT-V02_V01.md`; raw: `results/raw/M03-TWO-HYPOTHESIS-PRIOR-SHIFT-V02_V01.json`; plot: `results/plots/M03-TWO-HYPOTHESIS-PRIOR-SHIFT-V02_V01.svg`; runner: `scripts/run_m03_two_hypothesis_prior_shift_v02.py`.
+Reports: `experiments/milestone_03/M03-SOURCE-PATTERN-TRANSFER-V01_V01.md` through `...-V05_V01.md`; raw records/plots are in `results/raw/` and `results/plots/`. V0.8 architecture: `architectures/experimental/edrn_source_reputation_v08_compact_registry.py` and `.md`; runner: `scripts/run_m03_source_pattern_transfer_v05.py`.
 
-## Previous research cycle — M03 two-hypothesis posterior V01 — 2026-12-11
+## Previous research cycle — M03 online-reliability transfer — 2026-12-12
 
-V0.7 kept a stable value plus a provisional candidate and emitted a two-value posterior. Under one-confirmation conflicts it improved proper scores versus hard EDRN V0.4, but BRN V0.6 remained better on Brier/NLL; V0.7 state estimate was 626 B vs BRN 1,753 B. Decision: retain as compact experimental forecaster only. Details remain in `RESEARCH_LOG.md` and its experiment report.
+Online-noise estimation failed on a conflict-only stream, then tracked the generated rate when the stream included ordinary stable repeats. Fixed EDRN V0.7 improved Brier over last-write on low/base independent-noise schedules with much lower state, but full BRN remained stronger on proper scores. Details and the sampling correction are in `RESEARCH_LOG.md`.
+
+## Previous research cycle — M03 two-hypothesis posterior — 2026-12-11
+
+V0.7 retained stable and provisional values and emitted a two-value posterior. It improved proper scores over hard EDRN V0.4 under one-shot ambiguity but lost to full BRN V0.6. Keep as an exploratory compressed forecaster only.
 
 ## Previous research cycle — EDRN confirmation sensitivity — 2026-12-11
 
