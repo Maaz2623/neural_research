@@ -10,6 +10,7 @@ ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from architectures.baselines.pytorch_sequence import RecurrentBaseline,parameter_count
 
 class TrainingOnlyNgramIndex:
+    key_bytes=None
     def __init__(self,order):self.order=order;self.counts=defaultdict(Counter);self.entries=0
     def build(self,data):
         t=time.perf_counter()
@@ -35,6 +36,39 @@ class TrainingOnlyNgramIndex:
             stats[j]=torch.tensor([math.log1p(total),entropy,max(c.values())/total,1.])
         return dist,stats
 
+class PackedNgramIndex:
+    """Exact order-N lookup with 4-byte packed keys and NumPy feature writes."""
+    key_bytes=4
+    def __init__(self,order):self.order=order;self.counts=defaultdict(Counter);self.entries=0
+    def _key(self,data,pos):
+        key=0
+        for value in data[pos-self.order:pos]:key=(key<<8)|int(value)
+        return key
+    def build(self,data):
+        t=time.perf_counter()
+        for pos in range(self.order,len(data)):
+            self.counts[self._key(data,pos)][data[pos]]+=1;self.entries+=1
+        return time.perf_counter()-t
+    def features(self,positions,stream,exclude_current=False):
+        n=len(positions);dist=np.zeros((n,256),dtype=np.float32);stats=np.zeros((n,4),dtype=np.float32);log256=math.log(256.)
+        for j,pos in enumerate(positions):
+            pos=int(pos)
+            if pos<self.order:continue
+            counter=self.counts.get(self._key(stream,pos))
+            if not counter:continue
+            observed=int(stream[pos]) if exclude_current else -1
+            removed=counter.get(observed,0)>0 if exclude_current else False
+            total=sum(counter.values())-int(removed)
+            if total<=0:continue
+            entropy=0.;top=0
+            for byte,count in counter.items():
+                count-=int(removed and byte==observed)
+                if count<=0:continue
+                prob=count/total;dist[j,byte]=prob;top=max(top,count)
+                if count!=total:entropy-=prob*math.log(prob)/log256
+            stats[j]=[math.log1p(total),entropy,top/total,1.]
+        return torch.from_numpy(dist),torch.from_numpy(stats)
+
 class RetrievalGRU(nn.Module):
     def __init__(self,hidden,route,gate_hidden,fixed_mix):
         super().__init__();self.backbone=RecurrentBaseline(256,hidden,cell='gru');self.route=route;self.fixed_mix=fixed_mix
@@ -51,10 +85,15 @@ class RetrievalGRU(nn.Module):
         return p,alpha
 
 def windows(data,starts,context):
-    x=torch.stack([torch.tensor(data[int(s):int(s)+context-1],dtype=torch.long) for s in starts]);y=torch.stack([torch.tensor(data[int(s)+1:int(s)+context],dtype=torch.long) for s in starts]);return x,y
+    # Keep input/target lengths equal for the final partial evaluation window.
+    pairs=[]
+    for start in starts:
+        start=int(start);n=min(context-1,len(data)-start-1)
+        pairs.append((torch.tensor(data[start:start+n],dtype=torch.long),torch.tensor(data[start+1:start+1+n],dtype=torch.long)))
+    return torch.stack([pair[0] for pair in pairs]),torch.stack([pair[1] for pair in pairs])
 
 def measure(model,route,data,stream,offset,index,cfg):
-    model.eval();loss_sum=0.;correct=total=0;sec0=time.perf_counter();starts=list(range(0,len(data)-cfg['context_length']-1,cfg['context_length']))[:cfg['eval_batches']];retrieved=0;retrieval_correct=0;gate_sum=gate_present_sum=0.;gate_present_n=0
+    model.eval();loss_sum=0.;correct=total=0;sec0=time.perf_counter();starts=list(range(0,max(1,len(data)-1),cfg['context_length']-1))[:cfg['eval_batches']];retrieved=0;retrieval_correct=0;gate_sum=gate_present_sum=0.;gate_present_n=0
     with torch.no_grad():
         for st in starts:
             x,y=windows(data,[st],cfg['context_length']);target=y[0]
@@ -82,7 +121,7 @@ def main():
     if primary_key not in comparison_keys: raise ValueError(f'Primary comparison {primary_key!r} must appear in paired_comparisons before training starts')
     torch.set_num_threads(cfg['cpu_threads']);torch.set_num_interop_threads(1)
     raw=(ROOT/cfg['dataset']).read_bytes();cut=int(cfg['split_fraction']*len(raw));train=list(raw[:cut]);valid=list(raw[cut:]);stream=train+valid
-    process=psutil.Process();rss_before_index=process.memory_info().rss;index=TrainingOnlyNgramIndex(cfg['ngram_order']);index_s=index.build(train);rss_after_index=process.memory_info().rss;index_rss_delta=max(0,rss_after_index-rss_before_index);records=[];index_bytes=sum(64+len(k)*8+len(v)*32 for k,v in index.counts.items())
+    process=psutil.Process();rss_before_index=process.memory_info().rss;index_cls=PackedNgramIndex if cfg.get('index_implementation')=='packed_v01' else TrainingOnlyNgramIndex;index=index_cls(cfg['ngram_order']);index_s=index.build(train);rss_after_index=process.memory_info().rss;index_rss_delta=max(0,rss_after_index-rss_before_index);records=[];key_bytes=index.key_bytes if index.key_bytes is not None else cfg['ngram_order']*8;index_bytes=sum(64+key_bytes+len(v)*32 for v in index.counts.values())
     stamp=datetime.now().astimezone().strftime('%Y%m%d_%H%M%S');cfg['_stamp']=stamp;cfg['_config_path']=str(cp.relative_to(ROOT))
     for seed in cfg['seeds']:
       # Paired batches and initial states across routes.
@@ -109,7 +148,7 @@ def main():
       for a,b in cfg.get('paired_comparisons',[('gru_learned_quality_gate','gru_no_retrieval'),('gru_fixed_retrieval_mix','gru_no_retrieval'),('gru_learned_quality_gate','gru_fixed_retrieval_mix')]):row[f'{a}_minus_{b}_nll']=lookup[(a,seed)]['validation_nll']-lookup[(b,seed)]['validation_nll']
       paired.append(row)
     effects={k:{'mean':float(np.mean([x[k] for x in paired])),'sd':float(np.std([x[k] for x in paired],ddof=1)),'per_seed':[x[k] for x in paired]} for k in paired[0] if k!='seed'}
-    payload={'experiment_id':cfg['experiment_id'],'timestamp':stamp,'config':cfg,'environment':{'python':sys.version,'torch':torch.__version__,'numpy':np.__version__,'platform':platform.platform(),'cpu':platform.processor(),'threads':cfg['cpu_threads'],'device':'cpu'},'dataset':{'path':cfg['dataset'],'bytes':len(raw),'train_bytes':len(train),'validation_bytes':len(valid),'chronological_split_fraction':cfg['split_fraction'],'memory_index_training_only':True,'training_lookup_excludes_current_target_occurrence':True,'validation_lookup_is_causal':True,'index_ngram_order':cfg['ngram_order']},'memory_index':{'observations':index.entries,'unique_contexts':len(index.counts),'estimated_payload_bytes':index_bytes,'measured_rss_delta_bytes':index_rss_delta,'build_seconds':index_s},'runs':records,'summary':summary,'paired':paired,'paired_effects':effects};rawpath=ROOT/'results/raw'/f"{cfg['experiment_id']}_{stamp}.json";rawpath.parent.mkdir(parents=True,exist_ok=True);rawpath.write_text(json.dumps(payload,indent=2),encoding='utf-8')
+    payload={'experiment_id':cfg['experiment_id'],'timestamp':stamp,'config':cfg,'environment':{'python':sys.version,'torch':torch.__version__,'numpy':np.__version__,'platform':platform.platform(),'cpu':platform.processor(),'threads':cfg['cpu_threads'],'device':'cpu'},'dataset':{'path':cfg['dataset'],'bytes':len(raw),'train_bytes':len(train),'validation_bytes':len(valid),'chronological_split_fraction':cfg['split_fraction'],'memory_index_training_only':True,'training_lookup_excludes_current_target_occurrence':True,'validation_lookup_is_causal':True,'index_ngram_order':cfg['ngram_order'],'index_implementation':cfg.get('index_implementation','tuple_counter_v01')},'memory_index':{'observations':index.entries,'unique_contexts':len(index.counts),'estimated_payload_bytes':index_bytes,'measured_rss_delta_bytes':index_rss_delta,'build_seconds':index_s},'runs':records,'summary':summary,'paired':paired,'paired_effects':effects};rawpath=ROOT/'results/raw'/f"{cfg['experiment_id']}_{stamp}.json";rawpath.parent.mkdir(parents=True,exist_ok=True);rawpath.write_text(json.dumps(payload,indent=2),encoding='utf-8')
     names=cfg['routes'];seed_count=len(cfg['seeds']);colors=['#64748b','#2563eb','#0f766e','#10b981'];W,H=800,430;left,right,top,bottom=80,35,60,80;ch=H-top-bottom;mx=max(x['validation_nll']['mean']+x['validation_nll']['sd'] for x in summary.values())*1.15;bars=[]
     for i,n in enumerate(names):
       s=summary[n]['validation_nll'];x=left+(i+.5)*(W-left-right)/len(names);y=top+ch*(1-s['mean']/mx);bh=ch*s['mean']/mx;er=ch*s['sd']/mx;bars.append(f'<rect x="{x-65}" y="{y:.1f}" width="130" height="{bh:.1f}" fill="{colors[i]}"/><line x1="{x}" x2="{x}" y1="{y-er}" y2="{y+er}" stroke="#111" stroke-width="2"/><text x="{x}" y="{y-9}" text-anchor="middle" font-size="13">{s["mean"]:.3f}</text><text x="{x}" y="{H-bottom+20}" text-anchor="middle" font-size="11">{n.replace("_"," ")}</text>')
