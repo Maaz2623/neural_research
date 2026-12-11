@@ -837,3 +837,43 @@ Retrieval quality is a meaningful control variable: the kNN-LM analysis “You C
 - **Next:** fresh-seed order-3-only ablation against full 4→3→2→1 fallback on Frankenstein. Preserve exact order-4 and plain-GRU controls. Test whether shorter orders 2 and 1 add enough NLL improvement to justify their build/memory cost.
 - **Artifacts:** Frankenstein report/config/raw/plot with ID `NATURAL-TEXT-RETRIEVAL-LM-FRANKENSTEIN-PACKED-BACKOFF-V01_20261211_114932`; Alice `...ALICE-PACKED-BACKOFF-V01_20261211_115331`; Shakespeare `...SHAKESPEARE-PACKED-BACKOFF-V01_20261211_115659`; runner `scripts/run_natural_text_gated_retrieval_lm_v01.py`.
 
+## 2026-12-11 — Order-3-only backoff ablation V01
+
+- **Question/hypothesis:** Does the order-3 fallback table capture most of the 4→3→2→1 quality gain, making order-2 and order-1 tables unnecessary?
+- **Design:** Two packed-index configurations on identical fresh Frankenstein seeds [2601, 2603, 2607, 2611, 2617]. Both used plain GRU, exact order-4 λ=.93, and fallback λ=.93 routes; same 90/10 chronological split, hidden size 24, 120 updates, batch 16, context 96, and exhaustive 42,889-byte holdout. Full route stores orders 1–3; ablation stores only order 3. Results were aggregated by seed from preserved raw records.
+- **Quality:** Full backoff NLL 1.50398 ± 0.00057; order-3-only 1.50894 ± 0.00032. Paired order3-minus-full +0.00497 ± 0.00033 nats/byte, worse on all five seeds. Exact order-4 control was 1.53526 in both runs. Order-3-only retains 84.1% of the full backoff paired gain over exact order-4 (−0.02631 vs −0.03128). Coverage: 99.71% order-3-only vs 100% full; fallback usage 1.75% vs 2.05%.
+- **Cost:** Order-3-only index build 1.06s vs 3.17s full; estimated payload 5.07 vs 5.43 MB; measured RSS delta 12.48 vs 12.89 MB (~0.41 MB reduction, allocator-dependent). Including build time, the backoff route was about 10% faster end-to-end under these runs; full-holdout throughput was similar (15,490 vs 15,217 B/s). Run ordering/system load affects timing.
+- **Decision:** Keep full order-4→3→2→1 backoff as the quality-focused candidate. Keep order-3-only as a compact, faster-build alternative with a small but consistent NLL penalty. The order-2 and order-1 tables deliver a measurable 0.005 nats/byte in this corpus for modest extra index bytes. This remains an external-memory language-model result, not a new neuron architecture.
+- **Next:** replicate full versus order-3-only on Alice with five fresh seeds, where the backoff route covers more validation positions (5.85% in prior runs). Retain full-holdout, exact order-4, and plain GRU controls.
+- **Artifacts:** configs `experiment_configs/natural_text_retrieval_lm_frankenstein_backoff_{full_fresh,order3_fresh}_v01.json`; source runs `NATURAL-TEXT-RETRIEVAL-LM-FRANKENSTEIN-BACKOFF-FULL-FRESH-V01_20261211_121105` and `...BACKOFF-ORDER3-FRESH-V01_20261211_121353`; report/raw `experiments/milestone_08/NATURAL-TEXT-RETRIEVAL-LM-FRANKENSTEIN-BACKOFF-ORDER3-ABLATION-V01.md`, `results/raw/NATURAL-TEXT-RETRIEVAL-LM-FRANKENSTEIN-BACKOFF-ORDER3-ABLATION-V01.json`; comparison script `scripts/compare_natural_text_backoff_order_ablation_v01.py`.
+
+## 2026-12-11 — Order-3-only fallback transfer to Alice V01
+
+- **Question:** Does order-3-only fallback retain full 4→3→2→1 fallback quality and memory/build savings on a second corpus with more missing exact-order contexts?
+- **Design:** Fresh paired seeds [2701, 2707, 2711, 2713, 2719], Alice chronological split, same small GRU, training schedule, λ=.93, full validation tail, and plain/exact/backoff routes. Compared full lower-order tables against order-3 only.
+- **Results:** Full fallback NLL 1.57679 ± 0.00135; order-3-only 1.59140 ± 0.00193. Paired order3-minus-full +0.01462 ± 0.00069 nats/byte, worse 5/5. Order-3-only retained 78.9% of full's gain over exact order-4 (−0.05450 vs −0.06911). Coverage was 98.56% order-3-only vs 100% full; fallback use 4.42% vs 5.85%.
+- **Cost:** Order-3-only build 0.382s vs 0.623s full; estimated payload 3.27 vs 3.59 MB (8.8% smaller); measured RSS delta 8.20 vs 8.57 MB (allocator-sensitive). Validation throughput varied: mean 14,444 B/s order-3-only vs 15,631 B/s full. Across five seeds the measured performance cost was not stable enough for a strong speed claim.
+- **Decision:** Along with Frankenstein (order-3-only NLL penalty +0.00497), Alice confirms that orders 2 and 1 matter for NLL, especially where exact contexts are missing more often. The 0.37 MB measured RSS reduction and 0.32 MB estimated payload reduction are small relative to the quality penalty. Keep full backoff as the quality candidate; do not globally replace with order-3-only.
+- **Next:** compact the full set of lower-order counts instead of dropping orders. Compare a flat sparse byte/count array representation against the Counter tables with feature parity, then measure build, throughput and RSS on these two corpora.
+- **Artifacts:** configs `experiment_configs/natural_text_retrieval_lm_alice_backoff_{full_fresh,order3_fresh}_v01.json`; run IDs `NATURAL-TEXT-RETRIEVAL-LM-ALICE-BACKOFF-FULL-FRESH-V01_20261211_121917` and `...BACKOFF-ORDER3-FRESH-V01_20261211_122142`; comparison report/raw `experiments/milestone_08/NATURAL-TEXT-RETRIEVAL-LM-ALICE-BACKOFF-ORDER3-ABLATION-V01.md`, matching raw JSON; aggregation script `scripts/compare_natural_text_backoff_order_alice_v01.py`.
+
+
+
+## 2026-12-11 — Flat sparse full-backoff representation V01
+
+- **Question/hypothesis:** Can byte/count arrays and packed context keys retain full order 4→3→2→1 retrieval quality while reducing index cost?
+- **Design:** Counter-backed reference vs `PackedFlatBackoffIndex` on Frankenstein and Alice, identical five-seed sets, same routes and exhaustive holdouts. Feature parity checked with backoff and target-exclusion on/off.
+- **Result:** Feature tensors matched exactly (max absolute difference 0); all five per-seed NLLs and coverage values matched on both corpora.
+- **Cost:** Estimated payload Frankenstein 5.43→5.01 MB (−7.7%), Alice 3.59→3.79 MB (+5.4%). RSS delta Frankenstein 13.11→18.08 MB and Alice 8.57→13.28 MB. Build time Frankenstein 1.780→1.603s (−9.9%); Alice .623→.625s (unchanged). Throughput is inconclusive because of run-order/system-load variation. The temporary all-orders Counter build likely raised peak RSS.
+- **Decision:** Do not claim flat V01 as a memory optimization. Keep Counter as reference and preserve flat prototype. Exact functionality hypothesis supported; storage efficiency hypothesis failed.
+- **Next:** implement order-by-order streaming construction and scalar packed metadata, then compare peak RSS in fresh subprocesses and isolated lookup throughput before full training.
+- **Artifacts:** configs `experiment_configs/flat_frankenstein_v01.json`, `experiment_configs/flat_alice_v01.json`; paired raw runs `NATURAL-TEXT-RETRIEVAL-LM-FRANKENSTEIN-FLAT-BACKOFF-PAIRED-V01_20261211_123307` and `...ALICE-FLAT-BACKOFF-PAIRED-V01_20261211_123616`; comparison `experiments/milestone_08/NATURAL-TEXT-RETRIEVAL-LM-FLAT-BACKOFF-REPRESENTATION-COMPARE-V01.md` and matching raw JSON.
+
+
+## 2026-12-11 — Flat-index accounting correction and V02 screen
+
+- **Correction:** runner added shorter-order metadata twice when an index exposed `estimated_payload_bytes`. Corrected flat V01 payload estimates are 3.624 MB (Frankenstein) and 2.585 MB (Alice), down 33.3% and 28.0% vs Counter estimates. Historical raw JSON fields and leaderboard entries were corrected with explicit `data_correction` notes; model metrics, timings, and RSS were untouched.
+- **V02 change:** preserve V01; V02 builds each n-gram order independently, drops temporary Counters, and packs (offset, length, total) into one integer. Runner now avoids double-counting lower tables for indexes that report their own payload.
+- **Index-only screen:** one fresh subprocess per corpus/index, RSS sampled every 5ms. Counter vs V02 peak RSS delta was 13.32 vs 14.24 MB on Frankenstein and 9.15 vs 9.13 MB on Alice. Payload estimates were 5.43 vs 4.03 MB and 3.59 vs 2.88 MB. V02 matched Counter features and backoff hit counts on sampled Frankenstein positions across exact/backoff and exclusion on/off. Timing is exploratory due sampler overhead and one sample per condition.
+- **Decision:** V02 merits isolated lookup benchmarking, not a general efficiency claim. Repeat memory/build measurements and alternate lookup timing before full model training.
+- **Artifacts:** `scripts/benchmark_flat_backoff_indexes_v02.py`; raw `results/raw/NATURAL-TEXT-RETRIEVAL-LM-FLAT-BACKOFF-INDEX-SCREEN-V02.json`; comparison report `experiments/milestone_08/NATURAL-TEXT-RETRIEVAL-LM-FLAT-BACKOFF-REPRESENTATION-COMPARE-V01.md`.

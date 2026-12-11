@@ -1,5 +1,7 @@
 from __future__ import annotations
 import argparse,csv,json,math,platform,random,sys,time
+from array import array
+import gc
 from collections import Counter,defaultdict
 from datetime import datetime
 from pathlib import Path
@@ -71,17 +73,18 @@ class PackedNgramIndex:
 
 class PackedBackoffNgramIndex(PackedNgramIndex):
     """Use shorter contexts only when exact order-N evidence is unavailable."""
-    def __init__(self,order):
-        super().__init__(order);self.short_counts={n:defaultdict(Counter) for n in range(1,order)};self.last_backoff_hits=0
+    def __init__(self,order,min_backoff_order=1):
+        if min_backoff_order<1 or min_backoff_order>=order:raise ValueError('min_backoff_order must be between 1 and order-1')
+        super().__init__(order);self.min_backoff_order=min_backoff_order;self.short_counts={n:defaultdict(Counter) for n in range(min_backoff_order,order)};self.last_backoff_hits=0
     def _key_n(self,data,pos,n):
         key=0
         for value in data[pos-n:pos]:key=(key<<8)|int(value)
         return key
     def build(self,data):
         t=time.perf_counter()
-        for pos in range(self.order,len(data)):
-            self.counts[self._key(data,pos)][data[pos]]+=1;self.entries+=1
-            for n in range(1,self.order):self.short_counts[n][self._key_n(data,pos,n)][data[pos]]+=1
+        for pos in range(1,len(data)):
+            if pos>=self.order:self.counts[self._key(data,pos)][data[pos]]+=1;self.entries+=1
+            for n in range(self.min_backoff_order,min(self.order,pos+1)):self.short_counts[n][self._key_n(data,pos,n)][data[pos]]+=1
         return time.perf_counter()-t
     def features(self,positions,stream,exclude_current=False,backoff=False):
         npos=len(positions);dist=np.zeros((npos,256),dtype=np.float32);stats=np.zeros((npos,4),dtype=np.float32);log256=math.log(256.);backoff_hits=0
@@ -93,7 +96,7 @@ class PackedBackoffNgramIndex(PackedNgramIndex):
             if counter:total=sum(counter.values())-int(exclude_current and counter.get(observed,0)>0)
             if backoff and total<=0:
                 counter=None
-                for n in range(self.order-1,0,-1):
+                for n in range(self.order-1,self.min_backoff_order-1,-1):
                     candidate=self.short_counts[n].get(self._key_n(stream,pos,n))
                     if not candidate:continue
                     candidate_total=sum(candidate.values())-int(exclude_current and candidate.get(observed,0)>0)
@@ -102,6 +105,116 @@ class PackedBackoffNgramIndex(PackedNgramIndex):
             removed=exclude_current and counter.get(observed,0)>0;entropy=0.;top=0
             for byte,count in counter.items():
                 count-=int(removed and byte==observed)
+                if count<=0:continue
+                prob=count/total;dist[j,byte]=prob;top=max(top,count)
+                if count!=total:entropy-=prob*math.log(prob)/log256
+            stats[j]=[math.log1p(total),entropy,top/total,1.]
+        self.last_backoff_hits=backoff_hits
+        return torch.from_numpy(dist),torch.from_numpy(stats)
+
+class PackedFlatBackoffIndex:
+    """Variable-order index with packed key→offset maps and flat byte/count arrays."""
+    key_bytes=4
+    def __init__(self,order,min_backoff_order=1):
+        if min_backoff_order<1 or min_backoff_order>=order:raise ValueError('min_backoff_order must be between 1 and order-1')
+        self.order=order;self.min_backoff_order=min_backoff_order;self.tables={n:{} for n in range(min_backoff_order,order+1)};self.labels=bytearray();self.count_values=array('I');self.entries=0;self.last_backoff_hits=0;self.counts=self.tables[order];self.short_counts={n:self.tables[n] for n in range(min_backoff_order,order)}
+    def _key(self,data,pos,n):
+        key=0
+        for value in data[pos-n:pos]:key=(key<<8)|int(value)
+        return key
+    def build(self,data):
+        t=time.perf_counter();building={n:defaultdict(Counter) for n in self.tables}
+        for pos in range(1,len(data)):
+            value=data[pos]
+            for n in self.tables:
+                if pos>=n:building[n][self._key(data,pos,n)][value]+=1
+            if pos>=self.order:self.entries+=1
+        for n,contexts in building.items():
+            table=self.tables[n]
+            for key,counter in contexts.items():
+                start=len(self.labels);total=sum(counter.values())
+                for byte,count in counter.items():self.labels.append(byte);self.count_values.append(count)
+                table[key]=(start,len(counter),total)
+        del building;gc.collect()
+        return time.perf_counter()-t
+    @property
+    def estimated_payload_bytes(self):
+        maps=sum(len(table)*(64+self.key_bytes+24) for table in self.tables.values())
+        return maps+len(self.labels)+len(self.count_values)*self.count_values.itemsize
+    def features(self,positions,stream,exclude_current=False,backoff=False):
+        npos=len(positions);dist=np.zeros((npos,256),dtype=np.float32);stats=np.zeros((npos,4),dtype=np.float32);log256=math.log(256.);backoff_hits=0
+        for j,pos in enumerate(positions):
+            pos=int(pos)
+            if pos<self.order:continue
+            observed=int(stream[pos]) if exclude_current else -1
+            meta=None;start=length=stored_total=target_count=0;selected_order=self.order
+            candidate_orders=range(self.order,self.min_backoff_order-1,-1) if backoff else (self.order,)
+            for n in candidate_orders:
+                candidate=self.tables[n].get(self._key(stream,pos,n))
+                if candidate is None:continue
+                cstart,clength,ctotal=candidate;ctarget=0
+                if exclude_current:
+                    for idx in range(cstart,cstart+clength):
+                        if self.labels[idx]==observed:ctarget=self.count_values[idx];break
+                if ctotal-int(ctarget>0)<=0:continue
+                meta=candidate;start,length,stored_total,target_count=cstart,clength,ctotal,ctarget;selected_order=n;break
+            if meta is None:continue
+            if selected_order<self.order:backoff_hits+=1
+            removed=int(target_count>0);total=stored_total-removed
+            entropy=0.;top=0
+            for idx in range(start,start+length):
+                byte=self.labels[idx];count=self.count_values[idx]-int(removed and byte==observed)
+                if count<=0:continue
+                prob=count/total;dist[j,byte]=prob;top=max(top,count)
+                if count!=total:entropy-=prob*math.log(prob)/log256
+            stats[j]=[math.log1p(total),entropy,top/total,1.]
+        self.last_backoff_hits=backoff_hits
+        return torch.from_numpy(dist),torch.from_numpy(stats)
+
+class PackedFlatBackoffIndexV02(PackedFlatBackoffIndex):
+    """Build one context order at a time and store each table value as one packed integer."""
+    def build(self,data):
+        t=time.perf_counter();self.entries=0
+        self.labels=bytearray();self.count_values=array('I')
+        for n in self.tables:
+            contexts=defaultdict(Counter)
+            for pos in range(n,len(data)):
+                contexts[self._key(data,pos,n)][data[pos]]+=1
+            table=self.tables[n]
+            for key,counter in contexts.items():
+                start=len(self.labels);total=sum(counter.values());length=len(counter)
+                for byte,count in counter.items():self.labels.append(byte);self.count_values.append(count)
+                table[key]=(start<<41)|(length<<32)|total
+            if n==self.order:self.entries=sum(sum(counter.values()) for counter in contexts.values())
+            del contexts;gc.collect()
+        return time.perf_counter()-t
+    @property
+    def estimated_payload_bytes(self):
+        maps=sum(len(table)*(64+self.key_bytes+36) for table in self.tables.values())
+        return maps+len(self.labels)+len(self.count_values)*self.count_values.itemsize
+    def features(self,positions,stream,exclude_current=False,backoff=False):
+        npos=len(positions);dist=np.zeros((npos,256),dtype=np.float32);stats=np.zeros((npos,4),dtype=np.float32);log256=math.log(256.);backoff_hits=0
+        candidate_orders=range(self.order,self.min_backoff_order-1,-1) if backoff else (self.order,)
+        for j,pos in enumerate(positions):
+            pos=int(pos)
+            if pos<self.order:continue
+            observed=int(stream[pos]) if exclude_current else -1
+            selected=None;selected_order=self.order
+            for n in candidate_orders:
+                packed=self.tables[n].get(self._key(stream,pos,n))
+                if packed is None:continue
+                start=packed>>41;length=(packed>>32)&511;stored_total=packed&0xffffffff;target_count=0
+                if exclude_current:
+                    for idx in range(start,start+length):
+                        if self.labels[idx]==observed:target_count=self.count_values[idx];break
+                if stored_total-int(target_count>0)<=0:continue
+                selected=(start,length,stored_total,target_count);selected_order=n;break
+            if selected is None:continue
+            start,length,stored_total,target_count=selected
+            if selected_order<self.order:backoff_hits+=1
+            removed=int(target_count>0);total=stored_total-removed;entropy=0.;top=0
+            for idx in range(start,start+length):
+                byte=self.labels[idx];count=self.count_values[idx]-int(removed and byte==observed)
                 if count<=0:continue
                 prob=count/total;dist[j,byte]=prob;top=max(top,count)
                 if count!=total:entropy-=prob*math.log(prob)/log256
@@ -161,8 +274,8 @@ def main():
     if primary_key not in comparison_keys: raise ValueError(f'Primary comparison {primary_key!r} must appear in paired_comparisons before training starts')
     torch.set_num_threads(cfg['cpu_threads']);torch.set_num_interop_threads(1)
     raw=(ROOT/cfg['dataset']).read_bytes();cut=int(cfg['split_fraction']*len(raw));train=list(raw[:cut]);valid=list(raw[cut:]);stream=train+valid
-    process=psutil.Process();rss_before_index=process.memory_info().rss;index_impl=cfg.get('index_implementation');index_cls=PackedBackoffNgramIndex if index_impl=='packed_backoff_v01' else (PackedNgramIndex if index_impl=='packed_v01' else TrainingOnlyNgramIndex);index=index_cls(cfg['ngram_order']);index_s=index.build(train);rss_after_index=process.memory_info().rss;index_rss_delta=max(0,rss_after_index-rss_before_index);records=[];key_bytes=index.key_bytes if index.key_bytes is not None else cfg['ngram_order']*8;index_bytes=sum(64+key_bytes+len(v)*32 for v in index.counts.values())
-    if hasattr(index,'short_counts'):index_bytes+=sum(64+key_bytes+len(v)*32 for table in index.short_counts.values() for v in table.values())
+    process=psutil.Process();rss_before_index=process.memory_info().rss;index_impl=cfg.get('index_implementation');index_cls=PackedFlatBackoffIndexV02 if index_impl=='packed_flat_backoff_v02' else (PackedFlatBackoffIndex if index_impl=='packed_flat_backoff_v01' else (PackedBackoffNgramIndex if index_impl=='packed_backoff_v01' else (PackedNgramIndex if index_impl=='packed_v01' else TrainingOnlyNgramIndex)));index=index_cls(cfg['ngram_order'],cfg.get('backoff_min_order',1)) if index_impl in ('packed_backoff_v01','packed_flat_backoff_v01','packed_flat_backoff_v02') else index_cls(cfg['ngram_order']);index_s=index.build(train);rss_after_index=process.memory_info().rss;index_rss_delta=max(0,rss_after_index-rss_before_index);records=[];key_bytes=index.key_bytes if index.key_bytes is not None else cfg['ngram_order']*8;index_bytes=index.estimated_payload_bytes if hasattr(index,'estimated_payload_bytes') else sum(64+key_bytes+len(v)*32 for v in index.counts.values())
+    if hasattr(index,'short_counts') and not hasattr(index,'estimated_payload_bytes'):index_bytes+=sum(64+key_bytes+len(v)*32 for table in index.short_counts.values() for v in table.values())
     stamp=datetime.now().astimezone().strftime('%Y%m%d_%H%M%S');cfg['_stamp']=stamp;cfg['_config_path']=str(cp.relative_to(ROOT))
     for seed in cfg['seeds']:
       # Paired batches and initial states across routes.

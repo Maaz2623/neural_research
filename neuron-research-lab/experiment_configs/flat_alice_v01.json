@@ -1,0 +1,49 @@
+{
+  "experiment_id": "NATURAL-TEXT-RETRIEVAL-LM-ALICE-FLAT-BACKOFF-PAIRED-V01",
+  "dataset": "datasets/generated/alice_byte/alice.txt",
+  "split_fraction": 0.9,
+  "seeds": [
+    2701,
+    2707,
+    2711,
+    2713,
+    2719
+  ],
+  "steps": 120,
+  "batch_size": 16,
+  "context_length": 96,
+  "hidden_size": 24,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0,
+  "eval_batches": 1000000000,
+  "ngram_order": 4,
+  "backoff_min_order": 1,
+  "index_implementation": "packed_flat_backoff_v01",
+  "fixed_mix": 0.2,
+  "gate_hidden": 16,
+  "cpu_threads": 2,
+  "routes": [
+    "gru_no_retrieval",
+    "gru_fixed_retrieval_mix_093",
+    "gru_backoff_retrieval_mix_093"
+  ],
+  "paired_comparisons": [
+    [
+      "gru_fixed_retrieval_mix_093",
+      "gru_no_retrieval"
+    ],
+    [
+      "gru_backoff_retrieval_mix_093",
+      "gru_fixed_retrieval_mix_093"
+    ],
+    [
+      "gru_backoff_retrieval_mix_093",
+      "gru_no_retrieval"
+    ]
+  ],
+  "primary_comparison_key": "gru_backoff_retrieval_mix_093_minus_gru_fixed_retrieval_mix_093_nll",
+  "primary_min_gain": 0.005,
+  "primary_min_negative_seeds": 4,
+  "research_question": "Matched comparison of the flat sparse full backoff representation against the Counter-backed full backoff reference.",
+  "decision_rule": "Five paired seeds per implementation, same corpus and schedules; compare NLL equality, index build, throughput, estimated payload, and measured process RSS."
+}

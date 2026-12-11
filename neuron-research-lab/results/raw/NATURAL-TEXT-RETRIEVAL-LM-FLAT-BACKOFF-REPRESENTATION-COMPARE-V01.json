@@ -1,0 +1,108 @@
+{
+  "experiment_id": "NATURAL-TEXT-RETRIEVAL-LM-FLAT-BACKOFF-REPRESENTATION-COMPARE-V01",
+  "date": "2026-12-11",
+  "question": "Can flat sparse byte/count arrays preserve full variable-order retrieval outputs and reduce index cost?",
+  "hypothesis": "Flat arrays preserve predictions while reducing stored payload and lookup/build overhead.",
+  "feature_parity": {
+    "corpora": [
+      "Frankenstein",
+      "Alice"
+    ],
+    "checks": [
+      "exact order and full backoff",
+      "training target exclusion on/off",
+      "all sampled positions"
+    ],
+    "result": "Maximum absolute difference 0.0 for distributions and retrieval stats; no NLL difference across five paired seeds per corpus."
+  },
+  "comparisons": {
+    "frankenstein": {
+      "seeds": [
+        2601,
+        2603,
+        2607,
+        2611,
+        2617
+      ],
+      "routes": {
+        "gru_no_retrieval": {
+          "reference_nll_mean": 3.1487722458621836,
+          "flat_nll_mean": 3.1487722458621836,
+          "reference_backoff_build_s": 1.7797848999998678,
+          "flat_backoff_build_s": 1.6033413000004657,
+          "reference_backoff_throughput_Bps": 14522.13855108339,
+          "flat_backoff_throughput_Bps": 15079.791310115766
+        },
+        "gru_fixed_retrieval_mix_093": {
+          "reference_nll_mean": 1.535256017572734,
+          "flat_nll_mean": 1.535256017572734,
+          "reference_backoff_build_s": 1.7797848999998678,
+          "flat_backoff_build_s": 1.6033413000004657,
+          "reference_backoff_throughput_Bps": 14522.13855108339,
+          "flat_backoff_throughput_Bps": 15079.791310115766
+        },
+        "gru_backoff_retrieval_mix_093": {
+          "reference_nll_mean": 1.5039766315158776,
+          "flat_nll_mean": 1.5039766315158776,
+          "reference_backoff_build_s": 1.7797848999998678,
+          "flat_backoff_build_s": 1.6033413000004657,
+          "reference_backoff_throughput_Bps": 14522.13855108339,
+          "flat_backoff_throughput_Bps": 15079.791310115766
+        }
+      },
+      "reference_payload_bytes": 5429168,
+      "flat_payload_bytes": 3623846,
+      "payload_change_pct": -33.25227732868093,
+      "reference_index_rss_delta_bytes": 13107200,
+      "flat_index_rss_delta_bytes": 18083840,
+      "reference_build_s": 1.7797848999998678,
+      "flat_build_s": 1.6033413000004657,
+      "build_change_pct": -9.913759803188304
+    },
+    "alice": {
+      "seeds": [
+        2701,
+        2707,
+        2711,
+        2713,
+        2719
+      ],
+      "routes": {
+        "gru_no_retrieval": {
+          "reference_nll_mean": 3.2511154515601106,
+          "flat_nll_mean": 3.2511154515601106,
+          "reference_backoff_build_s": 0.6226999000009528,
+          "flat_backoff_build_s": 0.6253883999997925,
+          "reference_backoff_throughput_Bps": 15631.304782515403,
+          "flat_backoff_throughput_Bps": 11988.775886510242
+        },
+        "gru_fixed_retrieval_mix_093": {
+          "reference_nll_mean": 1.6459011362124822,
+          "flat_nll_mean": 1.6459011362124822,
+          "reference_backoff_build_s": 0.6226999000009528,
+          "flat_backoff_build_s": 0.6253883999997925,
+          "reference_backoff_throughput_Bps": 15631.304782515403,
+          "flat_backoff_throughput_Bps": 11988.775886510242
+        },
+        "gru_backoff_retrieval_mix_093": {
+          "reference_nll_mean": 1.5767886115068168,
+          "flat_nll_mean": 1.5767886115068168,
+          "reference_backoff_build_s": 0.6226999000009528,
+          "flat_backoff_build_s": 0.6253883999997925,
+          "reference_backoff_throughput_Bps": 15631.304782515403,
+          "flat_backoff_throughput_Bps": 11988.775886510242
+        }
+      },
+      "reference_payload_bytes": 3590392,
+      "flat_payload_bytes": 2584795,
+      "payload_change_pct": -28.00800024064225,
+      "reference_index_rss_delta_bytes": 8572928,
+      "flat_index_rss_delta_bytes": 13279232,
+      "reference_build_s": 0.6226999000009528,
+      "flat_build_s": 0.6253883999997925,
+      "build_change_pct": 0.431748904863416
+    }
+  },
+  "interpretation": "Feature parity and NLL preservation hold. Corrected payload estimates show flat V01 reduces estimated payload on both corpora, but its separately measured peak RSS was higher on both; build/validation timings are host-sensitive. See the V02 isolated subprocess screening record.",
+  "decision": "Do not adopt flat V01 as a memory optimization. Preserve it as a feature-equivalent prototype. Next implement per-order streaming construction and a lower-overhead packed offset value, then compare build peak RSS in fresh subprocesses and isolated lookup throughput."
+}

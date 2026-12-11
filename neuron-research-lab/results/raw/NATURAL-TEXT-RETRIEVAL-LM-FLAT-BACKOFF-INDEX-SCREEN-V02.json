@@ -1,0 +1,60 @@
+{
+  "experiment_id": "NATURAL-TEXT-RETRIEVAL-LM-FLAT-BACKOFF-INDEX-SCREEN-V02",
+  "date": "2026-12-11",
+  "purpose": "Index-only exploratory benchmark for flat V01 vs order-by-order flat V02 vs packed Counter reference. Each measurement ran in a fresh Python subprocess, with psutil RSS sampled every 5ms during build. Sampling overhead means build-time figures are exploratory.",
+  "results": {
+    "frankenstein": {
+      "counter": {
+        "build_s": 5.217992599998979,
+        "payload": 5429168,
+        "rss_peak_delta": 13320192
+      },
+      "flat_v01": {
+        "build_s": 2.1886665999991237,
+        "payload": 3623846,
+        "rss_peak_delta": 20119552
+      },
+      "flat_v02": {
+        "build_s": 1.7145275000002584,
+        "payload": 4033142,
+        "rss_peak_delta": 14237696
+      }
+    },
+    "alice": {
+      "counter": {
+        "build_s": 0.6002243000002636,
+        "payload": 3590392,
+        "rss_peak_delta": 9146368
+      },
+      "flat_v01": {
+        "build_s": 0.6072024000004603,
+        "payload": 2584795,
+        "rss_peak_delta": 13127680
+      },
+      "flat_v02": {
+        "build_s": 0.6849129999991419,
+        "payload": 2883235,
+        "rss_peak_delta": 9134080
+      }
+    }
+  },
+  "frankenstein_feature_parity": {
+    "orders": [
+      "exact order-4",
+      "full 4\u21923\u21922\u21921 backoff"
+    ],
+    "target_exclusion": [
+      false,
+      true
+    ],
+    "positions": "every 13th training byte from position 4",
+    "V01_and_V02_vs_counter": "exact: max absolute distribution/stat error 0.0; backoff hit counts equal on all four configurations"
+  },
+  "limitations": [
+    "One build per corpus/index and no randomization of process order.",
+    "RSS polling has runtime overhead; report only as exploratory peak RSS.",
+    "V02 quality checked at feature level on Frankenstein only; no new training run.",
+    "Estimated payload is a Python-object accounting estimate, not serialized file size."
+  ],
+  "decision": "V02 is a promising memory/peak-RSS candidate for further isolated lookup benchmarking: sampled RSS peak was essentially equal to the Counter reference on both corpora, unlike V01. Payload estimate was lower than reference on both corpora. Do not claim a general speed gain or proceed to language-model superiority claims."
+}
