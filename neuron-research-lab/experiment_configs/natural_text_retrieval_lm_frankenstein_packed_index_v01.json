@@ -1,0 +1,37 @@
+{
+  "experiment_id": "NATURAL-TEXT-RETRIEVAL-LM-FRANKENSTEIN-PACKED-INDEX-V01",
+  "dataset": "datasets/generated/frankenstein_byte/frankenstein.txt",
+  "split_fraction": 0.9,
+  "seeds": [1901, 1907, 1913, 1919, 1921],
+  "steps": 120,
+  "batch_size": 16,
+  "context_length": 96,
+  "hidden_size": 24,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0,
+  "eval_batches": 1000000000,
+  "ngram_order": 4,
+  "index_implementation": "packed_v01",
+  "fixed_mix": 0.2,
+  "gate_hidden": 16,
+  "cpu_threads": 2,
+  "routes": [
+    "gru_no_retrieval",
+    "gru_fixed_retrieval_mix_020",
+    "gru_fixed_retrieval_mix_093",
+    "gru_learned_quality_gate"
+  ],
+  "training_exclusion": "For each training query position, subtract that position's observed next byte from the matching memory count so the query cannot retrieve its own label.",
+  "validation_retrieval": "The index contains training bytes only. Validation prefixes are causal; the current/future validation target is never inserted into the index.",
+  "primary_comparison": "Packed-index fixed lambda 0.93 minus the previous tuple-index fixed lambda 0.93 NLL and timing on identical seeds.",
+  "paired_comparisons": [
+    ["gru_fixed_retrieval_mix_093", "gru_no_retrieval"],
+    ["gru_learned_quality_gate", "gru_fixed_retrieval_mix_093"],
+    ["gru_fixed_retrieval_mix_093", "gru_fixed_retrieval_mix_020"]
+  ],
+  "primary_comparison_key": "gru_fixed_retrieval_mix_093_minus_gru_no_retrieval_nll",
+  "primary_min_gain": 0.01,
+  "primary_min_negative_seeds": 4,
+  "research_question": "Can integer-packed exact order-4 keys and NumPy feature writes preserve full-holdout retrieval NLL while reducing lookup time and index memory?",
+  "decision_rule": "Use the same five seeds, data split, model, schedule and routes as Frankenstein transfer V01. Require feature parity with the tuple index, preservation of retrieval NLL within 0.01 nats/byte, and lower measured training/evaluation time and index RSS to retain the implementation."
+}

@@ -17,7 +17,7 @@ class TrainingOnlyNgramIndex:
         for pos in range(self.order,len(data)):
             self.counts[tuple(data[pos-self.order:pos])][data[pos]]+=1;self.entries+=1
         return time.perf_counter()-t
-    def features(self,positions,stream,exclude_current=False):
+    def features(self,positions,stream,exclude_current=False,backoff=False):
         n=len(positions);dist=torch.zeros((n,256));stats=torch.zeros((n,4))
         for j,pos in enumerate(positions):
             pos=int(pos)
@@ -49,7 +49,7 @@ class PackedNgramIndex:
         for pos in range(self.order,len(data)):
             self.counts[self._key(data,pos)][data[pos]]+=1;self.entries+=1
         return time.perf_counter()-t
-    def features(self,positions,stream,exclude_current=False):
+    def features(self,positions,stream,exclude_current=False,backoff=False):
         n=len(positions);dist=np.zeros((n,256),dtype=np.float32);stats=np.zeros((n,4),dtype=np.float32);log256=math.log(256.)
         for j,pos in enumerate(positions):
             pos=int(pos)
@@ -69,6 +69,46 @@ class PackedNgramIndex:
             stats[j]=[math.log1p(total),entropy,top/total,1.]
         return torch.from_numpy(dist),torch.from_numpy(stats)
 
+class PackedBackoffNgramIndex(PackedNgramIndex):
+    """Use shorter contexts only when exact order-N evidence is unavailable."""
+    def __init__(self,order):
+        super().__init__(order);self.short_counts={n:defaultdict(Counter) for n in range(1,order)};self.last_backoff_hits=0
+    def _key_n(self,data,pos,n):
+        key=0
+        for value in data[pos-n:pos]:key=(key<<8)|int(value)
+        return key
+    def build(self,data):
+        t=time.perf_counter()
+        for pos in range(self.order,len(data)):
+            self.counts[self._key(data,pos)][data[pos]]+=1;self.entries+=1
+            for n in range(1,self.order):self.short_counts[n][self._key_n(data,pos,n)][data[pos]]+=1
+        return time.perf_counter()-t
+    def features(self,positions,stream,exclude_current=False,backoff=False):
+        npos=len(positions);dist=np.zeros((npos,256),dtype=np.float32);stats=np.zeros((npos,4),dtype=np.float32);log256=math.log(256.);backoff_hits=0
+        for j,pos in enumerate(positions):
+            pos=int(pos)
+            if pos<self.order:continue
+            observed=int(stream[pos]) if exclude_current else -1
+            counter=self.counts.get(self._key(stream,pos));total=0
+            if counter:total=sum(counter.values())-int(exclude_current and counter.get(observed,0)>0)
+            if backoff and total<=0:
+                counter=None
+                for n in range(self.order-1,0,-1):
+                    candidate=self.short_counts[n].get(self._key_n(stream,pos,n))
+                    if not candidate:continue
+                    candidate_total=sum(candidate.values())-int(exclude_current and candidate.get(observed,0)>0)
+                    if candidate_total>0:counter=candidate;total=candidate_total;backoff_hits+=1;break
+            if not counter or total<=0:continue
+            removed=exclude_current and counter.get(observed,0)>0;entropy=0.;top=0
+            for byte,count in counter.items():
+                count-=int(removed and byte==observed)
+                if count<=0:continue
+                prob=count/total;dist[j,byte]=prob;top=max(top,count)
+                if count!=total:entropy-=prob*math.log(prob)/log256
+            stats[j]=[math.log1p(total),entropy,top/total,1.]
+        self.last_backoff_hits=backoff_hits
+        return torch.from_numpy(dist),torch.from_numpy(stats)
+
 class RetrievalGRU(nn.Module):
     def __init__(self,hidden,route,gate_hidden,fixed_mix):
         super().__init__();self.backbone=RecurrentBaseline(256,hidden,cell='gru');self.route=route;self.fixed_mix=fixed_mix
@@ -77,7 +117,7 @@ class RetrievalGRU(nn.Module):
         h,_=self.backbone.recurrent(self.backbone.embedding(x));logits=self.backbone.output(h);p_lm=logits.softmax(-1)
         if self.route=='gru_no_retrieval':return p_lm,None
         has=memstats[...,3:4]
-        if self.route.startswith('gru_fixed_retrieval_mix'):
+        if self.route.startswith('gru_fixed_retrieval_mix') or self.route.startswith('gru_backoff_retrieval_mix'):
             suffix=self.route.rsplit('_',1)[-1];mix=(int(suffix)/100.0) if suffix.isdigit() else self.fixed_mix
             alpha=mix*has
         else:alpha=self.gate(torch.cat([h,memstats],-1)).sigmoid()*has
@@ -93,14 +133,14 @@ def windows(data,starts,context):
     return torch.stack([pair[0] for pair in pairs]),torch.stack([pair[1] for pair in pairs])
 
 def measure(model,route,data,stream,offset,index,cfg):
-    model.eval();loss_sum=0.;correct=total=0;sec0=time.perf_counter();starts=list(range(0,max(1,len(data)-1),cfg['context_length']-1))[:cfg['eval_batches']];retrieved=0;retrieval_correct=0;gate_sum=gate_present_sum=0.;gate_present_n=0
+    model.eval();loss_sum=0.;correct=total=0;backoff_hits=0;sec0=time.perf_counter();starts=list(range(0,max(1,len(data)-1),cfg['context_length']-1))[:cfg['eval_batches']];retrieved=0;retrieval_correct=0;gate_sum=gate_present_sum=0.;gate_present_n=0
     with torch.no_grad():
         for st in starts:
             x,y=windows(data,[st],cfg['context_length']);target=y[0]
             if route=='gru_no_retrieval':d=s=None
             else:
                 positions=[offset+st+j+1 for j in range(y.shape[1])]
-                d,s=index.features(positions,stream,exclude_current=False);d=d[None,:,:];s=s[None,:,:]
+                d,s=index.features(positions,stream,exclude_current=False,backoff=route.startswith('gru_backoff_'));backoff_hits+=getattr(index,'last_backoff_hits',0);d=d[None,:,:];s=s[None,:,:]
             p,alpha=model(x,d,s)
             loss_sum+=float(-p[0,torch.arange(len(target)),target].clamp_min(1e-9).log().sum());correct+=int((p[0].argmax(-1)==target).sum());total+=len(target)
             if route!='gru_no_retrieval':
@@ -108,7 +148,7 @@ def measure(model,route,data,stream,offset,index,cfg):
                 if bool(has.any()):retrieval_correct+=int((d[0,has].argmax(-1)==target[has]).sum())
                 gate=alpha[0,:,0];gate_sum+=float(gate.sum());gate_present_sum+=float(gate[has].sum());gate_present_n+=int(has.sum())
     elapsed=time.perf_counter()-sec0;nll=loss_sum/max(1,total)
-    return {'validation_nll':nll,'validation_ppl':math.exp(nll),'byte_accuracy':correct/max(1,total),'inference_seconds':elapsed,'bytes_per_second':total/max(elapsed,1e-9),'evaluated_bytes':total,'retrieval_coverage':retrieved/max(1,total),'retrieval_top1_accuracy':retrieval_correct/max(1,retrieved),'mean_retrieval_gate':gate_sum/max(1,total),'mean_gate_when_available':gate_present_sum/max(1,gate_present_n)}
+    return {'validation_nll':nll,'validation_ppl':math.exp(nll),'byte_accuracy':correct/max(1,total),'inference_seconds':elapsed,'bytes_per_second':total/max(elapsed,1e-9),'evaluated_bytes':total,'retrieval_coverage':retrieved/max(1,total),'backoff_usage':backoff_hits/max(1,total),'retrieval_top1_accuracy':retrieval_correct/max(1,retrieved),'mean_retrieval_gate':gate_sum/max(1,total),'mean_gate_when_available':gate_present_sum/max(1,gate_present_n)}
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--config',default='experiment_configs/natural_text_gated_retrieval_lm_v01.json');args=ap.parse_args();cp=Path(args.config);cp=cp if cp.is_absolute() else ROOT/cp;cfg=json.loads(cp.read_text(encoding='utf-8-sig'))
@@ -121,7 +161,8 @@ def main():
     if primary_key not in comparison_keys: raise ValueError(f'Primary comparison {primary_key!r} must appear in paired_comparisons before training starts')
     torch.set_num_threads(cfg['cpu_threads']);torch.set_num_interop_threads(1)
     raw=(ROOT/cfg['dataset']).read_bytes();cut=int(cfg['split_fraction']*len(raw));train=list(raw[:cut]);valid=list(raw[cut:]);stream=train+valid
-    process=psutil.Process();rss_before_index=process.memory_info().rss;index_cls=PackedNgramIndex if cfg.get('index_implementation')=='packed_v01' else TrainingOnlyNgramIndex;index=index_cls(cfg['ngram_order']);index_s=index.build(train);rss_after_index=process.memory_info().rss;index_rss_delta=max(0,rss_after_index-rss_before_index);records=[];key_bytes=index.key_bytes if index.key_bytes is not None else cfg['ngram_order']*8;index_bytes=sum(64+key_bytes+len(v)*32 for v in index.counts.values())
+    process=psutil.Process();rss_before_index=process.memory_info().rss;index_impl=cfg.get('index_implementation');index_cls=PackedBackoffNgramIndex if index_impl=='packed_backoff_v01' else (PackedNgramIndex if index_impl=='packed_v01' else TrainingOnlyNgramIndex);index=index_cls(cfg['ngram_order']);index_s=index.build(train);rss_after_index=process.memory_info().rss;index_rss_delta=max(0,rss_after_index-rss_before_index);records=[];key_bytes=index.key_bytes if index.key_bytes is not None else cfg['ngram_order']*8;index_bytes=sum(64+key_bytes+len(v)*32 for v in index.counts.values())
+    if hasattr(index,'short_counts'):index_bytes+=sum(64+key_bytes+len(v)*32 for table in index.short_counts.values() for v in table.values())
     stamp=datetime.now().astimezone().strftime('%Y%m%d_%H%M%S');cfg['_stamp']=stamp;cfg['_config_path']=str(cp.relative_to(ROOT))
     for seed in cfg['seeds']:
       # Paired batches and initial states across routes.
@@ -133,7 +174,7 @@ def main():
           else:
             flat=[]
             for st in starts.tolist():flat.extend([st+j+1 for j in range(y.shape[1])])
-            md,ms=index.features(flat,train,exclude_current=True);mem=md.reshape(cfg['batch_size'],y.shape[1],256);stats=ms.reshape(cfg['batch_size'],y.shape[1],4)
+            md,ms=index.features(flat,train,exclude_current=True,backoff=route.startswith('gru_backoff_'));mem=md.reshape(cfg['batch_size'],y.shape[1],256);stats=ms.reshape(cfg['batch_size'],y.shape[1],4)
           probs,alpha=model(x,mem,stats);loss=F.nll_loss(probs.clamp_min(1e-9).log().reshape(-1,256),y.reshape(-1));opt.zero_grad(set_to_none=True);loss.backward();nn.utils.clip_grad_norm_(model.parameters(),1.);opt.step()
           if step%25==0:peak=max(peak,process.memory_info().rss)
         train_s=time.perf_counter()-t0;peak=max(peak,process.memory_info().rss);metrics=measure(model,route,valid,stream,len(train),index,cfg)
@@ -141,26 +182,31 @@ def main():
         ck=ROOT/'checkpoints'/cfg['experiment_id']/stamp;ck.mkdir(parents=True,exist_ok=True);torch.save({'model':model.state_dict(),'config':cfg,'seed':seed,'route':route},ck/f'{route}_seed_{seed}.pt')
     summary={}
     for name in cfg['routes']:
-      rr=[r for r in records if r['condition']==name];summary[name]={k:{'mean':float(np.mean([r[k] for r in rr])),'sd':float(np.std([r[k] for r in rr],ddof=1)),'per_seed':[r[k] for r in rr]} for k in ['validation_nll','validation_ppl','byte_accuracy','training_seconds','inference_seconds','bytes_per_second','peak_rss_bytes','index_build_seconds','index_observations','index_unique_contexts','index_estimated_bytes','index_rss_delta_bytes','retrieval_coverage','retrieval_top1_accuracy','mean_retrieval_gate','mean_gate_when_available']};summary[name]['parameters']=rr[0]['parameters']
+      rr=[r for r in records if r['condition']==name];summary[name]={k:{'mean':float(np.mean([r[k] for r in rr])),'sd':float(np.std([r[k] for r in rr],ddof=1)),'per_seed':[r[k] for r in rr]} for k in ['validation_nll','validation_ppl','byte_accuracy','training_seconds','inference_seconds','bytes_per_second','peak_rss_bytes','index_build_seconds','index_observations','index_unique_contexts','index_estimated_bytes','index_rss_delta_bytes','retrieval_coverage','backoff_usage','retrieval_top1_accuracy','mean_retrieval_gate','mean_gate_when_available']};summary[name]['parameters']=rr[0]['parameters']
     lookup={(r['condition'],r['seed']):r for r in records};paired=[]
     for seed in cfg['seeds']:
       row={'seed':seed}
       for a,b in cfg.get('paired_comparisons',[('gru_learned_quality_gate','gru_no_retrieval'),('gru_fixed_retrieval_mix','gru_no_retrieval'),('gru_learned_quality_gate','gru_fixed_retrieval_mix')]):row[f'{a}_minus_{b}_nll']=lookup[(a,seed)]['validation_nll']-lookup[(b,seed)]['validation_nll']
       paired.append(row)
     effects={k:{'mean':float(np.mean([x[k] for x in paired])),'sd':float(np.std([x[k] for x in paired],ddof=1)),'per_seed':[x[k] for x in paired]} for k in paired[0] if k!='seed'}
-    payload={'experiment_id':cfg['experiment_id'],'timestamp':stamp,'config':cfg,'environment':{'python':sys.version,'torch':torch.__version__,'numpy':np.__version__,'platform':platform.platform(),'cpu':platform.processor(),'threads':cfg['cpu_threads'],'device':'cpu'},'dataset':{'path':cfg['dataset'],'bytes':len(raw),'train_bytes':len(train),'validation_bytes':len(valid),'chronological_split_fraction':cfg['split_fraction'],'memory_index_training_only':True,'training_lookup_excludes_current_target_occurrence':True,'validation_lookup_is_causal':True,'index_ngram_order':cfg['ngram_order'],'index_implementation':cfg.get('index_implementation','tuple_counter_v01')},'memory_index':{'observations':index.entries,'unique_contexts':len(index.counts),'estimated_payload_bytes':index_bytes,'measured_rss_delta_bytes':index_rss_delta,'build_seconds':index_s},'runs':records,'summary':summary,'paired':paired,'paired_effects':effects};rawpath=ROOT/'results/raw'/f"{cfg['experiment_id']}_{stamp}.json";rawpath.parent.mkdir(parents=True,exist_ok=True);rawpath.write_text(json.dumps(payload,indent=2),encoding='utf-8')
+    short_contexts=sum(len(table) for table in getattr(index,'short_counts',{}).values());payload={'experiment_id':cfg['experiment_id'],'timestamp':stamp,'config':cfg,'environment':{'python':sys.version,'torch':torch.__version__,'numpy':np.__version__,'platform':platform.platform(),'cpu':platform.processor(),'threads':cfg['cpu_threads'],'device':'cpu'},'dataset':{'path':cfg['dataset'],'bytes':len(raw),'train_bytes':len(train),'validation_bytes':len(valid),'chronological_split_fraction':cfg['split_fraction'],'memory_index_training_only':True,'training_lookup_excludes_current_target_occurrence':True,'validation_lookup_is_causal':True,'index_ngram_order':cfg['ngram_order'],'index_implementation':cfg.get('index_implementation','tuple_counter_v01')},'memory_index':{'observations':index.entries,'unique_contexts':len(index.counts),'shorter_order_unique_contexts':short_contexts,'estimated_payload_bytes':index_bytes,'measured_rss_delta_bytes':index_rss_delta,'build_seconds':index_s},'runs':records,'summary':summary,'paired':paired,'paired_effects':effects};rawpath=ROOT/'results/raw'/f"{cfg['experiment_id']}_{stamp}.json";rawpath.parent.mkdir(parents=True,exist_ok=True);rawpath.write_text(json.dumps(payload,indent=2),encoding='utf-8')
     names=cfg['routes'];seed_count=len(cfg['seeds']);colors=['#64748b','#2563eb','#0f766e','#10b981'];W,H=800,430;left,right,top,bottom=80,35,60,80;ch=H-top-bottom;mx=max(x['validation_nll']['mean']+x['validation_nll']['sd'] for x in summary.values())*1.15;bars=[]
     for i,n in enumerate(names):
       s=summary[n]['validation_nll'];x=left+(i+.5)*(W-left-right)/len(names);y=top+ch*(1-s['mean']/mx);bh=ch*s['mean']/mx;er=ch*s['sd']/mx;bars.append(f'<rect x="{x-65}" y="{y:.1f}" width="130" height="{bh:.1f}" fill="{colors[i]}"/><line x1="{x}" x2="{x}" y1="{y-er}" y2="{y+er}" stroke="#111" stroke-width="2"/><text x="{x}" y="{y-9}" text-anchor="middle" font-size="13">{s["mean"]:.3f}</text><text x="{x}" y="{H-bottom+20}" text-anchor="middle" font-size="11">{n.replace("_"," ")}</text>')
     dataset_label=Path(cfg['dataset']).stem
     grid=''.join(f'<line x1="{left}" x2="{W-right}" y1="{top+ch*j/4}" y2="{top+ch*j/4}" stroke="#e5e7eb"/><text x="{left-8}" y="{top+ch*j/4+4}" text-anchor="end" font-size="11">{mx*(1-j/4):.2f}</text>' for j in range(5));plot=ROOT/'results/plots'/f"{cfg['experiment_id']}_{stamp}.svg";plot.parent.mkdir(parents=True,exist_ok=True);plot.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}"><rect width="100%" height="100%" fill="white"/><text x="{W/2}" y="30" text-anchor="middle" font-size="19">{dataset_label} validation NLL (mean ± SD, {seed_count} seeds)</text>{grid}{"".join(bars)}</svg>',encoding='utf-8')
-    def fmt(n):return f"| {n} | {summary[n]['validation_nll']['mean']:.4f} ± {summary[n]['validation_nll']['sd']:.4f} | {summary[n]['validation_ppl']['mean']:.2f} ± {summary[n]['validation_ppl']['sd']:.2f} | {summary[n]['byte_accuracy']['mean']*100:.2f}% | {summary[n]['retrieval_coverage']['mean']*100:.1f}% | {summary[n]['retrieval_top1_accuracy']['mean']*100:.1f}% | {summary[n]['mean_gate_when_available']['mean']:.3f} | {summary[n]['parameters']} | {summary[n]['training_seconds']['mean']:.2f} | {summary[n]['bytes_per_second']['mean']:.1f} | {summary[n]['index_rss_delta_bytes']['mean']/1e6:.2f} |"
+    def fmt(n):return f"| {n} | {summary[n]['validation_nll']['mean']:.4f} ± {summary[n]['validation_nll']['sd']:.4f} | {summary[n]['validation_ppl']['mean']:.2f} ± {summary[n]['validation_ppl']['sd']:.2f} | {summary[n]['byte_accuracy']['mean']*100:.2f}% | {summary[n]['retrieval_coverage']['mean']*100:.1f}% | {summary[n]['backoff_usage']['mean']*100:.2f}% | {summary[n]['retrieval_top1_accuracy']['mean']*100:.1f}% | {summary[n]['mean_gate_when_available']['mean']:.3f} | {summary[n]['parameters']} | {summary[n]['training_seconds']['mean']:.2f} | {summary[n]['bytes_per_second']['mean']:.1f} | {summary[n]['index_rss_delta_bytes']['mean']/1e6:.2f} |"
     primary=cfg.get('primary_comparison_key','gru_learned_quality_gate_minus_gru_no_retrieval_nll');delta=effects[primary];criterion=delta['mean']<=-float(cfg.get('primary_min_gain',0.0)) and sum(x<0 for x in delta['per_seed'])>=int(cfg.get('primary_min_negative_seeds',2))
     report=ROOT/'experiments/milestone_08'/f"{cfg['experiment_id']}_{stamp}.md";report.parent.mkdir(parents=True,exist_ok=True);report.write_text(f'''# {cfg['experiment_id']}\n\n- Date/time: {stamp}; seeds {cfg['seeds']}; Python {sys.version.split()[0]}, PyTorch {torch.__version__}, NumPy {np.__version__}; CPU-only, {cfg['cpu_threads']} threads.\n- **Question:** {cfg.get('research_question', 'Can causal byte-context retrieval improve a small recurrent language model?')}\n- **Data:** `{cfg['dataset']}` UTF-8 bytes, chronological {cfg['split_fraction']:.0%}/{1-cfg['split_fraction']:.0%} train/validation. Index uses training split only. At training positions, the current target occurrence is subtracted; validation prefixes use only causal history and training-index entries.\n- **Models:** same GRU backbone (hidden {cfg['hidden_size']}) and optimizer/update schedule ({cfg['steps']} steps, batch {cfg['batch_size']}, context {cfg['context_length']}, lr {cfg['learning_rate']}). Routes: {', '.join(names)}.\n- **Index:** order-{cfg['ngram_order']} byte context; {index.entries:,} training observations, {len(index.counts):,} unique contexts; measured process RSS increased {index_rss_delta/1e6:.2f} MB during index build; build {index_s:.2f}s. RSS delta includes allocator effects.\n\n## Results (mean ± sample SD, {len(cfg['seeds'])} seeds)\n\n| Route | Validation NLL nats/byte | Perplexity | Byte accuracy | Retrieval coverage | Memory top-1 accuracy | Mean gate on hits | Parameters | Train s | Validation bytes/s | Index RSS delta MB |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|\n{chr(10).join(fmt(n) for n in names)}\n\n![Validation NLL comparison](/D:/projects/NEURAL_RESEARCH/neuron-research-lab/results/plots/{cfg['experiment_id']}_{stamp}.svg)\n\n## Paired NLL effects\n\n{chr(10).join(f"- {k}: {v['mean']:+.5f} ± {v['sd']:.5f} nats/byte; per-seed {[round(x,5) for x in v['per_seed']]}" for k,v in effects.items())}\n\nPrimary paired NLL contrast `{primary}`: {delta['mean']:+.5f} ± {delta['sd']:.5f}; lower is better. Predeclared criterion met: **{criterion}**. This is a small-scale language-model screen; no claim of general language ability is made.\n\n## Interpretation and limitations\n\nThe learned gate consumes `h_t` and retrieval statistics; it does not see the validation target. Training lookups exclude the current target observation to prevent a trivial copy. Validation uses a training-only index, so it cannot retrieve later validation bytes. Report retrieval coverage, memory top-1 accuracy, and learned gate strength on matches. Index RSS delta and inference lookup costs are reported separately from neural parameter count. The exact {cfg['ngram_order']}-byte context is brittle under spelling/context changes and the corpus is small. Compare all measured routes and account for external index construction, RAM, and lookup time before considering the result an efficiency improvement.\n\n## Reproduction\n\nConfig `{cfg['_config_path']}`; runner `scripts/run_natural_text_gated_retrieval_lm_v01.py`; raw `results/raw/{cfg['experiment_id']}_{stamp}.json`.\n''',encoding='utf-8')
+    report_text=report.read_text(encoding='utf-8')
+    report_text=report_text.replace('| Retrieval coverage | Memory top-1 accuracy |','| Retrieval coverage | Backoff usage | Memory top-1 accuracy |')
+    report_text=report_text.replace('|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|','|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|')
+    report_text=report_text.replace('unique contexts; measured process RSS',f'exact-order contexts and {short_contexts:,} additional shorter-order contexts; measured process RSS')
+    report.write_text(report_text,encoding='utf-8')
     board=ROOT/'results/leaderboard/natural_text_gated_retrieval_lm_v01.csv';board.parent.mkdir(parents=True,exist_ok=True)
     with board.open('a',newline='',encoding='utf-8') as f:
-      w=csv.DictWriter(f,fieldnames=['experiment','route','nll_mean','nll_sd','ppl_mean','accuracy_mean','retrieval_coverage','retrieval_top1_accuracy','mean_gate_when_available','parameters','training_seconds','inference_seconds','bytes_per_second','index_rss_delta_bytes','index_estimated_bytes'])
+      w=csv.DictWriter(f,fieldnames=['experiment','route','nll_mean','nll_sd','ppl_mean','accuracy_mean','retrieval_coverage','backoff_usage','retrieval_top1_accuracy','mean_gate_when_available','parameters','training_seconds','inference_seconds','bytes_per_second','index_rss_delta_bytes','index_estimated_bytes'])
       if board.stat().st_size==0:w.writeheader()
-      for n in names:w.writerow({'experiment':cfg['experiment_id'],'route':n,'nll_mean':summary[n]['validation_nll']['mean'],'nll_sd':summary[n]['validation_nll']['sd'],'ppl_mean':summary[n]['validation_ppl']['mean'],'accuracy_mean':summary[n]['byte_accuracy']['mean'],'retrieval_coverage':summary[n]['retrieval_coverage']['mean'],'retrieval_top1_accuracy':summary[n]['retrieval_top1_accuracy']['mean'],'mean_gate_when_available':summary[n]['mean_gate_when_available']['mean'],'parameters':summary[n]['parameters'],'training_seconds':summary[n]['training_seconds']['mean'],'inference_seconds':summary[n]['inference_seconds']['mean'],'bytes_per_second':summary[n]['bytes_per_second']['mean'],'index_rss_delta_bytes':summary[n]['index_rss_delta_bytes']['mean'],'index_estimated_bytes':summary[n]['index_estimated_bytes']['mean']})
+      for n in names:w.writerow({'experiment':cfg['experiment_id'],'route':n,'nll_mean':summary[n]['validation_nll']['mean'],'nll_sd':summary[n]['validation_nll']['sd'],'ppl_mean':summary[n]['validation_ppl']['mean'],'accuracy_mean':summary[n]['byte_accuracy']['mean'],'retrieval_coverage':summary[n]['retrieval_coverage']['mean'],'backoff_usage':summary[n]['backoff_usage']['mean'],'retrieval_top1_accuracy':summary[n]['retrieval_top1_accuracy']['mean'],'mean_gate_when_available':summary[n]['mean_gate_when_available']['mean'],'parameters':summary[n]['parameters'],'training_seconds':summary[n]['training_seconds']['mean'],'inference_seconds':summary[n]['inference_seconds']['mean'],'bytes_per_second':summary[n]['bytes_per_second']['mean'],'index_rss_delta_bytes':summary[n]['index_rss_delta_bytes']['mean'],'index_estimated_bytes':summary[n]['index_estimated_bytes']['mean']})
     print('REPORT='+str(report));print('RAW='+str(rawpath));print('PLOT='+str(plot));print('LEADERBOARD='+str(board));print('GATE='+str(criterion))
 if __name__=='__main__':main()
