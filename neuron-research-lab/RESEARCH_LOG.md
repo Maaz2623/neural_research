@@ -1,3 +1,49 @@
+## 2026-12-12 — Textual validity extraction V03 (synthetic templates)
+
+**Question:** Can visible validity dates extracted from text improve delayed fact revision over arrival-order last-write? Five seeds each used 64 keys, two claims per key, randomized arrival order, four hand-designed sentence forms, four date formats, and 10% corrupted-to-unparseable date strings (12/128 records due integer truncation). The fixed regex/date parser achieved 0.906 ± 0.000 record coverage; Temporal Validity Memory V1.2 achieved 0.916 ± 0.038 final fact accuracy versus 0.491 ± 0.075 for last-write. This is a useful extraction-to-register feasibility signal on templated synthetic text, not learned natural-language understanding. V01/V02 are retained as failed parser iterations: comma-bearing dates broke the “As of” form; V03 corrected the date boundary. Plausible false dates, unseen wording, byte answer generation, and a learned baseline remain untested. No LM roadmap credit: **41.5% complete, 58.5% remains**.
+
+**Next:** evaluate well-formed but false dates and genuinely held-out phrasings, then test text answer generation against byte-GRU/replay under matched data and compute. Reject the direction if its gains depend on the templates or trusted timestamps.
+
+Artifacts: `experiments/milestone_03/M03-TEXTUAL-VALIDITY-EXTRACTION-V03_V01.md`; raw: `results/raw/M03-TEXTUAL-VALIDITY-EXTRACTION-V03_V01.json`; runner: `scripts/run_m03_textual_validity_extraction_v03.py`.
+
+## 2026-12-12 — Timestamp cue resolves paired-world ambiguity (Temporal Validity Memory V1.2)
+
+After M03-STALE-CONFIRMATION-IDENTIFIABILITY-V01 showed that no observation-only rule can separate identical streams with opposite truth labels, tested one explicit additional cue: a truthful claim-validity timestamp. TemporalValidityMemoryV12 stores each value with its maximum stated `valid_at` and ignores older claims. Five paired seeds used 3,072 unrelated events before the trusted corroboration. V1.2 scored 1.000 in both valid-new-revision and stale-false-confirmation conditions; last-write and EDRN V1.1 each scored 1.000 only on valid updates and 0 on stale updates. V1.2 state estimate was 296 B for eight fact slots (implementation estimate).
+
+**Interpretation:** This resolves the ambiguity because the input differs in a usable, truthful timestamp field. It is a standard timestamp register and a cue-conditioned synthetic-memory win, not an inferred cue, a new neuron breakthrough, or a language-model result. Incorrect timestamps, extraction from varied natural text, equal-time conflicts, and answer generation are untested.
+
+**Next major milestone:** parse temporal validity cues from varied natural text without oracle labels; test noisy/manipulated dates and equal-time conflicts; then generate byte answers from literal stored values and compare against a byte-GRU and replay at matched updates. Include extraction accuracy, exact answers, language loss, state, runtime, and parameters. Keep language roadmap at 41.5% ≈42%; 58.5% ≈59% remains until a natural-text language gate changes.
+
+Report: `experiments/milestone_03/M03-TEMPORAL-VALIDITY-CUE-V01_V01.md`; raw: `results/raw/M03-TEMPORAL-VALIDITY-CUE-V01_V01.json`; plot: `results/plots/M03-TEMPORAL-VALIDITY-CUE-V01_V01.svg`; architecture: `architectures/experimental/temporal_validity_memory_v12.py` / `.md`.
+
+## 2026-12-12 — Per-fact evidence delay, fresh transfer, and identifiability boundary
+
+**EDRN V1.1 hypothesis:** age candidates by same-fact observations rather than total stream events.
+
+**Matched delay V02:** five seeds at 0/128/768/3,072 unrelated events. V1.1 achieved 1.000 final revision/stable accuracy across delays, with 1.000 prequential accuracy on one-off false reports. V1.0-512 reached 0.042 ± 0.033 revision accuracy at 768 and 0.079 ± 0.031 at 3,072; V1.0-2048 handled 768 but reached 0.079 at 3,072. V1.1's immediate revision accuracy was 0.5 because it waits for corroboration. V0.8 reached 1.000 final accuracy on these clean delayed updates via immediate trusted-owner commits, but its separate source-reversal score was zero after a trusted source became false. V1.1 costs 2,993 B vs 2,321 B for V0.8/V1.0 on 64 facts and can be slower. V01 is preserved but superseded because several controls had a 100,000-event window and only final scores were reported.
+
+**Fresh protocol checks:** V1.1 scored 1.000 low-change and 0.994 ± 0.014 in four source-pattern conditions, including two-source collusion (five new seeds); V0.8 was 1.000 in those schedules. In a separate fresh reversal replication, V1.1 scored 1.000 after the newly false report and the correction at two shift times (five new seeds each); V1.0 matched, V0.8 failed the immediate post-report metric. This supports a candidate temporal-evidence tradeoff, not dominance over all controls.
+
+**Identifiability V01:** built paired worlds with identical initial facts, source evidence, candidate report, 3,072 unrelated events, and trusted corroboration, but opposite truth labels. Seven models (last-write, V0.5, V0.8, V1.0 windows 512/2048/4096, V1.1) produced identical predictions across paired worlds on five seeds. Balanced accuracy was 0.5 for all. V1.1 chooses the candidate in both worlds; short V1.0 windows choose the stable value in both. This falsifies the broad hypothesis that per-fact aging alone resolves stale confirmations. Resolving it requires an additional observable signal or an explicit latency/error policy.
+
+**Decision and next milestone:** keep V1.1 as a candidate only. Add a realistic text-available freshness/revision cue and test whether a learned/local rule can use it without oracle labels; then integrate the best mechanism into continual byte-LM training and evaluate held-out text loss/retention. No natural-language LM gate changed, so roadmap stays 41.5% ≈42%, 58.5% ≈59% remaining.
+
+Artifacts: `experiments/milestone_03/M03-PER-FACT-EVIDENCE-DELAY-V02_V01.md`; `...M03-SOURCE-PATTERN-TRANSFER-V08_V01.md`; `...M03-SOURCE-RELIABILITY-REVERSAL-V04_V01.md`; `...M03-STALE-CONFIRMATION-IDENTIFIABILITY-V01_V01.md`; raw and plots under matching IDs.
+
+## 2026-12-12 — Per-fact evidence age (EDRN V1.1) and fresh transfer checks
+
+**Hypothesis:** expire pending contradictions based on same-fact observations rather than total stream events, so unrelated keys do not erase delayed confirmations. V1.1 inherits V1.0's order-invariant trusted endorsement and uses a four-observation per-fact horizon.
+
+**Diagnostic V01:** five seeds per delay at 0/128/768/3,072 unrelated events. V1.1 achieved 1.000 final revision and stable accuracy at every delay, while V1.0 with a 512-event global window fell to 0.042 ± 0.033 revision accuracy at 768 and 0.079 ± 0.031 at 3,072. V1.0 with a 2,048 window passed delay 768 but also fell to 0.079 at 3,072. V1.1 immediate revision accuracy was 0.5 because it waits for matching evidence; isolated-noise accuracy was 1.0. V01 is **superseded for fair comparisons**: V0.4/V0.5/V0.8 were accidentally configured with a 100,000-event window, and only final metrics were reported. Preserve its raw report.
+
+**Matched V02:** all fixed-window controls use 512 events, with explicit V1.0-2048 comparator. V1.1 retained 1.000 ± 0.000 final revision/stable accuracy at all delays; isolated-noise prequential accuracy was 1.000. At 3,072 events, V1.0-512 and V1.0-2048 scored 0.079 ± 0.031 revision accuracy. V0.8 scored 1.000 final on the clean delayed task because it accepts a trusted owner immediately, but its immediate true-revision accuracy was 0.746 ± 0.052 versus V1.1's 0.500; this mechanism fails when a trusted source turns false. V1.1 estimated state was 2,993 B vs 2,321 B for V0.8/V1.0 on 64 keys and used ~1.86 s per long stream vs ~1.25 s for V1.0-512. It did not beat last-write/BRN on final clean accuracy.
+
+**Fresh transfer and reversal:** source-pattern transfer on five new seeds gave V1.1 1.000 low-change and 0.994 ± 0.014 in four other schedules, including two-source collusion; V0.8 was 1.000 throughout. Source-reliability reversal on five new seeds at each of stages 3 and 5 gave V1.1 1.000 accuracy after the false report and correction; V0.8 was zero immediately after the false report, and V1.0 was also 1.000. Across these separate controlled protocols, V1.1 is a candidate that combines long-delay tolerance with conservative turnover behavior, at added state/time. It has not shown general dominance; very large windows or immediate commits can match individual tasks. This is a promising synthetic temporal-memory result, not language-model progress.
+
+**Next:** test stale candidate confirmation against valid delayed revision under matched evidence cues; quantify the unavoidable latency/trust tradeoff. If the candidate survives, put it into multi-document byte-LM continual learning and seek held-out language-quality or retention gains. Keep roadmap at 41.5% ≈42%; 58.5% ≈59% remains.
+
+Reports/raw/plots: `experiments/milestone_03/M03-PER-FACT-EVIDENCE-DELAY-V02_V01.md`, `experiments/milestone_03/M03-SOURCE-PATTERN-TRANSFER-V08_V01.md`, `experiments/milestone_03/M03-SOURCE-RELIABILITY-REVERSAL-V04_V01.md`; architecture `architectures/experimental/edrn_per_fact_evidence_v11.md`.
+
 ## 2026-12-12 — M03 continual byte-LM across three books (V02)
 
 **Major milestone tested:** one 24-hidden-unit byte-GRU learned Tiny Shakespeare, Frankenstein, and Alice sequentially, with five paired seeds, three rotated book orders, 150 updates per book, and full chronological holdout tails scored after every stage. Compared sequential fine-tuning with a 50% cumulative reservoir replay route at equal batch tokens and optimizer steps. Replay capacity was 4,096 windows, evenly assigned across seen domains; final raw payload was 397,215 bytes.

@@ -28,6 +28,7 @@ The estimate is intentionally conservative. M03 source-reputation results remain
 - Tested source reliability turnover, randomized corroboration order, and two-source collusion across fresh seeds; V1.0 retained V0.8-level accuracy across the tested source patterns, with a clear speed/state tradeoff versus simpler EDRN controls.
 - Established byte-level corpus baselines and several BRN-conditioned factual answer prototypes. None yet shows a replicated improvement in open-ended natural-text quality.
 - Completed a five-seed sequential byte-LM study over three book corpora, with rotated task order, complete holdout evaluation after each stage, and a cumulative replay comparison. Current results show positive cross-book transfer and an inconclusive replay effect.
+- Tested per-fact evidence aging against fixed global windows; V1.1 preserved delayed revisions across 3,072 unrelated events and transferred source-collusion/turnover behavior on fresh seeds. A paired-world test established an information limit when freshness is absent. A timestamp-aware V1.2 reached 100% on both paired cases when a truthful validity-time cue was supplied. A hand-written parser on four synthetic sentence forms and four date formats yielded 90.6% record coverage and 91.6% fact accuracy (vs 49.1% last-write); this narrow templated-text result did not test learned extraction or false-but-well-formed dates and does not advance natural-language LM gates.
 
 ### Remaining before the objective is met
 
@@ -97,7 +98,7 @@ BRN retrieval accuracy was 63.59% ± 3.84%. Clean warmstart took 42.6 s/seed vs 
 
 ## Immediate next experiment
 
-The first full-tail continual byte-LM milestone is complete (M03-CONTINUAL-BYTE-LM-V02): sequential fine-tuning across three books improved, rather than degraded, earlier-book holdout NLL; 50% cumulative replay had mixed, inconclusive paired effects. Next design a more diagnostic continual-language experiment with less-related domains or controlled conflicting facts, a fully crossed domain order, and a persistent relational-memory route beside sequential and replay controls. Keep the total update/token budget matched and report language loss, retention, memory, parameters, and runtime. The earlier EDRN V1.0 source-turnover work remains a synthetic memory result (see CURRENT_STATUS and RESEARCH_LOG).
+The first full-tail continual byte-LM milestone is complete (M03-CONTINUAL-BYTE-LM-V02). A fixed parser plus Temporal Validity Memory V1.2 reached 91.6% fact accuracy on four controlled sentence forms and four date formats (90.6% record coverage), vs 49.1% for last-write; initial parser versions exposed a comma-date bug. Next test unseen phrasing, plausible false dates, and equal-time conflicts, then answer questions as text against a byte-GRU/replay control. Integrate only if extraction and answer gains survive. Keep matched token/update budgets and report extraction accuracy, exact answer, language loss, retention, memory, parameters, and runtime. No natural-language LM gate or progress estimate changed.
 
 ## What counts as success
 
