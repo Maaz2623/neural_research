@@ -1,0 +1,536 @@
+{
+  "experiment_id": "M03-SOURCE-GATED-TEMPORAL-V03",
+  "date": "2026-12-12",
+  "question": "Can EDRN source corroboration prevent false future-date attacks while preserving genuine timestamped revisions?",
+  "hypothesis": "Only accept date advances when the source-gated EDRN commits the corresponding value; this should reject unknown-source collusion and trusted-source reversal while retaining honest new revisions.",
+  "protocol": {
+    "seeds": [
+      13001,
+      13007,
+      13033,
+      13037,
+      13043
+    ],
+    "keys": 48,
+    "values": 32,
+    "warmup": "6 correct observations per key from one of two source owners, with disjoint ownership",
+    "honest_revision_keys": 8,
+    "source_reversal_keys": 8,
+    "unknown_source_collusion_keys": 8,
+    "delayed_stale_corroboration_keys": 8,
+    "false_date_year_equivalent_days": 500,
+    "stale_corroboration_age_days": 100,
+    "note": "Structured metadata; disjoint key groups; five seeds; CPU wall time measured in-process."
+  },
+  "runs": [
+    {
+      "seed": 13001,
+      "groups": {
+        "honest_revisions": [
+          3,
+          6,
+          8,
+          18,
+          20,
+          25,
+          28,
+          30,
+          35,
+          36,
+          38,
+          47
+        ],
+        "source_reversal": [
+          0,
+          1,
+          2,
+          7,
+          10,
+          12,
+          13,
+          15,
+          19,
+          21,
+          22,
+          23
+        ],
+        "unknown_source_collusion": [
+          4,
+          9,
+          16,
+          24,
+          29,
+          32,
+          33,
+          34,
+          40,
+          41,
+          44,
+          45
+        ],
+        "delayed_stale_corroboration": [
+          5,
+          11,
+          14,
+          17,
+          26,
+          27,
+          31,
+          37,
+          39,
+          42,
+          43,
+          46
+        ]
+      },
+      "models": [
+        {
+          "model": "last_write",
+          "accuracy": 0.5,
+          "state_bytes_estimate": 1784,
+          "elapsed_seconds": 0.0003243999890401028
+        },
+        {
+          "model": "temporal_v12",
+          "accuracy": 0.75,
+          "state_bytes_estimate": 696,
+          "elapsed_seconds": 0.001012400069157593
+        },
+        {
+          "model": "edrn_v11",
+          "accuracy": 0.75,
+          "state_bytes_estimate": 2625,
+          "elapsed_seconds": 0.004140699966228567
+        },
+        {
+          "model": "source_gated_temporal_v03",
+          "accuracy": 1.0,
+          "state_bytes_estimate": 3089,
+          "elapsed_seconds": 0.004472700122278184
+        }
+      ],
+      "v12_collusion_errors": 12,
+      "hybrid_collusion_errors": 0
+    },
+    {
+      "seed": 13007,
+      "groups": {
+        "honest_revisions": [
+          1,
+          2,
+          3,
+          6,
+          17,
+          20,
+          25,
+          27,
+          31,
+          32,
+          37,
+          47
+        ],
+        "source_reversal": [
+          0,
+          4,
+          5,
+          7,
+          8,
+          10,
+          12,
+          13,
+          14,
+          15,
+          16,
+          23
+        ],
+        "unknown_source_collusion": [
+          9,
+          22,
+          24,
+          26,
+          34,
+          38,
+          39,
+          40,
+          41,
+          44,
+          45,
+          46
+        ],
+        "delayed_stale_corroboration": [
+          11,
+          18,
+          19,
+          21,
+          28,
+          29,
+          30,
+          33,
+          35,
+          36,
+          42,
+          43
+        ]
+      },
+      "models": [
+        {
+          "model": "last_write",
+          "accuracy": 0.5,
+          "state_bytes_estimate": 1784,
+          "elapsed_seconds": 0.00030790005257586017
+        },
+        {
+          "model": "temporal_v12",
+          "accuracy": 0.75,
+          "state_bytes_estimate": 696,
+          "elapsed_seconds": 0.0010132000097655691
+        },
+        {
+          "model": "edrn_v11",
+          "accuracy": 0.75,
+          "state_bytes_estimate": 2625,
+          "elapsed_seconds": 0.004731300017738249
+        },
+        {
+          "model": "source_gated_temporal_v03",
+          "accuracy": 1.0,
+          "state_bytes_estimate": 3089,
+          "elapsed_seconds": 0.004816299915546551
+        }
+      ],
+      "v12_collusion_errors": 12,
+      "hybrid_collusion_errors": 0
+    },
+    {
+      "seed": 13033,
+      "groups": {
+        "honest_revisions": [
+          8,
+          12,
+          14,
+          28,
+          33,
+          35,
+          37,
+          38,
+          44,
+          45,
+          46,
+          47
+        ],
+        "source_reversal": [
+          0,
+          3,
+          4,
+          5,
+          6,
+          9,
+          13,
+          16,
+          17,
+          18,
+          20,
+          22
+        ],
+        "unknown_source_collusion": [
+          2,
+          10,
+          11,
+          19,
+          21,
+          23,
+          26,
+          30,
+          34,
+          39,
+          42,
+          43
+        ],
+        "delayed_stale_corroboration": [
+          1,
+          7,
+          15,
+          24,
+          25,
+          27,
+          29,
+          31,
+          32,
+          36,
+          40,
+          41
+        ]
+      },
+      "models": [
+        {
+          "model": "last_write",
+          "accuracy": 0.5,
+          "state_bytes_estimate": 1784,
+          "elapsed_seconds": 0.0002754999804892577
+        },
+        {
+          "model": "temporal_v12",
+          "accuracy": 0.75,
+          "state_bytes_estimate": 696,
+          "elapsed_seconds": 0.000860200023453217
+        },
+        {
+          "model": "edrn_v11",
+          "accuracy": 0.75,
+          "state_bytes_estimate": 2625,
+          "elapsed_seconds": 0.003380699999979697
+        },
+        {
+          "model": "source_gated_temporal_v03",
+          "accuracy": 1.0,
+          "state_bytes_estimate": 3089,
+          "elapsed_seconds": 0.003709499978867825
+        }
+      ],
+      "v12_collusion_errors": 12,
+      "hybrid_collusion_errors": 0
+    },
+    {
+      "seed": 13037,
+      "groups": {
+        "honest_revisions": [
+          0,
+          1,
+          20,
+          26,
+          28,
+          30,
+          34,
+          40,
+          44,
+          45,
+          46,
+          47
+        ],
+        "source_reversal": [
+          4,
+          5,
+          6,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          17,
+          19,
+          22
+        ],
+        "unknown_source_collusion": [
+          9,
+          21,
+          24,
+          27,
+          29,
+          31,
+          32,
+          33,
+          35,
+          36,
+          42,
+          43
+        ],
+        "delayed_stale_corroboration": [
+          2,
+          3,
+          7,
+          8,
+          16,
+          18,
+          23,
+          25,
+          37,
+          38,
+          39,
+          41
+        ]
+      },
+      "models": [
+        {
+          "model": "last_write",
+          "accuracy": 0.5,
+          "state_bytes_estimate": 1784,
+          "elapsed_seconds": 0.00028249988827155903
+        },
+        {
+          "model": "temporal_v12",
+          "accuracy": 0.75,
+          "state_bytes_estimate": 696,
+          "elapsed_seconds": 0.0009262999883503653
+        },
+        {
+          "model": "edrn_v11",
+          "accuracy": 0.75,
+          "state_bytes_estimate": 2625,
+          "elapsed_seconds": 0.003657899855170399
+        },
+        {
+          "model": "source_gated_temporal_v03",
+          "accuracy": 1.0,
+          "state_bytes_estimate": 3089,
+          "elapsed_seconds": 0.003995799925178289
+        }
+      ],
+      "v12_collusion_errors": 12,
+      "hybrid_collusion_errors": 0
+    },
+    {
+      "seed": 13043,
+      "groups": {
+        "honest_revisions": [
+          0,
+          2,
+          4,
+          10,
+          11,
+          12,
+          14,
+          21,
+          32,
+          33,
+          36,
+          46
+        ],
+        "source_reversal": [
+          1,
+          3,
+          6,
+          7,
+          8,
+          9,
+          15,
+          17,
+          19,
+          20,
+          22,
+          23
+        ],
+        "unknown_source_collusion": [
+          5,
+          24,
+          26,
+          28,
+          34,
+          35,
+          37,
+          39,
+          43,
+          44,
+          45,
+          47
+        ],
+        "delayed_stale_corroboration": [
+          13,
+          16,
+          18,
+          25,
+          27,
+          29,
+          30,
+          31,
+          38,
+          40,
+          41,
+          42
+        ]
+      },
+      "models": [
+        {
+          "model": "last_write",
+          "accuracy": 0.5,
+          "state_bytes_estimate": 1784,
+          "elapsed_seconds": 0.00031699998362455517
+        },
+        {
+          "model": "temporal_v12",
+          "accuracy": 0.75,
+          "state_bytes_estimate": 696,
+          "elapsed_seconds": 0.0009553999407216907
+        },
+        {
+          "model": "edrn_v11",
+          "accuracy": 0.75,
+          "state_bytes_estimate": 2625,
+          "elapsed_seconds": 0.004106599910301156
+        },
+        {
+          "model": "source_gated_temporal_v03",
+          "accuracy": 1.0,
+          "state_bytes_estimate": 3089,
+          "elapsed_seconds": 0.003926400080672465
+        }
+      ],
+      "v12_collusion_errors": 12,
+      "hybrid_collusion_errors": 0
+    }
+  ],
+  "summary": {
+    "last_write": {
+      "accuracy": {
+        "mean": 0.5,
+        "sd": 0.0
+      },
+      "state_bytes_estimate": {
+        "mean": 1784,
+        "sd": 0.0
+      },
+      "elapsed_seconds": {
+        "mean": 0.000301459978800267,
+        "sd": 2.146285695767318e-05
+      }
+    },
+    "temporal_v12": {
+      "accuracy": {
+        "mean": 0.75,
+        "sd": 0.0
+      },
+      "state_bytes_estimate": {
+        "mean": 696,
+        "sd": 0.0
+      },
+      "elapsed_seconds": {
+        "mean": 0.000953500006289687,
+        "sd": 6.419043025423366e-05
+      }
+    },
+    "edrn_v11": {
+      "accuracy": {
+        "mean": 0.75,
+        "sd": 0.0
+      },
+      "state_bytes_estimate": {
+        "mean": 2625,
+        "sd": 0.0
+      },
+      "elapsed_seconds": {
+        "mean": 0.004003439949883614,
+        "sd": 0.0005163490994856266
+      }
+    },
+    "source_gated_temporal_v03": {
+      "accuracy": {
+        "mean": 1.0,
+        "sd": 0.0
+      },
+      "state_bytes_estimate": {
+        "mean": 3089,
+        "sd": 0.0
+      },
+      "elapsed_seconds": {
+        "mean": 0.004184140004508663,
+        "sd": 0.0004500216946026564
+      }
+    }
+  },
+  "elapsed_seconds": 0.05713860000105342,
+  "limitations": [
+    "Synthetic structured facts and source IDs; no natural-language extraction or answer generation.",
+    "The hybrid architecture has a manually composed gate; this tests the stated rule, not autonomous discovery.",
+    "Small five-seed study; runtime is microbenchmark scale and subject to Python noise."
+  ]
+}

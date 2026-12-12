@@ -1,3 +1,19 @@
+## 2026-12-12 — Source-Gated Temporal Memory (SGTM V0.1)
+
+**Hypothesis:** Gate validity-time advances on an EDRN V1.1 stable-value commit. This combines provenance/corroboration against false future dates with a committed-time watermark against delayed stale reports.
+
+**Negative control V01:** On honest revisions, source reversal, and unknown-source collusion without delayed stale corroboration, SGTM and EDRN V1.1 both scored 1.000; SGTM used more state/time. This falsified a general advantage and established the need for the targeted stale-arrival condition.
+
+**Matched stress V02:** Five seeds, 32 keys/16 values, four disjoint groups (honest revision, trusted-source reversal with correction, unknown-source collusion with false future timestamp, and true revision followed by two trusted stale confirmations). Final accuracy: SGTM 1.000 ± 0.000; EDRN V1.1 0.750 ± 0.000; timestamp-only V1.2 0.750 ± 0.000; last-write 0.500 ± 0.000.
+
+**Fresh scale/seed replication V03:** Five new seeds, 48 keys/32 values, same schedule ratios. SGTM again 1.000 ± 0.000; EDRN V1.1 and V1.2 each 0.750 ± 0.000; last-write 0.500 ± 0.000. The four scenario slices expose complementary failure modes: EDRN reverts on corroborated stale reports; timestamp-only memory accepts unsupported future dates; last-write follows arrival order. SGTM's measured state was 3,089 B vs 2,625 B for EDRN V1.1 at 48 keys, and measured stream/query time 4.18 ms vs 4.00 ms. These microtimings are not robust speed claims.
+
+**Decision:** retain SGTM as a promising composite for explicit, trusted timestamps and source IDs. It is a synthetic breakthrough within one benchmark family, not a language-model result. No roadmap credit; **41.5% complete (~42%)**, **58.5% remaining (~59%)**. Corrected V02 raw/report artifacts preserve originals and repair V03 protocol counts / collusion denominator; measured rows are unchanged.
+
+**Next:** fresh wording and document-stream conditions with missing/wrong timestamps/source churn, followed by byte-answer generation and byte-GRU/replay comparison. Stop the branch if gains depend on oracle metadata.
+
+Artifacts: `architectures/experimental/source_gated_temporal_memory_v01.py` / `.md`; reports `experiments/milestone_03/M03-SOURCE-GATED-TEMPORAL-V02_V02.md`, `...V03_V02.md`; corrected raw `results/raw/M03-SOURCE-GATED-TEMPORAL-V02_V02.json`, `...V03_V02.json`; configs `experiment_configs/m03_source_gated_temporal_v02.json`, `...v03.json`.
+
 ## 2026-12-12 — Text parser holdout and false-date attack (negative result)
 
 **Question:** Does V03's extraction-to-register signal generalize to held-out wording and false but well-formed dates? The frozen V03 regex parser achieved **0/192** parse coverage on three new phrasings (5 seeds × 64 examples). In a direct V1.2 register probe over 64 facts/seed, truthful timestamps produced 1.000 accuracy, while assigning the older value a well-formed date ten years in the future produced 0.000 accuracy and a 1.000 attack-induced flip rate across all five seeds. This is expected from the max-timestamp rule: it has no mechanism to verify provenance or date truth.
