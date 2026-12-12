@@ -1,0 +1,28 @@
+{
+  "experiment_id": "M03-CONTINUAL-BYTE-LM-V02",
+  "datasets": {
+    "shakespeare": "datasets/generated/tiny_shakespeare_byte/tiny_shakespeare.txt",
+    "frankenstein": "datasets/generated/frankenstein_byte/frankenstein.txt",
+    "alice": "datasets/generated/alice_byte/alice.txt"
+  },
+  "split_fraction": 0.9,
+  "seeds": [3101, 3107, 3111, 3117, 3121],
+  "orders": [
+    ["shakespeare", "frankenstein", "alice"],
+    ["frankenstein", "alice", "shakespeare"],
+    ["alice", "shakespeare", "frankenstein"]
+  ],
+  "steps_per_stage": 150,
+  "batch_size": 16,
+  "context_length": 96,
+  "hidden_size": 24,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0,
+  "replay_fraction": 0.5,
+  "replay_capacity_windows": 4096,
+  "eval_batch_size": 64,
+  "eval_stride": 95,
+  "cpu_threads": 2,
+  "routes": ["sequential_finetune", "reservoir_replay_50pct"],
+  "decision_rule": "Five paired seeds across three rotated domain orders. Compare full-tail byte NLL and accuracy for every seen domain after each stage. Report retention drop from first evaluation, forgetting against the best earlier score, per-domain final NLL, update time, peak RSS, and replay bytes. No model-selection or curriculum retuning on validation."
+}

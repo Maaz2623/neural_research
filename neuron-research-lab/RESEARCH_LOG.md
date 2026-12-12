@@ -1,3 +1,17 @@
+## 2026-12-12 — M03 continual byte-LM across three books (V02)
+
+**Major milestone tested:** one 24-hidden-unit byte-GRU learned Tiny Shakespeare, Frankenstein, and Alice sequentially, with five paired seeds, three rotated book orders, 150 updates per book, and full chronological holdout tails scored after every stage. Compared sequential fine-tuning with a 50% cumulative reservoir replay route at equal batch tokens and optimizer steps. Replay capacity was 4,096 windows, evenly assigned across seen domains; final raw payload was 397,215 bytes.
+
+**Correction preserved:** preliminary V01 replay replaced its memory on each stage, testing only the immediately preceding book. It is retained and marked superseded. V02 keeps windows from every learned book; use V02 as source of truth. A first V02 execution also exposed unequal final-window padding in the evaluator and terminated before writing results; corrected padding was applied before the successful run.
+
+**What happened:** no catastrophic forgetting appeared in this three-book schedule. Average NLL on each book improved after subsequent training, including under sequential fine-tuning, consistent with positive transfer among related prose. Paired final replay-minus-sequential NLL was Shakespeare −0.112 ± 0.176, Frankenstein −0.039 ± 0.040, and Alice −0.065 ± 0.097 nats/byte (five matched seeds; negative favors replay). The effects varied by seed and are inconclusive. Replay did not establish a robust advantage; there is no relational-memory route in this experiment.
+
+**Decision:** count 1 percentage point of the weighted language-model roadmap for the full-tail multi-document LM protocol and baseline comparison; completion is 41.5% ≈42%, 58.5% ≈59% remains. This is not evidence of a useful LM breakthrough or proven forgetting resistance.
+
+**Next big milestone:** a harder continual-language setting with less-related domains or controlled conflicting natural-text facts; cross domain orders; compare sequential training, replay, and persistent relational memory at matched updates/tokens. Require held-out language loss and retention gains and report storage, parameter count, runtime, and process memory.
+
+Report: `experiments/milestone_03/M03-CONTINUAL-BYTE-LM-V02_V01.md`; raw: `results/raw/M03-CONTINUAL-BYTE-LM-V02_V01.json`; SVG: `results/plots/M03-CONTINUAL-BYTE-LM-V02_V01.svg`; leaderboard: `results/leaderboard/continual_byte_lm.csv`; runner: `scripts/run_m03_continual_byte_lm_v01.py`.
+
 ## 2026-12-12 — Source reliability turnover, transfer failure, and order-invariant V1.0
 
 **V0.9 reversal result (V02):** five seeds at each of two shift stages showed corrupted-key accuracy 1.000 after a previously reliable source reported a false value, and 1.000 after the other trusted source corrected it. V0.7/V0.8 gate and last-write transiently fell to 0 after the false report, then recovered to 1. This exposed that final-only accuracy hides temporary errors.

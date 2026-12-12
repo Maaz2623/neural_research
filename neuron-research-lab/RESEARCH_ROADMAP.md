@@ -4,7 +4,7 @@ Updated 2026-12-12. Status labels are **COMPLETE**, **IN PROGRESS**, and **PENDI
 
 ## Progress toward a useful language model
 
-**Heuristic roadmap completion: 41% complete; 59% remains.** This is a weighted count of evidence gates, not a benchmark score, probability of success, or claim that the model is 41% capable. The weights emphasize the work still required to show that relational memory improves natural-text learning.
+**Heuristic roadmap completion: 41.5% complete (about 42%); 58.5% remains (about 59%).** This is a weighted count of evidence gates, not a benchmark score, probability of success, or claim that the model is 41% capable. The weights emphasize the work still required to show that relational memory improves natural-text learning.
 
 | Gate | Weight | Earned | Current evidence/status |
 |---|---:|---:|---|
@@ -14,11 +14,11 @@ Updated 2026-12-12. Status labels are **COMPLETE**, **IN PROGRESS**, and **PENDI
 | Compositional/OOD value and query generalization | 15% | 3% | Exact string storage and some held-out tests exist; neural composition from unseen content is not established. |
 | Standard natural-corpus language baseline | 5% | 5% | Byte-level neural models trained on Tiny Shakespeare; small/weak baselines, but the baseline gate is met. |
 | BRN integrated into natural-text learning/generation | 25% | 2.5% | Controlled factual side-channel prototypes exist; no demonstrated BRN gain to open-ended prose loss or generation. |
-| Multi-document continuous learning and retention | 15% | 0% | Not demonstrated in a natural-text LM. |
+| Multi-document continuous learning and retention | 15% | 1% | Five-seed sequential byte-GRU across three books with full-tail evaluation and replay baseline; no catastrophic forgetting appeared, but likely positive transfer among related books, and replay advantage was inconclusive. |
 | Matched-compute efficiency and fresh independent LM replication | 10% | 0% | Not demonstrated for a BRN-backed natural-text model. |
-| **Total** | **100%** | **40.5% ≈ 41%** | **59% remains.** |
+| **Total** | **100%** | **41.5% ≈ 42%** | **58.5% ≈ 59% remains.** |
 
-The estimate is intentionally conservative: recent M03 source-reputation experiments improve our understanding of a synthetic memory primitive, but do not earn natural-language integration or continuous-language-learning credit. Revisit the weights only when a gate's evidence changes, and preserve the previous estimate in the research log.
+The estimate is intentionally conservative. M03 source-reputation results remain synthetic and do not earn natural-language integration credit. The continual byte-LM experiment earns 1 percentage point for establishing a five-seed, full-tail sequential learning and replay evaluation; it does not establish that replay or relational memory improves retention. Revisit the weights only when a gate's evidence changes, and preserve the previous estimate in the research log.
 
 ### Work completed so far
 
@@ -27,12 +27,13 @@ The estimate is intentionally conservative: recent M03 source-reputation experim
 - Reproduced controlled synthetic fact-answer generation results and found important limits in fixed vocabularies, source assumptions, update schedules, and language-task transfer.
 - Tested source reliability turnover, randomized corroboration order, and two-source collusion across fresh seeds; V1.0 retained V0.8-level accuracy across the tested source patterns, with a clear speed/state tradeoff versus simpler EDRN controls.
 - Established byte-level corpus baselines and several BRN-conditioned factual answer prototypes. None yet shows a replicated improvement in open-ended natural-text quality.
+- Completed a five-seed sequential byte-LM study over three book corpora, with rotated task order, complete holdout evaluation after each stage, and a cumulative replay comparison. Current results show positive cross-book transfer and an inconclusive replay effect.
 
 ### Remaining before the objective is met
 
 - Learn compositional value/query representations that generalize beyond stored categories and fixed templates.
 - Integrate memory into a corpus-trained language model so it can improve held-out language loss and useful generation, not only answer slots.
-- Demonstrate multi-document retention, revision, contradiction handling, and continuous learning in that same model.
+- Demonstrate multi-document retention, revision, contradiction handling, and continuous learning in that same model. Current small-byte-LM results did not produce forgetting and did not isolate a reliable replay benefit; test less-related domains and conflicting knowledge.
 - Compare against matched RNN/GRU/Transformer baselines at equal parameters and compute; independently reproduce on fresh seeds and text.
 
 ## How far are we?
@@ -51,7 +52,7 @@ That is a replicated **synthetic fact-answer generation** result. It is not yet 
 | 3. Compositional value storage/retrieval | **COMPLETE for exact synthetic recall; neural composition PENDING** | CBRM V01 tested four unseen spellings on five seeds. It ties EDRN at 91.67% and beats last-write (~68.8%); this is direct string storage, not inferred composition. Query-wording and decoder-transfer tests remain pending. |
 | 4. BRN/EDRN-backed unconstrained byte generation | **COMPLETE for controlled synthetic QA; natural-text LM PENDING** | M10 five-seed fresh-domain run: EDRN stability-confidence 24.14% ± 2.80% exact free answer generation vs 0.09% EDRN-global and 15.95% BRN-confidence, paired gain +24.05 ± 2.96 pp vs EDRN-global (5/5). Small controlled factual answers, not open-ended corpus-trained language. |
 | 5. Natural-text byte model with relational memory | **IN PROGRESS — controlled fact side-channel built** | M10 three-seed joint byte training reports fact answers and prose PPL separately. BRN is used only at answer positions; no evidence yet it improves open-ended prose. Next expose retrieved relational context to natural-text continuation and compare matched byte baselines. | Train on a small real text corpus with BRN memory as an actual model component. Report held-out cross-entropy/perplexity and generated samples separately from factual recall. Compare matched byte RNN/GRU/Transformer baselines. |
-| 6. Multi-document memory and continuous learning | **PENDING** | Introduce, revise, contradict, and revisit facts across documents; measure retention, forgetting, factual consistency, and update cost against replay and no-memory controls. |
+| 6. Multi-document memory and continuous learning | **IN PROGRESS — language baseline measured** | M03-CONTINUAL-BYTE-LM-V02 established full-tail sequential byte-LM evaluation across three books and a replay control. No forgetting appeared under related prose; replay advantage was inconclusive. Next use less-related domains or controlled conflicting knowledge and add persistent relational memory. |
 | 7. Efficiency and scale | **PENDING** | After a capability win, compare at matched parameter, training-compute, and inference-compute budgets; measure throughput, state, and peak memory. |
 
 ## Latest language-facing result
@@ -96,7 +97,7 @@ BRN retrieval accuracy was 63.59% ± 3.84%. Clean warmstart took 42.6 s/seed vs 
 
 ## Immediate next experiment
 
-Completed source-reliability turnover and source-pattern transfer through EDRN V1.0. V1.0 retained 1.000 accuracy in most source-pattern schedules and both reversal timings, but V0.8 matched its accuracy, and both rely on explicit source IDs. Next test delayed/interleaved confirmation, trust aging, source replacement, and coalitions that include a formerly trusted source. Then return to corpus-trained natural-text integration: source evidence must come from text, and held-out language loss/generation must be reported separately from factual recall.
+The first full-tail continual byte-LM milestone is complete (M03-CONTINUAL-BYTE-LM-V02): sequential fine-tuning across three books improved, rather than degraded, earlier-book holdout NLL; 50% cumulative replay had mixed, inconclusive paired effects. Next design a more diagnostic continual-language experiment with less-related domains or controlled conflicting facts, a fully crossed domain order, and a persistent relational-memory route beside sequential and replay controls. Keep the total update/token budget matched and report language loss, retention, memory, parameters, and runtime. The earlier EDRN V1.0 source-turnover work remains a synthetic memory result (see CURRENT_STATUS and RESEARCH_LOG).
 
 ## What counts as success
 

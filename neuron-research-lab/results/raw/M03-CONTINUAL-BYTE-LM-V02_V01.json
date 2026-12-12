@@ -1,0 +1,1799 @@
+{
+  "experiment_id": "M03-CONTINUAL-BYTE-LM-V02",
+  "date": "2026-12-12",
+  "config": {
+    "experiment_id": "M03-CONTINUAL-BYTE-LM-V02",
+    "datasets": {
+      "shakespeare": "datasets/generated/tiny_shakespeare_byte/tiny_shakespeare.txt",
+      "frankenstein": "datasets/generated/frankenstein_byte/frankenstein.txt",
+      "alice": "datasets/generated/alice_byte/alice.txt"
+    },
+    "split_fraction": 0.9,
+    "seeds": [
+      3101,
+      3107,
+      3111,
+      3117,
+      3121
+    ],
+    "orders": [
+      [
+        "shakespeare",
+        "frankenstein",
+        "alice"
+      ],
+      [
+        "frankenstein",
+        "alice",
+        "shakespeare"
+      ],
+      [
+        "alice",
+        "shakespeare",
+        "frankenstein"
+      ]
+    ],
+    "steps_per_stage": 150,
+    "batch_size": 16,
+    "context_length": 96,
+    "hidden_size": 24,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "replay_fraction": 0.5,
+    "replay_capacity_windows": 4096,
+    "eval_batch_size": 64,
+    "eval_stride": 95,
+    "cpu_threads": 2,
+    "routes": [
+      "sequential_finetune",
+      "reservoir_replay_50pct"
+    ],
+    "decision_rule": "Five paired seeds across three rotated domain orders. Compare full-tail byte NLL and accuracy for every seen domain after each stage. Report retention drop from first evaluation, forgetting against the best earlier score, per-domain final NLL, update time, peak RSS, and replay bytes. No model-selection or curriculum retuning on validation."
+  },
+  "environment": {
+    "python": "3.11.18 (main, Oct 26 2026, 14:08:50) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.4.6",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "threads": 2,
+    "device": "cpu"
+  },
+  "records": [
+    {
+      "seed": 3101,
+      "route": "sequential_finetune",
+      "order": [
+        "shakespeare",
+        "frankenstein",
+        "alice"
+      ],
+      "stage": 1,
+      "trained_domain": "shakespeare",
+      "eval_domain": "shakespeare",
+      "nll": 3.2191066598986264,
+      "perplexity": 25.005771541872036,
+      "byte_accuracy": 0.17009144701452394,
+      "evaluated_bytes": 111540
+    },
+    {
+      "seed": 3101,
+      "route": "sequential_finetune",
+      "order": [
+        "shakespeare",
+        "frankenstein",
+        "alice"
+      ],
+      "stage": 2,
+      "trained_domain": "frankenstein",
+      "eval_domain": "shakespeare",
+      "nll": 3.1737591806910723,
+      "perplexity": 23.89714941992069,
+      "byte_accuracy": 0.2224045185583647,
+      "evaluated_bytes": 111540
+    },
+    {
+      "seed": 3101,
+      "route": "sequential_finetune",
+      "order": [
+        "shakespeare",
+        "frankenstein",
+        "alice"
+      ],
+      "stage": 2,
+      "trained_domain": "frankenstein",
+      "eval_domain": "frankenstein",
+      "nll": 2.7171355263729366,
+      "perplexity": 15.136900831669648,
+      "byte_accuracy": 0.27290743763114944,
+      "evaluated_bytes": 42890
+    },
+    {
+      "seed": 3101,
+      "route": "sequential_finetune",
+      "order": [
+        "shakespeare",
+        "frankenstein",
+        "alice"
+      ],
+      "stage": 3,
+      "trained_domain": "alice",
+      "eval_domain": "shakespeare",
+      "nll": 3.1065481096821403,
+      "perplexity": 22.343782840596614,
+      "byte_accuracy": 0.24043392504930966,
+      "evaluated_bytes": 111540
+    },
+    {
+      "seed": 3101,
+      "route": "sequential_finetune",
+      "order": [
+        "shakespeare",
+        "frankenstein",
+        "alice"
+      ],
+      "stage": 3,
+      "trained_domain": "alice",
+      "eval_domain": "frankenstein",
+      "nll": 2.6053312515539844,
+      "perplexity": 13.535708284612857,
+      "byte_accuracy": 0.2931452553042667,
+      "evaluated_bytes": 42890
+    },
+    {
+      "seed": 3101,
+      "route": "sequential_finetune",
+      "order": [
+        "shakespeare",
+        "frankenstein",
+        "alice"
+      ],
+      "stage": 3,
+      "trained_domain": "alice",
+      "eval_domain": "alice",
+      "nll": 2.5305267464367605,
+      "perplexity": 12.560120393159657,
+      "byte_accuracy": 0.33680735370274467,
+      "evaluated_bytes": 15448
+    },
+    {
+      "seed": 3101,
+      "route": "reservoir_replay_50pct",
+      "order": [
+        "shakespeare",
+        "frankenstein",
+        "alice"
+      ],
+      "stage": 1,
+      "trained_domain": "shakespeare",
+      "eval_domain": "shakespeare",
+      "nll": 3.252536315056122,
+      "perplexity": 25.855835368066188,
+      "byte_accuracy": 0.16913214990138067,
+      "evaluated_bytes": 111540
+    },
+    {
+      "seed": 3101,
+      "route": "reservoir_replay_50pct",
+      "order": [
+        "shakespeare",
+        "frankenstein",
+        "alice"
+      ],
+      "stage": 2,
+      "trained_domain": "frankenstein",
+      "eval_domain": "shakespeare",
+      "nll": 2.970825659068058,
+      "perplexity": 19.508019921974846,
+      "byte_accuracy": 0.2384077461000538,
+      "evaluated_bytes": 111540
+    },
+    {
+      "seed": 3101,
+      "route": "reservoir_replay_50pct",
+      "order": [
+        "shakespeare",
+        "frankenstein",
+        "alice"
+      ],
+      "stage": 2,
+      "trained_domain": "frankenstein",
+      "eval_domain": "frankenstein",
+      "nll": 2.78409232106012,
+      "perplexity": 16.185120314588943,
+      "byte_accuracy": 0.2625087432968058,
+      "evaluated_bytes": 42890
+    },
+    {
+      "seed": 3101,
+      "route": "reservoir_replay_50pct",
+      "order": [
+        "shakespeare",
+        "frankenstein",
+        "alice"
+      ],
+      "stage": 3,
+      "trained_domain": "alice",
+      "eval_domain": "shakespeare",
+      "nll": 2.843903073312049,
+      "perplexity": 17.18270016523609,
+      "byte_accuracy": 0.2711045364891519,
+      "evaluated_bytes": 111540
+    },
+    {
+      "seed": 3101,
+      "route": "reservoir_replay_50pct",
+      "order": [
+        "shakespeare",
+        "frankenstein",
+        "alice"
+      ],
+      "stage": 3,
+      "trained_domain": "alice",
+      "eval_domain": "frankenstein",
+      "nll": 2.5826911757280846,
+      "perplexity": 13.232701810106327,
+      "byte_accuracy": 0.28638377244112845,
+      "evaluated_bytes": 42890
+    },
+    {
+      "seed": 3101,
+      "route": "reservoir_replay_50pct",
+      "order": [
+        "shakespeare",
+        "frankenstein",
+        "alice"
+      ],
+      "stage": 3,
+      "trained_domain": "alice",
+      "eval_domain": "alice",
+      "nll": 2.571829302455402,
+      "perplexity": 13.089747660396982,
+      "byte_accuracy": 0.32890989124805803,
+      "evaluated_bytes": 15448
+    },
+    {
+      "seed": 3107,
+      "route": "sequential_finetune",
+      "order": [
+        "frankenstein",
+        "alice",
+        "shakespeare"
+      ],
+      "stage": 1,
+      "trained_domain": "frankenstein",
+      "eval_domain": "frankenstein",
+      "nll": 2.974357611028485,
+      "perplexity": 19.57704313276109,
+      "byte_accuracy": 0.17929587316390766,
+      "evaluated_bytes": 42890
+    },
+    {
+      "seed": 3107,
+      "route": "sequential_finetune",
+      "order": [
+        "frankenstein",
+        "alice",
+        "shakespeare"
+      ],
+      "stage": 2,
+      "trained_domain": "alice",
+      "eval_domain": "frankenstein",
+      "nll": 2.7502046851462545,
+      "perplexity": 15.645834026287474,
+      "byte_accuracy": 0.26857076241548145,
+      "evaluated_bytes": 42890
+    },
+    {
+      "seed": 3107,
+      "route": "sequential_finetune",
+      "order": [
+        "frankenstein",
+        "alice",
+        "shakespeare"
+      ],
+      "stage": 2,
+      "trained_domain": "alice",
+      "eval_domain": "alice",
+      "nll": 2.690952980598596,
+      "perplexity": 14.745721613352982,
+      "byte_accuracy": 0.3050880372863801,
+      "evaluated_bytes": 15448
+    },
+    {
+      "seed": 3107,
+      "route": "sequential_finetune",
+      "order": [
+        "frankenstein",
+        "alice",
+        "shakespeare"
+      ],
+      "stage": 3,
+      "trained_domain": "shakespeare",
+      "eval_domain": "frankenstein",
+      "nll": 2.678816854628574,
+      "perplexity": 14.56784721457839,
+      "byte_accuracy": 0.2820470972254605,
+      "evaluated_bytes": 42890
+    },
+    {
+      "seed": 3107,
+      "route": "sequential_finetune",
+      "order": [
+        "frankenstein",
+        "alice",
+        "shakespeare"
+      ],
+      "stage": 3,
+      "trained_domain": "shakespeare",
+      "eval_domain": "alice",
+      "nll": 2.7099074102448157,
+      "perplexity": 15.027884022354852,
+      "byte_accuracy": 0.3252848265147592,
+      "evaluated_bytes": 15448
+    },
+    {
+      "seed": 3107,
+      "route": "sequential_finetune",
+      "order": [
+        "frankenstein",
+        "alice",
+        "shakespeare"
+      ],
+      "stage": 3,
+      "trained_domain": "shakespeare",
+      "eval_domain": "shakespeare",
+      "nll": 2.763517128559815,
+      "perplexity": 15.855510865359633,
+      "byte_accuracy": 0.2737762237762238,
+      "evaluated_bytes": 111540
+    },
+    {
+      "seed": 3107,
+      "route": "reservoir_replay_50pct",
+      "order": [
+        "frankenstein",
+        "alice",
+        "shakespeare"
+      ],
+      "stage": 1,
+      "trained_domain": "frankenstein",
+      "eval_domain": "frankenstein",
+      "nll": 2.9735760952715387,
+      "perplexity": 19.56174934202605,
+      "byte_accuracy": 0.2057122872464444,
+      "evaluated_bytes": 42890
+    },
+    {
+      "seed": 3107,
+      "route": "reservoir_replay_50pct",
+      "order": [
+        "frankenstein",
+        "alice",
+        "shakespeare"
+      ],
+      "stage": 2,
+      "trained_domain": "alice",
+      "eval_domain": "frankenstein",
+      "nll": 2.7128060872528654,
+      "perplexity": 15.071508199904935,
+      "byte_accuracy": 0.2681044532525064,
+      "evaluated_bytes": 42890
+    },
+    {
+      "seed": 3107,
+      "route": "reservoir_replay_50pct",
+      "order": [
+        "frankenstein",
+        "alice",
+        "shakespeare"
+      ],
+      "stage": 2,
+      "trained_domain": "alice",
+      "eval_domain": "alice",
+      "nll": 2.724949754253686,
+      "perplexity": 15.25564737621344,
+      "byte_accuracy": 0.30392283790781977,
+      "evaluated_bytes": 15448
+    },
+    {
+      "seed": 3107,
+      "route": "reservoir_replay_50pct",
+      "order": [
+        "frankenstein",
+        "alice",
+        "shakespeare"
+      ],
+      "stage": 3,
+      "trained_domain": "shakespeare",
+      "eval_domain": "frankenstein",
+      "nll": 2.6011505288826497,
+      "perplexity": 13.479237368985368,
+      "byte_accuracy": 0.28988109116344135,
+      "evaluated_bytes": 42890
+    },
+    {
+      "seed": 3107,
+      "route": "reservoir_replay_50pct",
+      "order": [
+        "frankenstein",
+        "alice",
+        "shakespeare"
+      ],
+      "stage": 3,
+      "trained_domain": "shakespeare",
+      "eval_domain": "alice",
+      "nll": 2.5977653274259564,
+      "perplexity": 13.433684581191905,
+      "byte_accuracy": 0.3311108234075609,
+      "evaluated_bytes": 15448
+    },
+    {
+      "seed": 3107,
+      "route": "reservoir_replay_50pct",
+      "order": [
+        "frankenstein",
+        "alice",
+        "shakespeare"
+      ],
+      "stage": 3,
+      "trained_domain": "shakespeare",
+      "eval_domain": "shakespeare",
+      "nll": 2.827649399591685,
+      "perplexity": 16.905675595314648,
+      "byte_accuracy": 0.2643984220907298,
+      "evaluated_bytes": 111540
+    },
+    {
+      "seed": 3111,
+      "route": "sequential_finetune",
+      "order": [
+        "alice",
+        "shakespeare",
+        "frankenstein"
+      ],
+      "stage": 1,
+      "trained_domain": "alice",
+      "eval_domain": "alice",
+      "nll": 3.103208542857869,
+      "perplexity": 22.26928874293623,
+      "byte_accuracy": 0.22805541170378044,
+      "evaluated_bytes": 15448
+    },
+    {
+      "seed": 3111,
+      "route": "sequential_finetune",
+      "order": [
+        "alice",
+        "shakespeare",
+        "frankenstein"
+      ],
+      "stage": 2,
+      "trained_domain": "shakespeare",
+      "eval_domain": "alice",
+      "nll": 3.0141249557408196,
+      "perplexity": 20.371257387283915,
+      "byte_accuracy": 0.26113412739513203,
+      "evaluated_bytes": 15448
+    },
+    {
+      "seed": 3111,
+      "route": "sequential_finetune",
+      "order": [
+        "alice",
+        "shakespeare",
+        "frankenstein"
+      ],
+      "stage": 2,
+      "trained_domain": "shakespeare",
+      "eval_domain": "shakespeare",
+      "nll": 2.9748491490723006,
+      "perplexity": 19.58666835963506,
+      "byte_accuracy": 0.23760086067778374,
+      "evaluated_bytes": 111540
+    },
+    {
+      "seed": 3111,
+      "route": "sequential_finetune",
+      "order": [
+        "alice",
+        "shakespeare",
+        "frankenstein"
+      ],
+      "stage": 3,
+      "trained_domain": "frankenstein",
+      "eval_domain": "alice",
+      "nll": 2.689873107167367,
+      "perplexity": 14.72980669495376,
+      "byte_accuracy": 0.31337389953392025,
+      "evaluated_bytes": 15448
+    },
+    {
+      "seed": 3111,
+      "route": "sequential_finetune",
+      "order": [
+        "alice",
+        "shakespeare",
+        "frankenstein"
+      ],
+      "stage": 3,
+      "trained_domain": "frankenstein",
+      "eval_domain": "shakespeare",
+      "nll": 2.9892150256632477,
+      "perplexity": 19.87007886616402,
+      "byte_accuracy": 0.24501524116908732,
+      "evaluated_bytes": 111540
+    },
+    {
+      "seed": 3111,
+      "route": "sequential_finetune",
+      "order": [
+        "alice",
+        "shakespeare",
+        "frankenstein"
+      ],
+      "stage": 3,
+      "trained_domain": "frankenstein",
+      "eval_domain": "frankenstein",
+      "nll": 2.5585630664571957,
+      "perplexity": 12.917242754139973,
+      "byte_accuracy": 0.2943343436698531,
+      "evaluated_bytes": 42890
+    },
+    {
+      "seed": 3111,
+      "route": "reservoir_replay_50pct",
+      "order": [
+        "alice",
+        "shakespeare",
+        "frankenstein"
+      ],
+      "stage": 1,
+      "trained_domain": "alice",
+      "eval_domain": "alice",
+      "nll": 3.096227939236294,
+      "perplexity": 22.114376983138307,
+      "byte_accuracy": 0.22928534438114967,
+      "evaluated_bytes": 15448
+    },
+    {
+      "seed": 3111,
+      "route": "reservoir_replay_50pct",
+      "order": [
+        "alice",
+        "shakespeare",
+        "frankenstein"
+      ],
+      "stage": 2,
+      "trained_domain": "shakespeare",
+      "eval_domain": "alice",
+      "nll": 2.7859565827711945,
+      "perplexity": 16.215321757630484,
+      "byte_accuracy": 0.2979026411185914,
+      "evaluated_bytes": 15448
+    },
+    {
+      "seed": 3111,
+      "route": "reservoir_replay_50pct",
+      "order": [
+        "alice",
+        "shakespeare",
+        "frankenstein"
+      ],
+      "stage": 2,
+      "trained_domain": "shakespeare",
+      "eval_domain": "shakespeare",
+      "nll": 3.0315600848869115,
+      "perplexity": 20.729547229389727,
+      "byte_accuracy": 0.24612694997310383,
+      "evaluated_bytes": 111540
+    },
+    {
+      "seed": 3111,
+      "route": "reservoir_replay_50pct",
+      "order": [
+        "alice",
+        "shakespeare",
+        "frankenstein"
+      ],
+      "stage": 3,
+      "trained_domain": "frankenstein",
+      "eval_domain": "alice",
+      "nll": 2.550344589644303,
+      "perplexity": 12.811517738458106,
+      "byte_accuracy": 0.32411962713619885,
+      "evaluated_bytes": 15448
+    },
+    {
+      "seed": 3111,
+      "route": "reservoir_replay_50pct",
+      "order": [
+        "alice",
+        "shakespeare",
+        "frankenstein"
+      ],
+      "stage": 3,
+      "trained_domain": "frankenstein",
+      "eval_domain": "shakespeare",
+      "nll": 2.846354608499856,
+      "perplexity": 17.224875835759818,
+      "byte_accuracy": 0.2572798995875919,
+      "evaluated_bytes": 111540
+    },
+    {
+      "seed": 3111,
+      "route": "reservoir_replay_50pct",
+      "order": [
+        "alice",
+        "shakespeare",
+        "frankenstein"
+      ],
+      "stage": 3,
+      "trained_domain": "frankenstein",
+      "eval_domain": "frankenstein",
+      "nll": 2.567325138439802,
+      "perplexity": 13.030921869968243,
+      "byte_accuracy": 0.29846117976218234,
+      "evaluated_bytes": 42890
+    },
+    {
+      "seed": 3117,
+      "route": "sequential_finetune",
+      "order": [
+        "shakespeare",
+        "frankenstein",
+        "alice"
+      ],
+      "stage": 1,
+      "trained_domain": "shakespeare",
+      "eval_domain": "shakespeare",
+      "nll": 3.269986503954021,
+      "perplexity": 26.310984246616552,
+      "byte_accuracy": 0.15059171597633136,
+      "evaluated_bytes": 111540
+    },
+    {
+      "seed": 3117,
+      "route": "sequential_finetune",
+      "order": [
+        "shakespeare",
+        "frankenstein",
+        "alice"
+      ],
+      "stage": 2,
+      "trained_domain": "frankenstein",
+      "eval_domain": "shakespeare",
+      "nll": 3.2213208094407566,
+      "perplexity": 25.061199399620616,
+      "byte_accuracy": 0.21970593509055047,
+      "evaluated_bytes": 111540
+    },
+    {
+      "seed": 3117,
+      "route": "sequential_finetune",
+      "order": [
+        "shakespeare",
+        "frankenstein",
+        "alice"
+      ],
+      "stage": 2,
+      "trained_domain": "frankenstein",
+      "eval_domain": "frankenstein",
+      "nll": 2.782262028422659,
+      "perplexity": 16.15552390135161,
+      "byte_accuracy": 0.27614828631382604,
+      "evaluated_bytes": 42890
+    },
+    {
+      "seed": 3117,
+      "route": "sequential_finetune",
+      "order": [
+        "shakespeare",
+        "frankenstein",
+        "alice"
+      ],
+      "stage": 3,
+      "trained_domain": "alice",
+      "eval_domain": "shakespeare",
+      "nll": 3.110940120338603,
+      "perplexity": 22.442132791859695,
+      "byte_accuracy": 0.2365608750224135,
+      "evaluated_bytes": 111540
+    },
+    {
+      "seed": 3117,
+      "route": "sequential_finetune",
+      "order": [
+        "shakespeare",
+        "frankenstein",
+        "alice"
+      ],
+      "stage": 3,
+      "trained_domain": "alice",
+      "eval_domain": "frankenstein",
+      "nll": 2.6073879431388574,
+      "perplexity": 13.563575709462986,
+      "byte_accuracy": 0.295570062951737,
+      "evaluated_bytes": 42890
+    },
+    {
+      "seed": 3117,
+      "route": "sequential_finetune",
+      "order": [
+        "shakespeare",
+        "frankenstein",
+        "alice"
+      ],
+      "stage": 3,
+      "trained_domain": "alice",
+      "eval_domain": "alice",
+      "nll": 2.5274360929357766,
+      "perplexity": 12.521361339349088,
+      "byte_accuracy": 0.33641895390989124,
+      "evaluated_bytes": 15448
+    },
+    {
+      "seed": 3117,
+      "route": "reservoir_replay_50pct",
+      "order": [
+        "shakespeare",
+        "frankenstein",
+        "alice"
+      ],
+      "stage": 1,
+      "trained_domain": "shakespeare",
+      "eval_domain": "shakespeare",
+      "nll": 3.263575118900906,
+      "perplexity": 26.142834009439962,
+      "byte_accuracy": 0.14693383539537386,
+      "evaluated_bytes": 111540
+    },
+    {
+      "seed": 3117,
+      "route": "reservoir_replay_50pct",
+      "order": [
+        "shakespeare",
+        "frankenstein",
+        "alice"
+      ],
+      "stage": 2,
+      "trained_domain": "frankenstein",
+      "eval_domain": "shakespeare",
+      "nll": 3.000123080725052,
+      "perplexity": 20.088009217778012,
+      "byte_accuracy": 0.22263761879146496,
+      "evaluated_bytes": 111540
+    },
+    {
+      "seed": 3117,
+      "route": "reservoir_replay_50pct",
+      "order": [
+        "shakespeare",
+        "frankenstein",
+        "alice"
+      ],
+      "stage": 2,
+      "trained_domain": "frankenstein",
+      "eval_domain": "frankenstein",
+      "nll": 2.8301700160675156,
+      "perplexity": 16.948342070074723,
+      "byte_accuracy": 0.25884821636745164,
+      "evaluated_bytes": 42890
+    },
+    {
+      "seed": 3117,
+      "route": "reservoir_replay_50pct",
+      "order": [
+        "shakespeare",
+        "frankenstein",
+        "alice"
+      ],
+      "stage": 3,
+      "trained_domain": "alice",
+      "eval_domain": "shakespeare",
+      "nll": 2.8155173588465976,
+      "perplexity": 16.70181437693358,
+      "byte_accuracy": 0.2586247086247086,
+      "evaluated_bytes": 111540
+    },
+    {
+      "seed": 3117,
+      "route": "reservoir_replay_50pct",
+      "order": [
+        "shakespeare",
+        "frankenstein",
+        "alice"
+      ],
+      "stage": 3,
+      "trained_domain": "alice",
+      "eval_domain": "frankenstein",
+      "nll": 2.586937814482611,
+      "perplexity": 13.289015802401025,
+      "byte_accuracy": 0.29811144788995103,
+      "evaluated_bytes": 42890
+    },
+    {
+      "seed": 3117,
+      "route": "reservoir_replay_50pct",
+      "order": [
+        "shakespeare",
+        "frankenstein",
+        "alice"
+      ],
+      "stage": 3,
+      "trained_domain": "alice",
+      "eval_domain": "alice",
+      "nll": 2.5643585606105335,
+      "perplexity": 12.992321909256205,
+      "byte_accuracy": 0.33221128948731227,
+      "evaluated_bytes": 15448
+    },
+    {
+      "seed": 3121,
+      "route": "sequential_finetune",
+      "order": [
+        "frankenstein",
+        "alice",
+        "shakespeare"
+      ],
+      "stage": 1,
+      "trained_domain": "frankenstein",
+      "eval_domain": "frankenstein",
+      "nll": 2.9686277898715967,
+      "perplexity": 19.465190929407036,
+      "byte_accuracy": 0.2105852179995337,
+      "evaluated_bytes": 42890
+    },
+    {
+      "seed": 3121,
+      "route": "sequential_finetune",
+      "order": [
+        "frankenstein",
+        "alice",
+        "shakespeare"
+      ],
+      "stage": 2,
+      "trained_domain": "alice",
+      "eval_domain": "frankenstein",
+      "nll": 2.797626809324521,
+      "perplexity": 16.405666760511888,
+      "byte_accuracy": 0.2677547213802751,
+      "evaluated_bytes": 42890
+    },
+    {
+      "seed": 3121,
+      "route": "sequential_finetune",
+      "order": [
+        "frankenstein",
+        "alice",
+        "shakespeare"
+      ],
+      "stage": 2,
+      "trained_domain": "alice",
+      "eval_domain": "alice",
+      "nll": 2.7541090591406956,
+      "perplexity": 15.707040622749355,
+      "byte_accuracy": 0.30249870533402384,
+      "evaluated_bytes": 15448
+    },
+    {
+      "seed": 3121,
+      "route": "sequential_finetune",
+      "order": [
+        "frankenstein",
+        "alice",
+        "shakespeare"
+      ],
+      "stage": 3,
+      "trained_domain": "shakespeare",
+      "eval_domain": "frankenstein",
+      "nll": 2.7152775087398813,
+      "perplexity": 15.10880231486798,
+      "byte_accuracy": 0.29470739100023313,
+      "evaluated_bytes": 42890
+    },
+    {
+      "seed": 3121,
+      "route": "sequential_finetune",
+      "order": [
+        "frankenstein",
+        "alice",
+        "shakespeare"
+      ],
+      "stage": 3,
+      "trained_domain": "shakespeare",
+      "eval_domain": "alice",
+      "nll": 2.7897255777510135,
+      "perplexity": 16.27655254070458,
+      "byte_accuracy": 0.3359658208182289,
+      "evaluated_bytes": 15448
+    },
+    {
+      "seed": 3121,
+      "route": "sequential_finetune",
+      "order": [
+        "frankenstein",
+        "alice",
+        "shakespeare"
+      ],
+      "stage": 3,
+      "trained_domain": "shakespeare",
+      "eval_domain": "shakespeare",
+      "nll": 2.777145470011634,
+      "perplexity": 16.07307432854894,
+      "byte_accuracy": 0.26838802223417607,
+      "evaluated_bytes": 111540
+    },
+    {
+      "seed": 3121,
+      "route": "reservoir_replay_50pct",
+      "order": [
+        "frankenstein",
+        "alice",
+        "shakespeare"
+      ],
+      "stage": 1,
+      "trained_domain": "frankenstein",
+      "eval_domain": "frankenstein",
+      "nll": 2.9738688107163904,
+      "perplexity": 19.567476206316705,
+      "byte_accuracy": 0.2079738866868734,
+      "evaluated_bytes": 42890
+    },
+    {
+      "seed": 3121,
+      "route": "reservoir_replay_50pct",
+      "order": [
+        "frankenstein",
+        "alice",
+        "shakespeare"
+      ],
+      "stage": 2,
+      "trained_domain": "alice",
+      "eval_domain": "frankenstein",
+      "nll": 2.743700273388831,
+      "perplexity": 15.54439733013815,
+      "byte_accuracy": 0.26833760783399396,
+      "evaluated_bytes": 42890
+    },
+    {
+      "seed": 3121,
+      "route": "reservoir_replay_50pct",
+      "order": [
+        "frankenstein",
+        "alice",
+        "shakespeare"
+      ],
+      "stage": 2,
+      "trained_domain": "alice",
+      "eval_domain": "alice",
+      "nll": 2.7748812700663743,
+      "perplexity": 16.036722843579188,
+      "byte_accuracy": 0.30262817193164165,
+      "evaluated_bytes": 15448
+    },
+    {
+      "seed": 3121,
+      "route": "reservoir_replay_50pct",
+      "order": [
+        "frankenstein",
+        "alice",
+        "shakespeare"
+      ],
+      "stage": 3,
+      "trained_domain": "shakespeare",
+      "eval_domain": "frankenstein",
+      "nll": 2.6303911649811154,
+      "perplexity": 13.879197896623142,
+      "byte_accuracy": 0.29225926789461415,
+      "evaluated_bytes": 42890
+    },
+    {
+      "seed": 3121,
+      "route": "reservoir_replay_50pct",
+      "order": [
+        "frankenstein",
+        "alice",
+        "shakespeare"
+      ],
+      "stage": 3,
+      "trained_domain": "shakespeare",
+      "eval_domain": "alice",
+      "nll": 2.6363385870690053,
+      "perplexity": 13.961989298421448,
+      "byte_accuracy": 0.32865095805282235,
+      "evaluated_bytes": 15448
+    },
+    {
+      "seed": 3121,
+      "route": "reservoir_replay_50pct",
+      "order": [
+        "frankenstein",
+        "alice",
+        "shakespeare"
+      ],
+      "stage": 3,
+      "trained_domain": "shakespeare",
+      "eval_domain": "shakespeare",
+      "nll": 2.8532353281996166,
+      "perplexity": 17.343804064939402,
+      "byte_accuracy": 0.2580778196162812,
+      "evaluated_bytes": 111540
+    }
+  ],
+  "metadata": [
+    {
+      "seed": 3101,
+      "route": "sequential_finetune",
+      "stage": 1,
+      "domain": "shakespeare",
+      "elapsed_seconds_cumulative": 6.301487500000803,
+      "peak_rss_bytes": 354926592,
+      "replay_windows": 0,
+      "replay_payload_bytes": 0,
+      "replay_population_current_domain": 0,
+      "replay_fraction": 0.0
+    },
+    {
+      "seed": 3101,
+      "route": "sequential_finetune",
+      "stage": 2,
+      "domain": "frankenstein",
+      "elapsed_seconds_cumulative": 23.174189600002137,
+      "peak_rss_bytes": 354926592,
+      "replay_windows": 0,
+      "replay_payload_bytes": 0,
+      "replay_population_current_domain": 0,
+      "replay_fraction": 0.0
+    },
+    {
+      "seed": 3101,
+      "route": "sequential_finetune",
+      "stage": 3,
+      "domain": "alice",
+      "elapsed_seconds_cumulative": 34.700340200004575,
+      "peak_rss_bytes": 354926592,
+      "replay_windows": 0,
+      "replay_payload_bytes": 0,
+      "replay_population_current_domain": 0,
+      "replay_fraction": 0.0
+    },
+    {
+      "seed": 3101,
+      "route": "sequential_finetune",
+      "final_training_seconds": 34.700340200004575,
+      "parameters": 18768,
+      "final_replay_payload_bytes": 0,
+      "final_peak_rss_bytes": 354926592,
+      "order": [
+        "shakespeare",
+        "frankenstein",
+        "alice"
+      ]
+    },
+    {
+      "seed": 3101,
+      "route": "reservoir_replay_50pct",
+      "stage": 1,
+      "domain": "shakespeare",
+      "elapsed_seconds_cumulative": 9.303717900002084,
+      "peak_rss_bytes": 372187136,
+      "replay_windows": 1365,
+      "replay_payload_bytes": 132405,
+      "replay_population_current_domain": 41824,
+      "replay_fraction": 0.0
+    },
+    {
+      "seed": 3101,
+      "route": "reservoir_replay_50pct",
+      "stage": 2,
+      "domain": "frankenstein",
+      "elapsed_seconds_cumulative": 15.490793700002541,
+      "peak_rss_bytes": 372187136,
+      "replay_windows": 2730,
+      "replay_payload_bytes": 264810,
+      "replay_population_current_domain": 16080,
+      "replay_fraction": 0.5
+    },
+    {
+      "seed": 3101,
+      "route": "reservoir_replay_50pct",
+      "stage": 3,
+      "domain": "alice",
+      "elapsed_seconds_cumulative": 21.554650900005072,
+      "peak_rss_bytes": 372187136,
+      "replay_windows": 4095,
+      "replay_payload_bytes": 397215,
+      "replay_population_current_domain": 5789,
+      "replay_fraction": 0.5
+    },
+    {
+      "seed": 3101,
+      "route": "reservoir_replay_50pct",
+      "final_training_seconds": 21.554650900005072,
+      "parameters": 18768,
+      "final_replay_payload_bytes": 397215,
+      "final_peak_rss_bytes": 372187136,
+      "order": [
+        "shakespeare",
+        "frankenstein",
+        "alice"
+      ]
+    },
+    {
+      "seed": 3107,
+      "route": "sequential_finetune",
+      "stage": 1,
+      "domain": "frankenstein",
+      "elapsed_seconds_cumulative": 5.8875868000031915,
+      "peak_rss_bytes": 339419136,
+      "replay_windows": 0,
+      "replay_payload_bytes": 0,
+      "replay_population_current_domain": 0,
+      "replay_fraction": 0.0
+    },
+    {
+      "seed": 3107,
+      "route": "sequential_finetune",
+      "stage": 2,
+      "domain": "alice",
+      "elapsed_seconds_cumulative": 11.667161800003669,
+      "peak_rss_bytes": 348557312,
+      "replay_windows": 0,
+      "replay_payload_bytes": 0,
+      "replay_population_current_domain": 0,
+      "replay_fraction": 0.0
+    },
+    {
+      "seed": 3107,
+      "route": "sequential_finetune",
+      "stage": 3,
+      "domain": "shakespeare",
+      "elapsed_seconds_cumulative": 21.397573200003535,
+      "peak_rss_bytes": 348557312,
+      "replay_windows": 0,
+      "replay_payload_bytes": 0,
+      "replay_population_current_domain": 0,
+      "replay_fraction": 0.0
+    },
+    {
+      "seed": 3107,
+      "route": "sequential_finetune",
+      "final_training_seconds": 21.397573200003535,
+      "parameters": 18768,
+      "final_replay_payload_bytes": 0,
+      "final_peak_rss_bytes": 348557312,
+      "order": [
+        "frankenstein",
+        "alice",
+        "shakespeare"
+      ]
+    },
+    {
+      "seed": 3107,
+      "route": "reservoir_replay_50pct",
+      "stage": 1,
+      "domain": "frankenstein",
+      "elapsed_seconds_cumulative": 8.218865700000606,
+      "peak_rss_bytes": 344850432,
+      "replay_windows": 1365,
+      "replay_payload_bytes": 132405,
+      "replay_population_current_domain": 16080,
+      "replay_fraction": 0.0
+    },
+    {
+      "seed": 3107,
+      "route": "reservoir_replay_50pct",
+      "stage": 2,
+      "domain": "alice",
+      "elapsed_seconds_cumulative": 15.56558720000612,
+      "peak_rss_bytes": 344850432,
+      "replay_windows": 2730,
+      "replay_payload_bytes": 264810,
+      "replay_population_current_domain": 5789,
+      "replay_fraction": 0.5
+    },
+    {
+      "seed": 3107,
+      "route": "reservoir_replay_50pct",
+      "stage": 3,
+      "domain": "shakespeare",
+      "elapsed_seconds_cumulative": 22.391813900008856,
+      "peak_rss_bytes": 364007424,
+      "replay_windows": 4095,
+      "replay_payload_bytes": 397215,
+      "replay_population_current_domain": 41824,
+      "replay_fraction": 0.5
+    },
+    {
+      "seed": 3107,
+      "route": "reservoir_replay_50pct",
+      "final_training_seconds": 22.391813900008856,
+      "parameters": 18768,
+      "final_replay_payload_bytes": 397215,
+      "final_peak_rss_bytes": 364007424,
+      "order": [
+        "frankenstein",
+        "alice",
+        "shakespeare"
+      ]
+    },
+    {
+      "seed": 3111,
+      "route": "sequential_finetune",
+      "stage": 1,
+      "domain": "alice",
+      "elapsed_seconds_cumulative": 8.95494069999404,
+      "peak_rss_bytes": 364007424,
+      "replay_windows": 0,
+      "replay_payload_bytes": 0,
+      "replay_population_current_domain": 0,
+      "replay_fraction": 0.0
+    },
+    {
+      "seed": 3111,
+      "route": "sequential_finetune",
+      "stage": 2,
+      "domain": "shakespeare",
+      "elapsed_seconds_cumulative": 17.794209399995452,
+      "peak_rss_bytes": 364007424,
+      "replay_windows": 0,
+      "replay_payload_bytes": 0,
+      "replay_population_current_domain": 0,
+      "replay_fraction": 0.0
+    },
+    {
+      "seed": 3111,
+      "route": "sequential_finetune",
+      "stage": 3,
+      "domain": "frankenstein",
+      "elapsed_seconds_cumulative": 25.44235779999144,
+      "peak_rss_bytes": 364007424,
+      "replay_windows": 0,
+      "replay_payload_bytes": 0,
+      "replay_population_current_domain": 0,
+      "replay_fraction": 0.0
+    },
+    {
+      "seed": 3111,
+      "route": "sequential_finetune",
+      "final_training_seconds": 25.44235779999144,
+      "parameters": 18768,
+      "final_replay_payload_bytes": 0,
+      "final_peak_rss_bytes": 364007424,
+      "order": [
+        "alice",
+        "shakespeare",
+        "frankenstein"
+      ]
+    },
+    {
+      "seed": 3111,
+      "route": "reservoir_replay_50pct",
+      "stage": 1,
+      "domain": "alice",
+      "elapsed_seconds_cumulative": 6.583854800002882,
+      "peak_rss_bytes": 351838208,
+      "replay_windows": 1365,
+      "replay_payload_bytes": 132405,
+      "replay_population_current_domain": 5789,
+      "replay_fraction": 0.0
+    },
+    {
+      "seed": 3111,
+      "route": "reservoir_replay_50pct",
+      "stage": 2,
+      "domain": "shakespeare",
+      "elapsed_seconds_cumulative": 13.589593700002297,
+      "peak_rss_bytes": 361943040,
+      "replay_windows": 2730,
+      "replay_payload_bytes": 264810,
+      "replay_population_current_domain": 41824,
+      "replay_fraction": 0.5
+    },
+    {
+      "seed": 3111,
+      "route": "reservoir_replay_50pct",
+      "stage": 3,
+      "domain": "frankenstein",
+      "elapsed_seconds_cumulative": 20.2426523000031,
+      "peak_rss_bytes": 361943040,
+      "replay_windows": 4095,
+      "replay_payload_bytes": 397215,
+      "replay_population_current_domain": 16080,
+      "replay_fraction": 0.5
+    },
+    {
+      "seed": 3111,
+      "route": "reservoir_replay_50pct",
+      "final_training_seconds": 20.2426523000031,
+      "parameters": 18768,
+      "final_replay_payload_bytes": 397215,
+      "final_peak_rss_bytes": 361943040,
+      "order": [
+        "alice",
+        "shakespeare",
+        "frankenstein"
+      ]
+    },
+    {
+      "seed": 3117,
+      "route": "sequential_finetune",
+      "stage": 1,
+      "domain": "shakespeare",
+      "elapsed_seconds_cumulative": 7.72471129999758,
+      "peak_rss_bytes": 361766912,
+      "replay_windows": 0,
+      "replay_payload_bytes": 0,
+      "replay_population_current_domain": 0,
+      "replay_fraction": 0.0
+    },
+    {
+      "seed": 3117,
+      "route": "sequential_finetune",
+      "stage": 2,
+      "domain": "frankenstein",
+      "elapsed_seconds_cumulative": 15.907822999994096,
+      "peak_rss_bytes": 361766912,
+      "replay_windows": 0,
+      "replay_payload_bytes": 0,
+      "replay_population_current_domain": 0,
+      "replay_fraction": 0.0
+    },
+    {
+      "seed": 3117,
+      "route": "sequential_finetune",
+      "stage": 3,
+      "domain": "alice",
+      "elapsed_seconds_cumulative": 23.988219899991236,
+      "peak_rss_bytes": 361766912,
+      "replay_windows": 0,
+      "replay_payload_bytes": 0,
+      "replay_population_current_domain": 0,
+      "replay_fraction": 0.0
+    },
+    {
+      "seed": 3117,
+      "route": "sequential_finetune",
+      "final_training_seconds": 23.988219899991236,
+      "parameters": 18768,
+      "final_replay_payload_bytes": 0,
+      "final_peak_rss_bytes": 361766912,
+      "order": [
+        "shakespeare",
+        "frankenstein",
+        "alice"
+      ]
+    },
+    {
+      "seed": 3117,
+      "route": "reservoir_replay_50pct",
+      "stage": 1,
+      "domain": "shakespeare",
+      "elapsed_seconds_cumulative": 7.316012100003718,
+      "peak_rss_bytes": 356524032,
+      "replay_windows": 1365,
+      "replay_payload_bytes": 132405,
+      "replay_population_current_domain": 41824,
+      "replay_fraction": 0.0
+    },
+    {
+      "seed": 3117,
+      "route": "reservoir_replay_50pct",
+      "stage": 2,
+      "domain": "frankenstein",
+      "elapsed_seconds_cumulative": 14.770752800010087,
+      "peak_rss_bytes": 356524032,
+      "replay_windows": 2730,
+      "replay_payload_bytes": 264810,
+      "replay_population_current_domain": 16080,
+      "replay_fraction": 0.5
+    },
+    {
+      "seed": 3117,
+      "route": "reservoir_replay_50pct",
+      "stage": 3,
+      "domain": "alice",
+      "elapsed_seconds_cumulative": 21.263767900010862,
+      "peak_rss_bytes": 356524032,
+      "replay_windows": 4095,
+      "replay_payload_bytes": 397215,
+      "replay_population_current_domain": 5789,
+      "replay_fraction": 0.5
+    },
+    {
+      "seed": 3117,
+      "route": "reservoir_replay_50pct",
+      "final_training_seconds": 21.263767900010862,
+      "parameters": 18768,
+      "final_replay_payload_bytes": 397215,
+      "final_peak_rss_bytes": 356524032,
+      "order": [
+        "shakespeare",
+        "frankenstein",
+        "alice"
+      ]
+    },
+    {
+      "seed": 3121,
+      "route": "sequential_finetune",
+      "stage": 1,
+      "domain": "frankenstein",
+      "elapsed_seconds_cumulative": 7.0275118999998085,
+      "peak_rss_bytes": 338731008,
+      "replay_windows": 0,
+      "replay_payload_bytes": 0,
+      "replay_population_current_domain": 0,
+      "replay_fraction": 0.0
+    },
+    {
+      "seed": 3121,
+      "route": "sequential_finetune",
+      "stage": 2,
+      "domain": "alice",
+      "elapsed_seconds_cumulative": 13.89127319999534,
+      "peak_rss_bytes": 338731008,
+      "replay_windows": 0,
+      "replay_payload_bytes": 0,
+      "replay_population_current_domain": 0,
+      "replay_fraction": 0.0
+    },
+    {
+      "seed": 3121,
+      "route": "sequential_finetune",
+      "stage": 3,
+      "domain": "shakespeare",
+      "elapsed_seconds_cumulative": 20.670294799994736,
+      "peak_rss_bytes": 372297728,
+      "replay_windows": 0,
+      "replay_payload_bytes": 0,
+      "replay_population_current_domain": 0,
+      "replay_fraction": 0.0
+    },
+    {
+      "seed": 3121,
+      "route": "sequential_finetune",
+      "final_training_seconds": 20.670294799994736,
+      "parameters": 18768,
+      "final_replay_payload_bytes": 0,
+      "final_peak_rss_bytes": 372297728,
+      "order": [
+        "frankenstein",
+        "alice",
+        "shakespeare"
+      ]
+    },
+    {
+      "seed": 3121,
+      "route": "reservoir_replay_50pct",
+      "stage": 1,
+      "domain": "frankenstein",
+      "elapsed_seconds_cumulative": 6.942308800003957,
+      "peak_rss_bytes": 372297728,
+      "replay_windows": 1365,
+      "replay_payload_bytes": 132405,
+      "replay_population_current_domain": 16080,
+      "replay_fraction": 0.0
+    },
+    {
+      "seed": 3121,
+      "route": "reservoir_replay_50pct",
+      "stage": 2,
+      "domain": "alice",
+      "elapsed_seconds_cumulative": 13.631303000001935,
+      "peak_rss_bytes": 372297728,
+      "replay_windows": 2730,
+      "replay_payload_bytes": 264810,
+      "replay_population_current_domain": 5789,
+      "replay_fraction": 0.5
+    },
+    {
+      "seed": 3121,
+      "route": "reservoir_replay_50pct",
+      "stage": 3,
+      "domain": "shakespeare",
+      "elapsed_seconds_cumulative": 20.398305299997446,
+      "peak_rss_bytes": 373698560,
+      "replay_windows": 4095,
+      "replay_payload_bytes": 397215,
+      "replay_population_current_domain": 41824,
+      "replay_fraction": 0.5
+    },
+    {
+      "seed": 3121,
+      "route": "reservoir_replay_50pct",
+      "final_training_seconds": 20.398305299997446,
+      "parameters": 18768,
+      "final_replay_payload_bytes": 397215,
+      "final_peak_rss_bytes": 373698560,
+      "order": [
+        "frankenstein",
+        "alice",
+        "shakespeare"
+      ]
+    }
+  ],
+  "summary": {
+    "sequential_finetune": {
+      "shakespeare": {
+        "1": {
+          "mean_nll": 3.2445465819263237,
+          "sd_nll": 0.03597748275728356,
+          "per_seed": {
+            "3101": 3.2191066598986264,
+            "3117": 3.269986503954021
+          }
+        },
+        "2": {
+          "mean_nll": 3.123309713068043,
+          "sd_nll": 0.13075141080990746,
+          "per_seed": {
+            "3101": 3.1737591806910723,
+            "3111": 2.9748491490723006,
+            "3117": 3.2213208094407566
+          }
+        },
+        "3": {
+          "mean_nll": 2.949473170851088,
+          "sd_nll": 0.17073372056417221,
+          "per_seed": {
+            "3101": 3.1065481096821403,
+            "3107": 2.763517128559815,
+            "3111": 2.9892150256632477,
+            "3117": 3.110940120338603,
+            "3121": 2.777145470011634
+          }
+        }
+      },
+      "frankenstein": {
+        "1": {
+          "mean_nll": 2.9714927004500407,
+          "sd_nll": 0.004051595395021907,
+          "per_seed": {
+            "3107": 2.974357611028485,
+            "3121": 2.9686277898715967
+          }
+        },
+        "2": {
+          "mean_nll": 2.7618072623165926,
+          "sd_nll": 0.035738033864593274,
+          "per_seed": {
+            "3101": 2.7171355263729366,
+            "3107": 2.7502046851462545,
+            "3117": 2.782262028422659,
+            "3121": 2.797626809324521
+          }
+        },
+        "3": {
+          "mean_nll": 2.6330753249036984,
+          "sd_nll": 0.06291092595045535,
+          "per_seed": {
+            "3101": 2.6053312515539844,
+            "3107": 2.678816854628574,
+            "3111": 2.5585630664571957,
+            "3117": 2.6073879431388574,
+            "3121": 2.7152775087398813
+          }
+        }
+      },
+      "alice": {
+        "1": {
+          "mean_nll": 3.103208542857869,
+          "sd_nll": 0,
+          "per_seed": {
+            "3111": 3.103208542857869
+          }
+        },
+        "2": {
+          "mean_nll": 2.81972899849337,
+          "sd_nll": 0.17128780957738368,
+          "per_seed": {
+            "3107": 2.690952980598596,
+            "3111": 3.0141249557408196,
+            "3121": 2.7541090591406956
+          }
+        },
+        "3": {
+          "mean_nll": 2.6494937869071467,
+          "sd_nll": 0.11618572193758613,
+          "per_seed": {
+            "3101": 2.5305267464367605,
+            "3107": 2.7099074102448157,
+            "3111": 2.689873107167367,
+            "3117": 2.5274360929357766,
+            "3121": 2.7897255777510135
+          }
+        }
+      }
+    },
+    "reservoir_replay_50pct": {
+      "shakespeare": {
+        "1": {
+          "mean_nll": 3.258055716978514,
+          "sd_nll": 0.007805613054834707,
+          "per_seed": {
+            "3101": 3.252536315056122,
+            "3117": 3.263575118900906
+          }
+        },
+        "2": {
+          "mean_nll": 3.0008362748933406,
+          "sd_nll": 0.030373493449514788,
+          "per_seed": {
+            "3101": 2.970825659068058,
+            "3111": 3.0315600848869115,
+            "3117": 3.000123080725052
+          }
+        },
+        "3": {
+          "mean_nll": 2.837331953689961,
+          "sd_nll": 0.015387768159700829,
+          "per_seed": {
+            "3101": 2.843903073312049,
+            "3107": 2.827649399591685,
+            "3111": 2.846354608499856,
+            "3117": 2.8155173588465976,
+            "3121": 2.8532353281996166
+          }
+        }
+      },
+      "frankenstein": {
+        "1": {
+          "mean_nll": 2.9737224529939645,
+          "sd_nll": 0.00020698107601272025,
+          "per_seed": {
+            "3107": 2.9735760952715387,
+            "3121": 2.9738688107163904
+          }
+        },
+        "2": {
+          "mean_nll": 2.767692174442333,
+          "sd_nll": 0.05086105054085157,
+          "per_seed": {
+            "3101": 2.78409232106012,
+            "3107": 2.7128060872528654,
+            "3117": 2.8301700160675156,
+            "3121": 2.743700273388831
+          }
+        },
+        "3": {
+          "mean_nll": 2.5936991645028526,
+          "sd_nll": 0.023792365645062753,
+          "per_seed": {
+            "3101": 2.5826911757280846,
+            "3107": 2.6011505288826497,
+            "3111": 2.567325138439802,
+            "3117": 2.586937814482611,
+            "3121": 2.6303911649811154
+          }
+        }
+      },
+      "alice": {
+        "1": {
+          "mean_nll": 3.096227939236294,
+          "sd_nll": 0,
+          "per_seed": {
+            "3111": 3.096227939236294
+          }
+        },
+        "2": {
+          "mean_nll": 2.7619292023637514,
+          "sd_nll": 0.03250038960952886,
+          "per_seed": {
+            "3107": 2.724949754253686,
+            "3111": 2.7859565827711945,
+            "3121": 2.7748812700663743
+          }
+        },
+        "3": {
+          "mean_nll": 2.58412727344104,
+          "sd_nll": 0.033894430254476096,
+          "per_seed": {
+            "3101": 2.571829302455402,
+            "3107": 2.5977653274259564,
+            "3111": 2.550344589644303,
+            "3117": 2.5643585606105335,
+            "3121": 2.6363385870690053
+          }
+        }
+      }
+    }
+  },
+  "forgetting": {
+    "sequential_finetune": {
+      "shakespeare": {
+        "mean_nll_change_since_first_learning": -0.08574635241365236,
+        "sd": 0.08976148094106816,
+        "per_seed": [
+          -0.11255855021648609,
+          0.014365876590947124,
+          -0.15904638361541812
+        ]
+      },
+      "frankenstein": {
+        "mean_nll_change_since_first_learning": -0.20889234940859513,
+        "sd": 0.08178791811512384,
+        "per_seed": [
+          -0.11180427481895228,
+          -0.29554075639991106,
+          -0.17487408528380177,
+          -0.2533502811317154
+        ]
+      },
+      "alice": {
+        "mean_nll_change_since_first_learning": -0.11958816247798805,
+        "sd": 0.2545289800631793,
+        "per_seed": [
+          0.01895442964621985,
+          -0.4133354356905019,
+          0.03561651861031789
+        ]
+      }
+    },
+    "reservoir_replay_50pct": {
+      "shakespeare": {
+        "mean_nll_change_since_first_learning": -0.34729882606181234,
+        "sd": 0.141754236859382,
+        "per_seed": [
+          -0.40863324174407323,
+          -0.18520547638705542,
+          -0.4480577600543083
+        ]
+      },
+      "frankenstein": {
+        "mean_nll_change_since_first_learning": -0.290134139760276,
+        "sd": 0.0810159338876941,
+        "per_seed": [
+          -0.20140114533203546,
+          -0.3724255663888889,
+          -0.24323220158490466,
+          -0.34347764573527506
+        ]
+      },
+      "alice": {
+        "mean_nll_change_since_first_learning": -0.2705368198056964,
+        "sd": 0.23852470751437851,
+        "per_seed": [
+          -0.12718442682772935,
+          -0.5458833495919908,
+          -0.13854268299736905
+        ]
+      }
+    }
+  },
+  "paired_final_nll_effects": {
+    "shakespeare": {
+      "replay_minus_sequential_mean": -0.11214121716112713,
+      "sd": 0.17584828240871755,
+      "per_seed": {
+        "3101": -0.2626450363700914,
+        "3107": 0.06413227103187014,
+        "3111": -0.1428604171633916,
+        "3117": -0.2954227614920053,
+        "3121": 0.07608985818798253
+      }
+    },
+    "frankenstein": {
+      "replay_minus_sequential_mean": -0.039376160400845975,
+      "sd": 0.040289248481839235,
+      "per_seed": {
+        "3101": -0.022640075825899775,
+        "3107": -0.07766632574592425,
+        "3111": 0.008762071982606479,
+        "3117": -0.020450128656246402,
+        "3121": -0.08488634375876591
+      }
+    },
+    "alice": {
+      "replay_minus_sequential_mean": -0.06536651346610656,
+      "sd": 0.09653611654571484,
+      "per_seed": {
+        "3101": 0.041302556018641745,
+        "3107": -0.11214208281885929,
+        "3111": -0.13952851752306383,
+        "3117": 0.03692246767475682,
+        "3121": -0.15338699068200823
+      }
+    }
+  }
+}
