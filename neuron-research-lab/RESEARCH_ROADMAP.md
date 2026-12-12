@@ -1,6 +1,39 @@
 # Research roadmap: from BRN to language generation
 
-Updated 2026-12-09. Status labels are **COMPLETE**, **IN PROGRESS**, and **PENDING**. This is the living roadmap; the same short status summary should accompany research updates and answers in this chat.
+Updated 2026-12-12. Status labels are **COMPLETE**, **IN PROGRESS**, and **PENDING**. This is the living roadmap; update it after each research cycle and include the current progress estimate in research summaries.
+
+## Progress toward a useful language model
+
+**Heuristic roadmap completion: 41% complete; 59% remains.** This is a weighted count of evidence gates, not a benchmark score, probability of success, or claim that the model is 41% capable. The weights emphasize the work still required to show that relational memory improves natural-text learning.
+
+| Gate | Weight | Earned | Current evidence/status |
+|---|---:|---:|---|
+| Reproducible lab and standard LM baselines | 10% | 10% | CPU research pipeline and RNN/GRU/LSTM/Transformer corpus baselines. |
+| Relational parser/memory and controlled retrieval | 10% | 10% | Synthetic text parsing, relational retrieval, exact memory controls; natural documents remain unproven. |
+| Controlled synthetic fact-to-byte generation | 10% | 10% | Fresh-seed BRN/EDRN answer-generation results; fixed synthetic vocabulary and task. |
+| Compositional/OOD value and query generalization | 15% | 3% | Exact string storage and some held-out tests exist; neural composition from unseen content is not established. |
+| Standard natural-corpus language baseline | 5% | 5% | Byte-level neural models trained on Tiny Shakespeare; small/weak baselines, but the baseline gate is met. |
+| BRN integrated into natural-text learning/generation | 25% | 2.5% | Controlled factual side-channel prototypes exist; no demonstrated BRN gain to open-ended prose loss or generation. |
+| Multi-document continuous learning and retention | 15% | 0% | Not demonstrated in a natural-text LM. |
+| Matched-compute efficiency and fresh independent LM replication | 10% | 0% | Not demonstrated for a BRN-backed natural-text model. |
+| **Total** | **100%** | **40.5% ≈ 41%** | **59% remains.** |
+
+The estimate is intentionally conservative: recent M03 source-reputation experiments improve our understanding of a synthetic memory primitive, but do not earn natural-language integration or continuous-language-learning credit. Revisit the weights only when a gate's evidence changes, and preserve the previous estimate in the research log.
+
+### Work completed so far
+
+- Built reproducible synthetic and corpus benchmark infrastructure with standard neural baselines, raw per-seed records, reports, and plots.
+- Implemented and compared relational/event-driven memory, Bayesian memory, provenance, replay, and neural controls across retrieval, revision, uncertainty, and rate-shift tasks.
+- Reproduced controlled synthetic fact-answer generation results and found important limits in fixed vocabularies, source assumptions, update schedules, and language-task transfer.
+- Tested source reliability turnover, randomized corroboration order, and two-source collusion across fresh seeds; V1.0 retained V0.8-level accuracy across the tested source patterns, with a clear speed/state tradeoff versus simpler EDRN controls.
+- Established byte-level corpus baselines and several BRN-conditioned factual answer prototypes. None yet shows a replicated improvement in open-ended natural-text quality.
+
+### Remaining before the objective is met
+
+- Learn compositional value/query representations that generalize beyond stored categories and fixed templates.
+- Integrate memory into a corpus-trained language model so it can improve held-out language loss and useful generation, not only answer slots.
+- Demonstrate multi-document retention, revision, contradiction handling, and continuous learning in that same model.
+- Compare against matched RNN/GRU/Transformer baselines at equal parameters and compute; independently reproduce on fresh seeds and text.
 
 ## How far are we?
 
@@ -63,7 +96,7 @@ BRN retrieval accuracy was 63.59% ± 3.84%. Clean warmstart took 42.6 s/seed vs 
 
 ## Immediate next experiment
 
-Build a compositional value representation that can render held-out spellings from BRN-retrieved content instead of relying only on a trained category-ID-to-word table. Use paired seeds and held-out value combinations plus query wording. Compare fixed-ID and compositional encoders under the same decoder budget and include direct, last-write, standard BRN, BRN-confidence, and EDRN controls. Log parser accuracy, retrieval accuracy, exact generation, prose loss, training/inference time, parameters, state bytes, and process memory. Advance only if the held-out spelling result passes its predeclared gate; otherwise document the failure and revise the representation.
+Completed source-reliability turnover and source-pattern transfer through EDRN V1.0. V1.0 retained 1.000 accuracy in most source-pattern schedules and both reversal timings, but V0.8 matched its accuracy, and both rely on explicit source IDs. Next test delayed/interleaved confirmation, trust aging, source replacement, and coalitions that include a formerly trusted source. Then return to corpus-trained natural-text integration: source evidence must come from text, and held-out language loss/generation must be reported separately from factual recall.
 
 ## What counts as success
 
