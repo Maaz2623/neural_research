@@ -6,6 +6,8 @@
 
 **Next:** test generalization to held-out value spellings and query phrasings, separating parser errors, memory retrieval, and byte decoding. Then integrate into corpus-trained text only if the representation survives that challenge. Full combined report: `experiments/milestone_03/M03-SGTM-BYTE-GENERATION-480STEP-COMBINED_V01.md`; plot: `results/plots/M03-SGTM-BYTE-GENERATION-480STEP-COMBINED_V01.svg`; leaderboard: `results/leaderboard/m03_sgtm_byte_generation_480step.csv`.
 
+**Query wording transfer V07 completed:** Five fresh seeds included matched familiar and two unseen question forms at test; parser and decoder training saw only familiar query forms. Subject parsing was 91.7% ± 9.3% familiar vs 92.0% ± 7.9% held-out. SGTM retrieval was 38.4% ± 5.1% vs 39.5% ± 4.4%; exact generation was 33.2% ± 7.4% vs 32.4% ± 9.0% (paired OOD-minus-seen −0.8 ± 2.1 pp across seeds). EDRN was 21.1% vs 20.1%; direct was 6.8% vs 6.6%. The result suggests no meaningful penalty for these two phrasings; it does not establish broad language generalization. SGTM maintained about a 12 pp exact-generation advantage over EDRN on both query sets. Report: `experiments/milestone_03/M03-SGTM-BYTE-GENERATION-V07_20261212_180420.md`; plot: `results/plots/M03-SGTM-BYTE-GENERATION-V07-QUERY-TRANSFER.svg`.
+
 Roadmap remains **41.5% complete (~42%); 58.5% remains (~59%)** because this breakthrough is confined to synthetic answer slots and did not improve prose quality or show natural-text generalization.
 
 ## Prior active resume point — 2026-12-12

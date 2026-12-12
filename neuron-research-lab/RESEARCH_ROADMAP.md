@@ -102,7 +102,9 @@ M03-SGTM byte-generation V04 tested a value-embedding initialization derived fro
 
 Two independent 480-update blocks (V05/V06, ten seeds) confirmed a controlled-task breakthrough: direct 6.5%, EDRN 16.8%, SGTM 29.7% exact answer generation. SGTM beat EDRN on 10/10 paired seeds (+12.90 ± 5.82 pp) and improved answer-byte NLL by 0.0183 ± 0.0115 nats/byte. Prose PPL did not improve (SGTM 9.031 vs EDRN 8.998). Combined report: `experiments/milestone_03/M03-SGTM-BYTE-GENERATION-480STEP-COMBINED_V01.md`; plot: `results/plots/M03-SGTM-BYTE-GENERATION-480STEP-COMBINED_V01.svg`.
 
-**Immediate next:** test unseen lexical value spellings and held-out query wording, reporting parser, retrieval, and decoder performance separately. If this generalizes, integrate into corpus-trained natural text. This is a breakthrough for controlled synthetic byte-answer generation, not a natural-language LM breakthrough. The weighted roadmap remains **41.5% complete (~42%); 58.5% remains (~59%)**.
+V07 tested two held-out query phrasings on five fresh seeds. Parser subject accuracy remained 91.7% (familiar) vs 92.0% (held-out); SGTM retrieval was 38.4% vs 39.5%, and exact generation 33.2% vs 32.4%. The paired generation difference was −0.8 ± 2.1 pp, with SGTM retaining about a 12 pp advantage over EDRN in both conditions. This supports robustness to the two tested phrasings, not broad language generalization. Report: `experiments/milestone_03/M03-SGTM-BYTE-GENERATION-V07_20261212_180420.md`; plot: `results/plots/M03-SGTM-BYTE-GENERATION-V07-QUERY-TRANSFER.svg`.
+
+**Immediate next:** prototype byte-compositional value conditioning and test unseen spellings. Existing learned value IDs and embeddings cannot generalize to unseen lexical strings directly, so isolate string encoding and decoding with explicit value-string extraction while measuring retrieval and generation separately. If it works, then move to corpus-trained natural-text integration. The breakthrough remains limited to controlled synthetic byte-answer generation; roadmap stays **41.5% complete (~42%); 58.5% remains (~59%)**.
 
 ## What counts as success
 
