@@ -1,0 +1,38 @@
+{
+  "experiment_id": "M02-FAST-WEIGHT-INTERFERENCE-V27R1-RANK-FEASIBLE",
+  "seeds": [
+    27801,
+    27807,
+    27813,
+    27817,
+    27821
+  ],
+  "correlation_levels": [
+    0.0,
+    0.5,
+    0.85
+  ],
+  "key_count": 16,
+  "key_dim": 16,
+  "revision_count": 4,
+  "initial_write_order": "all keys once in a seeded random permutation",
+  "stable_distractor_updates": 256,
+  "revision_updates": 512,
+  "revision_key_probability": 0.7,
+  "post_revision_distractor_updates": 512,
+  "distractor_key_distribution": "Zipf exponent 1.1 over unchanged keys",
+  "zipf_exponent": 1.1,
+  "write_strength": 1.0,
+  "covariance_ridge": 1.0,
+  "min_retention_gain": 0.05,
+  "revision_noninferiority_margin": 0.02,
+  "methods": [
+    "additive_fast_weight",
+    "delta_rule",
+    "diagonal_preconditioned_delta",
+    "full_covariance_preconditioned_delta",
+    "exact_dictionary_upper_bound"
+  ],
+  "research_question": "At a rank-feasible key count, do covariance-preconditioned fast-weight writes reduce interference after revisions and distractors compared with additive and standard delta updates?",
+  "decision_rule": "Report revision accuracy and unchanged-key retention separately. Keep a preconditioned rule only if it improves unchanged-key retention by at least 0.05 over standard delta on at least 4/5 seeds in at least 2/3 correlation profiles, while revision accuracy is no more than 0.02 lower. Compare update-rule state and timing; exact dictionary remains an unequal-memory accuracy ceiling."
+}

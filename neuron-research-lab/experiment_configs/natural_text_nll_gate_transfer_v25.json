@@ -1,0 +1,29 @@
+{
+  "experiment_id": "NATURAL-TEXT-NLL-GATE-CROSS-CORPUS-TRANSFER-V25",
+  "corpora": {
+    "frankenstein": "datasets/generated/frankenstein_byte/frankenstein.txt",
+    "shakespeare": "datasets/generated/tiny_shakespeare_byte/tiny_shakespeare.txt"
+  },
+  "train_fraction": 0.8,
+  "calibration_fraction_end": 0.9,
+  "seeds": [27501, 27503, 27507, 27511, 27517],
+  "steps": 120,
+  "batch_size": 16,
+  "context_length": 96,
+  "hidden_size": 24,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0,
+  "order": 4,
+  "fixed_mix": 0.93,
+  "gate_hidden": 16,
+  "gate_width": 16,
+  "gate_init_alpha": 0.93,
+  "gate_steps": 100,
+  "gate_lr": 0.01,
+  "gate_weight_decay": 0.001,
+  "cpu_threads": 2,
+  "position_stride": 3,
+  "features": ["log_support", "top_share", "selected_order_div_4", "gru_entropy", "memory_entropy", "kl_gru_memory", "argmax_agreement"],
+  "research_question": "Does an NLL-trained context gate transfer across natural text corpora when its weights and feature normalization are frozen?",
+  "decision_rule": "Evaluate reciprocal Frankenstein-to-Shakespeare and Shakespeare-to-Frankenstein transfer on five paired seeds. In each direction require the frozen feature gate to beat both target fixed alpha 0.93 and the source-calibrated scalar by at least 0.005 nats/byte on at least four of five seeds. Report each direction separately; no pooled claim."
+}

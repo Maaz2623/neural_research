@@ -1,0 +1,6146 @@
+{
+  "experiment_id": "M03-SGTM-BYTE-GENERATION-V08",
+  "config": {
+    "experiment_id": "M03-SGTM-BYTE-GENERATION-V08",
+    "seeds": [
+      24001,
+      24011,
+      24017,
+      24023,
+      24029
+    ],
+    "routes": [
+      "direct",
+      "edrn_id",
+      "sgtm_id",
+      "edrn_byte",
+      "sgtm_byte"
+    ],
+    "episodes_train": 12,
+    "episodes_validation": 2,
+    "episodes_test": 8,
+    "keys": 40,
+    "values": 16,
+    "stress_groups": [
+      "stale",
+      "unknown_collusion",
+      "trusted_collusion",
+      "missing_stale",
+      "source_churn"
+    ],
+    "parser_train_examples": 10000,
+    "parser_epochs": 8,
+    "parser_batch_size": 128,
+    "parser_learning_rate": 0.002,
+    "steps": 480,
+    "batch_size": 32,
+    "context_length": 128,
+    "hidden_size": 64,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "eval_batches": 20,
+    "cpu_threads": 2,
+    "generation_max_bytes": 24,
+    "training_objective": "Teacher-forced exact answer bytes plus matched next-byte Tiny Shakespeare objective; free greedy answer generation at evaluation. No answer byte hints or candidate list.",
+    "training_note": "Held-out spelling challenge: 12 values in decoder training, four unseen spellings in half of test episodes; matched ID-embedding and byte-GRU spelling encoder routes. Rule lexicon extracts value strings to isolate memory representation and generation.",
+    "decoder_initialization": "Matched categorical ID embedding or byte-GRU spelling encoder; same parameter count in all routes.",
+    "value_split": {
+      "decoder_training_seen_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "heldout_test_ids": [
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "_run_exp": "M03-SGTM-BYTE-GENERATION-V08",
+    "_stamp": "20261212_195342"
+  },
+  "timestamp": "20261212_195342",
+  "environment": {
+    "python": "3.13.4 (tags/v3.13.4:8a526ec, Jun  3 2025, 17:46:04) [MSC v.1943 64 bit (AMD64)]",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.3.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "device": "cpu",
+    "threads": 2,
+    "peak_process_rss_bytes": 334102528
+  },
+  "parser_runs": [
+    {
+      "seed": 24001,
+      "parameters": 39082,
+      "vocab_size": 107,
+      "training_seconds": 11.585561300002155,
+      "final_loss": 0.030811620310326165
+    },
+    {
+      "seed": 24011,
+      "parameters": 39082,
+      "vocab_size": 107,
+      "training_seconds": 16.152499099989654,
+      "final_loss": 0.030985571868434737
+    },
+    {
+      "seed": 24017,
+      "parameters": 39082,
+      "vocab_size": 107,
+      "training_seconds": 13.023321500004386,
+      "final_loss": 0.03139250136063069
+    },
+    {
+      "seed": 24023,
+      "parameters": 39082,
+      "vocab_size": 107,
+      "training_seconds": 12.588619099988136,
+      "final_loss": 0.0296210757444931
+    },
+    {
+      "seed": 24029,
+      "parameters": 39082,
+      "vocab_size": 107,
+      "training_seconds": 12.205536499997834,
+      "final_loss": 0.02925968290412728
+    }
+  ],
+  "runs": [
+    {
+      "condition": "direct",
+      "seed": 24001,
+      "parameters": 118976,
+      "training_seconds": 49.54094529998838,
+      "peak_rss_bytes": 353243136,
+      "teacher_forced": {
+        "answer_byte_nll": 1.4891396418213845,
+        "answer_byte_perplexity": 4.433279669318713,
+        "byte_accuracy": 0.5144325820482404,
+        "seconds": 0.15033479999692645
+      },
+      "generation": {
+        "exact_match": 0.05,
+        "char_similarity": 0.22000915750915748,
+        "termination_rate": 1.0,
+        "mean_bytes": 6.0,
+        "repetition_stops": 0,
+        "seconds": 0.8719179000036092,
+        "queries_per_second": 367.0070312797517,
+        "examples": [
+          {
+            "target": "silicon",
+            "generated": "cobalt",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "uranium",
+            "generated": "cobalt",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "cobalt",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "nickel",
+            "generated": "cobalt",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "lithium",
+            "generated": "cobalt",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "zinc",
+            "generated": "cobalt",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "rhodium",
+            "generated": "cobalt",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "nickel",
+            "generated": "cobalt",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ],
+        "by_query_type": {
+          "seen_values": {
+            "exact_match": 0.1,
+            "char_similarity": 0.2946199633699634,
+            "termination_rate": 1.0,
+            "mean_bytes": 6.0,
+            "repetition_stops": 0,
+            "seconds": 0.4050054999970598,
+            "queries_per_second": 395.0563634349695,
+            "examples": [
+              {
+                "target": "silicon",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "uranium",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "nickel",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "lithium",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "zinc",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "rhodium",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "nickel",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          },
+          "heldout_values": {
+            "exact_match": 0.0,
+            "char_similarity": 0.14539835164835163,
+            "termination_rate": 1.0,
+            "mean_bytes": 6.0,
+            "repetition_stops": 0,
+            "seconds": 0.41626080000423826,
+            "queries_per_second": 384.3744114227689,
+            "examples": [
+              {
+                "target": "bismuth",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "bismuth",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "bismuth",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "selenium",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "tungsten",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          }
+        }
+      },
+      "prose_nll": 2.2418914079666137,
+      "prose_perplexity": 9.411114721635872,
+      "parser_training_seconds": 11.585561300002155,
+      "value_extraction_coverage": 1.0,
+      "query_diagnostics": {
+        "seen_values": {
+          "subject_accuracy": 1,
+          "retrieval_accuracy": null,
+          "n": 160
+        },
+        "heldout_values": {
+          "subject_accuracy": 1,
+          "retrieval_accuracy": null,
+          "n": 160
+        }
+      },
+      "retrieval_coverage": 0
+    },
+    {
+      "condition": "edrn_id",
+      "seed": 24001,
+      "parameters": 118976,
+      "training_seconds": 56.709586600001785,
+      "peak_rss_bytes": 354254848,
+      "teacher_forced": {
+        "answer_byte_nll": 1.6602580413222312,
+        "answer_byte_perplexity": 5.260668139082744,
+        "byte_accuracy": 0.5081059707394227,
+        "seconds": 0.21383709998917766
+      },
+      "generation": {
+        "exact_match": 0.08125,
+        "char_similarity": 0.304369002923468,
+        "termination_rate": 0.75625,
+        "mean_bytes": 9.253125,
+        "repetition_stops": 40,
+        "seconds": 1.3903022000013152,
+        "queries_per_second": 230.16578697760622,
+        "examples": [
+          {
+            "target": "silicon",
+            "generated": "titanium",
+            "retrieved_value": 7,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "uranium",
+            "generated": "copper",
+            "retrieved_value": 4,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "copper",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "nickel",
+            "generated": "copper",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "lithium",
+            "generated": "copper",
+            "retrieved_value": 4,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "zinc",
+            "generated": "copper",
+            "retrieved_value": 4,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "rhodium",
+            "generated": "titanium",
+            "retrieved_value": 7,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "nickel",
+            "generated": "copper",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ],
+        "by_query_type": {
+          "seen_values": {
+            "exact_match": 0.1625,
+            "char_similarity": 0.4257050425065131,
+            "termination_rate": 1.0,
+            "mean_bytes": 7.21875,
+            "repetition_stops": 0,
+            "seconds": 0.660374099999899,
+            "queries_per_second": 242.2869097985891,
+            "examples": [
+              {
+                "target": "silicon",
+                "generated": "titanium",
+                "retrieved_value": 7,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "uranium",
+                "generated": "copper",
+                "retrieved_value": 4,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "copper",
+                "retrieved_value": 0,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "nickel",
+                "generated": "copper",
+                "retrieved_value": 0,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "lithium",
+                "generated": "copper",
+                "retrieved_value": 4,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "zinc",
+                "generated": "copper",
+                "retrieved_value": 4,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "rhodium",
+                "generated": "titanium",
+                "retrieved_value": 7,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "nickel",
+                "generated": "copper",
+                "retrieved_value": 0,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          },
+          "heldout_values": {
+            "exact_match": 0.0,
+            "char_similarity": 0.18303296334042302,
+            "termination_rate": 0.5125,
+            "mean_bytes": 11.2875,
+            "repetition_stops": 40,
+            "seconds": 0.7611717999971006,
+            "queries_per_second": 210.20221716123675,
+            "examples": [
+              {
+                "target": "bismuth",
+                "generated": "touring",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "touring",
+                "retrieved_value": 14,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "bismuth",
+                "generated": "a th a th a th a th a th",
+                "retrieved_value": 12,
+                "retrieval_correct": true,
+                "terminated": false
+              },
+              {
+                "target": "bismuth",
+                "generated": "touring",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "selenium",
+                "generated": "touring",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "tungsten",
+                "generated": "the the",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "indium",
+                "generated": "touring",
+                "retrieved_value": 14,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "the the",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": false
+              }
+            ]
+          }
+        }
+      },
+      "prose_nll": 2.1900551199913023,
+      "prose_perplexity": 8.935705637141707,
+      "parser_training_seconds": 11.585561300002155,
+      "value_extraction_coverage": 1.0,
+      "query_diagnostics": {
+        "seen_values": {
+          "subject_accuracy": 1,
+          "retrieval_accuracy": 0.29375,
+          "n": 160
+        },
+        "heldout_values": {
+          "subject_accuracy": 1,
+          "retrieval_accuracy": 0.2625,
+          "n": 160
+        }
+      },
+      "retrieval_coverage": 1
+    },
+    {
+      "condition": "sgtm_id",
+      "seed": 24001,
+      "parameters": 118976,
+      "training_seconds": 68.22364519999246,
+      "peak_rss_bytes": 354332672,
+      "teacher_forced": {
+        "answer_byte_nll": 1.657765910611488,
+        "answer_byte_perplexity": 5.247574189148585,
+        "byte_accuracy": 0.509292210359826,
+        "seconds": 0.19863899999472778
+      },
+      "generation": {
+        "exact_match": 0.203125,
+        "char_similarity": 0.39673911772411063,
+        "termination_rate": 0.628125,
+        "mean_bytes": 10.04375,
+        "repetition_stops": 78,
+        "seconds": 1.2918923999968683,
+        "queries_per_second": 247.6986473492496,
+        "examples": [
+          {
+            "target": "silicon",
+            "generated": "silicon",
+            "retrieved_value": 7,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "uranium",
+            "generated": "uranium",
+            "retrieved_value": 4,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "copper",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "nickel",
+            "generated": "copper",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "lithium",
+            "generated": "uranium",
+            "retrieved_value": 4,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "zinc",
+            "generated": "zinc",
+            "retrieved_value": 5,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "rhodium",
+            "generated": "silicon",
+            "retrieved_value": 7,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "nickel",
+            "generated": "copper",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ],
+        "by_query_type": {
+          "seen_values": {
+            "exact_match": 0.40625,
+            "char_similarity": 0.5912041114522733,
+            "termination_rate": 1.0,
+            "mean_bytes": 6.70625,
+            "repetition_stops": 0,
+            "seconds": 0.5567274000059115,
+            "queries_per_second": 287.39379451828864,
+            "examples": [
+              {
+                "target": "silicon",
+                "generated": "silicon",
+                "retrieved_value": 7,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "uranium",
+                "generated": "uranium",
+                "retrieved_value": 4,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "copper",
+                "retrieved_value": 0,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "nickel",
+                "generated": "copper",
+                "retrieved_value": 0,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "lithium",
+                "generated": "uranium",
+                "retrieved_value": 4,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "zinc",
+                "generated": "zinc",
+                "retrieved_value": 5,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "rhodium",
+                "generated": "silicon",
+                "retrieved_value": 7,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "nickel",
+                "generated": "copper",
+                "retrieved_value": 0,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          },
+          "heldout_values": {
+            "exact_match": 0.0,
+            "char_similarity": 0.20227412399594816,
+            "termination_rate": 0.25625,
+            "mean_bytes": 13.38125,
+            "repetition_stops": 78,
+            "seconds": 0.618585999996867,
+            "queries_per_second": 258.6544150705162,
+            "examples": [
+              {
+                "target": "bismuth",
+                "generated": "sour the the",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "indium",
+                "generated": "sour the the",
+                "retrieved_value": 14,
+                "retrieval_correct": true,
+                "terminated": false
+              },
+              {
+                "target": "bismuth",
+                "generated": "a the ha the ha the ha t",
+                "retrieved_value": 12,
+                "retrieval_correct": true,
+                "terminated": false
+              },
+              {
+                "target": "bismuth",
+                "generated": "sour the the",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "selenium",
+                "generated": "sour the the",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "tungsten",
+                "generated": "the the",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "indium",
+                "generated": "sour the the",
+                "retrieved_value": 14,
+                "retrieval_correct": true,
+                "terminated": false
+              },
+              {
+                "target": "indium",
+                "generated": "the the",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": false
+              }
+            ]
+          }
+        }
+      },
+      "prose_nll": 2.1913551926612853,
+      "prose_perplexity": 8.94733025861659,
+      "parser_training_seconds": 11.585561300002155,
+      "value_extraction_coverage": 1.0,
+      "query_diagnostics": {
+        "seen_values": {
+          "subject_accuracy": 1,
+          "retrieval_accuracy": 0.40625,
+          "n": 160
+        },
+        "heldout_values": {
+          "subject_accuracy": 1,
+          "retrieval_accuracy": 0.4125,
+          "n": 160
+        }
+      },
+      "retrieval_coverage": 1
+    },
+    {
+      "condition": "edrn_byte",
+      "seed": 24001,
+      "parameters": 118976,
+      "training_seconds": 65.41315990001021,
+      "peak_rss_bytes": 337793024,
+      "teacher_forced": {
+        "answer_byte_nll": 1.7810796085745095,
+        "answer_byte_perplexity": 5.936261799456168,
+        "byte_accuracy": 0.5765124555160143,
+        "seconds": 0.1857774999953108
+      },
+      "generation": {
+        "exact_match": 0.034375,
+        "char_similarity": 0.38120941405408315,
+        "termination_rate": 1.0,
+        "mean_bytes": 8.94375,
+        "repetition_stops": 0,
+        "seconds": 1.0380645999975968,
+        "queries_per_second": 308.26597882322625,
+        "examples": [
+          {
+            "target": "silicon",
+            "generated": "tellurium",
+            "retrieved_value": 7,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "uranium",
+            "generated": "tellurium",
+            "retrieved_value": 4,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "tellurium",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "nickel",
+            "generated": "tellurium",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "lithium",
+            "generated": "tellurium",
+            "retrieved_value": 4,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "zinc",
+            "generated": "tellurium",
+            "retrieved_value": 4,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "rhodium",
+            "generated": "tellurium",
+            "retrieved_value": 7,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "nickel",
+            "generated": "cobalt",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ],
+        "by_query_type": {
+          "seen_values": {
+            "exact_match": 0.06875,
+            "char_similarity": 0.4184666222258134,
+            "termination_rate": 1.0,
+            "mean_bytes": 8.8875,
+            "repetition_stops": 0,
+            "seconds": 0.5097003999981098,
+            "queries_per_second": 313.9098968739153,
+            "examples": [
+              {
+                "target": "silicon",
+                "generated": "tellurium",
+                "retrieved_value": 7,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "uranium",
+                "generated": "tellurium",
+                "retrieved_value": 4,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "tellurium",
+                "retrieved_value": 0,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "nickel",
+                "generated": "tellurium",
+                "retrieved_value": 0,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "lithium",
+                "generated": "tellurium",
+                "retrieved_value": 4,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "zinc",
+                "generated": "tellurium",
+                "retrieved_value": 4,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "rhodium",
+                "generated": "tellurium",
+                "retrieved_value": 7,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "nickel",
+                "generated": "cobalt",
+                "retrieved_value": 0,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          },
+          "heldout_values": {
+            "exact_match": 0.0,
+            "char_similarity": 0.3439522058823529,
+            "termination_rate": 1.0,
+            "mean_bytes": 9.0,
+            "repetition_stops": 0,
+            "seconds": 0.5315590999962296,
+            "queries_per_second": 301.0013373887022,
+            "examples": [
+              {
+                "target": "bismuth",
+                "generated": "tellurium",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "tellurium",
+                "retrieved_value": 14,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "bismuth",
+                "generated": "tellurium",
+                "retrieved_value": 12,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "bismuth",
+                "generated": "tellurium",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "selenium",
+                "generated": "tellurium",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "tungsten",
+                "generated": "tellurium",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "tellurium",
+                "retrieved_value": 14,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "tellurium",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          }
+        }
+      },
+      "prose_nll": 2.1793391346931457,
+      "prose_perplexity": 8.84046197317617,
+      "parser_training_seconds": 11.585561300002155,
+      "value_extraction_coverage": 1.0,
+      "query_diagnostics": {
+        "seen_values": {
+          "subject_accuracy": 1,
+          "retrieval_accuracy": 0.29375,
+          "n": 160
+        },
+        "heldout_values": {
+          "subject_accuracy": 1,
+          "retrieval_accuracy": 0.2625,
+          "n": 160
+        }
+      },
+      "retrieval_coverage": 1
+    },
+    {
+      "condition": "sgtm_byte",
+      "seed": 24001,
+      "parameters": 118976,
+      "training_seconds": 63.19128790000104,
+      "peak_rss_bytes": 338452480,
+      "teacher_forced": {
+        "answer_byte_nll": 1.8266074983403087,
+        "answer_byte_perplexity": 6.212774020268402,
+        "byte_accuracy": 0.5769078687228153,
+        "seconds": 0.1898918000078993
+      },
+      "generation": {
+        "exact_match": 0.078125,
+        "char_similarity": 0.3896775513089851,
+        "termination_rate": 1.0,
+        "mean_bytes": 7.503125,
+        "repetition_stops": 0,
+        "seconds": 1.0471852000046056,
+        "queries_per_second": 305.58109491863775,
+        "examples": [
+          {
+            "target": "silicon",
+            "generated": "titanium",
+            "retrieved_value": 7,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "uranium",
+            "generated": "titanium",
+            "retrieved_value": 4,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "copper",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "nickel",
+            "generated": "copper",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "lithium",
+            "generated": "titanium",
+            "retrieved_value": 4,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "zinc",
+            "generated": "copper",
+            "retrieved_value": 5,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "rhodium",
+            "generated": "titanium",
+            "retrieved_value": 7,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "nickel",
+            "generated": "titanium",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ],
+        "by_query_type": {
+          "seen_values": {
+            "exact_match": 0.1625,
+            "char_similarity": 0.4372844955289808,
+            "termination_rate": 1.0,
+            "mean_bytes": 7.28125,
+            "repetition_stops": 0,
+            "seconds": 0.5167728000087664,
+            "queries_per_second": 309.6138186787033,
+            "examples": [
+              {
+                "target": "silicon",
+                "generated": "titanium",
+                "retrieved_value": 7,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "uranium",
+                "generated": "titanium",
+                "retrieved_value": 4,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "copper",
+                "retrieved_value": 0,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "nickel",
+                "generated": "copper",
+                "retrieved_value": 0,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "lithium",
+                "generated": "titanium",
+                "retrieved_value": 4,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "zinc",
+                "generated": "copper",
+                "retrieved_value": 5,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "rhodium",
+                "generated": "titanium",
+                "retrieved_value": 7,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "nickel",
+                "generated": "titanium",
+                "retrieved_value": 0,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          },
+          "heldout_values": {
+            "exact_match": 0.0,
+            "char_similarity": 0.3472483368347339,
+            "termination_rate": 1.0,
+            "mean_bytes": 7.71875,
+            "repetition_stops": 0,
+            "seconds": 0.5309626999951433,
+            "queries_per_second": 301.3394349574151,
+            "examples": [
+              {
+                "target": "bismuth",
+                "generated": "titanium",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "titanium",
+                "retrieved_value": 14,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "bismuth",
+                "generated": "titanium",
+                "retrieved_value": 12,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "bismuth",
+                "generated": "titanium",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "selenium",
+                "generated": "titanium",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "tungsten",
+                "generated": "tellurium",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "titanium",
+                "retrieved_value": 14,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "tellurium",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          }
+        }
+      },
+      "prose_nll": 2.1830270767211912,
+      "prose_perplexity": 8.873125277600067,
+      "parser_training_seconds": 11.585561300002155,
+      "value_extraction_coverage": 1.0,
+      "query_diagnostics": {
+        "seen_values": {
+          "subject_accuracy": 1,
+          "retrieval_accuracy": 0.40625,
+          "n": 160
+        },
+        "heldout_values": {
+          "subject_accuracy": 1,
+          "retrieval_accuracy": 0.4125,
+          "n": 160
+        }
+      },
+      "retrieval_coverage": 1
+    },
+    {
+      "condition": "direct",
+      "seed": 24011,
+      "parameters": 118976,
+      "training_seconds": 59.30345589999342,
+      "peak_rss_bytes": 356139008,
+      "teacher_forced": {
+        "answer_byte_nll": 1.6445615344680846,
+        "answer_byte_perplexity": 5.1787387106408325,
+        "byte_accuracy": 0.5372960372960373,
+        "seconds": 0.1773061999992933
+      },
+      "generation": {
+        "exact_match": 0.034375,
+        "char_similarity": 0.16756925366300363,
+        "termination_rate": 1.0,
+        "mean_bytes": 6.253125,
+        "repetition_stops": 0,
+        "seconds": 1.0686183999932837,
+        "queries_per_second": 299.4520775629647,
+        "examples": [
+          {
+            "target": "nickel",
+            "generated": "tellurium",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "tellurium",
+            "generated": "copper",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "iridium",
+            "generated": "copper",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "titanium",
+            "generated": "copper",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "tellurium",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "copper",
+            "generated": "copper",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "copper",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "gallium",
+            "generated": "copper",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ],
+        "by_query_type": {
+          "seen_values": {
+            "exact_match": 0.06875,
+            "char_similarity": 0.2393073623680241,
+            "termination_rate": 1.0,
+            "mean_bytes": 6.2625,
+            "repetition_stops": 0,
+            "seconds": 0.5456846000015503,
+            "queries_per_second": 293.2096672685017,
+            "examples": [
+              {
+                "target": "nickel",
+                "generated": "tellurium",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "tellurium",
+                "generated": "copper",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "iridium",
+                "generated": "copper",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "titanium",
+                "generated": "copper",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "tellurium",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "copper",
+                "generated": "copper",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "copper",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "gallium",
+                "generated": "copper",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          },
+          "heldout_values": {
+            "exact_match": 0.0,
+            "char_similarity": 0.09583114495798317,
+            "termination_rate": 1.0,
+            "mean_bytes": 6.24375,
+            "repetition_stops": 0,
+            "seconds": 0.5445750999933807,
+            "queries_per_second": 293.80704332964325,
+            "examples": [
+              {
+                "target": "selenium",
+                "generated": "copper",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "copper",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "copper",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "copper",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "copper",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "selenium",
+                "generated": "copper",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "selenium",
+                "generated": "copper",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "selenium",
+                "generated": "copper",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          }
+        }
+      },
+      "prose_nll": 2.2567112922668455,
+      "prose_perplexity": 9.55162495397278,
+      "parser_training_seconds": 16.152499099989654,
+      "value_extraction_coverage": 1.0,
+      "query_diagnostics": {
+        "seen_values": {
+          "subject_accuracy": 0.95625,
+          "retrieval_accuracy": null,
+          "n": 160
+        },
+        "heldout_values": {
+          "subject_accuracy": 0.95,
+          "retrieval_accuracy": null,
+          "n": 160
+        }
+      },
+      "retrieval_coverage": 0
+    },
+    {
+      "condition": "edrn_id",
+      "seed": 24011,
+      "parameters": 118976,
+      "training_seconds": 62.59746430000814,
+      "peak_rss_bytes": 356151296,
+      "teacher_forced": {
+        "answer_byte_nll": 1.7335665638092905,
+        "answer_byte_perplexity": 5.660807578831076,
+        "byte_accuracy": 0.5128205128205128,
+        "seconds": 0.17031549999956042
+      },
+      "generation": {
+        "exact_match": 0.10625,
+        "char_similarity": 0.3503665651138077,
+        "termination_rate": 0.746875,
+        "mean_bytes": 11.225,
+        "repetition_stops": 0,
+        "seconds": 1.2603013000043575,
+        "queries_per_second": 253.907537823609,
+        "examples": [
+          {
+            "target": "nickel",
+            "generated": "zinc",
+            "retrieved_value": 5,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "tellurium",
+            "generated": "tellurium",
+            "retrieved_value": 10,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "iridium",
+            "generated": "iridium",
+            "retrieved_value": 6,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "titanium",
+            "generated": "cobalt",
+            "retrieved_value": 9,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "tellurium",
+            "retrieved_value": 7,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "copper",
+            "generated": "copper",
+            "retrieved_value": 0,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "nickel",
+            "retrieved_value": 8,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "gallium",
+            "generated": "copper",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ],
+        "by_query_type": {
+          "seen_values": {
+            "exact_match": 0.2125,
+            "char_similarity": 0.4653095954290807,
+            "termination_rate": 1.0,
+            "mean_bytes": 7.05625,
+            "repetition_stops": 0,
+            "seconds": 0.5552623000112362,
+            "queries_per_second": 288.1521039637704,
+            "examples": [
+              {
+                "target": "nickel",
+                "generated": "zinc",
+                "retrieved_value": 5,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "tellurium",
+                "generated": "tellurium",
+                "retrieved_value": 10,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "iridium",
+                "generated": "iridium",
+                "retrieved_value": 6,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "titanium",
+                "generated": "cobalt",
+                "retrieved_value": 9,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "tellurium",
+                "retrieved_value": 7,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "copper",
+                "generated": "copper",
+                "retrieved_value": 0,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "nickel",
+                "retrieved_value": 8,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "gallium",
+                "generated": "copper",
+                "retrieved_value": 0,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          },
+          "heldout_values": {
+            "exact_match": 0.0,
+            "char_similarity": 0.23542353479853478,
+            "termination_rate": 0.49375,
+            "mean_bytes": 15.39375,
+            "repetition_stops": 0,
+            "seconds": 0.5809201999945799,
+            "queries_per_second": 275.425092812219,
+            "examples": [
+              {
+                "target": "selenium",
+                "generated": "tithium",
+                "retrieved_value": 12,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "nickel",
+                "retrieved_value": 13,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "tithium",
+                "retrieved_value": 12,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "an the me mat the me mat",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "indium",
+                "generated": "an the me mat the me mat",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "selenium",
+                "generated": "an the me mat the me mat",
+                "retrieved_value": 15,
+                "retrieval_correct": true,
+                "terminated": false
+              },
+              {
+                "target": "selenium",
+                "generated": "nickel",
+                "retrieved_value": 13,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "selenium",
+                "generated": "tithium",
+                "retrieved_value": 12,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          }
+        }
+      },
+      "prose_nll": 2.2144132375717165,
+      "prose_perplexity": 9.15603511773501,
+      "parser_training_seconds": 16.152499099989654,
+      "value_extraction_coverage": 1.0,
+      "query_diagnostics": {
+        "seen_values": {
+          "subject_accuracy": 0.95625,
+          "retrieval_accuracy": 0.2875,
+          "n": 160
+        },
+        "heldout_values": {
+          "subject_accuracy": 0.95,
+          "retrieval_accuracy": 0.2875,
+          "n": 160
+        }
+      },
+      "retrieval_coverage": 1
+    },
+    {
+      "condition": "sgtm_id",
+      "seed": 24011,
+      "parameters": 118976,
+      "training_seconds": 52.068750200007344,
+      "peak_rss_bytes": 356159488,
+      "teacher_forced": {
+        "answer_byte_nll": 1.788072446617298,
+        "answer_byte_perplexity": 5.977918596666934,
+        "byte_accuracy": 0.5128205128205128,
+        "seconds": 0.1599300000088988
+      },
+      "generation": {
+        "exact_match": 0.175,
+        "char_similarity": 0.38619940481620685,
+        "termination_rate": 0.7375,
+        "mean_bytes": 12.5,
+        "repetition_stops": 0,
+        "seconds": 0.9324859999906039,
+        "queries_per_second": 343.1686910079341,
+        "examples": [
+          {
+            "target": "nickel",
+            "generated": "zinc",
+            "retrieved_value": 5,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "tellurium",
+            "generated": "tellurium",
+            "retrieved_value": 10,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "iridium",
+            "generated": "iridium",
+            "retrieved_value": 6,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "titanium",
+            "generated": "titanium",
+            "retrieved_value": 9,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "silicon",
+            "retrieved_value": 7,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "copper",
+            "generated": "copper",
+            "retrieved_value": 0,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "lithium",
+            "retrieved_value": 8,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "gallium",
+            "generated": "copper",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ],
+        "by_query_type": {
+          "seen_values": {
+            "exact_match": 0.35,
+            "char_similarity": 0.5730235420217038,
+            "termination_rate": 1.0,
+            "mean_bytes": 6.875,
+            "repetition_stops": 0,
+            "seconds": 0.4171747999935178,
+            "queries_per_second": 383.5322747262925,
+            "examples": [
+              {
+                "target": "nickel",
+                "generated": "zinc",
+                "retrieved_value": 5,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "tellurium",
+                "generated": "tellurium",
+                "retrieved_value": 10,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "iridium",
+                "generated": "iridium",
+                "retrieved_value": 6,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "titanium",
+                "generated": "titanium",
+                "retrieved_value": 9,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "silicon",
+                "retrieved_value": 7,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "copper",
+                "generated": "copper",
+                "retrieved_value": 0,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "lithium",
+                "retrieved_value": 8,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "gallium",
+                "generated": "copper",
+                "retrieved_value": 0,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          },
+          "heldout_values": {
+            "exact_match": 0.0,
+            "char_similarity": 0.19937526761070995,
+            "termination_rate": 0.475,
+            "mean_bytes": 18.125,
+            "repetition_stops": 0,
+            "seconds": 0.44489890000841115,
+            "queries_per_second": 359.6322670093702,
+            "examples": [
+              {
+                "target": "selenium",
+                "generated": "thod welllicon",
+                "retrieved_value": 12,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "tellurium",
+                "retrieved_value": 13,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "thod welllicon",
+                "retrieved_value": 12,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "as has the mo mo he mo h",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "indium",
+                "generated": "as has the mo mo he mo h",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "selenium",
+                "generated": "as has the mo mo he mo h",
+                "retrieved_value": 15,
+                "retrieval_correct": true,
+                "terminated": false
+              },
+              {
+                "target": "selenium",
+                "generated": "tellurium",
+                "retrieved_value": 13,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "selenium",
+                "generated": "as has the mo mo he mo h",
+                "retrieved_value": 15,
+                "retrieval_correct": true,
+                "terminated": false
+              }
+            ]
+          }
+        }
+      },
+      "prose_nll": 2.2112895607948304,
+      "prose_perplexity": 9.12747924634469,
+      "parser_training_seconds": 16.152499099989654,
+      "value_extraction_coverage": 1.0,
+      "query_diagnostics": {
+        "seen_values": {
+          "subject_accuracy": 0.95625,
+          "retrieval_accuracy": 0.36875,
+          "n": 160
+        },
+        "heldout_values": {
+          "subject_accuracy": 0.95,
+          "retrieval_accuracy": 0.38125,
+          "n": 160
+        }
+      },
+      "retrieval_coverage": 1
+    },
+    {
+      "condition": "edrn_byte",
+      "seed": 24011,
+      "parameters": 118976,
+      "training_seconds": 51.66956219999702,
+      "peak_rss_bytes": 343040000,
+      "teacher_forced": {
+        "answer_byte_nll": 1.9700506631284953,
+        "answer_byte_perplexity": 7.171039786453772,
+        "byte_accuracy": 0.5959595959595959,
+        "seconds": 0.15193740000540856
+      },
+      "generation": {
+        "exact_match": 0.028125,
+        "char_similarity": 0.24322007649213528,
+        "termination_rate": 1.0,
+        "mean_bytes": 7.275,
+        "repetition_stops": 0,
+        "seconds": 0.9668696000007913,
+        "queries_per_second": 330.9650029329065,
+        "examples": [
+          {
+            "target": "nickel",
+            "generated": "tellurium",
+            "retrieved_value": 5,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "tellurium",
+            "generated": "cobalt",
+            "retrieved_value": 10,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "iridium",
+            "generated": "copper",
+            "retrieved_value": 6,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "titanium",
+            "generated": "copper",
+            "retrieved_value": 9,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "tellurium",
+            "retrieved_value": 7,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "copper",
+            "generated": "tellurium",
+            "retrieved_value": 0,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "copper",
+            "retrieved_value": 8,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "gallium",
+            "generated": "copper",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ],
+        "by_query_type": {
+          "seen_values": {
+            "exact_match": 0.05625,
+            "char_similarity": 0.2874156297134238,
+            "termination_rate": 1.0,
+            "mean_bytes": 7.2,
+            "repetition_stops": 0,
+            "seconds": 0.4273224999924423,
+            "queries_per_second": 374.42446864564766,
+            "examples": [
+              {
+                "target": "nickel",
+                "generated": "tellurium",
+                "retrieved_value": 5,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "tellurium",
+                "generated": "cobalt",
+                "retrieved_value": 10,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "iridium",
+                "generated": "copper",
+                "retrieved_value": 6,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "titanium",
+                "generated": "copper",
+                "retrieved_value": 9,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "tellurium",
+                "retrieved_value": 7,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "copper",
+                "generated": "tellurium",
+                "retrieved_value": 0,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "copper",
+                "retrieved_value": 8,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "gallium",
+                "generated": "copper",
+                "retrieved_value": 0,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          },
+          "heldout_values": {
+            "exact_match": 0.0,
+            "char_similarity": 0.19710144634776988,
+            "termination_rate": 1.0,
+            "mean_bytes": 7.35,
+            "repetition_stops": 0,
+            "seconds": 0.43376850000640843,
+            "queries_per_second": 368.8603483139882,
+            "examples": [
+              {
+                "target": "selenium",
+                "generated": "copper",
+                "retrieved_value": 12,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "tellurium",
+                "retrieved_value": 13,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "copper",
+                "retrieved_value": 12,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "cobalt",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "cobalt",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "selenium",
+                "generated": "tellurium",
+                "retrieved_value": 15,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "selenium",
+                "generated": "copper",
+                "retrieved_value": 13,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "selenium",
+                "generated": "copper",
+                "retrieved_value": 12,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          }
+        }
+      },
+      "prose_nll": 2.1877383947372437,
+      "prose_perplexity": 8.915028023652424,
+      "parser_training_seconds": 16.152499099989654,
+      "value_extraction_coverage": 1.0,
+      "query_diagnostics": {
+        "seen_values": {
+          "subject_accuracy": 0.95625,
+          "retrieval_accuracy": 0.2875,
+          "n": 160
+        },
+        "heldout_values": {
+          "subject_accuracy": 0.95,
+          "retrieval_accuracy": 0.2875,
+          "n": 160
+        }
+      },
+      "retrieval_coverage": 1
+    },
+    {
+      "condition": "sgtm_byte",
+      "seed": 24011,
+      "parameters": 118976,
+      "training_seconds": 51.3919881000038,
+      "peak_rss_bytes": 343007232,
+      "teacher_forced": {
+        "answer_byte_nll": 1.934551793616265,
+        "answer_byte_perplexity": 6.920941350009512,
+        "byte_accuracy": 0.5928515928515928,
+        "seconds": 0.1799758999986807
+      },
+      "generation": {
+        "exact_match": 0.071875,
+        "char_similarity": 0.415507501077354,
+        "termination_rate": 1.0,
+        "mean_bytes": 7.4375,
+        "repetition_stops": 0,
+        "seconds": 0.9458300999976927,
+        "queries_per_second": 338.32714776235247,
+        "examples": [
+          {
+            "target": "nickel",
+            "generated": "nickel",
+            "retrieved_value": 5,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "tellurium",
+            "generated": "titanium",
+            "retrieved_value": 10,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "iridium",
+            "generated": "titanium",
+            "retrieved_value": 6,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "titanium",
+            "generated": "copper",
+            "retrieved_value": 9,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "titanium",
+            "retrieved_value": 7,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "copper",
+            "generated": "copper",
+            "retrieved_value": 0,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "cobalt",
+            "retrieved_value": 8,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "gallium",
+            "generated": "copper",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ],
+        "by_query_type": {
+          "seen_values": {
+            "exact_match": 0.15,
+            "char_similarity": 0.4475969618616677,
+            "termination_rate": 1.0,
+            "mean_bytes": 7.15,
+            "repetition_stops": 0,
+            "seconds": 0.4302986999973655,
+            "queries_per_second": 371.83472783203763,
+            "examples": [
+              {
+                "target": "nickel",
+                "generated": "nickel",
+                "retrieved_value": 5,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "tellurium",
+                "generated": "titanium",
+                "retrieved_value": 10,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "iridium",
+                "generated": "titanium",
+                "retrieved_value": 6,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "titanium",
+                "generated": "copper",
+                "retrieved_value": 9,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "titanium",
+                "retrieved_value": 7,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "copper",
+                "generated": "copper",
+                "retrieved_value": 0,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "cobalt",
+                "retrieved_value": 8,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "gallium",
+                "generated": "copper",
+                "retrieved_value": 0,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          },
+          "heldout_values": {
+            "exact_match": 0.0,
+            "char_similarity": 0.3965430402930403,
+            "termination_rate": 1.0,
+            "mean_bytes": 7.775,
+            "repetition_stops": 0,
+            "seconds": 0.419923800000106,
+            "queries_per_second": 381.0215091403717,
+            "examples": [
+              {
+                "target": "selenium",
+                "generated": "titanium",
+                "retrieved_value": 12,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "titanium",
+                "retrieved_value": 13,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "titanium",
+                "retrieved_value": 12,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "titanium",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "titanium",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "selenium",
+                "generated": "titanium",
+                "retrieved_value": 15,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "selenium",
+                "generated": "cobalt",
+                "retrieved_value": 13,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "selenium",
+                "generated": "titanium",
+                "retrieved_value": 15,
+                "retrieval_correct": true,
+                "terminated": true
+              }
+            ]
+          }
+        }
+      },
+      "prose_nll": 2.189650321006775,
+      "prose_perplexity": 8.932089204587252,
+      "parser_training_seconds": 16.152499099989654,
+      "value_extraction_coverage": 1.0,
+      "query_diagnostics": {
+        "seen_values": {
+          "subject_accuracy": 0.95625,
+          "retrieval_accuracy": 0.36875,
+          "n": 160
+        },
+        "heldout_values": {
+          "subject_accuracy": 0.95,
+          "retrieval_accuracy": 0.38125,
+          "n": 160
+        }
+      },
+      "retrieval_coverage": 1
+    },
+    {
+      "condition": "direct",
+      "seed": 24017,
+      "parameters": 118976,
+      "training_seconds": 48.77817849999701,
+      "peak_rss_bytes": 356950016,
+      "teacher_forced": {
+        "answer_byte_nll": 1.7207689999602735,
+        "answer_byte_perplexity": 5.588824618102575,
+        "byte_accuracy": 0.5345911949685535,
+        "seconds": 0.14621610000904184
+      },
+      "generation": {
+        "exact_match": 0.0375,
+        "char_similarity": 0.21867445054945053,
+        "termination_rate": 1.0,
+        "mean_bytes": 6.0,
+        "repetition_stops": 0,
+        "seconds": 0.8787573000008706,
+        "queries_per_second": 364.1506022193875,
+        "examples": [
+          {
+            "target": "titanium",
+            "generated": "cobalt",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "copper",
+            "generated": "cobalt",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "copper",
+            "generated": "cobalt",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "lithium",
+            "generated": "cobalt",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "rhodium",
+            "generated": "cobalt",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "cobalt",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "iridium",
+            "generated": "cobalt",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "silicon",
+            "generated": "cobalt",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ],
+        "by_query_type": {
+          "seen_values": {
+            "exact_match": 0.075,
+            "char_similarity": 0.2883791208791209,
+            "termination_rate": 1.0,
+            "mean_bytes": 6.0,
+            "repetition_stops": 0,
+            "seconds": 0.4259630000015022,
+            "queries_per_second": 375.61947868579136,
+            "examples": [
+              {
+                "target": "titanium",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "copper",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "copper",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "lithium",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "rhodium",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "iridium",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "silicon",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          },
+          "heldout_values": {
+            "exact_match": 0.0,
+            "char_similarity": 0.1489697802197802,
+            "termination_rate": 1.0,
+            "mean_bytes": 6.0,
+            "repetition_stops": 0,
+            "seconds": 0.42985710001084954,
+            "queries_per_second": 372.2167203844292,
+            "examples": [
+              {
+                "target": "tungsten",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "tungsten",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "tungsten",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "tungsten",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          }
+        }
+      },
+      "prose_nll": 2.2671414852142333,
+      "prose_perplexity": 9.651771611783511,
+      "parser_training_seconds": 13.023321500004386,
+      "value_extraction_coverage": 1.0,
+      "query_diagnostics": {
+        "seen_values": {
+          "subject_accuracy": 0.80625,
+          "retrieval_accuracy": null,
+          "n": 160
+        },
+        "heldout_values": {
+          "subject_accuracy": 0.7875,
+          "retrieval_accuracy": null,
+          "n": 160
+        }
+      },
+      "retrieval_coverage": 0
+    },
+    {
+      "condition": "edrn_id",
+      "seed": 24017,
+      "parameters": 118976,
+      "training_seconds": 47.96475090000604,
+      "peak_rss_bytes": 356909056,
+      "teacher_forced": {
+        "answer_byte_nll": 1.6633740095887333,
+        "answer_byte_perplexity": 5.277085779203949,
+        "byte_accuracy": 0.5133647798742138,
+        "seconds": 0.1432372999988729
+      },
+      "generation": {
+        "exact_match": 0.109375,
+        "char_similarity": 0.3233776364319978,
+        "termination_rate": 0.5,
+        "mean_bytes": 10.665625,
+        "repetition_stops": 105,
+        "seconds": 0.8946222999948077,
+        "queries_per_second": 357.6928498226092,
+        "examples": [
+          {
+            "target": "titanium",
+            "generated": "silicon",
+            "retrieved_value": 7,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "copper",
+            "generated": "zinc",
+            "retrieved_value": 5,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "copper",
+            "generated": "copper",
+            "retrieved_value": 0,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "lithium",
+            "generated": "lithium",
+            "retrieved_value": 8,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "rhodium",
+            "generated": "cobalt",
+            "retrieved_value": 3,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "titanium",
+            "retrieved_value": 2,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "iridium",
+            "generated": "titanium",
+            "retrieved_value": 2,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "silicon",
+            "generated": "copper",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ],
+        "by_query_type": {
+          "seen_values": {
+            "exact_match": 0.21875,
+            "char_similarity": 0.45490775462282806,
+            "termination_rate": 1.0,
+            "mean_bytes": 6.51875,
+            "repetition_stops": 0,
+            "seconds": 0.4158603999967454,
+            "queries_per_second": 384.74449599253063,
+            "examples": [
+              {
+                "target": "titanium",
+                "generated": "silicon",
+                "retrieved_value": 7,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "copper",
+                "generated": "zinc",
+                "retrieved_value": 5,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "copper",
+                "generated": "copper",
+                "retrieved_value": 0,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "lithium",
+                "generated": "lithium",
+                "retrieved_value": 8,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "rhodium",
+                "generated": "cobalt",
+                "retrieved_value": 3,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "titanium",
+                "retrieved_value": 2,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "iridium",
+                "generated": "titanium",
+                "retrieved_value": 2,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "silicon",
+                "generated": "copper",
+                "retrieved_value": 0,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          },
+          "heldout_values": {
+            "exact_match": 0.0,
+            "char_similarity": 0.19184751824116741,
+            "termination_rate": 0.0,
+            "mean_bytes": 14.8125,
+            "repetition_stops": 105,
+            "seconds": 0.45013519999338314,
+            "queries_per_second": 355.44876295466776,
+            "examples": [
+              {
+                "target": "tungsten",
+                "generated": "singant ther ther the th",
+                "retrieved_value": 13,
+                "retrieval_correct": true,
+                "terminated": false
+              },
+              {
+                "target": "indium",
+                "generated": "singant ther ther the th",
+                "retrieved_value": 13,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "tungsten",
+                "generated": "as hee the th",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "indium",
+                "generated": "the the",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "indium",
+                "generated": "as hee the th",
+                "retrieved_value": 14,
+                "retrieval_correct": true,
+                "terminated": false
+              },
+              {
+                "target": "indium",
+                "generated": "the the",
+                "retrieved_value": 12,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "tungsten",
+                "generated": "singant ther ther the th",
+                "retrieved_value": 13,
+                "retrieval_correct": true,
+                "terminated": false
+              },
+              {
+                "target": "tungsten",
+                "generated": "the the",
+                "retrieved_value": 12,
+                "retrieval_correct": false,
+                "terminated": false
+              }
+            ]
+          }
+        }
+      },
+      "prose_nll": 2.206639349460602,
+      "prose_perplexity": 9.085133074533875,
+      "parser_training_seconds": 13.023321500004386,
+      "value_extraction_coverage": 1.0,
+      "query_diagnostics": {
+        "seen_values": {
+          "subject_accuracy": 0.80625,
+          "retrieval_accuracy": 0.2375,
+          "n": 160
+        },
+        "heldout_values": {
+          "subject_accuracy": 0.7875,
+          "retrieval_accuracy": 0.29375,
+          "n": 160
+        }
+      },
+      "retrieval_coverage": 1
+    },
+    {
+      "condition": "sgtm_id",
+      "seed": 24017,
+      "parameters": 118976,
+      "training_seconds": 47.134451699996134,
+      "peak_rss_bytes": 356868096,
+      "teacher_forced": {
+        "answer_byte_nll": 1.6590788490604609,
+        "answer_byte_perplexity": 5.25446845594897,
+        "byte_accuracy": 0.5125786163522013,
+        "seconds": 0.13486819999525324
+      },
+      "generation": {
+        "exact_match": 0.15625,
+        "char_similarity": 0.3753158631068364,
+        "termination_rate": 0.5,
+        "mean_bytes": 8.3375,
+        "repetition_stops": 160,
+        "seconds": 0.9436222999938764,
+        "queries_per_second": 339.118734266959,
+        "examples": [
+          {
+            "target": "titanium",
+            "generated": "silicon",
+            "retrieved_value": 7,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "copper",
+            "generated": "zinc",
+            "retrieved_value": 5,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "copper",
+            "generated": "copper",
+            "retrieved_value": 0,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "lithium",
+            "generated": "lithium",
+            "retrieved_value": 8,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "rhodium",
+            "generated": "cobalt",
+            "retrieved_value": 3,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "titanium",
+            "retrieved_value": 2,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "iridium",
+            "generated": "titanium",
+            "retrieved_value": 2,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "silicon",
+            "generated": "copper",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ],
+        "by_query_type": {
+          "seen_values": {
+            "exact_match": 0.3125,
+            "char_similarity": 0.5182134562741181,
+            "termination_rate": 1.0,
+            "mean_bytes": 6.625,
+            "repetition_stops": 0,
+            "seconds": 0.4214088000007905,
+            "queries_per_second": 379.6788296772632,
+            "examples": [
+              {
+                "target": "titanium",
+                "generated": "silicon",
+                "retrieved_value": 7,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "copper",
+                "generated": "zinc",
+                "retrieved_value": 5,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "copper",
+                "generated": "copper",
+                "retrieved_value": 0,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "lithium",
+                "generated": "lithium",
+                "retrieved_value": 8,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "rhodium",
+                "generated": "cobalt",
+                "retrieved_value": 3,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "titanium",
+                "retrieved_value": 2,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "iridium",
+                "generated": "titanium",
+                "retrieved_value": 2,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "silicon",
+                "generated": "copper",
+                "retrieved_value": 0,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          },
+          "heldout_values": {
+            "exact_match": 0.0,
+            "char_similarity": 0.23241826993955478,
+            "termination_rate": 0.0,
+            "mean_bytes": 10.05,
+            "repetition_stops": 160,
+            "seconds": 0.4453862999944249,
+            "queries_per_second": 359.2387103105838,
+            "examples": [
+              {
+                "target": "tungsten",
+                "generated": "sinin the the",
+                "retrieved_value": 13,
+                "retrieval_correct": true,
+                "terminated": false
+              },
+              {
+                "target": "indium",
+                "generated": "the the",
+                "retrieved_value": 12,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "tungsten",
+                "generated": "sinin the the",
+                "retrieved_value": 13,
+                "retrieval_correct": true,
+                "terminated": false
+              },
+              {
+                "target": "indium",
+                "generated": "so the the",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "indium",
+                "generated": "the the",
+                "retrieved_value": 14,
+                "retrieval_correct": true,
+                "terminated": false
+              },
+              {
+                "target": "indium",
+                "generated": "the the",
+                "retrieved_value": 12,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "tungsten",
+                "generated": "the the",
+                "retrieved_value": 12,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "tungsten",
+                "generated": "the the",
+                "retrieved_value": 12,
+                "retrieval_correct": false,
+                "terminated": false
+              }
+            ]
+          }
+        }
+      },
+      "prose_nll": 2.207811677455902,
+      "prose_perplexity": 9.095790075908168,
+      "parser_training_seconds": 13.023321500004386,
+      "value_extraction_coverage": 1.0,
+      "query_diagnostics": {
+        "seen_values": {
+          "subject_accuracy": 0.80625,
+          "retrieval_accuracy": 0.3125,
+          "n": 160
+        },
+        "heldout_values": {
+          "subject_accuracy": 0.7875,
+          "retrieval_accuracy": 0.3625,
+          "n": 160
+        }
+      },
+      "retrieval_coverage": 1
+    },
+    {
+      "condition": "edrn_byte",
+      "seed": 24017,
+      "parameters": 118976,
+      "training_seconds": 50.92395389999729,
+      "peak_rss_bytes": 343826432,
+      "teacher_forced": {
+        "answer_byte_nll": 2.0266842264682055,
+        "answer_byte_perplexity": 7.588881582520248,
+        "byte_accuracy": 0.565251572327044,
+        "seconds": 0.16401690000202507
+      },
+      "generation": {
+        "exact_match": 0.034375,
+        "char_similarity": 0.42168504901960785,
+        "termination_rate": 1.0,
+        "mean_bytes": 8.0,
+        "repetition_stops": 0,
+        "seconds": 0.8615499000006821,
+        "queries_per_second": 371.4236401161983,
+        "examples": [
+          {
+            "target": "titanium",
+            "generated": "titanium",
+            "retrieved_value": 7,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "copper",
+            "generated": "titanium",
+            "retrieved_value": 5,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "copper",
+            "generated": "titanium",
+            "retrieved_value": 0,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "lithium",
+            "generated": "titanium",
+            "retrieved_value": 8,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "rhodium",
+            "generated": "titanium",
+            "retrieved_value": 3,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "titanium",
+            "retrieved_value": 2,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "iridium",
+            "generated": "titanium",
+            "retrieved_value": 2,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "silicon",
+            "generated": "titanium",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ],
+        "by_query_type": {
+          "seen_values": {
+            "exact_match": 0.06875,
+            "char_similarity": 0.4246498599439776,
+            "termination_rate": 1.0,
+            "mean_bytes": 8.0,
+            "repetition_stops": 0,
+            "seconds": 0.42949109998880886,
+            "queries_per_second": 372.53391281954174,
+            "examples": [
+              {
+                "target": "titanium",
+                "generated": "titanium",
+                "retrieved_value": 7,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "copper",
+                "generated": "titanium",
+                "retrieved_value": 5,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "copper",
+                "generated": "titanium",
+                "retrieved_value": 0,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "lithium",
+                "generated": "titanium",
+                "retrieved_value": 8,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "rhodium",
+                "generated": "titanium",
+                "retrieved_value": 3,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "titanium",
+                "retrieved_value": 2,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "iridium",
+                "generated": "titanium",
+                "retrieved_value": 2,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "silicon",
+                "generated": "titanium",
+                "retrieved_value": 0,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          },
+          "heldout_values": {
+            "exact_match": 0.0,
+            "char_similarity": 0.4187202380952382,
+            "termination_rate": 1.0,
+            "mean_bytes": 8.0,
+            "repetition_stops": 0,
+            "seconds": 0.4142109999957029,
+            "queries_per_second": 386.27655953526073,
+            "examples": [
+              {
+                "target": "tungsten",
+                "generated": "titanium",
+                "retrieved_value": 13,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "titanium",
+                "retrieved_value": 13,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "tungsten",
+                "generated": "titanium",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "titanium",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "titanium",
+                "retrieved_value": 14,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "titanium",
+                "retrieved_value": 12,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "tungsten",
+                "generated": "titanium",
+                "retrieved_value": 13,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "tungsten",
+                "generated": "titanium",
+                "retrieved_value": 12,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          }
+        }
+      },
+      "prose_nll": 2.187466251850128,
+      "prose_perplexity": 8.912602192288697,
+      "parser_training_seconds": 13.023321500004386,
+      "value_extraction_coverage": 1.0,
+      "query_diagnostics": {
+        "seen_values": {
+          "subject_accuracy": 0.80625,
+          "retrieval_accuracy": 0.2375,
+          "n": 160
+        },
+        "heldout_values": {
+          "subject_accuracy": 0.7875,
+          "retrieval_accuracy": 0.29375,
+          "n": 160
+        }
+      },
+      "retrieval_coverage": 1
+    },
+    {
+      "condition": "sgtm_byte",
+      "seed": 24017,
+      "parameters": 118976,
+      "training_seconds": 50.24733240000205,
+      "peak_rss_bytes": 343670784,
+      "teacher_forced": {
+        "answer_byte_nll": 1.9749836621340364,
+        "answer_byte_perplexity": 7.206501913996324,
+        "byte_accuracy": 0.5566037735849056,
+        "seconds": 0.16287529999681283
+      },
+      "generation": {
+        "exact_match": 0.05,
+        "char_similarity": 0.4142153786776948,
+        "termination_rate": 1.0,
+        "mean_bytes": 7.58125,
+        "repetition_stops": 0,
+        "seconds": 0.9665671999973711,
+        "queries_per_second": 331.0685485715534,
+        "examples": [
+          {
+            "target": "titanium",
+            "generated": "gallium",
+            "retrieved_value": 7,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "copper",
+            "generated": "titanium",
+            "retrieved_value": 5,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "copper",
+            "generated": "cobalt",
+            "retrieved_value": 0,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "lithium",
+            "generated": "titanium",
+            "retrieved_value": 8,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "rhodium",
+            "generated": "cobalt",
+            "retrieved_value": 3,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "titanium",
+            "retrieved_value": 2,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "iridium",
+            "generated": "titanium",
+            "retrieved_value": 2,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "silicon",
+            "generated": "cobalt",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ],
+        "by_query_type": {
+          "seen_values": {
+            "exact_match": 0.0875,
+            "char_similarity": 0.40387718592681826,
+            "termination_rate": 1.0,
+            "mean_bytes": 7.1625,
+            "repetition_stops": 0,
+            "seconds": 0.4090753000054974,
+            "queries_per_second": 391.1260347370027,
+            "examples": [
+              {
+                "target": "titanium",
+                "generated": "gallium",
+                "retrieved_value": 7,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "copper",
+                "generated": "titanium",
+                "retrieved_value": 5,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "copper",
+                "generated": "cobalt",
+                "retrieved_value": 0,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "lithium",
+                "generated": "titanium",
+                "retrieved_value": 8,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "rhodium",
+                "generated": "cobalt",
+                "retrieved_value": 3,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "titanium",
+                "retrieved_value": 2,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "iridium",
+                "generated": "titanium",
+                "retrieved_value": 2,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "silicon",
+                "generated": "cobalt",
+                "retrieved_value": 0,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          },
+          "heldout_values": {
+            "exact_match": 0.0,
+            "char_similarity": 0.4187202380952382,
+            "termination_rate": 1.0,
+            "mean_bytes": 8.0,
+            "repetition_stops": 0,
+            "seconds": 0.4039226999884704,
+            "queries_per_second": 396.1153953579906,
+            "examples": [
+              {
+                "target": "tungsten",
+                "generated": "titanium",
+                "retrieved_value": 13,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "titanium",
+                "retrieved_value": 12,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "tungsten",
+                "generated": "titanium",
+                "retrieved_value": 13,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "titanium",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "titanium",
+                "retrieved_value": 14,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "titanium",
+                "retrieved_value": 12,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "tungsten",
+                "generated": "titanium",
+                "retrieved_value": 12,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "tungsten",
+                "generated": "titanium",
+                "retrieved_value": 12,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          }
+        }
+      },
+      "prose_nll": 2.186503005027771,
+      "prose_perplexity": 8.904021289974965,
+      "parser_training_seconds": 13.023321500004386,
+      "value_extraction_coverage": 1.0,
+      "query_diagnostics": {
+        "seen_values": {
+          "subject_accuracy": 0.80625,
+          "retrieval_accuracy": 0.3125,
+          "n": 160
+        },
+        "heldout_values": {
+          "subject_accuracy": 0.7875,
+          "retrieval_accuracy": 0.3625,
+          "n": 160
+        }
+      },
+      "retrieval_coverage": 1
+    },
+    {
+      "condition": "direct",
+      "seed": 24023,
+      "parameters": 118976,
+      "training_seconds": 45.51413539999339,
+      "peak_rss_bytes": 356917248,
+      "teacher_forced": {
+        "answer_byte_nll": 1.534551516827196,
+        "answer_byte_perplexity": 4.639244440256008,
+        "byte_accuracy": 0.5524447949526814,
+        "seconds": 0.12941949999367353
+      },
+      "generation": {
+        "exact_match": 0.04375,
+        "char_similarity": 0.2204510073260073,
+        "termination_rate": 1.0,
+        "mean_bytes": 6.0,
+        "repetition_stops": 0,
+        "seconds": 0.8292139999975916,
+        "queries_per_second": 385.90761854108763,
+        "examples": [
+          {
+            "target": "cobalt",
+            "generated": "cobalt",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "nickel",
+            "generated": "cobalt",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "cobalt",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "silicon",
+            "generated": "cobalt",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "titanium",
+            "generated": "cobalt",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "cobalt",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "silicon",
+            "generated": "cobalt",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "copper",
+            "generated": "cobalt",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ],
+        "by_query_type": {
+          "seen_values": {
+            "exact_match": 0.0875,
+            "char_similarity": 0.2939239926739927,
+            "termination_rate": 1.0,
+            "mean_bytes": 6.0,
+            "repetition_stops": 0,
+            "seconds": 0.4363104999938514,
+            "queries_per_second": 366.7113214150353,
+            "examples": [
+              {
+                "target": "cobalt",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "nickel",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "silicon",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "titanium",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "silicon",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "copper",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          },
+          "heldout_values": {
+            "exact_match": 0.0,
+            "char_similarity": 0.14697802197802196,
+            "termination_rate": 1.0,
+            "mean_bytes": 6.0,
+            "repetition_stops": 0,
+            "seconds": 0.4555238000029931,
+            "queries_per_second": 351.24399646944613,
+            "examples": [
+              {
+                "target": "selenium",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "bismuth",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "selenium",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "selenium",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "selenium",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "tungsten",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "bismuth",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "cobalt",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          }
+        }
+      },
+      "prose_nll": 2.2531514286994936,
+      "prose_perplexity": 9.517682922635059,
+      "parser_training_seconds": 12.588619099988136,
+      "value_extraction_coverage": 1.0,
+      "query_diagnostics": {
+        "seen_values": {
+          "subject_accuracy": 0.94375,
+          "retrieval_accuracy": null,
+          "n": 160
+        },
+        "heldout_values": {
+          "subject_accuracy": 0.96875,
+          "retrieval_accuracy": null,
+          "n": 160
+        }
+      },
+      "retrieval_coverage": 0
+    },
+    {
+      "condition": "edrn_id",
+      "seed": 24023,
+      "parameters": 118976,
+      "training_seconds": 46.99829210000462,
+      "peak_rss_bytes": 356913152,
+      "teacher_forced": {
+        "answer_byte_nll": 1.6074790144804865,
+        "answer_byte_perplexity": 4.990215097173944,
+        "byte_accuracy": 0.5201104100946372,
+        "seconds": 0.13147130000288598
+      },
+      "generation": {
+        "exact_match": 0.134375,
+        "char_similarity": 0.3737323904649272,
+        "termination_rate": 0.625,
+        "mean_bytes": 7.484375,
+        "repetition_stops": 120,
+        "seconds": 0.8179541000135941,
+        "queries_per_second": 391.2199963233655,
+        "examples": [
+          {
+            "target": "cobalt",
+            "generated": "gallium",
+            "retrieved_value": 9,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "nickel",
+            "generated": "titanium",
+            "retrieved_value": 1,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "cobalt",
+            "retrieved_value": 3,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "silicon",
+            "generated": "titanium",
+            "retrieved_value": 1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "titanium",
+            "generated": "titanium",
+            "retrieved_value": 2,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "gallium",
+            "retrieved_value": 9,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "silicon",
+            "generated": "cobalt",
+            "retrieved_value": 7,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "copper",
+            "generated": "copper",
+            "retrieved_value": 0,
+            "retrieval_correct": true,
+            "terminated": true
+          }
+        ],
+        "by_query_type": {
+          "seen_values": {
+            "exact_match": 0.26875,
+            "char_similarity": 0.49361061426318775,
+            "termination_rate": 1.0,
+            "mean_bytes": 6.96875,
+            "repetition_stops": 0,
+            "seconds": 0.42482050000398885,
+            "queries_per_second": 376.6296588759198,
+            "examples": [
+              {
+                "target": "cobalt",
+                "generated": "gallium",
+                "retrieved_value": 9,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "nickel",
+                "generated": "titanium",
+                "retrieved_value": 1,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "cobalt",
+                "retrieved_value": 3,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "silicon",
+                "generated": "titanium",
+                "retrieved_value": 1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "titanium",
+                "generated": "titanium",
+                "retrieved_value": 2,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "gallium",
+                "retrieved_value": 9,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "silicon",
+                "generated": "cobalt",
+                "retrieved_value": 7,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "copper",
+                "generated": "copper",
+                "retrieved_value": 0,
+                "retrieval_correct": true,
+                "terminated": true
+              }
+            ]
+          },
+          "heldout_values": {
+            "exact_match": 0.0,
+            "char_similarity": 0.2538541666666666,
+            "termination_rate": 0.25,
+            "mean_bytes": 8.0,
+            "repetition_stops": 120,
+            "seconds": 0.4013919000135502,
+            "queries_per_second": 398.61292665496916,
+            "examples": [
+              {
+                "target": "selenium",
+                "generated": "the the",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "bismuth",
+                "generated": "the the",
+                "retrieved_value": 12,
+                "retrieval_correct": true,
+                "terminated": false
+              },
+              {
+                "target": "selenium",
+                "generated": "the the",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "selenium",
+                "generated": "titanium",
+                "retrieved_value": 13,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "selenium",
+                "generated": "the the",
+                "retrieved_value": 15,
+                "retrieval_correct": true,
+                "terminated": false
+              },
+              {
+                "target": "tungsten",
+                "generated": "the the",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "bismuth",
+                "generated": "titanium",
+                "retrieved_value": 13,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "the the",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": false
+              }
+            ]
+          }
+        }
+      },
+      "prose_nll": 2.2122559428215025,
+      "prose_perplexity": 9.136304141660496,
+      "parser_training_seconds": 12.588619099988136,
+      "value_extraction_coverage": 1.0,
+      "query_diagnostics": {
+        "seen_values": {
+          "subject_accuracy": 0.94375,
+          "retrieval_accuracy": 0.34375,
+          "n": 160
+        },
+        "heldout_values": {
+          "subject_accuracy": 0.96875,
+          "retrieval_accuracy": 0.275,
+          "n": 160
+        }
+      },
+      "retrieval_coverage": 1
+    },
+    {
+      "condition": "sgtm_id",
+      "seed": 24023,
+      "parameters": 118976,
+      "training_seconds": 46.38117720000446,
+      "peak_rss_bytes": 356970496,
+      "teacher_forced": {
+        "answer_byte_nll": 1.5777398860780523,
+        "answer_byte_perplexity": 4.8439954485177665,
+        "byte_accuracy": 0.5106466876971609,
+        "seconds": 0.13063529999635648
+      },
+      "generation": {
+        "exact_match": 0.171875,
+        "char_similarity": 0.39015105146079404,
+        "termination_rate": 0.615625,
+        "mean_bytes": 7.378125,
+        "repetition_stops": 123,
+        "seconds": 0.8330579000030411,
+        "queries_per_second": 384.12696164196007,
+        "examples": [
+          {
+            "target": "cobalt",
+            "generated": "gallium",
+            "retrieved_value": 9,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "nickel",
+            "generated": "nickel",
+            "retrieved_value": 1,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "cobalt",
+            "retrieved_value": 3,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "silicon",
+            "generated": "tellurium",
+            "retrieved_value": 7,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "titanium",
+            "generated": "titanium",
+            "retrieved_value": 2,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "gallium",
+            "retrieved_value": 9,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "silicon",
+            "generated": "tellurium",
+            "retrieved_value": 7,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "copper",
+            "generated": "copper",
+            "retrieved_value": 0,
+            "retrieval_correct": true,
+            "terminated": true
+          }
+        ],
+        "by_query_type": {
+          "seen_values": {
+            "exact_match": 0.34375,
+            "char_similarity": 0.5406043007237861,
+            "termination_rate": 1.0,
+            "mean_bytes": 6.9875,
+            "repetition_stops": 0,
+            "seconds": 0.40883190000022296,
+            "queries_per_second": 391.3588934716512,
+            "examples": [
+              {
+                "target": "cobalt",
+                "generated": "gallium",
+                "retrieved_value": 9,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "nickel",
+                "generated": "nickel",
+                "retrieved_value": 1,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "cobalt",
+                "retrieved_value": 3,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "silicon",
+                "generated": "tellurium",
+                "retrieved_value": 7,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "titanium",
+                "generated": "titanium",
+                "retrieved_value": 2,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "gallium",
+                "retrieved_value": 9,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "silicon",
+                "generated": "tellurium",
+                "retrieved_value": 7,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "copper",
+                "generated": "copper",
+                "retrieved_value": 0,
+                "retrieval_correct": true,
+                "terminated": true
+              }
+            ]
+          },
+          "heldout_values": {
+            "exact_match": 0.0,
+            "char_similarity": 0.23969780219780218,
+            "termination_rate": 0.23125,
+            "mean_bytes": 7.76875,
+            "repetition_stops": 123,
+            "seconds": 0.4004356000077678,
+            "queries_per_second": 399.5648738446239,
+            "examples": [
+              {
+                "target": "selenium",
+                "generated": "the the",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "bismuth",
+                "generated": "the the",
+                "retrieved_value": 12,
+                "retrieval_correct": true,
+                "terminated": false
+              },
+              {
+                "target": "selenium",
+                "generated": "the the",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "selenium",
+                "generated": "tithium",
+                "retrieved_value": 13,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "selenium",
+                "generated": "the the",
+                "retrieved_value": 15,
+                "retrieval_correct": true,
+                "terminated": false
+              },
+              {
+                "target": "tungsten",
+                "generated": "the the",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "bismuth",
+                "generated": "the the",
+                "retrieved_value": 12,
+                "retrieval_correct": true,
+                "terminated": false
+              },
+              {
+                "target": "indium",
+                "generated": "the the",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": false
+              }
+            ]
+          }
+        }
+      },
+      "prose_nll": 2.224216866493225,
+      "prose_perplexity": 9.246238928299862,
+      "parser_training_seconds": 12.588619099988136,
+      "value_extraction_coverage": 1.0,
+      "query_diagnostics": {
+        "seen_values": {
+          "subject_accuracy": 0.94375,
+          "retrieval_accuracy": 0.4375,
+          "n": 160
+        },
+        "heldout_values": {
+          "subject_accuracy": 0.96875,
+          "retrieval_accuracy": 0.39375,
+          "n": 160
+        }
+      },
+      "retrieval_coverage": 1
+    },
+    {
+      "condition": "edrn_byte",
+      "seed": 24023,
+      "parameters": 118976,
+      "training_seconds": 49.32661389998975,
+      "peak_rss_bytes": 358014976,
+      "teacher_forced": {
+        "answer_byte_nll": 1.9979090391658247,
+        "answer_byte_perplexity": 7.3736220136834465,
+        "byte_accuracy": 0.5354889589905363,
+        "seconds": 0.16725810000207275
+      },
+      "generation": {
+        "exact_match": 0.04375,
+        "char_similarity": 0.2204510073260073,
+        "termination_rate": 1.0,
+        "mean_bytes": 6.0,
+        "repetition_stops": 0,
+        "seconds": 0.8232028000056744,
+        "queries_per_second": 388.7255971405761,
+        "examples": [
+          {
+            "target": "cobalt",
+            "generated": "cobalt",
+            "retrieved_value": 9,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "nickel",
+            "generated": "cobalt",
+            "retrieved_value": 1,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "cobalt",
+            "retrieved_value": 3,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "silicon",
+            "generated": "cobalt",
+            "retrieved_value": 1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "titanium",
+            "generated": "cobalt",
+            "retrieved_value": 2,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "cobalt",
+            "retrieved_value": 9,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "silicon",
+            "generated": "cobalt",
+            "retrieved_value": 7,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "copper",
+            "generated": "cobalt",
+            "retrieved_value": 0,
+            "retrieval_correct": true,
+            "terminated": true
+          }
+        ],
+        "by_query_type": {
+          "seen_values": {
+            "exact_match": 0.0875,
+            "char_similarity": 0.2939239926739927,
+            "termination_rate": 1.0,
+            "mean_bytes": 6.0,
+            "repetition_stops": 0,
+            "seconds": 0.4435340000054566,
+            "queries_per_second": 360.7389737833663,
+            "examples": [
+              {
+                "target": "cobalt",
+                "generated": "cobalt",
+                "retrieved_value": 9,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "nickel",
+                "generated": "cobalt",
+                "retrieved_value": 1,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "cobalt",
+                "retrieved_value": 3,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "silicon",
+                "generated": "cobalt",
+                "retrieved_value": 1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "titanium",
+                "generated": "cobalt",
+                "retrieved_value": 2,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "cobalt",
+                "retrieved_value": 9,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "silicon",
+                "generated": "cobalt",
+                "retrieved_value": 7,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "copper",
+                "generated": "cobalt",
+                "retrieved_value": 0,
+                "retrieval_correct": true,
+                "terminated": true
+              }
+            ]
+          },
+          "heldout_values": {
+            "exact_match": 0.0,
+            "char_similarity": 0.14697802197802196,
+            "termination_rate": 1.0,
+            "mean_bytes": 6.0,
+            "repetition_stops": 0,
+            "seconds": 0.44914490000519436,
+            "queries_per_second": 356.232476419413,
+            "examples": [
+              {
+                "target": "selenium",
+                "generated": "cobalt",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "bismuth",
+                "generated": "cobalt",
+                "retrieved_value": 12,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "selenium",
+                "generated": "cobalt",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "selenium",
+                "generated": "cobalt",
+                "retrieved_value": 13,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "selenium",
+                "generated": "cobalt",
+                "retrieved_value": 15,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "tungsten",
+                "generated": "cobalt",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "bismuth",
+                "generated": "cobalt",
+                "retrieved_value": 13,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "cobalt",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          }
+        }
+      },
+      "prose_nll": 2.202596127986908,
+      "prose_perplexity": 9.048474029655008,
+      "parser_training_seconds": 12.588619099988136,
+      "value_extraction_coverage": 1.0,
+      "query_diagnostics": {
+        "seen_values": {
+          "subject_accuracy": 0.94375,
+          "retrieval_accuracy": 0.34375,
+          "n": 160
+        },
+        "heldout_values": {
+          "subject_accuracy": 0.96875,
+          "retrieval_accuracy": 0.275,
+          "n": 160
+        }
+      },
+      "retrieval_coverage": 1
+    },
+    {
+      "condition": "sgtm_byte",
+      "seed": 24023,
+      "parameters": 118976,
+      "training_seconds": 49.12887429998955,
+      "peak_rss_bytes": 343736320,
+      "teacher_forced": {
+        "answer_byte_nll": 1.9892560977488756,
+        "answer_byte_perplexity": 7.310093743947432,
+        "byte_accuracy": 0.5587539432176656,
+        "seconds": 0.1763963999983389
+      },
+      "generation": {
+        "exact_match": 0.0625,
+        "char_similarity": 0.4137949458629606,
+        "termination_rate": 1.0,
+        "mean_bytes": 7.8375,
+        "repetition_stops": 0,
+        "seconds": 0.9478787999978522,
+        "queries_per_second": 337.5959036120706,
+        "examples": [
+          {
+            "target": "cobalt",
+            "generated": "tellurium",
+            "retrieved_value": 9,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "nickel",
+            "generated": "cobalt",
+            "retrieved_value": 1,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "cobalt",
+            "retrieved_value": 3,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "silicon",
+            "generated": "tellurium",
+            "retrieved_value": 7,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "titanium",
+            "generated": "titanium",
+            "retrieved_value": 2,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "tellurium",
+            "retrieved_value": 9,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "silicon",
+            "generated": "tellurium",
+            "retrieved_value": 7,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "copper",
+            "generated": "cobalt",
+            "retrieved_value": 0,
+            "retrieval_correct": true,
+            "terminated": true
+          }
+        ],
+        "by_query_type": {
+          "seen_values": {
+            "exact_match": 0.125,
+            "char_similarity": 0.4456864091790562,
+            "termination_rate": 1.0,
+            "mean_bytes": 7.63125,
+            "repetition_stops": 0,
+            "seconds": 0.4217142999987118,
+            "queries_per_second": 379.40378118666774,
+            "examples": [
+              {
+                "target": "cobalt",
+                "generated": "tellurium",
+                "retrieved_value": 9,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "nickel",
+                "generated": "cobalt",
+                "retrieved_value": 1,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "cobalt",
+                "retrieved_value": 3,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "silicon",
+                "generated": "tellurium",
+                "retrieved_value": 7,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "titanium",
+                "generated": "titanium",
+                "retrieved_value": 2,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "tellurium",
+                "retrieved_value": 9,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "silicon",
+                "generated": "tellurium",
+                "retrieved_value": 7,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "copper",
+                "generated": "cobalt",
+                "retrieved_value": 0,
+                "retrieval_correct": true,
+                "terminated": true
+              }
+            ]
+          },
+          "heldout_values": {
+            "exact_match": 0.0,
+            "char_similarity": 0.3942478048911872,
+            "termination_rate": 1.0,
+            "mean_bytes": 8.10625,
+            "repetition_stops": 0,
+            "seconds": 0.42089199999463744,
+            "queries_per_second": 380.14502533200573,
+            "examples": [
+              {
+                "target": "selenium",
+                "generated": "titanium",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "bismuth",
+                "generated": "titanium",
+                "retrieved_value": 12,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "selenium",
+                "generated": "titanium",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "selenium",
+                "generated": "titanium",
+                "retrieved_value": 13,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "selenium",
+                "generated": "tellurium",
+                "retrieved_value": 15,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "tungsten",
+                "generated": "titanium",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "bismuth",
+                "generated": "titanium",
+                "retrieved_value": 12,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "tellurium",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          }
+        }
+      },
+      "prose_nll": 2.2031572580337526,
+      "prose_perplexity": 9.053552825110245,
+      "parser_training_seconds": 12.588619099988136,
+      "value_extraction_coverage": 1.0,
+      "query_diagnostics": {
+        "seen_values": {
+          "subject_accuracy": 0.94375,
+          "retrieval_accuracy": 0.4375,
+          "n": 160
+        },
+        "heldout_values": {
+          "subject_accuracy": 0.96875,
+          "retrieval_accuracy": 0.39375,
+          "n": 160
+        }
+      },
+      "retrieval_coverage": 1
+    },
+    {
+      "condition": "direct",
+      "seed": 24029,
+      "parameters": 118976,
+      "training_seconds": 46.40220310000586,
+      "peak_rss_bytes": 356945920,
+      "teacher_forced": {
+        "answer_byte_nll": 1.3990609536878764,
+        "answer_byte_perplexity": 4.051393733665198,
+        "byte_accuracy": 0.593050193050193,
+        "seconds": 0.1358780000009574
+      },
+      "generation": {
+        "exact_match": 0.06875,
+        "char_similarity": 0.4581902135854342,
+        "termination_rate": 1.0,
+        "mean_bytes": 8.0,
+        "repetition_stops": 0,
+        "seconds": 0.8371156999928644,
+        "queries_per_second": 382.26496050991244,
+        "examples": [
+          {
+            "target": "cobalt",
+            "generated": "titanium",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "rhodium",
+            "generated": "titanium",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "titanium",
+            "generated": "titanium",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "titanium",
+            "generated": "titanium",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "titanium",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "titanium",
+            "generated": "titanium",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "uranium",
+            "generated": "titanium",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "silicon",
+            "generated": "titanium",
+            "retrieved_value": -1,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ],
+        "by_query_type": {
+          "seen_values": {
+            "exact_match": 0.1375,
+            "char_similarity": 0.47029411764705886,
+            "termination_rate": 1.0,
+            "mean_bytes": 8.0,
+            "repetition_stops": 0,
+            "seconds": 0.39280889999645296,
+            "queries_per_second": 407.3227465096763,
+            "examples": [
+              {
+                "target": "cobalt",
+                "generated": "titanium",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "rhodium",
+                "generated": "titanium",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "titanium",
+                "generated": "titanium",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "titanium",
+                "generated": "titanium",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "titanium",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "titanium",
+                "generated": "titanium",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "uranium",
+                "generated": "titanium",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "silicon",
+                "generated": "titanium",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          },
+          "heldout_values": {
+            "exact_match": 0.0,
+            "char_similarity": 0.44608630952380957,
+            "termination_rate": 1.0,
+            "mean_bytes": 8.0,
+            "repetition_stops": 0,
+            "seconds": 0.39314359999843873,
+            "queries_per_second": 406.97597519236075,
+            "examples": [
+              {
+                "target": "bismuth",
+                "generated": "titanium",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "tungsten",
+                "generated": "titanium",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "tungsten",
+                "generated": "titanium",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "selenium",
+                "generated": "titanium",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "titanium",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "bismuth",
+                "generated": "titanium",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "titanium",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "bismuth",
+                "generated": "titanium",
+                "retrieved_value": -1,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          }
+        }
+      },
+      "prose_nll": 2.239766311645508,
+      "prose_perplexity": 9.391136431777115,
+      "parser_training_seconds": 12.205536499997834,
+      "value_extraction_coverage": 1.0,
+      "query_diagnostics": {
+        "seen_values": {
+          "subject_accuracy": 1,
+          "retrieval_accuracy": null,
+          "n": 160
+        },
+        "heldout_values": {
+          "subject_accuracy": 1,
+          "retrieval_accuracy": null,
+          "n": 160
+        }
+      },
+      "retrieval_coverage": 0
+    },
+    {
+      "condition": "edrn_id",
+      "seed": 24029,
+      "parameters": 118976,
+      "training_seconds": 45.49623380000412,
+      "peak_rss_bytes": 356945920,
+      "teacher_forced": {
+        "answer_byte_nll": 1.571351498644799,
+        "answer_byte_perplexity": 4.81314876406159,
+        "byte_accuracy": 0.5158301158301158,
+        "seconds": 0.12804970001161564
+      },
+      "generation": {
+        "exact_match": 0.078125,
+        "char_similarity": 0.33725004648451823,
+        "termination_rate": 0.628125,
+        "mean_bytes": 7.7125,
+        "repetition_stops": 119,
+        "seconds": 0.8009375000110595,
+        "queries_per_second": 399.53179866791277,
+        "examples": [
+          {
+            "target": "cobalt",
+            "generated": "cobalt",
+            "retrieved_value": 9,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "rhodium",
+            "generated": "cobalt",
+            "retrieved_value": 9,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "titanium",
+            "generated": "titanium",
+            "retrieved_value": 2,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "titanium",
+            "generated": "titanium",
+            "retrieved_value": 8,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "titanium",
+            "retrieved_value": 8,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "titanium",
+            "generated": "titanium",
+            "retrieved_value": 8,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "uranium",
+            "generated": "titanium",
+            "retrieved_value": 4,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "silicon",
+            "generated": "titanium",
+            "retrieved_value": 2,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ],
+        "by_query_type": {
+          "seen_values": {
+            "exact_match": 0.15625,
+            "char_similarity": 0.41777317657832375,
+            "termination_rate": 1.0,
+            "mean_bytes": 6.825,
+            "repetition_stops": 0,
+            "seconds": 0.41391510001267307,
+            "queries_per_second": 386.55270125468047,
+            "examples": [
+              {
+                "target": "cobalt",
+                "generated": "cobalt",
+                "retrieved_value": 9,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "rhodium",
+                "generated": "cobalt",
+                "retrieved_value": 9,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "titanium",
+                "generated": "titanium",
+                "retrieved_value": 2,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "titanium",
+                "generated": "titanium",
+                "retrieved_value": 8,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "titanium",
+                "retrieved_value": 8,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "titanium",
+                "generated": "titanium",
+                "retrieved_value": 8,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "uranium",
+                "generated": "titanium",
+                "retrieved_value": 4,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "silicon",
+                "generated": "titanium",
+                "retrieved_value": 2,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          },
+          "heldout_values": {
+            "exact_match": 0.0,
+            "char_similarity": 0.2567269163907128,
+            "termination_rate": 0.25625,
+            "mean_bytes": 8.6,
+            "repetition_stops": 119,
+            "seconds": 0.41365630000655074,
+            "queries_per_second": 386.79454416013056,
+            "examples": [
+              {
+                "target": "bismuth",
+                "generated": "and and",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "tungsten",
+                "generated": "and and",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "tungsten",
+                "generated": "titanium",
+                "retrieved_value": 12,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "selenium",
+                "generated": "and and",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "indium",
+                "generated": "the the",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "bismuth",
+                "generated": "titanium",
+                "retrieved_value": 12,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "the the",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "bismuth",
+                "generated": "the the",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": false
+              }
+            ]
+          }
+        }
+      },
+      "prose_nll": 2.20236576795578,
+      "prose_perplexity": 9.046389862959447,
+      "parser_training_seconds": 12.205536499997834,
+      "value_extraction_coverage": 1.0,
+      "query_diagnostics": {
+        "seen_values": {
+          "subject_accuracy": 1,
+          "retrieval_accuracy": 0.21875,
+          "n": 160
+        },
+        "heldout_values": {
+          "subject_accuracy": 1,
+          "retrieval_accuracy": 0.2375,
+          "n": 160
+        }
+      },
+      "retrieval_coverage": 1
+    },
+    {
+      "condition": "sgtm_id",
+      "seed": 24029,
+      "parameters": 118976,
+      "training_seconds": 45.98653429999831,
+      "peak_rss_bytes": 356945920,
+      "teacher_forced": {
+        "answer_byte_nll": 1.599153355928138,
+        "answer_byte_perplexity": 4.94884074353652,
+        "byte_accuracy": 0.5216216216216216,
+        "seconds": 0.12960509999538772
+      },
+      "generation": {
+        "exact_match": 0.16875,
+        "char_similarity": 0.4152626593822415,
+        "termination_rate": 0.628125,
+        "mean_bytes": 8.196875,
+        "repetition_stops": 119,
+        "seconds": 0.88499839999713,
+        "queries_per_second": 361.5825746137368,
+        "examples": [
+          {
+            "target": "cobalt",
+            "generated": "gallium",
+            "retrieved_value": 9,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "rhodium",
+            "generated": "gallium",
+            "retrieved_value": 9,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "titanium",
+            "generated": "titanium",
+            "retrieved_value": 2,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "titanium",
+            "generated": "titanium",
+            "retrieved_value": 2,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "lithium",
+            "retrieved_value": 8,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "titanium",
+            "generated": "lithium",
+            "retrieved_value": 8,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "uranium",
+            "generated": "uranium",
+            "retrieved_value": 4,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "silicon",
+            "generated": "titanium",
+            "retrieved_value": 2,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ],
+        "by_query_type": {
+          "seen_values": {
+            "exact_match": 0.3375,
+            "char_similarity": 0.5667328566041802,
+            "termination_rate": 1.0,
+            "mean_bytes": 6.93125,
+            "repetition_stops": 0,
+            "seconds": 0.44547599999350496,
+            "queries_per_second": 359.16637484922376,
+            "examples": [
+              {
+                "target": "cobalt",
+                "generated": "gallium",
+                "retrieved_value": 9,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "rhodium",
+                "generated": "gallium",
+                "retrieved_value": 9,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "titanium",
+                "generated": "titanium",
+                "retrieved_value": 2,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "titanium",
+                "generated": "titanium",
+                "retrieved_value": 2,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "lithium",
+                "retrieved_value": 8,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "titanium",
+                "generated": "lithium",
+                "retrieved_value": 8,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "uranium",
+                "generated": "uranium",
+                "retrieved_value": 4,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "silicon",
+                "generated": "titanium",
+                "retrieved_value": 2,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          },
+          "heldout_values": {
+            "exact_match": 0.0,
+            "char_similarity": 0.26379246216030267,
+            "termination_rate": 0.25625,
+            "mean_bytes": 9.4625,
+            "repetition_stops": 119,
+            "seconds": 0.457450499990955,
+            "queries_per_second": 349.7646193482434,
+            "examples": [
+              {
+                "target": "bismuth",
+                "generated": "and the the",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "tungsten",
+                "generated": "and the the",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "tungsten",
+                "generated": "titanium",
+                "retrieved_value": 12,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "selenium",
+                "generated": "the the",
+                "retrieved_value": 15,
+                "retrieval_correct": true,
+                "terminated": false
+              },
+              {
+                "target": "indium",
+                "generated": "the the",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "bismuth",
+                "generated": "titanium",
+                "retrieved_value": 12,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "the the",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "bismuth",
+                "generated": "titanium",
+                "retrieved_value": 12,
+                "retrieval_correct": true,
+                "terminated": true
+              }
+            ]
+          }
+        }
+      },
+      "prose_nll": 2.202348470687866,
+      "prose_perplexity": 9.046233386483644,
+      "parser_training_seconds": 12.205536499997834,
+      "value_extraction_coverage": 1.0,
+      "query_diagnostics": {
+        "seen_values": {
+          "subject_accuracy": 1,
+          "retrieval_accuracy": 0.3375,
+          "n": 160
+        },
+        "heldout_values": {
+          "subject_accuracy": 1,
+          "retrieval_accuracy": 0.3875,
+          "n": 160
+        }
+      },
+      "retrieval_coverage": 1
+    },
+    {
+      "condition": "edrn_byte",
+      "seed": 24029,
+      "parameters": 118976,
+      "training_seconds": 49.43495510000503,
+      "peak_rss_bytes": 358244352,
+      "teacher_forced": {
+        "answer_byte_nll": 1.8522752071730793,
+        "answer_byte_perplexity": 6.3743059031084215,
+        "byte_accuracy": 0.5629343629343629,
+        "seconds": 0.1469682000024477
+      },
+      "generation": {
+        "exact_match": 0.053125,
+        "char_similarity": 0.28137738027903464,
+        "termination_rate": 1.0,
+        "mean_bytes": 6.6875,
+        "repetition_stops": 0,
+        "seconds": 0.8639184000057867,
+        "queries_per_second": 370.40535309568196,
+        "examples": [
+          {
+            "target": "cobalt",
+            "generated": "titanium",
+            "retrieved_value": 9,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "rhodium",
+            "generated": "titanium",
+            "retrieved_value": 9,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "titanium",
+            "generated": "titanium",
+            "retrieved_value": 2,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "titanium",
+            "generated": "cobalt",
+            "retrieved_value": 8,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "cobalt",
+            "retrieved_value": 8,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "titanium",
+            "generated": "cobalt",
+            "retrieved_value": 8,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "uranium",
+            "generated": "cobalt",
+            "retrieved_value": 4,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "silicon",
+            "generated": "titanium",
+            "retrieved_value": 2,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ],
+        "by_query_type": {
+          "seen_values": {
+            "exact_match": 0.10625,
+            "char_similarity": 0.3436985563456152,
+            "termination_rate": 1.0,
+            "mean_bytes": 6.8625,
+            "repetition_stops": 0,
+            "seconds": 0.42231660000106785,
+            "queries_per_second": 378.8626826404537,
+            "examples": [
+              {
+                "target": "cobalt",
+                "generated": "titanium",
+                "retrieved_value": 9,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "rhodium",
+                "generated": "titanium",
+                "retrieved_value": 9,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "titanium",
+                "generated": "titanium",
+                "retrieved_value": 2,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "titanium",
+                "generated": "cobalt",
+                "retrieved_value": 8,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "cobalt",
+                "retrieved_value": 8,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "titanium",
+                "generated": "cobalt",
+                "retrieved_value": 8,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "uranium",
+                "generated": "cobalt",
+                "retrieved_value": 4,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "silicon",
+                "generated": "titanium",
+                "retrieved_value": 2,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          },
+          "heldout_values": {
+            "exact_match": 0.0,
+            "char_similarity": 0.2190562042124542,
+            "termination_rate": 1.0,
+            "mean_bytes": 6.5125,
+            "repetition_stops": 0,
+            "seconds": 0.4156168999907095,
+            "queries_per_second": 384.9699085950946,
+            "examples": [
+              {
+                "target": "bismuth",
+                "generated": "cobalt",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "tungsten",
+                "generated": "cobalt",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "tungsten",
+                "generated": "cobalt",
+                "retrieved_value": 12,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "selenium",
+                "generated": "cobalt",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "titanium",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "bismuth",
+                "generated": "cobalt",
+                "retrieved_value": 12,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "titanium",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "bismuth",
+                "generated": "titanium",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          }
+        }
+      },
+      "prose_nll": 2.189635682106018,
+      "prose_perplexity": 8.931958449576891,
+      "parser_training_seconds": 12.205536499997834,
+      "value_extraction_coverage": 1.0,
+      "query_diagnostics": {
+        "seen_values": {
+          "subject_accuracy": 1,
+          "retrieval_accuracy": 0.21875,
+          "n": 160
+        },
+        "heldout_values": {
+          "subject_accuracy": 1,
+          "retrieval_accuracy": 0.2375,
+          "n": 160
+        }
+      },
+      "retrieval_coverage": 1
+    },
+    {
+      "condition": "sgtm_byte",
+      "seed": 24029,
+      "parameters": 118976,
+      "training_seconds": 49.24816689999716,
+      "peak_rss_bytes": 358240256,
+      "teacher_forced": {
+        "answer_byte_nll": 1.8990670271217822,
+        "answer_byte_perplexity": 6.679659593022878,
+        "byte_accuracy": 0.5787644787644788,
+        "seconds": 0.15247730001283344
+      },
+      "generation": {
+        "exact_match": 0.0875,
+        "char_similarity": 0.3899471729251141,
+        "termination_rate": 1.0,
+        "mean_bytes": 7.41875,
+        "repetition_stops": 0,
+        "seconds": 0.925628199998755,
+        "queries_per_second": 345.71116135013,
+        "examples": [
+          {
+            "target": "cobalt",
+            "generated": "silicon",
+            "retrieved_value": 9,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "rhodium",
+            "generated": "silicon",
+            "retrieved_value": 9,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "titanium",
+            "generated": "titanium",
+            "retrieved_value": 2,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "titanium",
+            "generated": "titanium",
+            "retrieved_value": 2,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "cobalt",
+            "generated": "titanium",
+            "retrieved_value": 8,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "titanium",
+            "generated": "titanium",
+            "retrieved_value": 8,
+            "retrieval_correct": false,
+            "terminated": true
+          },
+          {
+            "target": "uranium",
+            "generated": "titanium",
+            "retrieved_value": 4,
+            "retrieval_correct": true,
+            "terminated": true
+          },
+          {
+            "target": "silicon",
+            "generated": "titanium",
+            "retrieved_value": 2,
+            "retrieval_correct": false,
+            "terminated": true
+          }
+        ],
+        "by_query_type": {
+          "seen_values": {
+            "exact_match": 0.175,
+            "char_similarity": 0.4722055732257938,
+            "termination_rate": 1.0,
+            "mean_bytes": 7.50625,
+            "repetition_stops": 0,
+            "seconds": 0.4644719000061741,
+            "queries_per_second": 344.47724393633536,
+            "examples": [
+              {
+                "target": "cobalt",
+                "generated": "silicon",
+                "retrieved_value": 9,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "rhodium",
+                "generated": "silicon",
+                "retrieved_value": 9,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "titanium",
+                "generated": "titanium",
+                "retrieved_value": 2,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "titanium",
+                "generated": "titanium",
+                "retrieved_value": 2,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "cobalt",
+                "generated": "titanium",
+                "retrieved_value": 8,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "titanium",
+                "generated": "titanium",
+                "retrieved_value": 8,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "uranium",
+                "generated": "titanium",
+                "retrieved_value": 4,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "silicon",
+                "generated": "titanium",
+                "retrieved_value": 2,
+                "retrieval_correct": false,
+                "terminated": true
+              }
+            ]
+          },
+          "heldout_values": {
+            "exact_match": 0.0,
+            "char_similarity": 0.43234506302521014,
+            "termination_rate": 1.0,
+            "mean_bytes": 8.25625,
+            "repetition_stops": 0,
+            "seconds": 0.45280559999810066,
+            "queries_per_second": 353.35252037667186,
+            "examples": [
+              {
+                "target": "bismuth",
+                "generated": "titanium",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "tungsten",
+                "generated": "titanium",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "tungsten",
+                "generated": "titanium",
+                "retrieved_value": 12,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "selenium",
+                "generated": "tellurium",
+                "retrieved_value": 15,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "tellurium",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "bismuth",
+                "generated": "titanium",
+                "retrieved_value": 12,
+                "retrieval_correct": true,
+                "terminated": true
+              },
+              {
+                "target": "indium",
+                "generated": "tellurium",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": true
+              },
+              {
+                "target": "bismuth",
+                "generated": "titanium",
+                "retrieved_value": 12,
+                "retrieval_correct": true,
+                "terminated": true
+              }
+            ]
+          }
+        }
+      },
+      "prose_nll": 2.1878980159759522,
+      "prose_perplexity": 8.916451165047453,
+      "parser_training_seconds": 12.205536499997834,
+      "value_extraction_coverage": 1.0,
+      "query_diagnostics": {
+        "seen_values": {
+          "subject_accuracy": 1,
+          "retrieval_accuracy": 0.3375,
+          "n": 160
+        },
+        "heldout_values": {
+          "subject_accuracy": 1,
+          "retrieval_accuracy": 0.3875,
+          "n": 160
+        }
+      },
+      "retrieval_coverage": 1
+    }
+  ],
+  "summary": {
+    "direct": {
+      "exact_generation": {
+        "mean": 0.04687500000000001,
+        "sd": 0.013621559198564608
+      },
+      "answer_byte_nll": {
+        "mean": 1.5576165293529631,
+        "sd": 0.12702274607629443
+      },
+      "answer_byte_perplexity": {
+        "mean": 4.778296234396665,
+        "sd": 0.6091119590795809
+      },
+      "prose_perplexity": {
+        "mean": 9.504666128360867,
+        "sd": 0.10683567896033223
+      },
+      "parameters": 118976,
+      "training_seconds": {
+        "mean": 49.907783639995614,
+        "sd": 5.506416147017322
+      },
+      "peak_rss_bytes": {
+        "mean": 356039065.6,
+        "sd": 1600830.305904033
+      },
+      "generation_qps": {
+        "mean": 359.75645802262085,
+        "sd": 34.99647660509907
+      }
+    },
+    "edrn_id": {
+      "exact_generation": {
+        "mean": 0.10187500000000001,
+        "sd": 0.02302766678367567
+      },
+      "answer_byte_nll": {
+        "mean": 1.6472058255691082,
+        "sd": 0.061688828105984576
+      },
+      "answer_byte_perplexity": {
+        "mean": 5.200385071670661,
+        "sd": 0.3223465945078592
+      },
+      "prose_perplexity": {
+        "mean": 9.071913566806106,
+        "sd": 0.08746627408155867
+      },
+      "parameters": 118976,
+      "training_seconds": {
+        "mean": 51.95326554000494,
+        "sd": 7.383678402127821
+      },
+      "peak_rss_bytes": {
+        "mean": 356234854.4,
+        "sd": 1156250.088579802
+      },
+      "generation_qps": {
+        "mean": 326.5035939230205,
+        "sd": 79.12847388853794
+      }
+    },
+    "sgtm_id": {
+      "exact_generation": {
+        "mean": 0.175,
+        "sd": 0.017258376589355095
+      },
+      "answer_byte_nll": {
+        "mean": 1.6563620896590874,
+        "sd": 0.08187072085917987
+      },
+      "answer_byte_perplexity": {
+        "mean": 5.254559486763755,
+        "sd": 0.44309253661357106
+      },
+      "prose_perplexity": {
+        "mean": 9.092614379130591,
+        "sd": 0.10964125395555309
+      },
+      "parameters": 118976,
+      "training_seconds": {
+        "mean": 51.95891171999974,
+        "sd": 9.415538335299654
+      },
+      "peak_rss_bytes": {
+        "mean": 356255334.4,
+        "sd": 1125795.1190428922
+      },
+      "generation_qps": {
+        "mean": 335.1391217759679,
+        "sd": 52.022140763136534
+      }
+    },
+    "edrn_byte": {
+      "exact_generation": {
+        "mean": 0.03875,
+        "sd": 0.009782797401561578
+      },
+      "answer_byte_nll": {
+        "mean": 1.9255997489020227,
+        "sd": 0.10450496186652547
+      },
+      "answer_byte_perplexity": {
+        "mean": 6.888822217044411,
+        "sd": 0.7030041075550651
+      },
+      "prose_perplexity": {
+        "mean": 8.929704933669838,
+        "sd": 0.0751388680097752
+      },
+      "parameters": 118976,
+      "training_seconds": {
+        "mean": 53.35364899999986,
+        "sd": 6.814406492038741
+      },
+      "peak_rss_bytes": {
+        "mean": 348183756.8,
+        "sd": 9371236.421731511
+      },
+      "generation_qps": {
+        "mean": 353.95711442171785,
+        "sd": 33.1692196504412
+      }
+    },
+    "sgtm_byte": {
+      "exact_generation": {
+        "mean": 0.06999999999999999,
+        "sd": 0.014422475949017905
+      },
+      "answer_byte_nll": {
+        "mean": 1.9248932157922536,
+        "sd": 0.06532992382964697
+      },
+      "answer_byte_perplexity": {
+        "mean": 6.8659941242489095,
+        "sd": 0.4409099359521621
+      },
+      "prose_perplexity": {
+        "mean": 8.935847952463996,
+        "sd": 0.06926736421221386
+      },
+      "parameters": 118976,
+      "training_seconds": {
+        "mean": 52.64152991999872,
+        "sd": 5.967507688549578
+      },
+      "peak_rss_bytes": {
+        "mean": 345421414.4,
+        "sd": 7493685.228780616
+      },
+      "generation_qps": {
+        "mean": 331.6567712429488,
+        "sd": 15.472394765959583
+      }
+    }
+  },
+  "paired": [
+    {
+      "seed": 24001,
+      "sgtm_byte_minus_edrn_byte_heldout_exact": 0.0,
+      "sgtm_byte_minus_sgtm_id_heldout_exact": 0.0,
+      "edrn_byte_minus_edrn_id_heldout_exact": 0.0,
+      "sgtm_byte_minus_edrn_byte_seen_exact": 0.09375
+    },
+    {
+      "seed": 24011,
+      "sgtm_byte_minus_edrn_byte_heldout_exact": 0.0,
+      "sgtm_byte_minus_sgtm_id_heldout_exact": 0.0,
+      "edrn_byte_minus_edrn_id_heldout_exact": 0.0,
+      "sgtm_byte_minus_edrn_byte_seen_exact": 0.09375
+    },
+    {
+      "seed": 24017,
+      "sgtm_byte_minus_edrn_byte_heldout_exact": 0.0,
+      "sgtm_byte_minus_sgtm_id_heldout_exact": 0.0,
+      "edrn_byte_minus_edrn_id_heldout_exact": 0.0,
+      "sgtm_byte_minus_edrn_byte_seen_exact": 0.01874999999999999
+    },
+    {
+      "seed": 24023,
+      "sgtm_byte_minus_edrn_byte_heldout_exact": 0.0,
+      "sgtm_byte_minus_sgtm_id_heldout_exact": 0.0,
+      "edrn_byte_minus_edrn_id_heldout_exact": 0.0,
+      "sgtm_byte_minus_edrn_byte_seen_exact": 0.037500000000000006
+    },
+    {
+      "seed": 24029,
+      "sgtm_byte_minus_edrn_byte_heldout_exact": 0.0,
+      "sgtm_byte_minus_sgtm_id_heldout_exact": 0.0,
+      "edrn_byte_minus_edrn_id_heldout_exact": 0.0,
+      "sgtm_byte_minus_edrn_byte_seen_exact": 0.06874999999999999
+    }
+  ],
+  "limitations": [
+    "Generated finite-vocabulary facts and explicit source/date metadata; date/source extraction uses rules.",
+    "The byte-GRU generates answers but is not a general language model; prose NLL is a small Tiny Shakespeare side metric.",
+    "Five seeds; memory route differs from direct model through initial-state value embeddings; each route gets matched training steps and answer/prose batches."
+  ]
+}

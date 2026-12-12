@@ -1,0 +1,49 @@
+{
+  "experiment_id": "M02-FAST-WEIGHT-RESIDUAL-MEMORY-V29",
+  "dataset": "datasets/generated/tiny_shakespeare_byte/tiny_shakespeare.txt",
+  "seeds": [
+    28101,
+    28107,
+    28113,
+    28117,
+    28121
+  ],
+  "gru_train_fraction": 0.7,
+  "memory_fit_start_fraction": 0.7,
+  "memory_fit_end_fraction": 0.8,
+  "calibration_fraction_end": 0.9,
+  "context_length": 128,
+  "hidden_size": 20,
+  "batch_size": 16,
+  "steps": 250,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "cpu_threads": 4,
+  "feature_batch_size": 256,
+  "inference_chunk_size": 4096,
+  "memory_update_stride": 8,
+  "evaluation_stride": 16,
+  "alpha_grid": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.5,
+    2.0,
+    3.0,
+    4.0
+  ],
+  "methods": [
+    "additive_full_target",
+    "delta_full_target",
+    "additive_residual_target",
+    "delta_residual_target",
+    "diagonal_residual_target",
+    "full_covariance_residual_target"
+  ],
+  "research_question": "Can a fast-weight memory improve a frozen byte-GRU by storing out-of-sample prediction residuals from a separate text block, rather than relearning the full next-byte label?",
+  "hypothesis": "A separately fitted residual memory will store complementary corrections because the GRU never trained on its memory-fit block. The full-covariance residual route is the primary candidate; full-label routes isolate whether residual targets reduce interference.",
+  "decision_rule": "Support residual-memory utility only if the predeclared full_covariance_residual_target route improves untouched-test NLL by at least 0.01 nats/byte versus the same-seed GRU on at least 4/5 seeds and loses no more than 0.01 byte accuracy on average. Report all routes regardless; no test-set tuning. A pass is a small natural-text integration result and requires fresh text replication before architecture credit.",
+  "related_work": "The full-covariance direction follows Interference-Aware DeltaNet (arXiv:2611.34985); residual-target memory is evaluated here as a separate target representation and is not claimed as a new update rule."
+}

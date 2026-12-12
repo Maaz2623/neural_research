@@ -1,0 +1,891 @@
+{
+  "experiment_id": "M03-SGTM-BYTE-PAYLOAD-MEMORY-V10",
+  "timestamp": "20261212_204956",
+  "config": {
+    "experiment_id": "M03-SGTM-BYTE-PAYLOAD-MEMORY-V10",
+    "seeds": [
+      26001,
+      26011,
+      26017,
+      26023,
+      26029
+    ],
+    "routes": [
+      "direct",
+      "edrn_v11",
+      "sgtm_v02",
+      "edrn_payload",
+      "sgtm_payload"
+    ],
+    "episodes_train": 12,
+    "episodes_validation": 2,
+    "episodes_test": 8,
+    "keys": 40,
+    "values": 16,
+    "stress_groups": [
+      "stale",
+      "unknown_collusion",
+      "trusted_collusion",
+      "missing_stale",
+      "source_churn"
+    ],
+    "parser_train_examples": 10000,
+    "parser_epochs": 8,
+    "parser_batch_size": 128,
+    "parser_learning_rate": 0.002,
+    "steps": 0,
+    "batch_size": 32,
+    "context_length": 128,
+    "hidden_size": 64,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "eval_batches": 20,
+    "cpu_threads": 2,
+    "generation_max_bytes": 24,
+    "training_objective": "Teacher-forced exact answer bytes plus matched next-byte Tiny Shakespeare objective; free greedy answer generation at evaluation. No answer byte hints or candidate list.",
+    "training_note": "Deterministic readout diagnostic: compare retrieved category -> shared lexicon against UTF-8 payload mirrored per committed memory slot. No answer decoder trained.",
+    "decoder_initialization": "Matched categorical ID embedding or byte-GRU spelling encoder; same parameter count in all routes.",
+    "value_split": {
+      "seen_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "heldout_ids": [
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "readout": "Copy retrieved UTF-8 value bytes; ID baseline uses shared lexicon lookup."
+  },
+  "environment": {
+    "python": "3.13.4 (tags/v3.13.4:8a526ec, Jun  3 2025, 17:46:04) [MSC v.1943 64 bit (AMD64)]",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.3.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "device": "cpu",
+    "threads": 2,
+    "peak_process_rss_bytes": 327864320,
+    "elapsed_seconds": 95.5192234999995
+  },
+  "parser_runs": [
+    {
+      "seed": 26001,
+      "parameters": 39082,
+      "vocab_size": 107,
+      "training_seconds": 23.712830899996334,
+      "final_loss": 0.03052385665382011
+    },
+    {
+      "seed": 26011,
+      "parameters": 39082,
+      "vocab_size": 107,
+      "training_seconds": 14.134143699993729,
+      "final_loss": 0.029926522882490217
+    },
+    {
+      "seed": 26017,
+      "parameters": 39082,
+      "vocab_size": 107,
+      "training_seconds": 14.735158399998909,
+      "final_loss": 0.030373628522399106
+    },
+    {
+      "seed": 26023,
+      "parameters": 39082,
+      "vocab_size": 107,
+      "training_seconds": 16.757215399993584,
+      "final_loss": 0.030252488565784465
+    },
+    {
+      "seed": 26029,
+      "parameters": 39082,
+      "vocab_size": 107,
+      "training_seconds": 14.528295199997956,
+      "final_loss": 0.03126276046320607
+    }
+  ],
+  "summary": {
+    "direct": {
+      "seen_values": {
+        "n": 800,
+        "retrieval_accuracy": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "parser_subject_accuracy": {
+          "mean": 0.92625,
+          "sd": 0.261527117219805
+        },
+        "id_lookup_copy_exact": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "payload_copy_exact": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "payload_matches_id_rate": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "memory_state_bytes": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "payload_length_bytes": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "id_lookup_copy_us": {
+          "mean": 0.20062507246620953,
+          "sd": 0.15561936734657314
+        },
+        "payload_copy_us": {
+          "mean": 0.16900001355679706,
+          "sd": 0.07138192145201876
+        }
+      },
+      "heldout_values": {
+        "n": 800,
+        "retrieval_accuracy": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "parser_subject_accuracy": {
+          "mean": 0.93,
+          "sd": 0.25530663298484346
+        },
+        "id_lookup_copy_exact": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "payload_copy_exact": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "payload_matches_id_rate": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "memory_state_bytes": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "payload_length_bytes": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "id_lookup_copy_us": {
+          "mean": 0.21374991774791852,
+          "sd": 0.1603686533458284
+        },
+        "payload_copy_us": {
+          "mean": 0.18212476788903587,
+          "sd": 0.08486467529206082
+        }
+      }
+    },
+    "edrn_v11": {
+      "seen_values": {
+        "n": 800,
+        "retrieval_accuracy": {
+          "mean": 0.27,
+          "sd": 0.4442371926732303
+        },
+        "parser_subject_accuracy": {
+          "mean": 0.92625,
+          "sd": 0.261527117219805
+        },
+        "id_lookup_copy_exact": {
+          "mean": 0.27,
+          "sd": 0.4442371926732303
+        },
+        "payload_copy_exact": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "payload_matches_id_rate": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "memory_state_bytes": {
+          "mean": 2433.0,
+          "sd": 0.0
+        },
+        "payload_length_bytes": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "id_lookup_copy_us": {
+          "mean": 0.4246247772243805,
+          "sd": 0.1364893548117062
+        },
+        "payload_copy_us": {
+          "mean": 0.15612513379892334,
+          "sd": 0.055147930668095084
+        }
+      },
+      "heldout_values": {
+        "n": 800,
+        "retrieval_accuracy": {
+          "mean": 0.2775,
+          "sd": 0.4480454004351164
+        },
+        "parser_subject_accuracy": {
+          "mean": 0.93,
+          "sd": 0.25530663298484346
+        },
+        "id_lookup_copy_exact": {
+          "mean": 0.2775,
+          "sd": 0.4480454004351164
+        },
+        "payload_copy_exact": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "payload_matches_id_rate": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "memory_state_bytes": {
+          "mean": 2433.0,
+          "sd": 0.0
+        },
+        "payload_length_bytes": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "id_lookup_copy_us": {
+          "mean": 0.4547500975604635,
+          "sd": 0.15599006708822152
+        },
+        "payload_copy_us": {
+          "mean": 0.17587513866601512,
+          "sd": 0.07305607465933539
+        }
+      }
+    },
+    "sgtm_v02": {
+      "seen_values": {
+        "n": 800,
+        "retrieval_accuracy": {
+          "mean": 0.395,
+          "sd": 0.489156511370103
+        },
+        "parser_subject_accuracy": {
+          "mean": 0.92625,
+          "sd": 0.261527117219805
+        },
+        "id_lookup_copy_exact": {
+          "mean": 0.395,
+          "sd": 0.489156511370103
+        },
+        "payload_copy_exact": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "payload_matches_id_rate": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "memory_state_bytes": {
+          "mean": 2833.0,
+          "sd": 0.0
+        },
+        "payload_length_bytes": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "id_lookup_copy_us": {
+          "mean": 0.3881246448145248,
+          "sd": 0.07585189887641967
+        },
+        "payload_copy_us": {
+          "mean": 0.15387511666631326,
+          "sd": 0.05280623801918446
+        }
+      },
+      "heldout_values": {
+        "n": 800,
+        "retrieval_accuracy": {
+          "mean": 0.3825,
+          "sd": 0.48630171879413264
+        },
+        "parser_subject_accuracy": {
+          "mean": 0.93,
+          "sd": 0.25530663298484346
+        },
+        "id_lookup_copy_exact": {
+          "mean": 0.3825,
+          "sd": 0.48630171879413264
+        },
+        "payload_copy_exact": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "payload_matches_id_rate": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "memory_state_bytes": {
+          "mean": 2833.0,
+          "sd": 0.0
+        },
+        "payload_length_bytes": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "id_lookup_copy_us": {
+          "mean": 0.4324998735683039,
+          "sd": 0.14558566128568953
+        },
+        "payload_copy_us": {
+          "mean": 0.18612527128425427,
+          "sd": 0.39927336650971235
+        }
+      }
+    },
+    "edrn_payload": {
+      "seen_values": {
+        "n": 800,
+        "retrieval_accuracy": {
+          "mean": 0.27,
+          "sd": 0.4442371926732303
+        },
+        "parser_subject_accuracy": {
+          "mean": 0.92625,
+          "sd": 0.261527117219805
+        },
+        "id_lookup_copy_exact": {
+          "mean": 0.27,
+          "sd": 0.4442371926732303
+        },
+        "payload_copy_exact": {
+          "mean": 0.27,
+          "sd": 0.4442371926732303
+        },
+        "payload_matches_id_rate": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "memory_state_bytes": {
+          "mean": 4398.2,
+          "sd": 6.893431601826577
+        },
+        "payload_length_bytes": {
+          "mean": 6.7125,
+          "sd": 1.1297961316644276
+        },
+        "id_lookup_copy_us": {
+          "mean": 0.39549999200971797,
+          "sd": 0.07897792576930175
+        },
+        "payload_copy_us": {
+          "mean": 0.42200006646453403,
+          "sd": 0.1703003424677792
+        }
+      },
+      "heldout_values": {
+        "n": 800,
+        "retrieval_accuracy": {
+          "mean": 0.2775,
+          "sd": 0.4480454004351164
+        },
+        "parser_subject_accuracy": {
+          "mean": 0.93,
+          "sd": 0.25530663298484346
+        },
+        "id_lookup_copy_exact": {
+          "mean": 0.2775,
+          "sd": 0.4480454004351164
+        },
+        "payload_copy_exact": {
+          "mean": 0.2775,
+          "sd": 0.4480454004351164
+        },
+        "payload_matches_id_rate": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "memory_state_bytes": {
+          "mean": 4419.2,
+          "sd": 4.4141086806177965
+        },
+        "payload_length_bytes": {
+          "mean": 7.255,
+          "sd": 0.8296598214172436
+        },
+        "id_lookup_copy_us": {
+          "mean": 0.440500025433721,
+          "sd": 0.14903879686669977
+        },
+        "payload_copy_us": {
+          "mean": 0.47512512537650764,
+          "sd": 0.23651397101258248
+        }
+      }
+    },
+    "sgtm_payload": {
+      "seen_values": {
+        "n": 800,
+        "retrieval_accuracy": {
+          "mean": 0.395,
+          "sd": 0.489156511370103
+        },
+        "parser_subject_accuracy": {
+          "mean": 0.92625,
+          "sd": 0.261527117219805
+        },
+        "id_lookup_copy_exact": {
+          "mean": 0.395,
+          "sd": 0.489156511370103
+        },
+        "payload_copy_exact": {
+          "mean": 0.395,
+          "sd": 0.489156511370103
+        },
+        "payload_matches_id_rate": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "memory_state_bytes": {
+          "mean": 4798.5,
+          "sd": 7.617252008447682
+        },
+        "payload_length_bytes": {
+          "mean": 6.70375,
+          "sd": 1.1554890224928045
+        },
+        "id_lookup_copy_us": {
+          "mean": 0.38850042983540334,
+          "sd": 0.07070341555975829
+        },
+        "payload_copy_us": {
+          "mean": 0.387374748243019,
+          "sd": 0.06788887846058815
+        }
+      },
+      "heldout_values": {
+        "n": 800,
+        "retrieval_accuracy": {
+          "mean": 0.3825,
+          "sd": 0.48630171879413264
+        },
+        "parser_subject_accuracy": {
+          "mean": 0.93,
+          "sd": 0.25530663298484346
+        },
+        "id_lookup_copy_exact": {
+          "mean": 0.3825,
+          "sd": 0.48630171879413264
+        },
+        "payload_copy_exact": {
+          "mean": 0.3825,
+          "sd": 0.48630171879413264
+        },
+        "payload_matches_id_rate": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "memory_state_bytes": {
+          "mean": 4818.75,
+          "sd": 4.605867727356309
+        },
+        "payload_length_bytes": {
+          "mean": 7.2375,
+          "sd": 0.8227635899249144
+        },
+        "id_lookup_copy_us": {
+          "mean": 0.42524996388237923,
+          "sd": 0.14039973084694493
+        },
+        "payload_copy_us": {
+          "mean": 1.0777497664093971,
+          "sd": 17.25373671878097
+        }
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 26001,
+      "value_split": "seen_values",
+      "route": "sgtm_v02",
+      "retrieval_accuracy": 0.39375,
+      "id_lookup_copy_exact": 0.39375,
+      "payload_copy_exact": 0,
+      "memory_state_bytes": 2833
+    },
+    {
+      "seed": 26001,
+      "value_split": "seen_values",
+      "route": "sgtm_payload",
+      "retrieval_accuracy": 0.39375,
+      "id_lookup_copy_exact": 0.39375,
+      "payload_copy_exact": 0.39375,
+      "memory_state_bytes": 4801
+    },
+    {
+      "seed": 26001,
+      "value_split": "seen_values",
+      "route": "edrn_v11",
+      "retrieval_accuracy": 0.29375,
+      "id_lookup_copy_exact": 0.29375,
+      "payload_copy_exact": 0,
+      "memory_state_bytes": 2433
+    },
+    {
+      "seed": 26001,
+      "value_split": "seen_values",
+      "route": "edrn_payload",
+      "retrieval_accuracy": 0.29375,
+      "id_lookup_copy_exact": 0.29375,
+      "payload_copy_exact": 0.29375,
+      "memory_state_bytes": 4396.25
+    },
+    {
+      "seed": 26001,
+      "value_split": "heldout_values",
+      "route": "sgtm_v02",
+      "retrieval_accuracy": 0.34375,
+      "id_lookup_copy_exact": 0.34375,
+      "payload_copy_exact": 0,
+      "memory_state_bytes": 2833
+    },
+    {
+      "seed": 26001,
+      "value_split": "heldout_values",
+      "route": "sgtm_payload",
+      "retrieval_accuracy": 0.34375,
+      "id_lookup_copy_exact": 0.34375,
+      "payload_copy_exact": 0.34375,
+      "memory_state_bytes": 4818.25
+    },
+    {
+      "seed": 26001,
+      "value_split": "heldout_values",
+      "route": "edrn_v11",
+      "retrieval_accuracy": 0.2875,
+      "id_lookup_copy_exact": 0.2875,
+      "payload_copy_exact": 0,
+      "memory_state_bytes": 2433
+    },
+    {
+      "seed": 26001,
+      "value_split": "heldout_values",
+      "route": "edrn_payload",
+      "retrieval_accuracy": 0.2875,
+      "id_lookup_copy_exact": 0.2875,
+      "payload_copy_exact": 0.2875,
+      "memory_state_bytes": 4417.5
+    },
+    {
+      "seed": 26011,
+      "value_split": "seen_values",
+      "route": "sgtm_v02",
+      "retrieval_accuracy": 0.375,
+      "id_lookup_copy_exact": 0.375,
+      "payload_copy_exact": 0,
+      "memory_state_bytes": 2833
+    },
+    {
+      "seed": 26011,
+      "value_split": "seen_values",
+      "route": "sgtm_payload",
+      "retrieval_accuracy": 0.375,
+      "id_lookup_copy_exact": 0.375,
+      "payload_copy_exact": 0.375,
+      "memory_state_bytes": 4792.5
+    },
+    {
+      "seed": 26011,
+      "value_split": "seen_values",
+      "route": "edrn_v11",
+      "retrieval_accuracy": 0.25625,
+      "id_lookup_copy_exact": 0.25625,
+      "payload_copy_exact": 0,
+      "memory_state_bytes": 2433
+    },
+    {
+      "seed": 26011,
+      "value_split": "seen_values",
+      "route": "edrn_payload",
+      "retrieval_accuracy": 0.25625,
+      "id_lookup_copy_exact": 0.25625,
+      "payload_copy_exact": 0.25625,
+      "memory_state_bytes": 4396.75
+    },
+    {
+      "seed": 26011,
+      "value_split": "heldout_values",
+      "route": "sgtm_v02",
+      "retrieval_accuracy": 0.4125,
+      "id_lookup_copy_exact": 0.4125,
+      "payload_copy_exact": 0,
+      "memory_state_bytes": 2833
+    },
+    {
+      "seed": 26011,
+      "value_split": "heldout_values",
+      "route": "sgtm_payload",
+      "retrieval_accuracy": 0.4125,
+      "id_lookup_copy_exact": 0.4125,
+      "payload_copy_exact": 0.4125,
+      "memory_state_bytes": 4818.75
+    },
+    {
+      "seed": 26011,
+      "value_split": "heldout_values",
+      "route": "edrn_v11",
+      "retrieval_accuracy": 0.3,
+      "id_lookup_copy_exact": 0.3,
+      "payload_copy_exact": 0,
+      "memory_state_bytes": 2433
+    },
+    {
+      "seed": 26011,
+      "value_split": "heldout_values",
+      "route": "edrn_payload",
+      "retrieval_accuracy": 0.3,
+      "id_lookup_copy_exact": 0.3,
+      "payload_copy_exact": 0.3,
+      "memory_state_bytes": 4419.75
+    },
+    {
+      "seed": 26017,
+      "value_split": "seen_values",
+      "route": "sgtm_v02",
+      "retrieval_accuracy": 0.41875,
+      "id_lookup_copy_exact": 0.41875,
+      "payload_copy_exact": 0,
+      "memory_state_bytes": 2833
+    },
+    {
+      "seed": 26017,
+      "value_split": "seen_values",
+      "route": "sgtm_payload",
+      "retrieval_accuracy": 0.41875,
+      "id_lookup_copy_exact": 0.41875,
+      "payload_copy_exact": 0.41875,
+      "memory_state_bytes": 4806.25
+    },
+    {
+      "seed": 26017,
+      "value_split": "seen_values",
+      "route": "edrn_v11",
+      "retrieval_accuracy": 0.28125,
+      "id_lookup_copy_exact": 0.28125,
+      "payload_copy_exact": 0,
+      "memory_state_bytes": 2433
+    },
+    {
+      "seed": 26017,
+      "value_split": "seen_values",
+      "route": "edrn_payload",
+      "retrieval_accuracy": 0.28125,
+      "id_lookup_copy_exact": 0.28125,
+      "payload_copy_exact": 0.28125,
+      "memory_state_bytes": 4403
+    },
+    {
+      "seed": 26017,
+      "value_split": "heldout_values",
+      "route": "sgtm_v02",
+      "retrieval_accuracy": 0.36875,
+      "id_lookup_copy_exact": 0.36875,
+      "payload_copy_exact": 0,
+      "memory_state_bytes": 2833
+    },
+    {
+      "seed": 26017,
+      "value_split": "heldout_values",
+      "route": "sgtm_payload",
+      "retrieval_accuracy": 0.36875,
+      "id_lookup_copy_exact": 0.36875,
+      "payload_copy_exact": 0.36875,
+      "memory_state_bytes": 4815.75
+    },
+    {
+      "seed": 26017,
+      "value_split": "heldout_values",
+      "route": "edrn_v11",
+      "retrieval_accuracy": 0.23125,
+      "id_lookup_copy_exact": 0.23125,
+      "payload_copy_exact": 0,
+      "memory_state_bytes": 2433
+    },
+    {
+      "seed": 26017,
+      "value_split": "heldout_values",
+      "route": "edrn_payload",
+      "retrieval_accuracy": 0.23125,
+      "id_lookup_copy_exact": 0.23125,
+      "payload_copy_exact": 0.23125,
+      "memory_state_bytes": 4416.75
+    },
+    {
+      "seed": 26023,
+      "value_split": "seen_values",
+      "route": "sgtm_v02",
+      "retrieval_accuracy": 0.425,
+      "id_lookup_copy_exact": 0.425,
+      "payload_copy_exact": 0,
+      "memory_state_bytes": 2833
+    },
+    {
+      "seed": 26023,
+      "value_split": "seen_values",
+      "route": "sgtm_payload",
+      "retrieval_accuracy": 0.425,
+      "id_lookup_copy_exact": 0.425,
+      "payload_copy_exact": 0.425,
+      "memory_state_bytes": 4797.5
+    },
+    {
+      "seed": 26023,
+      "value_split": "seen_values",
+      "route": "edrn_v11",
+      "retrieval_accuracy": 0.275,
+      "id_lookup_copy_exact": 0.275,
+      "payload_copy_exact": 0,
+      "memory_state_bytes": 2433
+    },
+    {
+      "seed": 26023,
+      "value_split": "seen_values",
+      "route": "edrn_payload",
+      "retrieval_accuracy": 0.275,
+      "id_lookup_copy_exact": 0.275,
+      "payload_copy_exact": 0.275,
+      "memory_state_bytes": 4397.75
+    },
+    {
+      "seed": 26023,
+      "value_split": "heldout_values",
+      "route": "sgtm_v02",
+      "retrieval_accuracy": 0.4,
+      "id_lookup_copy_exact": 0.4,
+      "payload_copy_exact": 0,
+      "memory_state_bytes": 2833
+    },
+    {
+      "seed": 26023,
+      "value_split": "heldout_values",
+      "route": "sgtm_payload",
+      "retrieval_accuracy": 0.4,
+      "id_lookup_copy_exact": 0.4,
+      "payload_copy_exact": 0.4,
+      "memory_state_bytes": 4818.5
+    },
+    {
+      "seed": 26023,
+      "value_split": "heldout_values",
+      "route": "edrn_v11",
+      "retrieval_accuracy": 0.3,
+      "id_lookup_copy_exact": 0.3,
+      "payload_copy_exact": 0,
+      "memory_state_bytes": 2433
+    },
+    {
+      "seed": 26023,
+      "value_split": "heldout_values",
+      "route": "edrn_payload",
+      "retrieval_accuracy": 0.3,
+      "id_lookup_copy_exact": 0.3,
+      "payload_copy_exact": 0.3,
+      "memory_state_bytes": 4419.25
+    },
+    {
+      "seed": 26029,
+      "value_split": "seen_values",
+      "route": "sgtm_v02",
+      "retrieval_accuracy": 0.3625,
+      "id_lookup_copy_exact": 0.3625,
+      "payload_copy_exact": 0,
+      "memory_state_bytes": 2833
+    },
+    {
+      "seed": 26029,
+      "value_split": "seen_values",
+      "route": "sgtm_payload",
+      "retrieval_accuracy": 0.3625,
+      "id_lookup_copy_exact": 0.3625,
+      "payload_copy_exact": 0.3625,
+      "memory_state_bytes": 4795.25
+    },
+    {
+      "seed": 26029,
+      "value_split": "seen_values",
+      "route": "edrn_v11",
+      "retrieval_accuracy": 0.24375,
+      "id_lookup_copy_exact": 0.24375,
+      "payload_copy_exact": 0,
+      "memory_state_bytes": 2433
+    },
+    {
+      "seed": 26029,
+      "value_split": "seen_values",
+      "route": "edrn_payload",
+      "retrieval_accuracy": 0.24375,
+      "id_lookup_copy_exact": 0.24375,
+      "payload_copy_exact": 0.24375,
+      "memory_state_bytes": 4397.25
+    },
+    {
+      "seed": 26029,
+      "value_split": "heldout_values",
+      "route": "sgtm_v02",
+      "retrieval_accuracy": 0.3875,
+      "id_lookup_copy_exact": 0.3875,
+      "payload_copy_exact": 0,
+      "memory_state_bytes": 2833
+    },
+    {
+      "seed": 26029,
+      "value_split": "heldout_values",
+      "route": "sgtm_payload",
+      "retrieval_accuracy": 0.3875,
+      "id_lookup_copy_exact": 0.3875,
+      "payload_copy_exact": 0.3875,
+      "memory_state_bytes": 4822.5
+    },
+    {
+      "seed": 26029,
+      "value_split": "heldout_values",
+      "route": "edrn_v11",
+      "retrieval_accuracy": 0.26875,
+      "id_lookup_copy_exact": 0.26875,
+      "payload_copy_exact": 0,
+      "memory_state_bytes": 2433
+    },
+    {
+      "seed": 26029,
+      "value_split": "heldout_values",
+      "route": "edrn_payload",
+      "retrieval_accuracy": 0.26875,
+      "id_lookup_copy_exact": 0.26875,
+      "payload_copy_exact": 0.26875,
+      "memory_state_bytes": 4422.75
+    }
+  ],
+  "n_query_records": 8000,
+  "shared_value_lexicon_bytes": 1014,
+  "limitations": [
+    "Deterministic retrieval/readout diagnostic, not a learned byte decoder or natural language model.",
+    "Value IDs are extracted with a fixed lexicon; source/date fields use rule-based parsing; the text parser predicts subject/query fields.",
+    "Byte payload sidecar mirrors committed IDs and therefore includes categorical arbitration state plus stored UTF-8 payload; it is not yet a replacement memory core."
+  ]
+}

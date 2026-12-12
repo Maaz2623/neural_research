@@ -14,6 +14,23 @@ From this directory, run a Markov diagnostic with `.venv\Scripts\python.exe scri
 
 The first trainable suite includes vanilla RNN, GRU, LSTM, and compact causal Transformer baselines. Experiments currently cover synthetic delayed copy only. CPU measurements should not be extrapolated to GPU or language workloads.
 
+## Fast-weight memory experiments V27–V30
+
+These runs compare additive, delta, and covariance-preconditioned fast weights on synthetic key-value recall, then test static, residual, and prequential memory over byte-GRU states. The covariance-preconditioned direction is an implementation of published IA-DeltaNet, not a novel update rule. Each runner accepts a JSON config and writes timestamped raw results, a report, and an SVG summary; the byte-GRU runs also save checkpoints. Report/plot renderers can be rerun against preserved raw JSON.
+
+The V27–V30 raw records were generated with Python 3.13.4, PyTorch 2.15.0+cpu, and NumPy 2.3.0 on an 8-logical-CPU Windows host. Use a matching environment when comparing measured timings; the older project `.venv` noted above is not the interpreter recorded in these runs.
+
+```powershell
+python scripts/run_m02_fast_weight_interference_v27.py --config experiment_configs/m02_fast_weight_interference_v27_pilot.json
+python scripts/run_m02_fast_weight_interference_v27.py --config experiment_configs/m02_fast_weight_interference_v27r1_rank_feasible.json
+python scripts/run_m02_fast_weight_interference_v27.py --config experiment_configs/m02_fast_weight_interference_v27r2_fresh_seed_replication.json
+python scripts/run_m02_fast_weight_natural_text_v28.py --config experiment_configs/m02_fast_weight_natural_text_v28.json
+python scripts/run_m02_fast_weight_residual_memory_v29.py --config experiment_configs/m02_fast_weight_residual_memory_v29.json
+python scripts/run_m02_online_residual_memory_v30.py --config experiment_configs/m02_online_residual_memory_v30.json
+```
+
+See `CURRENT_STATUS.md` for the current decision and roadmap estimate, `RESEARCH_LOG.md` for the full research record, and the dated experiment reports for measured limitations.
+
 ## First language bridge
 
 The Milestone 8 synthetic text bridge trains bidirectional-GRU event parsers and sends their predictions to online memory. Reproduce the initial pilot with `.venv\Scripts\python.exe scripts/run_m08_synthetic_text_memory_v01.py` and the denser, shifting-noise follow-up with `.venv\Scripts\python.exe scripts/run_m08_synthetic_text_memory_v02.py`. Runs write timestamped reports, raw records and graphs; `results/leaderboard/language_bridge.csv` accumulates comparisons. These are synthetic-template interface experiments, not natural-language or LLM results. See the versioned parser descriptions under `architectures/experimental/`.

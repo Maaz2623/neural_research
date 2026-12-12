@@ -1,3 +1,287 @@
+# Research log — fast-weight memory from synthetic recall to byte language — 2026-12-13
+
+## V27: correlation, revision, and capacity screen
+
+**Question:** do covariance-aware delta writes preserve associations under correlated keys and revisions?
+
+**Literature/novelty check:** the diagonal and full-covariance directions are the same update family as published Interference-Aware DeltaNet (IA-DeltaNet), which derives `u = C⁻¹k / (kᵀC⁻¹k)` and a diagonal approximation. This cycle tests those established rules in our regimes; it does not introduce them. See `docs/fast_weight_memory_related_work.md` and [the IA-DeltaNet paper](https://arxiv.org/abs/2611.34985).
+
+**V27 over-capacity pilot:** five seeds, 64 arbitrary keys in 16 dimensions, eight revised keys. The setup is a stress pilot because low revised-key accuracy mixes update interference with limited readout capacity. The first invocation stopped before measurements because `zipf_exponent` was absent; the next computed stream metrics but failed before artifact writing because threshold fields were absent. Both were runner/configuration failures, not experiment results. The corrected pilot was executed and preserved. It is not used to rank update rules.
+
+**V27R1 rank-feasible screen:** five fresh seeds, 16 keys/16 dimensions, four revisions. At correlation 0.0/0.5/0.85, standard delta unchanged-key retention was 1.000/1.000/0.983; full-covariance delta was 1.000/1.000/1.000. Revised-key accuracy for standard delta was **0.80/0.75/0.65**, versus **1.00/1.00/0.95** for full covariance, paired mean gains **+0.20/+0.25/+0.30**. The full-covariance route tied or improved in all 15 paired cases. However, its predeclared gate required old-key retention gains, and retention was already at ceiling, so the rule failed. Full covariance used 2,304 state bytes vs 1,280 for delta and updated at about 19 μs/event vs 8 μs.
+
+**V27R2 fresh-seed replication:** the revised-key gains were +0.10/+0.15/+0.25 at correlation 0.0/0.5/0.85. A ≥0.15 gain occurred on 2/5, 3/5, and 4/5 seeds, respectively; retention was 1.000 for both routes. The predeclared rule required the gain in at least two profiles and passed only 1/3 profiles. Thus the signal is limited to highly correlated keys. It is not a general associative-memory win.
+
+## V28–V30: language task transfer and decision
+
+**V28 static frozen-state memory:** train a 13,056-parameter 20-unit byte-GRU on 80% of Tiny Shakespeare; fit additive, delta, diagonal, and full-covariance memories from normalized GRU states sampled every 32 bytes; fit one positive logit scale on the next 10%, evaluate the final 10% every 16 bytes. Five seeds. GRU NLL was **3.21675 ± 0.02718 nats/byte**, accuracy **16.80% ± 0.98%**. Every memory selected α=0 on every seed, exactly matching the GRU. Memory-only accuracy ranged 5.70–14.70%, below the GRU. Preconditioned writes added 80 B or 1,600 B and were slower. **Hypothesis failed:** this frozen hidden-state linear readout did not carry useful next-byte information.
+
+**V29 independent residual memory:** GRU training 70%, residual memory fit on a separate 70–80% block the GRU never trained on, calibration 80–90%, untouched final 10%. Six label/residual update variants, five fresh seeds. Every route selected α=0. GRU/test fused NLL was **3.20630 ± 0.04196** and accuracy **16.71% ± 1.45%**. Standalone memory accuracy stayed below the GRU. **Hypothesis failed:** removing in-sample residual bias did not make the memory useful.
+
+**V30 prequential residual memory:** same 70/10/10/10 split; after scoring each sampled byte, reveal that true byte and update a bounded fast state; calibration/test states were reset to the same memory-fit checkpoint. Four update rules, five fresh seeds. Every route again selected α=0. Final-tail NLL remained **3.23730 ± 0.03270**, accuracy **16.89% ± 1.88%**, exactly matching GRU-only. Full-covariance memory state was 22,080 B; test-time update cost averaged about 72 μs per sampled update. **Hypothesis failed:** teacher-forced online updates did not provide useful prediction signal in this interface. The run wrote all five per-seed rows and raw JSON; a typo in report assembly (`np.__version()` call) stopped the first report step. The typo was corrected and a separate renderer produced the report, plot, and leaderboard without rerunning or altering measurements.
+
+**Decision:** stop iterating on post-hoc linear fast-weight memories over frozen GRU keys. The data show an address/representation mismatch for this setup; they do not rule out all continual-learning architectures. The full-covariance write method is published IA-DeltaNet. No language-model baseline was beaten, no generation-quality test was run, and the roadmap remains **41.5% complete / 58.5% remaining**.
+
+## Artifact index
+
+- V27 pilot: `experiments/milestone_02/M02-FAST-WEIGHT-INTERFERENCE-V27-PILOT-OVERCAPACITY_20261213_010515.md`; raw JSON and SVG share the same stem.
+- V27R1: report/raw/plot stem `M02-FAST-WEIGHT-INTERFERENCE-V27R1-RANK-FEASIBLE_20261213_010542`; config `experiment_configs/m02_fast_weight_interference_v27r1_rank_feasible.json`.
+- V27R2: report/raw/plot stem `M02-FAST-WEIGHT-INTERFERENCE-V27R2-FRESH-SEED-REPLICATION_20261213_010749`; config `experiment_configs/m02_fast_weight_interference_v27r2_fresh_seed_replication.json`.
+- V28: report/raw/plot stem `M02-FAST-WEIGHT-NATURAL-TEXT-V28_20261213_011405`; config `experiment_configs/m02_fast_weight_natural_text_v28.json`.
+- V29: report/raw/plot stem `M02-FAST-WEIGHT-RESIDUAL-MEMORY-V29_20261213_011953`; config `experiment_configs/m02_fast_weight_residual_memory_v29.json`.
+- V30: report/raw/plot stem `M02-ONLINE-RESIDUAL-MEMORY-V30_20261213_012551`; config `experiment_configs/m02_online_residual_memory_v30.json`.
+
+## Next experiment
+
+V31 should jointly train the address representation with the memory objective. Compare frozen GRU keys, a trainable low-rank key projection, and jointly learned memory on the same chronological byte task, with GRU-only and established n-gram/nearest-neighbor controls. Require an untouched-tail NLL gain and account for parameter, compute, memory, and latency costs before any generation follow-up.
+
+---
+
+# Research log — unlabeled target normalization V26 — 2026-12-13
+
+## Question and hypothesis
+
+V25 showed asymmetric cross-corpus transfer. V26 tests whether target-only, unlabeled feature mean/scale adaptation can stabilize the failing Frankenstein→Shakespeare direction while leaving the NLL-trained gate weights frozen. This is transductive covariate adaptation: it uses target calibration inputs, not labels. The predeclared success rule requires ≥0.005 nats/byte improvement over source normalization, fixed α=.93, and source-calibrated scalar on at least four of five seeds in the primary direction.
+
+## Protocol
+
+Five new seeds `[27601, 27607, 27613, 27617, 27623]`, both Frankenstein↔Shakespeare directions, same chronological 80/10/10 splits, 120-step 16,192-parameter byte-GRU and compact order-4 count index. A 145-parameter seven-feature gate was fitted on source calibration labels. It was evaluated with either source calibration mean/scale or target calibration mean/scale; target scaling consumed 14,264 (Frankenstein) or 37,148 (Shakespeare) feature rows with no target labels. Controls: GRU-only, fixed .93, source-fitted scalar. Every third byte sampled. Gate weights remain frozen during target evaluation.
+
+## Results
+
+**Primary Frankenstein→Shakespeare:** target-normalized gate NLL **1.95212 ± 0.00642**, versus source-normalized **1.98898 ± 0.04357**, fixed **2.00068 ± 0.00567**, and scalar **1.99167 ± 0.00574**. It beat fixed and scalar by ≥.005 on 5/5 seeds, but beat source normalization by ≥.005 on only 3/5. The paired mean difference target-normalized minus source-normalized was **−0.03686 ± 0.04010**; the compound predeclared criterion therefore failed. NLL seed SD fell from 0.04357 to 0.00642, a substantial stability signal.
+
+**Reverse Shakespeare→Frankenstein:** target-normalized gate NLL **1.49589 ± 0.00201**, source-normalized **1.49709 ± 0.00519**, fixed **1.53911 ± 0.00143**, scalar **1.53795 ± 0.00166**. Target normalization beat source normalization by ≥.005 on only 1/5 seeds; it beat fixed and scalar on 5/5. The mean target-vs-source difference was −0.00120 ± 0.00566.
+
+Across both directions accuracy remained unchanged (about 49.1% on Shakespeare and 56.3% on Frankenstein). The gate's main effect is better NLL calibration from the existing non-neural n-gram sidecar. Feature mean shift was higher in Frankenstein→Shakespeare (0.581 source-standardized units) than reverse (0.401), but the two-corpus analysis cannot prove this caused the effect.
+
+## Decision and next direction
+
+**Hypothesis partially supported, predeclared criterion failed.** Unlabeled target scaling beat fixed/scalar controls robustly and stabilized the weak direction, but did not reliably outperform source scaling. It does not establish a new primitive, better accuracy, open-ended generation quality, or an LLM architecture advantage. The adaptor itself is established prior work (see `docs/retrieval_fusion_related_work.md`). Roadmap remains **41.5% complete / 58.5% remaining**.
+
+**V27:** leave the retrieval gate family and return to the computational memory primitive. Compare additive fast weights, standard delta-rule updates, and a diagonal covariance-preconditioned write direction on controlled correlated key-value streams with revisions and distractors. Report exact recall, old-key retention, update latency and memory bytes. Recent *Interference-Aware DeltaNet for Streaming Data* (October 2026) derives the covariance-preconditioned write direction but evaluates it in streaming video; our experiment should test the mechanism in a small associative-recall regime, then carry a winner into byte-LM generation only if it clears the memory baselines. *Integral DeltaNet* and TTT/Titans also show dual-state or test-time-learned memory are established areas, so no generic fast/slow or online-update novelty claim is justified.
+
+Artifacts: config `experiment_configs/natural_text_target_norm_nll_gate_v26.json`, runner `scripts/run_natural_text_target_norm_nll_gate_v26.py`, report/raw/plot stem `NATURAL-TEXT-UNSUPERVISED-TARGET-NORMALIZATION-GATE-V26_20261213_004840`, leaderboard `results/leaderboard/natural_text_target_norm_gate_v26.csv`.
+
+---
+
+# Research log — reciprocal frozen-gate transfer V25 — 2026-12-13
+
+## Research context
+
+Literature review found that adaptive retrieval interpolation is established: Pointer Sentinel mixtures combine an RNN softmax and pointer distribution; neural-cache LMs interpolate recent-context memory; and the 2021 retrieval-adaptor work trains a small MLP on neural/count features to maximize the interpolated likelihood with a frozen LM. V24 therefore is not a new fusion architecture. The open research question here is narrower: does a likelihood-trained gate transfer across corpora without target labels? A later generation-quality test is necessary because lower perplexity alone does not ensure better open-ended text.
+
+## Experiment
+
+Trained separate 16,192-parameter GRUs and compact variable-order n-gram indices on the first 80% of Frankenstein (428,891 bytes) and Tiny Shakespeare (1,115,394 bytes). For each of five fresh seeds `[27501, 27503, 27507, 27511, 27517]`, fit gate weights and feature scaling on one source's next 10%, freeze them, and evaluate on the other corpus's final 10%. Reversed source/target roles. The target corpus's calibration labels were not used. Each segment sampled every third byte. Seven de-duplicated features: log support, top share, selected order, GRU entropy, memory entropy, KL disagreement, and argmax agreement. Controls: target GRU-only, fixed α=.93, and source-calibrated scalar α. The first runner invocation aborted after one seed during progress printing due a `flush` keyword typo and wrote no raw result; it was excluded. The corrected invocation completed and preserved all five seeds.
+
+## Results
+
+**Shakespeare→Frankenstein:** feature gate NLL **1.50062 ± 0.00843** vs fixed .93 **1.54022 ± 0.00076** and transferred scalar **1.53916 ± 0.00078**. Paired differences were **−0.03960 ± 0.00824** vs fixed and **−0.03854 ± 0.00823** vs scalar; ≥.005-nat improvement on 5/5 seeds for both. Accuracy was 56.27%, essentially equal to controls.
+
+**Frankenstein→Shakespeare:** feature gate NLL **1.98680 ± 0.03137** vs fixed .93 **2.00035 ± 0.00519** and scalar **1.99180 ± 0.00527**. Paired differences were **−0.01356 ± 0.02854** vs fixed and **−0.00500 ± 0.02858** vs scalar. It beat fixed on 3/5 seeds (≥.005 on 3/5) and beat the scalar on 3/5 (≥.005 on only 2/5), so this direction fails the predeclared ≥4/5 threshold. Accuracy stayed about 49.09% with no clear gain.
+
+Each source gate improved its own untouched temporal tail: Frankenstein feature gate/scalar NLL 1.49278/1.53881; Shakespeare 1.89658/1.98264. The weak direction therefore looks like transfer asymmetry, not an inability to fit the source calibration data. The target feature distribution's mean absolute source-standardized mean shift was 0.579 from Frankenstein→Shakespeare and 0.318 in reverse, consistent with (but not proving) a feature-distribution explanation.
+
+## Decision and next experiment
+
+**Hypothesis partially supported:** cross-corpus feature gating works Shakespeare→Frankenstein, but the reciprocal direction is not reliable. The broad zero-shot transfer claim failed. N-gram retrieval still beats GRU-only by a large margin, but that result is the established non-neural sidecar. No architecture breakthrough, broad generalization, or free-generation quality is established; roadmap stays **41.5% complete / 58.5% remaining**.
+
+**V26:** test unlabeled target-statistic normalization. Keep source gate weights frozen, but compare (1) source-corpus feature mean/scale (V25), (2) target-corpus mean/scale from its calibration inputs only, (3) fixed α=.93, and (4) source-fitted scalar. Focus on Frankenstein→Shakespeare and retain the reverse as positive control. Use fresh paired seeds and never use target labels for normalization. If that fails, the current feature gate is corpus-specific; pivot to a different memory representation rather than piling on more gate complexity.
+
+Related work: `docs/retrieval_fusion_related_work.md`. Artifacts: config `experiment_configs/natural_text_nll_gate_transfer_v25.json`, runner `scripts/run_natural_text_nll_gate_transfer_v25.py`, report/raw/plot stem `NATURAL-TEXT-NLL-GATE-CROSS-CORPUS-TRANSFER-V25_20261213_003648`, leaderboard `results/leaderboard/natural_text_nll_gate_transfer_v25.csv`.
+
+---
+
+# Research log — NLL-trained fusion gate V24 — 2026-12-13
+
+## Question and hypothesis
+
+V23 showed that predicted memory top-1 correctness is not a suitable retrieval mixture coefficient: applying it directly increased byte-GRU NLL by 0.204 nats/byte. V24 instead asks whether a small context gate trained on next-byte NLL can improve over a fixed mixture and a scalar mixture fitted to the same calibration data. Hypothesis: memory support/entropy and GRU-memory disagreement contain context-level evidence about optimal log-loss interpolation.
+
+## Protocol
+
+Frankenstein (428,891 bytes) was split chronologically 80/10/10: GRU and compact variable-order n-gram index trained from the first 343,112 bytes; gate and scalar tuned on the next 42,889; final 42,890 bytes untouched. Each seed evaluated every third byte on calibration/test windows (14,264 and 14,265 targets). Five paired seeds `[27401, 27407, 27409, 27427, 27431]`. GRU: 16,192 parameters, hidden 24, 120 AdamW steps, batch 16, context 96. Gate: 16 hidden tanh units, 100 AdamW steps, 161 total parameters. Routes: GRU-only, fixed α 0.20/0.50/0.70/0.93, calibration-optimized one-parameter scalar, and feature MLP. Eight input columns were log support, memory entropy, top-byte share, selected order, GRU entropy, memory entropy a second time, KL(p_GRU‖p_mem), and argmax agreement. The duplicated entropy column is an implementation redundancy and must be removed in V25. No test targets enter the gate fit.
+
+## Results
+
+Final-tail NLL mean ± sample SD across seeds: GRU-only 3.14572 ± 0.01355; fixed .93 1.54014 ± 0.00121; scalar fit 1.53870 ± 0.00127; feature gate 1.49253 ± 0.00127 nats/byte. Feature gate minus fixed .93 was **−0.04761 ± 0.00039** and feature gate minus scalar was **−0.04617 ± 0.00042**, better 5/5 seeds for each comparison. The mean learned α was .916 ± .001. Byte accuracy remained essentially unchanged at 56.31% versus fixed .93 at 56.32%. Index payload estimate averaged 1.50 MB; post-build RSS increase 4.42 ± 1.01 MB. Per seed: index build 1.64 ± .17s, GRU fit 4.56 ± .29s, gate fit 1.95 ± .19s, and batched GRU+index test inference 1.42 ± .14s for ~14.3k positions. Python 3.13.4, PyTorch 2.15.0+cpu, NumPy 2.3.0, Windows CPU-only host. Peak RSS was not measured; a mislabeled end-RSS field was corrected in the raw record.
+
+## Interpretation and next decision
+
+**Supported:** optimizing the actual next-byte log-loss objective with context features improves same-corpus retrieval fusion beyond a constant α on this split. **Not supported:** increased byte accuracy, cross-corpus generalization, improved neuron representation, or a language-model architecture breakthrough. The n-gram sidecar remains non-neural; same-book continuation statistics dominate the model. Test positions are correlated and only every third byte was sampled. Roadmap remains **41.5% complete / 58.5% remaining**.
+
+**Next experiment V25:** fit gate normalization/weights and the scalar on source corpus calibration only, freeze both, and transfer to the other corpus with a separately trained target GRU and target-only training index. Run both Frankenstein→Shakespeare and Shakespeare→Frankenstein on five fresh paired seeds, compare with target fixed α=.93, and remove the duplicate entropy feature. Keep the direction-specific results separate. Require the feature gate to improve over the transferred scalar and fixed mix in both directions before considering a fresh-text replication.
+
+Artifacts: config `experiment_configs/natural_text_nll_calibrated_fusion_v24.json`; runner `scripts/run_natural_text_nll_calibrated_fusion_v24.py`; renderer `scripts/render_natural_text_nll_fusion_v24.py`; report/raw/plot stem `NATURAL-TEXT-NLL-CALIBRATED-FUSION-FRANKENSTEIN-V24_20261213_002052`; isolated leaderboard `results/leaderboard/natural_text_nll_gate_v24.csv`.
+
+---
+
+# Research log — reliability diagnostic and transferred gate V22/V23 — 2026-12-12
+
+## V22: does index confidence predict retrieval correctness?
+
+Built compact variable-order byte n-gram counts on the first 75% of Tiny Shakespeare and Frankenstein. Fit logistic regression on positions 75–90%, test on the final 10%. Features: log support, normalized entropy, top-byte share, and selected n-gram order; no current target used as an input. On the final segment, logistic predictor Brier/ECE/AUC were 0.1851/0.0271/0.7961 on Shakespeare and 0.1712/0.0203/0.8221 on Frankenstein. Raw top-share Brier/ECE were 0.2095/0.0927 and 0.1751/0.0503. Cross-corpus AUC was 0.8198 Shakespeare→Frankenstein and 0.7892 Frankenstein→Shakespeare.
+
+Accuracy stratification: low-entropy contexts were 66.6% correct Shakespeare and 75.7% Frankenstein; high-entropy contexts 31.3% and 30.4%. Backoff contexts were 24.0% correct in Shakespeare and 47.8% Frankenstein, lower than exact-order hits (50.7% / 56.6%). This shows confidence features predict *memory top-1 correctness* out of time and transfer between these corpora. It does not yet show that these features improve GRU-memory fusion.
+
+## V23: transfer reliability prediction into a byte-GRU
+
+Used the predictor fitted on Shakespeare’s calibration segment, froze its normalization and weights, and applied its predicted correctness probability directly as the memory mixture coefficient in a Frankenstein byte-GRU. Five fresh paired seeds, same split/training budget, fixed 0.93 backoff comparator. Transferred gate mean weight was 0.544. NLL was 1.7074 ± 0.0041 vs fixed 0.93 backoff 1.5034 ± 0.0008; paired harm +0.2040 ± 0.0044 nats/byte, worse 5/5 seeds. It still beat GRU-only 3.1475 by ~1.44 nats/byte, but the established count memory is doing the work.
+
+**Hypothesis supported:** content features forecast memory top-1 reliability across temporal and corpus shifts. **Hypothesis rejected:** top-1 reliability probability is itself a good probability-interpolation weight. The objective mismatch is direct: even a correct argmax may have a diffuse memory distribution, and mixture utility depends on the GRU distribution and target log loss, not just top-1 correctness.
+
+V20/V21 had also found the learned MLP gates converging near fixed 0.93 and failing to improve NLL. V23 sharply worsened quality when it mapped reliability probability directly to alpha. We should not repeat this gate unchanged.
+
+**Next experiment:** train a gate to optimize next-byte log loss from target-excluded training/calibration positions. Candidate features should include memory distribution entropy, GRU entropy, KL/disagreement between the two distributions, support, fallback order, and reliability probability. Tune on a calibration segment, freeze, then evaluate later untouched bytes and transfer to another corpus. Compare with fixed alpha 0.2/0.7/0.93 and no memory; include parameter, build, train, inference, and memory costs. If none of the gates beats fixed backoff, stop gating and pivot to a learned associative memory core.
+
+No roadmap change. Count-based retrieval is still the only route that beats the tiny GRU baseline; no new neuron or learned language architecture has beaten an established baseline. Roadmap remains 41.5% complete, 58.5% remaining.
+
+Artifacts: V22 `scripts/run_natural_text_retrieval_reliability_v22.py`, config `experiment_configs/natural_text_retrieval_reliability_v22.json`, raw/report `NATURAL-TEXT-RETRIEVAL-RELIABILITY-V22_20261212_235005`; V23 config `experiment_configs/natural_text_cross_corpus_reliability_gate_frankenstein_v23.json`, shared LM runner `scripts/run_natural_text_gated_retrieval_lm_v01.py`, raw/report `NATURAL-TEXT-CROSS-CORPUS-RELIABILITY-GATE-FRANKENSTEIN-V23_20261212_235122`; leaderboard `results/leaderboard/natural_text_reliability_gate_v23.csv`.
+
+---
+
+# Research log — learned retrieval fusion V20/V21 — 2026-12-12
+
+## Research question
+
+Can a learned confidence gate outperform a fixed 0.93 interpolation when using the compact causal byte n-gram memory on Frankenstein? Prior work showed corpus-dependent learned-vs-fixed behavior and mean learned gates near 0.93. The current retrieval model has high support and exact fallback coverage, so it is important to test rather than assume learned adaptation improves it.
+
+## V20: learned gate on exact-order retrieval
+
+Five fresh seeds [27101, 27107, 27113, 27119, 27127], same 90/10 Frankenstein split, byte-GRU hidden 24, 120 updates and compact index. Learned gate exact route mean NLL was 1.5366 ± 0.0025; fixed exact 0.93 was 1.5354 ± 0.0002; fixed variable-order backoff was 1.5040 ± 0.0004. Learned minus fixed exact was +0.00116 ± 0.00260 nats/byte; learned minus backoff +0.03260 ± 0.00276. Mean gate on available retrieval was 0.921. Predeclared backoff improvement gate failed. Interpretation: no useful gate adaptation and its route had no fallback distribution.
+
+## V21: learned gate receives the same backoff memory
+
+Corrected runner to provide variable-order fallback features to a learned-backoff route, then ran five fresh seeds [27201, 27203, 27211, 27217, 27221]. Fixed backoff NLL was 1.5041 ± 0.0007; learned-backoff gate NLL was 1.5050 ± 0.0027. Paired delta learned−fixed was +0.00084 ± 0.00219; learned was better on 1/5 seeds and the predeclared 0.005 gain on ≥4 seeds failed. Mean gate on available memories was 0.926, close to fixed 0.93. The gate added 481 parameters and showed no NLL benefit. This rejects the current learned gate architecture at this training budget; it does not reject all adaptive memory or reliability learning.
+
+## Cycle interpretation
+
+- **Tested:** learned mixing of recurrent LM probabilities and exact/backoff count memory.
+- **Actually happened:** fixed 0.93 matched or narrowly beat learned gating; both retrieval routes strongly beat the tiny GRU-only byte baseline on this text split.
+- **Hypothesis failed:** the existing MLP gate did not learn a helpful context-dependent weight and mostly reproduced the fixed mix.
+- **Improvement:** V21 corrected a comparison mismatch by giving the learned gate the same fallback distribution as its fixed comparator.
+- **Established baseline:** retrieval sidecar beats GRU-only NLL here; the candidate learned gate did not beat fixed retrieval.
+- **Next:** analyze per-context memory utility/correctness against support and entropy; train a calibrated reliability predictor only with target-excluded training signals and test on held-out windows and a fresh corpus. If no gain, pivot from n-gram sidecars to a learned associative memory.
+
+No roadmap percentage change: the language-quality gain is from a non-neural n-gram sidecar and no learned new primitive has beaten a baseline. Overall heuristic roadmap remains 41.5% complete, 58.5% remaining.
+
+Artifacts: configs `experiment_configs/natural_text_compact_learned_fusion_frankenstein_v20.json`, `experiment_configs/natural_text_learned_backoff_fusion_frankenstein_v21.json`; shared runner `scripts/run_natural_text_gated_retrieval_lm_v01.py`; V20/V21 reports/raw/plots use stems `NATURAL-TEXT-COMPACT-LEARNED-FUSION-FRANKENSTEIN-V20_20261212_230523` and `NATURAL-TEXT-LEARNED-BACKOFF-FUSION-FRANKENSTEIN-V21_20261212_230935`.
+
+---
+
+# Research log — compact retrieval on a second corpus V19 — 2026-12-12
+
+Applied `CompactOpenAddressByteNgramV01` to Frankenstein byte text using a chronological 90/10 split, five seeds [2201, 2203, 2207, 2213, 2221], the same GRU size (16,192 parameters), 120 updates and the same three routes as the prior packed-index run. The previous reference was recorded under Python 3.11.18 / NumPy 2.4.6; V19 used Python 3.13.4 / NumPy 2.3.0. Treat the comparison as an NLL replication, not a matched speed/memory comparison.
+
+V19 NLL matched the stored reference per seed: no-retrieval 3.152807, fixed mix 1.535006, backoff 1.503801 nats/byte. Backoff versus the compact-index GRU-only route improved −1.64901 ± 0.01829 nats/byte (five seeds); variable-order fallback improved over exact-order fixed retrieval by −0.03121 ± 0.00061. Coverage 100%, fallback used 2.05% of bytes. The compact table held 385,997 order-4 observations, 25,658 exact-order contexts, and 8,450 shorter-order contexts; estimated payload 1,542,052 B, measured RSS increase 7.39 MB, build 2.24 s. No comparative efficiency claim on this corpus due the older reference environment.
+
+**Hypothesis:** compact lookup preserves count distributions, gating, and validation quality on a second corpus. **Outcome:** supported at this controlled scale. It is not a novel architecture win; the n-gram sidecar supplies retrieval and no online/continual update was tested. Roadmap remains 41.5% complete / 58.5% remaining.
+
+**Next:** test learned fusion and optimized batch lookups with compact memory on both Shakespeare and Frankenstein, then evaluate causal online document updates and retention. Compare memory, update/build cost, throughput, and held-out byte loss.
+
+Artifacts: runner `scripts/run_natural_text_gated_retrieval_lm_v01.py`; architecture `architectures/experimental/compact_open_address_byte_ngram_v01.py`; V19 config/report/raw `natural_text_compact_ngram_lm_frankenstein_v19` / `NATURAL-TEXT-COMPACT-NGRAM-LM-FRANKENSTEIN-V19_20261212_220509`; comparison note `experiments/milestone_08/NATURAL-TEXT-COMPACT-NGRAM-LM-FRANKENSTEIN-REPLICATION-V19R1.md`.
+
+---
+
+# Research log — compact n-gram memory in natural text V17/V18 — 2026-12-12
+
+## Question
+
+Can the compact open-address byte-context table preserve the causal retrieval benefit in a language-model training loop while reducing memory? The Shakespeare setup used the same chronological split (90/10), five seeds [2401, 2407, 2411, 2417, 2423], 120 updates, batch 16, context 96, hidden size 24, and 16,192 parameters in all GRUs. V17 used the new compact index; V18 reran the prior packed Python dictionary-count index in the same environment. Both use only training bytes in the index and subtract the current target occurrence during training lookup.
+
+## Results
+
+Validation NLL was identical seed by seed for every route between V17 and V18. Mean NLL: no retrieval 3.390016, fixed 0.93 retrieval mix 1.766141, variable-order backoff 1.734128 nats/byte. Backoff remained better than fixed retrieval by about 0.0320 nats/byte on this split, but that quality gain belongs to the fallback route and is inherited from the prior experiment.
+
+For either retrieval route, compact estimated index payload was 2,953,827 B vs 10,384,496 B (−71.6%). Measured RSS delta was 10,608,640 B vs 22,720,512 B (−53.3%). Compact build was 4.98s vs 3.55s (+40.5%). Backoff training averaged 8.52s vs 7.00s (+21.7%); validation inference averaged 7.26s vs 6.30s (+15.2%), decreasing throughput from 17,718 to 15,371 validation bytes/s. No trainable parameter count changed. Python / PyTorch / NumPy versions were matched between V17/V18; timestamps are 2026-12-12. RSS includes allocator effects.
+
+A 2 KB fixture compared compact vs reference distributions and retrieval stats for all combinations of target-exclusion on/off and backoff on/off; arrays were exactly equal.
+
+## Hypothesis outcome and decision
+
+**Supported:** packed open addressing preserves exact count-memory behavior while reducing index memory in this task. **Not supported:** the compact index is not a total efficiency improvement; its current Python lookup path costs more compute and time. The result is a useful low-memory Pareto candidate for a small byte-level generator, not a better language architecture. The n-gram sidecar is non-neural and fixed-mix; it does not establish semantic generalization, learned gating, long-context capability, or continuous learning. No roadmap percentage change; remains 41.5% complete.
+
+**Next:** test learned gating and batch/vectorized context lookups, then a second corpus and causal online index updates. Integrate further only if the memory reduction can be retained without an unacceptable throughput or text-quality penalty.
+
+**Artifacts:** V17 config `experiment_configs/natural_text_compact_ngram_lm_shakespeare_v17.json`, V18 recheck config `experiment_configs/natural_text_packed_ngram_lm_shakespeare_recheck_v18.json`, shared runner `scripts/run_natural_text_gated_retrieval_lm_v01.py`, index `architectures/experimental/compact_open_address_byte_ngram_v01.py`; reports `experiments/milestone_08/NATURAL-TEXT-COMPACT-NGRAM-LM-SHAKESPEARE-V17_20261212_215355.md`, `...PACKED-NGRAM-LM-SHAKESPEARE-RECHECK-V18_20261212_215822.md`, comparison `NATURAL-TEXT-COMPACT-NGRAM-INDEX-COMPARISON-V17R1.md`; raw and plots use the same IDs. Comparison CSV `results/leaderboard/natural_text_compact_index_comparison_v17.csv`.
+
+---
+
+# Research log — compact byte-arena index experiments V14–V16 — 2026-12-12
+
+## V14: Python digest buckets
+
+Tested bytearray payload storage with offset/length arrays and a Python dictionary from 64-bit digests to candidate IDs, with exact byte comparisons. On the same five-seed V13 streams, V14 returned the same answers as reference routes, and constant-hash buckets did not merge different strings. However, ordinary digest-bucket state was larger than dynamic interning (e.g., SGTM 48,466 vs 31,208 B at 200 unique strings) and slower to update (14.75 vs 6.58 μs/event). **Hypothesis rejected:** replacing bytes/list/dict interning with a Python digest dictionary alone does not make a compact store.
+
+## V15: packed linear hash scan
+
+Replaced the Python bucket map with packed arrays of hashes, offsets, and lengths. Exact output matched paired routes, including constant-hash mode. At 200 unique strings SGTM used 12,379 B vs 31,208 B for intern and 38,088 B for per-slot, but normal update cost was 18.11 μs/event vs 6.58 for intern. Forced collisions cost 72.30 μs/event. This shows a storage/compute tradeoff; O(U) scans become unattractive as U grows.
+
+## V16: compact open addressing
+
+Added parallel packed hash/ID arrays with linear probing, resizing at 70% load, and exact byte equality after hash matches. The first execution stopped before saving results because a duplicate lookup returned an ID where the caller expected a slot index; that return convention was corrected and the same five configured seeds were rerun successfully. No result artifact was written by the failed pass. Five seeds at 160 fact slots, initial unique counts 16/80/160, and 25% valid revisions followed by stale reports. Both ordinary BLAKE2b64 and constant-hash modes matched each paired representation's answers seedwise. At 200 observed unique values, SGTM estimated state was 16,995 B vs 31,208 B intern and 38,088 B per-slot; update costs were 9.50, 6.58, and 7.29 μs/event respectively. V15 linear scan was smaller (12,379 B) but slower (18.11 μs/event). Under constant-hash collisions V16 remained exact but updates took 83.26 μs/event. Query timings were ~2.75 μs open vs 2.29 μs intern; no general speed gain is shown. Python estimates exclude allocator fragmentation.
+
+The temporal-policy comparison remained unchanged: SGTM was 100% overall/revision exact, while EDRN was 75% overall and 0% on revised slots because it ignores validity timestamps in this stream. The byte representation is not the cause.
+
+**Decision:** keep V16 as the best balanced experimental storage candidate, not as a new language-model primitive yet. It reduces estimated state vs interning but has an update-cost penalty and a severe forced-collision slowdown. No established LM baseline was beaten; no LM roadmap credit.
+
+**Next:** integrate V16 into a byte-level language-generation task with recurring and held-out entity names. Compare the same GRU with and without retrieval using held-out byte loss, exact entity copying, throughput, memory, and retention after document updates.
+
+Artifacts: V14–V16 runners/configs under `scripts/` and `experiment_configs/`; reports/raw stem `M03-COMPACT-BYTE-ARENA-V14_20261212_212817`, `M03-COMPACT-BYTE-ARENA-LINEAR-V15_20261212_212930`, `M03-COMPACT-BYTE-ARENA-HASH-V16_20261212_213125`. Architecture note `architectures/experimental/COMPACT_BYTE_ARENA_V01.md`.
+
+---
+
+# Research log — corrected byte interning measurements and V13 conflict stress — 2026-12-12
+
+## Audit correction to initial V11/V12 reports
+
+The first intern-table estimator counted the same owned byte object once through the dictionary key and again through the reverse list. The first per-slot comparator also retained a reverse ID→bytes list it did not need. The initial V11/V12 reports are preserved, but their total state sizes and relative savings are superseded. Updated V11 runner counts aliased payload objects once. Updated V12 per-slot route retains the required bytes→ID input map and slot payloads, but no reverse table. Corrected reruns used the same configured seeds and protocols, creating timestamped replacement raw/report artifacts.
+
+Corrected V11 stress results remain behaviorally unchanged: dynamic intern exact output equals the categorical ID route exactly (EDRN 20%, SGTM 40%). State estimates are 4,313 B EDRN / 4,713 B SGTM, still above bare ID cores at 40 slots. Corrected V12 clean repeated facts achieved 100% exact answers at 40/160/640 slots. At 640 slots with 16 unique strings, EDRN intern/per-slot estimates were 18,113/47,725 B; SGTM were 23,313/52,925 B. This is a high-reuse storage result, no speed claim.
+
+## V13: high cardinality and stale-conflict stress
+
+**Question:** Does interning retain its storage edge as the number of unique strings grows, and do representations preserve memory-policy decisions under revisions? Five seeds used 160 slots and 16/80/160 initial unique values (the last condition used one unique string per slot), with two-source newer revisions on 25% of keys followed by two stale reports. Including revisions, 56/120/200 strings were observed.
+
+SGTM achieved 1.000 overall exact output and 1.000 revised-slot accuracy in all conditions; EDRN achieved 0.750 overall and 0.000 revised-slot accuracy while retaining 1.000 on stable slots. Interned and per-slot implementations matched outputs within each policy on all tested cases. This is the existing policy difference: EDRN ignores validity timestamps in this schedule, whereas SGTM rejects the stale reports. It is not an interning effect.
+
+At 56 unique values, SGTM used 12,296 B with interning vs 20,360 B with per-slot copies (40% lower); at 200 unique values, 31,237 vs 38,117 B (18% lower). EDRN showed similar pattern: 10,936 vs 19,000 B (42% lower) at 56 unique and 29,877 vs 36,757 B (19% lower) at 200. Measurements are Python object estimates, exclude allocator fragmentation, and have no demonstrated speed implication.
+
+**Decision:** retain interning as a storage candidate, but acknowledge that its advantage shrinks as byte diversity rises. EDRN's revision failure is a policy weakness on this task. No language-model baseline was beaten and no LM roadmap credit is earned.
+
+**Next:** prototype a compact append-only byte arena plus offsets and a collision-safe hash index. Compare its exact retrieval, complete state, update/query time and revision behavior against the corrected intern/per-slot baselines; only integrate into text generation if it offers a measured advantage.
+
+**Artifacts:** V11 corrected runner `scripts/run_m03_dynamic_byte_intern_v11.py`; V12 corrected runner `scripts/run_m03_dynamic_byte_intern_scaling_v12.py`; V13 runner `scripts/run_m03_dynamic_byte_intern_conflicts_v13.py`. Corrected reports/raw V11 `...212156`, V12 `...212406`, V13 `...212406`. Configs under `experiment_configs/`, aggregate CSV `results/leaderboard/m03_dynamic_byte_intern.csv`.
+
+---
+
+# Research log — V11/V12 online byte interning — 2026-12-12
+
+## V11: arbitrary spellings on a shared stress stream
+
+**Question/hypothesis:** Can online byte interning replace a fixed value lexicon and preserve retrieval behavior? Each seed generated 16 arbitrary spellings; IDs were allocated on first observation. Five seeds used identical streams for EDRN/SGTM ID routes and dynamic-byte wrappers. EDRN exact output was 20% ± 0%; SGTM 40% ± 0%, with dynamic output exactly matching its categorical counterpart. This supports behavioral equivalence, not better retrieval. At 40 slots, table-plus-core state was 4,929 B EDRN / 5,329 B SGTM, about 2.5 KB above bare cores. The measured 2.2–3.1 μs query times are noisy and slower than bare categorical lookup in this small screen. Hypothesis that interning immediately reduces small-store memory is rejected.
+
+## V12: storage break-even scaling
+
+**Question/hypothesis:** Does a shared byte table amortize better than one byte copy per committed fact as slot count grows? Five seeds per size used 16 arbitrary generated spellings and clean repeated facts at 40, 160, and 640 slots. All four policies (EDRN/SGTM × shared intern/per-slot payload) achieved 100% exact output. Complete state estimates (mean bytes) were:
+
+| Slots | EDRN intern | EDRN per-slot | SGTM intern | SGTM per-slot |
+|---:|---:|---:|---:|---:|
+| 40 | 4,761 | 6,674 | 5,161 | 7,074 |
+| 160 | 7,689 | 15,179 | 9,049 | 16,539 |
+| 640 | 18,729 | 48,525 | 23,929 | 53,725 |
+
+At 640 slots, estimates fell 61% for EDRN and 55% for SGTM versus per-slot copies. Query timing varied and showed no robust speed improvement. V12 isolates storage on clean repeated data; conflict/revision retention, unique-string growth, allocator/RSS costs, and byte-native arbitration remain untested. Python state estimates are approximate.
+
+**Hypothesis outcome:** retain dynamic interning as a storage candidate for high reuse. It does not improve the underlying memory policy or language learning. V11's low stress accuracy exactly matched its ID controls, indicating the unchanged policy is the limiting factor there.
+
+**Decision / next:** extend scaling to higher unique-value ratios and conflicting/revised facts; determine the break-even ratio. Only then test a byte-valued arbitration core. No established baseline or language-model benchmark was beaten; no roadmap credit. Overall roadmap remains 41.5% (58.5% remaining).
+
+**Artifacts:** V11 `scripts/run_m03_dynamic_byte_intern_v11.py`, `experiment_configs/m03_dynamic_byte_intern_v11.json`, raw/report under `M03-DYNAMIC-BYTE-INTERN-V11_20261212_210316`; V12 matching runner/config/raw/report prefix `M03-DYNAMIC-BYTE-INTERN-SCALING-V12_20261212_210445`; architecture note `architectures/experimental/ONLINE_BYTE_STRING_INTERNING_V01.md`.
+
+---
+
 ## 2026-12-12 — Neural text interface to SGTM (two independent blocks)
 
 **Research question:** Does the SGTM stale-evidence gain survive when facts and questions use generated text and a learned parser? Five held-out fact forms and three held-out query forms used a 39,082-parameter bidirectional GRU parser. It was trained on 10,000 examples for eight epochs separately for each parser/data seed. Source IDs and four-formatted dates were extracted with fixed rules, not the neural parser. Exact answers were symbolic retrieval of the value token, not a byte decoder.
@@ -1192,4 +1476,30 @@ V06 independently repeated the V05 480-update comparison with five new seeds. Ex
 **Decision/next:** retain SGTM as the leading controlled answer-generation route. The more substantial unresolved generalization gap is unseen value strings, where the existing categorical value head and decoder embeddings cannot simply recognize new spellings. Prototype a byte-compositional memory-to-decoder path with explicit value-string extraction, and compare against the existing category-ID route while keeping parser/memory/decoder metrics separate. Roadmap remains **41.5% complete (~42%); 58.5% remains (~59%)**.
 
 **Artifacts:** runner/config `scripts/run_m03_sgtm_byte_generation_v07.py`, `experiment_configs/m03_sgtm_byte_generation_v07.json`; report/raw `experiments/milestone_03/M03-SGTM-BYTE-GENERATION-V07_20261212_180420.md`, `results/raw/M03-SGTM-BYTE-GENERATION-V07_20261212_180420.json`; plot `results/plots/M03-SGTM-BYTE-GENERATION-V07-QUERY-TRANSFER.svg`; leaderboard `results/leaderboard/m03_sgtm_query_transfer.csv`.
+
+## 2026-12-12 — M03 held-out spelling transfer V08/V09
+
+**V08 design:** Can a decoder spell value strings that were never target outputs during training when SGTM/EDRN returns a retrieved category? Twelve of 16 words appeared in decoder training; four were reserved for half the test episodes. Five fresh seeds, 480 updates, direct/EDRN-ID/SGTM-ID and EDRN/SGTM byte-GRU pooled spelling encoder. All routes had 118,976 parameters; ID controls carried an unused encoder. A fixed lexicon extracted value IDs from facts to isolate spelling output and bypass unseen-word parsing; subject parsing remained learned.
+
+**V08 results:** On seen spellings exact generation was direct 9.4%, EDRN-ID 20.4%, SGTM-ID 35.0%, EDRN-byte 7.7%, SGTM-byte 14.0%. On four held-out spellings every route was **0% exact generation**, including direct and byte-encoded memory routes. SGTM retrieval was **38.8% ± 1.8%** correct for held-out categories, versus EDRN 27.1% ± 2.2%; subject parsing was 94.1%. Pooled byte encoding also harmed seen-value generation. Report/raw/plot: `experiments/milestone_03/M03-SGTM-BYTE-GENERATION-V08_20261212_195342.md`, `results/raw/M03-SGTM-BYTE-GENERATION-V08_20261212_195342.json`, `results/plots/M03-SGTM-BYTE-GENERATION-V08-OOD-SPELLINGS.svg`.
+
+**V09 hypothesis/design:** A single pooled spelling vector may discard sequence detail; attention-based copy/generation over retrieved bytes may transfer spelling. Three-seed screen, same 12/4 split and 480 updates; matched 125,185 parameters across direct, EDRN-ID/SGTM-ID and EDRN-copy/SGTM-copy routes. Copy head attends over value bytes and uses a learned gate.
+
+**V09 results:** Held-out exact generation remained **0% for every route**, with SGTM retrieval 40.6% ± 2.3%, EDRN 26.5% ± 1.3%, and 100% subject parsing. On seen spellings, SGTM-copy reached 43.1% vs 39.6% SGTM-ID; EDRN-copy 23.3% vs 15.0% EDRN-ID. Copy inference was slower (about 115 vs 360 queries/s for SGTM); V09 is a three-seed screen, not a confirmatory replication. The generated report's stale “five seeds” header/description was corrected; raw config and run records both show three seeds. Report/raw/plot/leaderboard: `experiments/milestone_03/M03-SGTM-BYTE-GENERATION-V09_20261212_202141.md`, `results/raw/M03-SGTM-BYTE-GENERATION-V09_20261212_202141.json`, `results/plots/M03-SGTM-BYTE-GENERATION-V09-OOD-SPELLINGS.svg`, `results/leaderboard/m03_sgtm_unseen_spelling.csv`.
+
+**Decision/next:** Reject pooled byte-GRU conditioning for this task and do not claim learned pointer copy solved OOD spelling. The readout from retrieved representation to output bytes remains the bottleneck. Next implement byte-string payload storage and a deterministic copy diagnostic to measure the retrieval-limited ceiling, including state bytes, wall time, and exact output. No LM roadmap credit; **41.5% complete (~42%), 58.5% remains (~59%)**.
+
+## 2026-12-12 — M03 byte-payload copy readout V10/V10R1
+
+**Question:** Can exact byte copying from committed relational memory solve unseen-value spelling errors, and what does it cost in state? Replayed the held-out spelling stress episodes with ID-valued EDRN/SGTM and a per-slot UTF-8 payload sidecar. Five seeds, eight test episodes per seed, 40 keys, split evenly between seen and four decoder-held-out values. No answer decoder was trained. The parser predicts subject/query fields; a fixed lexicon extracts the synthetic value from generated facts. Source/date extraction is still rule-based.
+
+**V10 implementation audit:** the first wrapper referenced shared byte objects from the static lexicon. Its payload state estimator counted those objects repeatedly, and therefore did not measure independent per-slot payload storage. Its raw/report are retained but superseded for storage claims. A postprocessing bug also reported per-query Bernoulli SD instead of seed-level SD; V10R1 corrected the aggregation.
+
+**V10R1 corrected result:** on held-out spellings, SGTM retrieval was **39.4% ± 2.4%** and exact payload-copy output was **39.4% ± 2.4%**, identical on each seed. EDRN was **25.1% ± 2.5%**, also matching retrieval. Subject parsing was 100% on this fresh block. SGTM state estimate: 2,833 B ID memory vs 4,820 B with independent per-slot byte payloads (+1,987 B, about +70%). EDRN: 2,433→4,420 B (+1,987 B, about +82%). Shared static schema estimate: 1,820 B. Readout timing was around 0.4 µs/query in a Python microbenchmark and is too small/noisy to call a system-level speed result.
+
+**Interpretation:** Byte copying completely closes the spelling-output gap conditional on correct retrieval, but does not improve the retriever's 39.4% accuracy and uses more state. This is a memory readout capability, not a learned LM or a neural spelling generalizer. It suggests storing arbitrary value bytes through online interning instead of a fixed vocabulary table or per-slot duplicates.
+
+**Decision/next:** retain `BytePayloadMemoryV01` as an exact-copy sidecar control. Next replace fixed lexicon lookup with online byte-string interning and compare shared payload-table vs per-slot byte storage under arbitrary new values; measure output exactness, unique-value scaling, state, and runtime. No language-roadmap credit; **41.5% complete (~42%), 58.5% remains (~59%)**.
+
+**Artifacts:** architecture and note `architectures/experimental/source_gated_byte_payload_memory_v01.py` and `architectures/experimental/SOURCE_GATED_BYTE_PAYLOAD_MEMORY_V01.md`; runner/config `scripts/run_m03_sgtm_byte_payload_memory_v10r1.py` and `experiment_configs/m03_sgtm_byte_payload_memory_v10r1.json`; corrected report/raw/plot/leaderboard at `experiments/milestone_03/M03-SGTM-BYTE-PAYLOAD-MEMORY-V10R1_20261212_205600.md`, `results/raw/M03-SGTM-BYTE-PAYLOAD-MEMORY-V10R1_20261212_205600.json`, `results/plots/M03-SGTM-BYTE-PAYLOAD-MEMORY-V10R1.svg`, and `results/leaderboard/m03_sgtm_byte_payload_memory.csv`.
 

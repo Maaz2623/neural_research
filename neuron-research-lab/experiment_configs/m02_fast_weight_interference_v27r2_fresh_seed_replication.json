@@ -1,0 +1,45 @@
+{
+  "experiment_id": "M02-FAST-WEIGHT-INTERFERENCE-V27R2-FRESH-SEED-REPLICATION",
+  "seeds": [
+    27901,
+    27907,
+    27913,
+    27917,
+    27921
+  ],
+  "correlation_levels": [
+    0.0,
+    0.5,
+    0.85
+  ],
+  "key_count": 16,
+  "key_dim": 16,
+  "revision_count": 4,
+  "initial_write_order": "all keys once in a seeded random permutation",
+  "stable_distractor_updates": 256,
+  "revision_updates": 512,
+  "revision_key_probability": 0.7,
+  "post_revision_distractor_updates": 512,
+  "distractor_key_distribution": "Zipf exponent 1.1 over unchanged keys",
+  "zipf_exponent": 1.1,
+  "write_strength": 1.0,
+  "covariance_ridge": 1.0,
+  "min_retention_gain": 0.05,
+  "revision_noninferiority_margin": 0.02,
+  "methods": [
+    "additive_fast_weight",
+    "delta_rule",
+    "diagonal_preconditioned_delta",
+    "full_covariance_preconditioned_delta",
+    "exact_dictionary_upper_bound"
+  ],
+  "research_question": "Does full-covariance interference-aware delta preserve the exploratory revised-key recall gain on fresh seeds at matched stream and state dimensions?",
+  "decision_rule": "Confirm the exploratory result only if full covariance gains at least 0.15 revised-key accuracy on 4/5 fresh seeds in at least 2/3 correlation profiles while unchanged-key retention is no worse than 0.02 on 4/5 seeds in those profiles. Report state and update-time overhead; exact dictionary is an unequal-memory ceiling.",
+  "replication_rule": {
+    "candidate": "full_covariance_preconditioned_delta",
+    "minimum_revision_gain": 0.15,
+    "minimum_seed_wins_per_profile": 4,
+    "minimum_profiles_pass": 2,
+    "retention_noninferiority_margin": 0.02
+  }
+}

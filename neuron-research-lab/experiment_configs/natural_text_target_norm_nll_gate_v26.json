@@ -1,0 +1,30 @@
+{
+  "experiment_id": "NATURAL-TEXT-UNSUPERVISED-TARGET-NORMALIZATION-GATE-V26",
+  "corpora": {
+    "frankenstein": "datasets/generated/frankenstein_byte/frankenstein.txt",
+    "shakespeare": "datasets/generated/tiny_shakespeare_byte/tiny_shakespeare.txt"
+  },
+  "train_fraction": 0.8,
+  "calibration_fraction_end": 0.9,
+  "seeds": [27601, 27607, 27613, 27617, 27623],
+  "steps": 120,
+  "batch_size": 16,
+  "context_length": 96,
+  "hidden_size": 24,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0,
+  "order": 4,
+  "fixed_mix": 0.93,
+  "gate_hidden": 16,
+  "gate_width": 16,
+  "gate_init_alpha": 0.93,
+  "gate_steps": 100,
+  "gate_lr": 0.01,
+  "gate_weight_decay": 0.001,
+  "cpu_threads": 2,
+  "position_stride": 3,
+  "primary_direction": "frankenstein_to_shakespeare",
+  "features": ["log_support", "top_share", "selected_order_div_4", "gru_entropy", "memory_entropy", "kl_gru_memory", "argmax_agreement"],
+  "research_question": "Can unlabeled target-corpus feature mean/scale adaptation rescue the weak Frankenstein-to-Shakespeare transfer of a frozen NLL-trained gate?",
+  "decision_rule": "Compare source-normalized frozen gate with target-calibration-normalized frozen gate, fixed alpha 0.93, and source-fitted scalar across five fresh paired seeds in both directions. Target normalization uses only feature inputs, no target labels. Require at least 0.005 nats/byte improvement over source normalization and both controls on at least four seeds in the primary direction."
+}

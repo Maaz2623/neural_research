@@ -1,0 +1,44 @@
+{
+  "experiment_id": "NATURAL-TEXT-LEARNED-BACKOFF-FUSION-FRANKENSTEIN-V21",
+  "dataset": "datasets/generated/frankenstein_byte/frankenstein.txt",
+  "split_fraction": 0.9,
+  "seeds": [
+    27201,
+    27203,
+    27211,
+    27217,
+    27221
+  ],
+  "steps": 120,
+  "batch_size": 16,
+  "context_length": 96,
+  "hidden_size": 24,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0,
+  "eval_batches": 1000000000,
+  "ngram_order": 4,
+  "index_implementation": "compact_open_backoff_v01",
+  "fixed_mix": 0.2,
+  "gate_hidden": 16,
+  "cpu_threads": 2,
+  "routes": [
+    "gru_no_retrieval",
+    "gru_backoff_retrieval_mix_093",
+    "gru_learned_backoff_quality_gate"
+  ],
+  "paired_comparisons": [
+    [
+      "gru_learned_backoff_quality_gate",
+      "gru_backoff_retrieval_mix_093"
+    ],
+    [
+      "gru_learned_backoff_quality_gate",
+      "gru_no_retrieval"
+    ]
+  ],
+  "primary_comparison_key": "gru_learned_backoff_quality_gate_minus_gru_backoff_retrieval_mix_093_nll",
+  "primary_min_gain": 0.005,
+  "primary_min_negative_seeds": 4,
+  "research_question": "Can a learned fusion gate use the compact index fallback statistics to improve on fixed-weight variable-order retrieval?",
+  "decision_rule": "Five fresh seeds; learned gate and fixed 0.93 route receive the same exact/backoff memory distributions. Require at least 0.005 nats/byte lower NLL on 4/5 seeds; report gate behavior, compute, and memory."
+}

@@ -1,5 +1,9 @@
 # Architecture catalog
 
+## Compact open-address byte n-gram memory v0.1
+
+Stores packed byte-context keys and sparse next-byte count rows in flat arrays, indexed by open addressing. Orders 1–4 support exact lookup and variable-order fallback. Used as a non-neural retrieval sidecar to a 16,192-parameter byte-GRU. On Tiny Shakespeare, it matched the dictionary-index NLL seed-for-seed and cut estimated index state 71.6%, while increasing build/training/inference cost. On Frankenstein it reproduced the stored NLL within 1.5×10⁻⁹ nats/byte (different software environment, so no efficiency comparison). It is a low-memory retrieval component, not a novel neuron or standalone LM. Full formulation/results: `architectures/experimental/compact_open_address_byte_ngram_v01.md`; Shakespeare paired report: `experiments/milestone_08/NATURAL-TEXT-COMPACT-NGRAM-INDEX-COMPARISON-V17R1.md`; Frankenstein check: `experiments/milestone_08/NATURAL-TEXT-COMPACT-NGRAM-LM-FRANKENSTEIN-REPLICATION-V19R1.md`.
+
 ## Empirical first-order Markov v1
 
 Estimates p(j|i)=(Cij+α)/(Σj Cij+αV), with α=1. State is the preceding token. Training stores a V×V count table; inference is O(V) per token. Expected weakness: cannot condition on a long context. It is a reference, not a proposed new neuron.

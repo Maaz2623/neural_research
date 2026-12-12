@@ -1,0 +1,715 @@
+{
+  "experiment_id": "M02-FAST-WEIGHT-RESIDUAL-MEMORY-V29",
+  "timestamp": "20261213_011953",
+  "config": {
+    "experiment_id": "M02-FAST-WEIGHT-RESIDUAL-MEMORY-V29",
+    "dataset": "datasets/generated/tiny_shakespeare_byte/tiny_shakespeare.txt",
+    "seeds": [
+      28101,
+      28107,
+      28113,
+      28117,
+      28121
+    ],
+    "gru_train_fraction": 0.7,
+    "memory_fit_start_fraction": 0.7,
+    "memory_fit_end_fraction": 0.8,
+    "calibration_fraction_end": 0.9,
+    "context_length": 128,
+    "hidden_size": 20,
+    "batch_size": 16,
+    "steps": 250,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "cpu_threads": 4,
+    "feature_batch_size": 256,
+    "inference_chunk_size": 4096,
+    "memory_update_stride": 8,
+    "evaluation_stride": 16,
+    "alpha_grid": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.5,
+      2.0,
+      3.0,
+      4.0
+    ],
+    "methods": [
+      "additive_full_target",
+      "delta_full_target",
+      "additive_residual_target",
+      "delta_residual_target",
+      "diagonal_residual_target",
+      "full_covariance_residual_target"
+    ],
+    "research_question": "Can a fast-weight memory improve a frozen byte-GRU by storing out-of-sample prediction residuals from a separate text block, rather than relearning the full next-byte label?",
+    "hypothesis": "A separately fitted residual memory will store complementary corrections because the GRU never trained on its memory-fit block. The full-covariance residual route is the primary candidate; full-label routes isolate whether residual targets reduce interference.",
+    "decision_rule": "Support residual-memory utility only if the predeclared full_covariance_residual_target route improves untouched-test NLL by at least 0.01 nats/byte versus the same-seed GRU on at least 4/5 seeds and loses no more than 0.01 byte accuracy on average. Report all routes regardless; no test-set tuning. A pass is a small natural-text integration result and requires fresh text replication before architecture credit.",
+    "related_work": "The full-covariance direction follows Interference-Aware DeltaNet (arXiv:2611.34985); residual-target memory is evaluated here as a separate target representation and is not claimed as a new update rule."
+  },
+  "dataset": {
+    "path": "datasets/generated/tiny_shakespeare_byte/tiny_shakespeare.txt",
+    "bytes": 1115394,
+    "gru_train_end": 780775,
+    "memory_fit_start": 780775,
+    "memory_fit_end": 892315,
+    "calibration_end": 1003854,
+    "split": "chronological 70/10/10/10"
+  },
+  "environment": {
+    "python": "3.13.4 (tags/v3.13.4:8a526ec, Jun  3 2025, 17:46:04) [MSC v.1943 64 bit (AMD64)]",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.3.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "logical_cpus": 8,
+    "ram_bytes": 16950714368,
+    "device": "cpu",
+    "elapsed_seconds": 102.40611509999144
+  },
+  "rows": [
+    {
+      "seed": 28101,
+      "gru_train_bytes": 780775,
+      "memory_fit_bytes": 111540,
+      "calibration_targets": 6972,
+      "test_targets": 6972,
+      "memory_write_events": 13943,
+      "gru_parameters": 13056,
+      "gru_training_seconds": 11.572359400001005,
+      "hidden_extraction_seconds": 3.254083799998625,
+      "peak_rss_bytes": 354811904,
+      "gru_only": {
+        "calibration_nll": 3.119291305541992,
+        "test_nll": 3.1474413871765137,
+        "test_accuracy": 0.1706827309236948,
+        "alpha": 0.0
+      },
+      "methods": {
+        "additive_full_target": {
+          "calibration_nll": 3.119291305541992,
+          "calibration_accuracy": 0.17455536431440047,
+          "alpha": 0.0,
+          "test_nll": 3.1474413871765137,
+          "test_accuracy": 0.1706827309236948,
+          "memory_only_nll": 6.693772792816162,
+          "memory_only_accuracy": 0.14701663798049341,
+          "state_bytes": 20480,
+          "update_seconds": 0.25376830001187045,
+          "update_microseconds_per_write": 18.200408808138167
+        },
+        "delta_full_target": {
+          "calibration_nll": 3.119291305541992,
+          "calibration_accuracy": 0.17455536431440047,
+          "alpha": 0.0,
+          "test_nll": 3.1474413871765137,
+          "test_accuracy": 0.1706827309236948,
+          "memory_only_nll": 13.828998565673828,
+          "memory_only_accuracy": 0.05163511187607573,
+          "state_bytes": 20480,
+          "update_seconds": 0.21971219999250025,
+          "update_microseconds_per_write": 15.75788567686296
+        },
+        "additive_residual_target": {
+          "calibration_nll": 3.119291305541992,
+          "calibration_accuracy": 0.17455536431440047,
+          "alpha": 0.0,
+          "test_nll": 3.1474413871765137,
+          "test_accuracy": 0.1706827309236948,
+          "memory_only_nll": 5.495561599731445,
+          "memory_only_accuracy": 0.06239242685025818,
+          "state_bytes": 20480,
+          "update_seconds": 0.14939269999740645,
+          "update_microseconds_per_write": 10.714530588639924
+        },
+        "delta_residual_target": {
+          "calibration_nll": 3.119291305541992,
+          "calibration_accuracy": 0.17455536431440047,
+          "alpha": 0.0,
+          "test_nll": 3.1474413871765137,
+          "test_accuracy": 0.1706827309236948,
+          "memory_only_nll": 14.37755012512207,
+          "memory_only_accuracy": 0.05163511187607573,
+          "state_bytes": 20480,
+          "update_seconds": 0.28711140000086743,
+          "update_microseconds_per_write": 20.59179516609535
+        },
+        "diagonal_residual_target": {
+          "calibration_nll": 3.119291305541992,
+          "calibration_accuracy": 0.17455536431440047,
+          "alpha": 0.0,
+          "test_nll": 3.1474413871765137,
+          "test_accuracy": 0.1706827309236948,
+          "memory_only_nll": 14.327909469604492,
+          "memory_only_accuracy": 0.05163511187607573,
+          "state_bytes": 20560,
+          "update_seconds": 0.34801830000651535,
+          "update_microseconds_per_write": 24.96007315545545
+        },
+        "full_covariance_residual_target": {
+          "calibration_nll": 3.119291305541992,
+          "calibration_accuracy": 0.17455536431440047,
+          "alpha": 0.0,
+          "test_nll": 3.1474413871765137,
+          "test_accuracy": 0.1706827309236948,
+          "memory_only_nll": 11.708846092224121,
+          "memory_only_accuracy": 0.08519793459552495,
+          "state_bytes": 22080,
+          "update_seconds": 0.4289967999939108,
+          "update_microseconds_per_write": 30.767897869462153
+        }
+      }
+    },
+    {
+      "seed": 28107,
+      "gru_train_bytes": 780775,
+      "memory_fit_bytes": 111540,
+      "calibration_targets": 6972,
+      "test_targets": 6972,
+      "memory_write_events": 13943,
+      "gru_parameters": 13056,
+      "gru_training_seconds": 14.549195600004168,
+      "hidden_extraction_seconds": 2.979764799994882,
+      "peak_rss_bytes": 356106240,
+      "gru_only": {
+        "calibration_nll": 3.1516847610473633,
+        "test_nll": 3.199941396713257,
+        "test_accuracy": 0.19033275960986804,
+        "alpha": 0.0
+      },
+      "methods": {
+        "additive_full_target": {
+          "calibration_nll": 3.1516847610473633,
+          "calibration_accuracy": 0.19047619047619047,
+          "alpha": 0.0,
+          "test_nll": 3.199941396713257,
+          "test_accuracy": 0.19033275960986804,
+          "memory_only_nll": 6.614997863769531,
+          "memory_only_accuracy": 0.14701663798049341,
+          "state_bytes": 20480,
+          "update_seconds": 0.24860489999991842,
+          "update_microseconds_per_write": 17.830086781891875
+        },
+        "delta_full_target": {
+          "calibration_nll": 3.1516847610473633,
+          "calibration_accuracy": 0.19047619047619047,
+          "alpha": 0.0,
+          "test_nll": 3.199941396713257,
+          "test_accuracy": 0.19033275960986804,
+          "memory_only_nll": 12.795012474060059,
+          "memory_only_accuracy": 0.060671256454388985,
+          "state_bytes": 20480,
+          "update_seconds": 0.3477833999932045,
+          "update_microseconds_per_write": 24.943225991049594
+        },
+        "additive_residual_target": {
+          "calibration_nll": 3.1516847610473633,
+          "calibration_accuracy": 0.19047619047619047,
+          "alpha": 0.0,
+          "test_nll": 3.199941396713257,
+          "test_accuracy": 0.19033275960986804,
+          "memory_only_nll": 7.297810077667236,
+          "memory_only_accuracy": 0.16494549627079746,
+          "state_bytes": 20480,
+          "update_seconds": 0.2226968000031775,
+          "update_microseconds_per_write": 15.971942910648892
+        },
+        "delta_residual_target": {
+          "calibration_nll": 3.1516847610473633,
+          "calibration_accuracy": 0.19047619047619047,
+          "alpha": 0.0,
+          "test_nll": 3.199941396713257,
+          "test_accuracy": 0.19033275960986804,
+          "memory_only_nll": 13.190330505371094,
+          "memory_only_accuracy": 0.060671256454388985,
+          "state_bytes": 20480,
+          "update_seconds": 0.2426186999946367,
+          "update_microseconds_per_write": 17.400753065669992
+        },
+        "diagonal_residual_target": {
+          "calibration_nll": 3.1516847610473633,
+          "calibration_accuracy": 0.19047619047619047,
+          "alpha": 0.0,
+          "test_nll": 3.199941396713257,
+          "test_accuracy": 0.19033275960986804,
+          "memory_only_nll": 12.856529235839844,
+          "memory_only_accuracy": 0.060671256454388985,
+          "state_bytes": 20560,
+          "update_seconds": 0.3231729999970412,
+          "update_microseconds_per_write": 23.17815391214525
+        },
+        "full_covariance_residual_target": {
+          "calibration_nll": 3.1516847610473633,
+          "calibration_accuracy": 0.19047619047619047,
+          "alpha": 0.0,
+          "test_nll": 3.199941396713257,
+          "test_accuracy": 0.19033275960986804,
+          "memory_only_nll": 10.560529708862305,
+          "memory_only_accuracy": 0.07472748135398738,
+          "state_bytes": 22080,
+          "update_seconds": 0.40753890000632964,
+          "update_microseconds_per_write": 29.22892490901023
+        }
+      }
+    },
+    {
+      "seed": 28113,
+      "gru_train_bytes": 780775,
+      "memory_fit_bytes": 111540,
+      "calibration_targets": 6972,
+      "test_targets": 6972,
+      "memory_write_events": 13943,
+      "gru_parameters": 13056,
+      "gru_training_seconds": 14.050545099991723,
+      "hidden_extraction_seconds": 3.1784825999930035,
+      "peak_rss_bytes": 356036608,
+      "gru_only": {
+        "calibration_nll": 3.218144416809082,
+        "test_nll": 3.265373945236206,
+        "test_accuracy": 0.15877796901893287,
+        "alpha": 0.0
+      },
+      "methods": {
+        "additive_full_target": {
+          "calibration_nll": 3.218144416809082,
+          "calibration_accuracy": 0.16924842226047046,
+          "alpha": 0.0,
+          "test_nll": 3.265373945236206,
+          "test_accuracy": 0.15877796901893287,
+          "memory_only_nll": 6.650480270385742,
+          "memory_only_accuracy": 0.14701663798049341,
+          "state_bytes": 20480,
+          "update_seconds": 0.22766810000757687,
+          "update_microseconds_per_write": 16.328487413582216
+        },
+        "delta_full_target": {
+          "calibration_nll": 3.218144416809082,
+          "calibration_accuracy": 0.16924842226047046,
+          "alpha": 0.0,
+          "test_nll": 3.265373945236206,
+          "test_accuracy": 0.15877796901893287,
+          "memory_only_nll": 14.080121994018555,
+          "memory_only_accuracy": 0.05134825014343087,
+          "state_bytes": 20480,
+          "update_seconds": 0.2261111000116216,
+          "update_microseconds_per_write": 16.216818476054048
+        },
+        "additive_residual_target": {
+          "calibration_nll": 3.218144416809082,
+          "calibration_accuracy": 0.16924842226047046,
+          "alpha": 0.0,
+          "test_nll": 3.265373945236206,
+          "test_accuracy": 0.15877796901893287,
+          "memory_only_nll": 5.4210357666015625,
+          "memory_only_accuracy": 0.06655192197360872,
+          "state_bytes": 20480,
+          "update_seconds": 0.16837449999002274,
+          "update_microseconds_per_write": 12.075916229650918
+        },
+        "delta_residual_target": {
+          "calibration_nll": 3.218144416809082,
+          "calibration_accuracy": 0.16924842226047046,
+          "alpha": 0.0,
+          "test_nll": 3.265373945236206,
+          "test_accuracy": 0.15877796901893287,
+          "memory_only_nll": 14.540057182312012,
+          "memory_only_accuracy": 0.05134825014343087,
+          "state_bytes": 20480,
+          "update_seconds": 0.23244570000679232,
+          "update_microseconds_per_write": 16.671139640449855
+        },
+        "diagonal_residual_target": {
+          "calibration_nll": 3.218144416809082,
+          "calibration_accuracy": 0.16924842226047046,
+          "alpha": 0.0,
+          "test_nll": 3.265373945236206,
+          "test_accuracy": 0.15877796901893287,
+          "memory_only_nll": 14.42595386505127,
+          "memory_only_accuracy": 0.05134825014343087,
+          "state_bytes": 20560,
+          "update_seconds": 0.3219098999979906,
+          "update_microseconds_per_write": 23.087563651867644
+        },
+        "full_covariance_residual_target": {
+          "calibration_nll": 3.218144416809082,
+          "calibration_accuracy": 0.16924842226047046,
+          "alpha": 0.0,
+          "test_nll": 3.265373945236206,
+          "test_accuracy": 0.15877796901893287,
+          "memory_only_nll": 11.126419067382812,
+          "memory_only_accuracy": 0.07358003442340792,
+          "state_bytes": 22080,
+          "update_seconds": 0.3946717999933753,
+          "update_microseconds_per_write": 28.30608907648105
+        }
+      }
+    },
+    {
+      "seed": 28117,
+      "gru_train_bytes": 780775,
+      "memory_fit_bytes": 111540,
+      "calibration_targets": 6972,
+      "test_targets": 6972,
+      "memory_write_events": 13943,
+      "gru_parameters": 13056,
+      "gru_training_seconds": 13.91805540000496,
+      "hidden_extraction_seconds": 3.2235330999974394,
+      "peak_rss_bytes": 355991552,
+      "gru_only": {
+        "calibration_nll": 3.1698238849639893,
+        "test_nll": 3.2132279872894287,
+        "test_accuracy": 0.1527538726333907,
+        "alpha": 0.0
+      },
+      "methods": {
+        "additive_full_target": {
+          "calibration_nll": 3.1698238849639893,
+          "calibration_accuracy": 0.1646586345381526,
+          "alpha": 0.0,
+          "test_nll": 3.2132279872894287,
+          "test_accuracy": 0.1527538726333907,
+          "memory_only_nll": 6.661571979522705,
+          "memory_only_accuracy": 0.14701663798049341,
+          "state_bytes": 20480,
+          "update_seconds": 0.2512467999913497,
+          "update_microseconds_per_write": 18.019565372685197
+        },
+        "delta_full_target": {
+          "calibration_nll": 3.1698238849639893,
+          "calibration_accuracy": 0.1646586345381526,
+          "alpha": 0.0,
+          "test_nll": 3.2132279872894287,
+          "test_accuracy": 0.1527538726333907,
+          "memory_only_nll": 14.145063400268555,
+          "memory_only_accuracy": 0.05220883534136546,
+          "state_bytes": 20480,
+          "update_seconds": 0.24640119999821763,
+          "update_microseconds_per_write": 17.672036147042792
+        },
+        "additive_residual_target": {
+          "calibration_nll": 3.1698238849639893,
+          "calibration_accuracy": 0.1646586345381526,
+          "alpha": 0.0,
+          "test_nll": 3.2132279872894287,
+          "test_accuracy": 0.1527538726333907,
+          "memory_only_nll": 5.346136569976807,
+          "memory_only_accuracy": 0.1303786574870912,
+          "state_bytes": 20480,
+          "update_seconds": 0.16468350001377985,
+          "update_microseconds_per_write": 11.811195583000778
+        },
+        "delta_residual_target": {
+          "calibration_nll": 3.1698238849639893,
+          "calibration_accuracy": 0.1646586345381526,
+          "alpha": 0.0,
+          "test_nll": 3.2132279872894287,
+          "test_accuracy": 0.1527538726333907,
+          "memory_only_nll": 14.659629821777344,
+          "memory_only_accuracy": 0.05220883534136546,
+          "state_bytes": 20480,
+          "update_seconds": 0.22197880000749137,
+          "update_microseconds_per_write": 15.920447536935479
+        },
+        "diagonal_residual_target": {
+          "calibration_nll": 3.1698238849639893,
+          "calibration_accuracy": 0.1646586345381526,
+          "alpha": 0.0,
+          "test_nll": 3.2132279872894287,
+          "test_accuracy": 0.1527538726333907,
+          "memory_only_nll": 14.588095664978027,
+          "memory_only_accuracy": 0.05220883534136546,
+          "state_bytes": 20560,
+          "update_seconds": 0.3279603999981191,
+          "update_microseconds_per_write": 23.52150900079747
+        },
+        "full_covariance_residual_target": {
+          "calibration_nll": 3.1698238849639893,
+          "calibration_accuracy": 0.1646586345381526,
+          "alpha": 0.0,
+          "test_nll": 3.2132279872894287,
+          "test_accuracy": 0.1527538726333907,
+          "memory_only_nll": 11.919357299804688,
+          "memory_only_accuracy": 0.06769936890418818,
+          "state_bytes": 22080,
+          "update_seconds": 0.3934082999912789,
+          "update_microseconds_per_write": 28.21547012775435
+        }
+      }
+    },
+    {
+      "seed": 28121,
+      "gru_train_bytes": 780775,
+      "memory_fit_bytes": 111540,
+      "calibration_targets": 6972,
+      "test_targets": 6972,
+      "memory_write_events": 13943,
+      "gru_parameters": 13056,
+      "gru_training_seconds": 15.154330099991057,
+      "hidden_extraction_seconds": 3.4271232999890344,
+      "peak_rss_bytes": 356061184,
+      "gru_only": {
+        "calibration_nll": 3.163011312484741,
+        "test_nll": 3.205514669418335,
+        "test_accuracy": 0.1629374641422834,
+        "alpha": 0.0
+      },
+      "methods": {
+        "additive_full_target": {
+          "calibration_nll": 3.163011312484741,
+          "calibration_accuracy": 0.16953528399311532,
+          "alpha": 0.0,
+          "test_nll": 3.205514669418335,
+          "test_accuracy": 0.1629374641422834,
+          "memory_only_nll": 6.683825492858887,
+          "memory_only_accuracy": 0.14701663798049341,
+          "state_bytes": 20480,
+          "update_seconds": 0.2241885999974329,
+          "update_microseconds_per_write": 16.078935666458648
+        },
+        "delta_full_target": {
+          "calibration_nll": 3.163011312484741,
+          "calibration_accuracy": 0.16953528399311532,
+          "alpha": 0.0,
+          "test_nll": 3.205514669418335,
+          "test_accuracy": 0.1629374641422834,
+          "memory_only_nll": 13.485786437988281,
+          "memory_only_accuracy": 0.05134825014343087,
+          "state_bytes": 20480,
+          "update_seconds": 0.24156320000474807,
+          "update_microseconds_per_write": 17.325051997758592
+        },
+        "additive_residual_target": {
+          "calibration_nll": 3.163011312484741,
+          "calibration_accuracy": 0.16953528399311532,
+          "alpha": 0.0,
+          "test_nll": 3.205514669418335,
+          "test_accuracy": 0.1629374641422834,
+          "memory_only_nll": 6.500349521636963,
+          "memory_only_accuracy": 0.18258749282845668,
+          "state_bytes": 20480,
+          "update_seconds": 0.1706069999927422,
+          "update_microseconds_per_write": 12.236032417180105
+        },
+        "delta_residual_target": {
+          "calibration_nll": 3.163011312484741,
+          "calibration_accuracy": 0.16953528399311532,
+          "alpha": 0.0,
+          "test_nll": 3.205514669418335,
+          "test_accuracy": 0.1629374641422834,
+          "memory_only_nll": 14.003276824951172,
+          "memory_only_accuracy": 0.05163511187607573,
+          "state_bytes": 20480,
+          "update_seconds": 0.2200215000048047,
+          "update_microseconds_per_write": 15.780068852098163
+        },
+        "diagonal_residual_target": {
+          "calibration_nll": 3.163011312484741,
+          "calibration_accuracy": 0.16953528399311532,
+          "alpha": 0.0,
+          "test_nll": 3.205514669418335,
+          "test_accuracy": 0.1629374641422834,
+          "memory_only_nll": 13.924788475036621,
+          "memory_only_accuracy": 0.05163511187607573,
+          "state_bytes": 20560,
+          "update_seconds": 0.3282111000007717,
+          "update_microseconds_per_write": 23.539489349549715
+        },
+        "full_covariance_residual_target": {
+          "calibration_nll": 3.163011312484741,
+          "calibration_accuracy": 0.16953528399311532,
+          "alpha": 0.0,
+          "test_nll": 3.205514669418335,
+          "test_accuracy": 0.1629374641422834,
+          "memory_only_nll": 10.50731086730957,
+          "memory_only_accuracy": 0.071285140562249,
+          "state_bytes": 22080,
+          "update_seconds": 0.40400909999152645,
+          "update_microseconds_per_write": 28.975765616547836
+        }
+      }
+    }
+  ],
+  "summary": {
+    "gru_only": {
+      "test_nll_mean": 3.206299877166748,
+      "test_nll_sd": 0.041961627997978895,
+      "test_accuracy_mean": 0.16709695926563398,
+      "test_accuracy_sd": 0.01453436710495834
+    },
+    "additive_full_target": {
+      "test_nll_mean": 3.206299877166748,
+      "test_nll_sd": 0.041961627997978895,
+      "test_accuracy_mean": 0.16709695926563398,
+      "test_accuracy_sd": 0.01453436710495834,
+      "memory_only_accuracy_mean": 0.14701663798049341,
+      "memory_only_accuracy_sd": 0.0,
+      "state_bytes_mean": 20480,
+      "update_microseconds_per_write_mean": 17.29149680855122,
+      "update_microseconds_per_write_sd": 1.0054819285506515,
+      "alpha_mean": 0.0,
+      "alpha_sd": 0.0
+    },
+    "delta_full_target": {
+      "test_nll_mean": 3.206299877166748,
+      "test_nll_sd": 0.041961627997978895,
+      "test_accuracy_mean": 0.16709695926563398,
+      "test_accuracy_sd": 0.01453436710495834,
+      "memory_only_accuracy_mean": 0.05344234079173838,
+      "memory_only_accuracy_sd": 0.004056330391933085,
+      "state_bytes_mean": 20480,
+      "update_microseconds_per_write_mean": 18.383003657753598,
+      "update_microseconds_per_write_sd": 3.7498285371953384,
+      "alpha_mean": 0.0,
+      "alpha_sd": 0.0
+    },
+    "additive_residual_target": {
+      "test_nll_mean": 3.206299877166748,
+      "test_nll_sd": 0.041961627997978895,
+      "test_accuracy_mean": 0.16709695926563398,
+      "test_accuracy_sd": 0.01453436710495834,
+      "memory_only_accuracy_mean": 0.12137119908204246,
+      "memory_only_accuracy_sd": 0.05525155432003663,
+      "state_bytes_mean": 20480,
+      "update_microseconds_per_write_mean": 12.561923545824124,
+      "update_microseconds_per_write_sd": 1.9966906007191838,
+      "alpha_mean": 0.0,
+      "alpha_sd": 0.0
+    },
+    "delta_residual_target": {
+      "test_nll_mean": 3.206299877166748,
+      "test_nll_sd": 0.041961627997978895,
+      "test_accuracy_mean": 0.16709695926563398,
+      "test_accuracy_sd": 0.01453436710495834,
+      "memory_only_accuracy_mean": 0.05349971313826735,
+      "memory_only_accuracy_sd": 0.004021183525208315,
+      "state_bytes_mean": 20480,
+      "update_microseconds_per_write_mean": 17.272840852249768,
+      "update_microseconds_per_write_sd": 1.9654006934821924,
+      "alpha_mean": 0.0,
+      "alpha_sd": 0.0
+    },
+    "diagonal_residual_target": {
+      "test_nll_mean": 3.206299877166748,
+      "test_nll_sd": 0.041961627997978895,
+      "test_accuracy_mean": 0.16709695926563398,
+      "test_accuracy_sd": 0.01453436710495834,
+      "memory_only_accuracy_mean": 0.05349971313826735,
+      "memory_only_accuracy_sd": 0.004021183525208315,
+      "state_bytes_mean": 20560,
+      "update_microseconds_per_write_mean": 23.657357813963106,
+      "update_microseconds_per_write_sd": 0.7555985876404098,
+      "alpha_mean": 0.0,
+      "alpha_sd": 0.0
+    },
+    "full_covariance_residual_target": {
+      "test_nll_mean": 3.206299877166748,
+      "test_nll_sd": 0.041961627997978895,
+      "test_accuracy_mean": 0.16709695926563398,
+      "test_accuracy_sd": 0.01453436710495834,
+      "memory_only_accuracy_mean": 0.07449799196787149,
+      "memory_only_accuracy_sd": 0.006556061572764364,
+      "state_bytes_mean": 22080,
+      "update_microseconds_per_write_mean": 29.098829519851126,
+      "update_microseconds_per_write_sd": 1.0279372447297241,
+      "alpha_mean": 0.0,
+      "alpha_sd": 0.0
+    }
+  },
+  "paired": {
+    "additive_full_target_minus_gru": {
+      "nll_difference_mean": 0.0,
+      "nll_difference_sd": 0.0,
+      "per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "delta_full_target_minus_gru": {
+      "nll_difference_mean": 0.0,
+      "nll_difference_sd": 0.0,
+      "per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "additive_residual_target_minus_gru": {
+      "nll_difference_mean": 0.0,
+      "nll_difference_sd": 0.0,
+      "per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "delta_residual_target_minus_gru": {
+      "nll_difference_mean": 0.0,
+      "nll_difference_sd": 0.0,
+      "per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "diagonal_residual_target_minus_gru": {
+      "nll_difference_mean": 0.0,
+      "nll_difference_sd": 0.0,
+      "per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "full_covariance_residual_target_minus_gru": {
+      "nll_difference_mean": 0.0,
+      "nll_difference_sd": 0.0,
+      "per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "full_covariance_residual_minus_delta_residual": {
+      "nll_difference_mean": 0.0,
+      "nll_difference_sd": 0.0,
+      "per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    }
+  },
+  "limitations": [
+    "The GRU is trained only on the first 70%; fast-weight memories are fit from a separate later 10% block using frozen hidden states and the observed next bytes.",
+    "Residuals use the frozen GRU probabilities on the separate memory-fit block; no labels from calibration or test are used in memory updates.",
+    "Memory keys are normalized GRU states and writes are subsampled at the configured stride.",
+    "A single corpus and chronological split are used; no generation quality or cross-corpus transfer is measured.",
+    "The full-covariance write rule is an existing interference-aware DeltaNet method, not a novel algorithm.",
+    "Only five random seeds are used; updates and readouts are CPU NumPy operations."
+  ]
+}

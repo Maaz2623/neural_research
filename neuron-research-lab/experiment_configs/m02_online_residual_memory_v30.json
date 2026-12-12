@@ -1,0 +1,51 @@
+{
+  "experiment_id": "M02-ONLINE-RESIDUAL-MEMORY-V30",
+  "dataset": "datasets/generated/tiny_shakespeare_byte/tiny_shakespeare.txt",
+  "seeds": [
+    28201,
+    28207,
+    28213,
+    28217,
+    28221
+  ],
+  "gru_train_fraction": 0.7,
+  "memory_fit_start_fraction": 0.7,
+  "memory_fit_end_fraction": 0.8,
+  "calibration_fraction_end": 0.9,
+  "context_length": 128,
+  "hidden_size": 20,
+  "batch_size": 16,
+  "steps": 250,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "cpu_threads": 4,
+  "feature_batch_size": 256,
+  "inference_chunk_size": 4096,
+  "memory_update_stride": 8,
+  "evaluation_stride": 16,
+  "alpha_grid": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.5,
+    2.0,
+    3.0,
+    4.0
+  ],
+  "methods": [
+    "additive_residual",
+    "delta_residual",
+    "diagonal_residual",
+    "full_covariance_residual"
+  ],
+  "primary_method": "full_covariance_residual",
+  "minimum_nll_gain": 0.01,
+  "minimum_seed_wins": 4,
+  "maximum_accuracy_loss": 0.01,
+  "research_question": "Does a fixed-size residual fast-weight state improve a frozen byte-GRU when it updates prequentially from each observed byte?",
+  "hypothesis": "Static memory failed because frozen hidden-state associations did not transfer to held-out text. Updating only after each scored target may let the state adapt to recurring context transitions while retaining previous associations.",
+  "decision_rule": "Support the primary full_covariance_residual online route only if it beats the same-seed GRU by at least 0.01 nats/byte on 4/5 seeds and mean byte-accuracy loss is no greater than 0.01. Report static and online versions of all methods. A pass supports prequential adaptation only; free-running generation and cross-corpus tests remain required.",
+  "related_work": "The full-covariance rule follows Interference-Aware DeltaNet (arXiv:2611.34985); this experiment is a natural-text continual-adaptation test, not a new update algorithm."
+}

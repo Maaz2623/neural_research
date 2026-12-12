@@ -1,0 +1,527 @@
+{
+  "experiment_id": "NATURAL-TEXT-NLL-CALIBRATED-FUSION-FRANKENSTEIN-V24",
+  "timestamp": "20261213_002052",
+  "config": {
+    "experiment_id": "NATURAL-TEXT-NLL-CALIBRATED-FUSION-FRANKENSTEIN-V24",
+    "dataset": "datasets/generated/frankenstein_byte/frankenstein.txt",
+    "train_fraction": 0.8,
+    "calibration_fraction_end": 0.9,
+    "seeds": [
+      27401,
+      27407,
+      27409,
+      27427,
+      27431
+    ],
+    "steps": 120,
+    "batch_size": 16,
+    "context_length": 96,
+    "hidden_size": 24,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "order": 4,
+    "fixed_mix": 0.2,
+    "fixed_mixes": [
+      0.2,
+      0.5,
+      0.7,
+      0.93
+    ],
+    "gate_hidden": 16,
+    "gate_width": 16,
+    "gate_init_alpha": 0.93,
+    "gate_steps": 100,
+    "gate_lr": 0.01,
+    "gate_weight_decay": 0.001,
+    "cpu_threads": 2,
+    "position_stride": 3,
+    "research_question": "Does fitting a context-dependent retrieval fusion gate directly to next-byte log loss improve a later temporal holdout over both a predeclared fixed mix and a calibration-optimized scalar mix?",
+    "decision_rule": "Across five paired seeds, require the feature gate to beat both fixed 0.93 and the calibration-optimized scalar by at least 0.005 nats/byte on at least four seeds, with no material increase in deployment memory or latency, before a cross-corpus follow-up."
+  },
+  "environment": {
+    "python": "3.13.4 (tags/v3.13.4:8a526ec, Jun  3 2025, 17:46:04) [MSC v.1943 64 bit (AMD64)]",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.3.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "device": "cpu",
+    "elapsed_seconds": 65.90528910000285,
+    "process_rss_end_bytes": 338845696,
+    "measurement_note": "Corrected: this is end-of-run RSS, not peak RSS."
+  },
+  "runs": [
+    {
+      "seed": 27401,
+      "calibration_positions": 14264,
+      "test_positions": 14265,
+      "index_build_seconds": 1.3607878000038909,
+      "gru_training_seconds": 4.397818400000688,
+      "calibration_inference_seconds": 1.7448466000059852,
+      "test_inference_seconds": 1.5166414999985136,
+      "gate_fit_seconds": 2.2504530000005616,
+      "index_estimated_bytes": 1503014,
+      "index_rss_delta_bytes": 5734400,
+      "process_rss_end_bytes": 447635456,
+      "lm_parameters": 16192,
+      "results": {
+        "fixed_0.20": {
+          "nll": 2.2859065532684326,
+          "accuracy": 0.5082369446754456,
+          "mean_alpha": 0.2
+        },
+        "fixed_0.50": {
+          "nll": 1.813565731048584,
+          "accuracy": 0.562705934047699,
+          "mean_alpha": 0.5
+        },
+        "fixed_0.70": {
+          "nll": 1.6342337131500244,
+          "accuracy": 0.5631265044212341,
+          "mean_alpha": 0.7
+        },
+        "fixed_0.93": {
+          "nll": 1.5403919219970703,
+          "accuracy": 0.5631265044212341,
+          "mean_alpha": 0.93
+        },
+        "nll_calibrated_gate": {
+          "nll": 1.492230772972107,
+          "accuracy": 0.5628461241722107,
+          "mean_alpha": 0.9162100553512573,
+          "alpha_sd": 0.10361740738153458,
+          "gate_parameters": 161
+        },
+        "calibrated_scalar_mix": {
+          "nll": 1.539009690284729,
+          "accuracy": 0.5631966590881348,
+          "mean_alpha": 0.9188427329063416,
+          "alpha_sd": 0.0,
+          "gate_parameters": 1
+        },
+        "gru_only": {
+          "nll": 3.1509156227111816,
+          "accuracy": 0.15723799169063568,
+          "mean_alpha": 0.0
+        }
+      }
+    },
+    {
+      "seed": 27407,
+      "calibration_positions": 14264,
+      "test_positions": 14265,
+      "index_build_seconds": 1.6577528000052553,
+      "gru_training_seconds": 4.571708799994667,
+      "calibration_inference_seconds": 1.5232729999988806,
+      "test_inference_seconds": 1.5861084000061965,
+      "gate_fit_seconds": 1.8748533999896608,
+      "index_estimated_bytes": 1502886,
+      "index_rss_delta_bytes": 5251072,
+      "process_rss_end_bytes": 404828160,
+      "lm_parameters": 16192,
+      "results": {
+        "fixed_0.20": {
+          "nll": 2.2722740173339844,
+          "accuracy": 0.5098493099212646,
+          "mean_alpha": 0.2
+        },
+        "fixed_0.50": {
+          "nll": 1.8066275119781494,
+          "accuracy": 0.5636873245239258,
+          "mean_alpha": 0.5
+        },
+        "fixed_0.70": {
+          "nll": 1.6300499439239502,
+          "accuracy": 0.5632667541503906,
+          "mean_alpha": 0.7
+        },
+        "fixed_0.93": {
+          "nll": 1.538657307624817,
+          "accuracy": 0.5632667541503906,
+          "mean_alpha": 0.93
+        },
+        "nll_calibrated_gate": {
+          "nll": 1.4910831451416016,
+          "accuracy": 0.5631966590881348,
+          "mean_alpha": 0.9147016406059265,
+          "alpha_sd": 0.10513128340244293,
+          "gate_parameters": 161
+        },
+        "calibrated_scalar_mix": {
+          "nll": 1.5370995998382568,
+          "accuracy": 0.5633368492126465,
+          "mean_alpha": 0.917802631855011,
+          "alpha_sd": 0.0,
+          "gate_parameters": 1
+        },
+        "gru_only": {
+          "nll": 3.135049819946289,
+          "accuracy": 0.16761304438114166,
+          "mean_alpha": 0.0
+        }
+      }
+    },
+    {
+      "seed": 27409,
+      "calibration_positions": 14264,
+      "test_positions": 14265,
+      "index_build_seconds": 1.7685846999956993,
+      "gru_training_seconds": 4.4964068999979645,
+      "calibration_inference_seconds": 1.39443330001086,
+      "test_inference_seconds": 1.4445349000015995,
+      "gate_fit_seconds": 1.8226147999957902,
+      "index_estimated_bytes": 1502758,
+      "index_rss_delta_bytes": 3428352,
+      "process_rss_end_bytes": 421408768,
+      "lm_parameters": 16192,
+      "results": {
+        "fixed_0.20": {
+          "nll": 2.288640260696411,
+          "accuracy": 0.5052926540374756,
+          "mean_alpha": 0.2
+        },
+        "fixed_0.50": {
+          "nll": 1.8154187202453613,
+          "accuracy": 0.5620049238204956,
+          "mean_alpha": 0.5
+        },
+        "fixed_0.70": {
+          "nll": 1.6358317136764526,
+          "accuracy": 0.5629863142967224,
+          "mean_alpha": 0.7
+        },
+        "fixed_0.93": {
+          "nll": 1.5417557954788208,
+          "accuracy": 0.5628461241722107,
+          "mean_alpha": 0.93
+        },
+        "nll_calibrated_gate": {
+          "nll": 1.4941078424453735,
+          "accuracy": 0.5628461241722107,
+          "mean_alpha": 0.9161954522132874,
+          "alpha_sd": 0.10477080941200256,
+          "gate_parameters": 161
+        },
+        "calibrated_scalar_mix": {
+          "nll": 1.5403891801834106,
+          "accuracy": 0.5629162192344666,
+          "mean_alpha": 0.9189290404319763,
+          "alpha_sd": 0.0,
+          "gate_parameters": 1
+        },
+        "gru_only": {
+          "nll": 3.162787914276123,
+          "accuracy": 0.15723799169063568,
+          "mean_alpha": 0.0
+        }
+      }
+    },
+    {
+      "seed": 27427,
+      "calibration_positions": 14264,
+      "test_positions": 14265,
+      "index_build_seconds": 1.617694600005052,
+      "gru_training_seconds": 5.046014399995329,
+      "calibration_inference_seconds": 1.3366476999945007,
+      "test_inference_seconds": 1.2222531000006711,
+      "gate_fit_seconds": 1.7895198000042,
+      "index_estimated_bytes": 1502630,
+      "index_rss_delta_bytes": 3825664,
+      "process_rss_end_bytes": 421437440,
+      "lm_parameters": 16192,
+      "results": {
+        "fixed_0.20": {
+          "nll": 2.2819154262542725,
+          "accuracy": 0.5043813586235046,
+          "mean_alpha": 0.2
+        },
+        "fixed_0.50": {
+          "nll": 1.8118280172348022,
+          "accuracy": 0.5635471343994141,
+          "mean_alpha": 0.5
+        },
+        "fixed_0.70": {
+          "nll": 1.633544683456421,
+          "accuracy": 0.5635471343994141,
+          "mean_alpha": 0.7
+        },
+        "fixed_0.93": {
+          "nll": 1.540608525276184,
+          "accuracy": 0.5634069442749023,
+          "mean_alpha": 0.93
+        },
+        "nll_calibrated_gate": {
+          "nll": 1.4935492277145386,
+          "accuracy": 0.5632667541503906,
+          "mean_alpha": 0.915656328201294,
+          "alpha_sd": 0.10410933196544647,
+          "gate_parameters": 161
+        },
+        "calibrated_scalar_mix": {
+          "nll": 1.5391629934310913,
+          "accuracy": 0.5634069442749023,
+          "mean_alpha": 0.9184175133705139,
+          "alpha_sd": 0.0,
+          "gate_parameters": 1
+        },
+        "gru_only": {
+          "nll": 3.150758981704712,
+          "accuracy": 0.15723799169063568,
+          "mean_alpha": 0.0
+        }
+      }
+    },
+    {
+      "seed": 27431,
+      "calibration_positions": 14264,
+      "test_positions": 14265,
+      "index_build_seconds": 1.7954087999969488,
+      "gru_training_seconds": 4.304797200005851,
+      "calibration_inference_seconds": 1.3574838999920757,
+      "test_inference_seconds": 1.3387013000028674,
+      "gate_fit_seconds": 1.9936923999921419,
+      "index_estimated_bytes": 1502502,
+      "index_rss_delta_bytes": 3842048,
+      "process_rss_end_bytes": 407289856,
+      "lm_parameters": 16192,
+      "results": {
+        "fixed_0.20": {
+          "nll": 2.2800168991088867,
+          "accuracy": 0.5236592888832092,
+          "mean_alpha": 0.2
+        },
+        "fixed_0.50": {
+          "nll": 1.8105876445770264,
+          "accuracy": 0.5625657439231873,
+          "mean_alpha": 0.5
+        },
+        "fixed_0.70": {
+          "nll": 1.6322365999221802,
+          "accuracy": 0.5628461241722107,
+          "mean_alpha": 0.7
+        },
+        "fixed_0.93": {
+          "nll": 1.5392816066741943,
+          "accuracy": 0.5631265044212341,
+          "mean_alpha": 0.93
+        },
+        "nll_calibrated_gate": {
+          "nll": 1.4916666746139526,
+          "accuracy": 0.5631265044212341,
+          "mean_alpha": 0.9149150848388672,
+          "alpha_sd": 0.10490917414426804,
+          "gate_parameters": 161
+        },
+        "calibrated_scalar_mix": {
+          "nll": 1.5378390550613403,
+          "accuracy": 0.5631265044212341,
+          "mean_alpha": 0.9185237288475037,
+          "alpha_sd": 0.0,
+          "gate_parameters": 1
+        },
+        "gru_only": {
+          "nll": 3.1290669441223145,
+          "accuracy": 0.17181913554668427,
+          "mean_alpha": 0.0
+        }
+      }
+    }
+  ],
+  "summary": {
+    "fixed_0.20": {
+      "nll_mean": 2.2817506313323976,
+      "nll_sd": 0.006276501365727801,
+      "accuracy_mean": 0.51028391122818,
+      "accuracy_sd": 0.007794749087901414,
+      "alpha_mean": 0.2,
+      "alpha_sd": 0.0
+    },
+    "fixed_0.50": {
+      "nll_mean": 1.8116055250167846,
+      "nll_sd": 0.0033259984488828976,
+      "accuracy_mean": 0.5629022121429443,
+      "accuracy_sd": 0.0007051929620399761,
+      "alpha_mean": 0.5,
+      "alpha_sd": 0.0
+    },
+    "fixed_0.70": {
+      "nll_mean": 1.6331793308258056,
+      "nll_sd": 0.0021772771616679664,
+      "accuracy_mean": 0.5631545662879944,
+      "accuracy_sd": 0.00026968897747906966,
+      "alpha_mean": 0.7,
+      "alpha_sd": 0.0
+    },
+    "fixed_0.93": {
+      "nll_mean": 1.5401390314102172,
+      "nll_sd": 0.0012071647305558588,
+      "accuracy_mean": 0.5631545662879944,
+      "accuracy_sd": 0.0002079616793221844,
+      "alpha_mean": 0.93,
+      "alpha_sd": 0.0
+    },
+    "nll_calibrated_gate": {
+      "nll_mean": 1.4925275325775147,
+      "nll_sd": 0.0012704957687182557,
+      "accuracy_mean": 0.5630564332008362,
+      "accuracy_sd": 0.00019828511811341816,
+      "alpha_mean": 0.9155357122421265,
+      "alpha_sd": 0.0007045206767681047
+    },
+    "calibrated_scalar_mix": {
+      "nll_mean": 1.5387001037597656,
+      "nll_sd": 0.001271427101036199,
+      "accuracy_mean": 0.5631966352462768,
+      "accuracy_sd": 0.00019199044035817458,
+      "alpha_mean": 0.9185031294822693,
+      "alpha_sd": 0.00044586489011712646
+    },
+    "gru_only": {
+      "nll_mean": 3.145715856552124,
+      "nll_sd": 0.013554302419504841,
+      "accuracy_mean": 0.1622292309999466,
+      "accuracy_sd": 0.006994446462506993,
+      "alpha_mean": 0.0,
+      "alpha_sd": 0.0
+    }
+  },
+  "paired": {
+    "fixed_0.20_minus_fixed_0.93": {
+      "mean": 0.7416115999221802,
+      "sd": 0.005191719077375125,
+      "per_seed": [
+        0.7455146312713623,
+        0.7336167097091675,
+        0.7468844652175903,
+        0.7413069009780884,
+        0.7407352924346924
+      ],
+      "wins": 0
+    },
+    "fixed_0.20_minus_calibrated_scalar_mix": {
+      "mean": 0.7430505275726318,
+      "sd": 0.0051167273216911014,
+      "per_seed": [
+        0.7468968629837036,
+        0.7351744174957275,
+        0.7482510805130005,
+        0.7427524328231812,
+        0.7421778440475464
+      ],
+      "wins": 0
+    },
+    "fixed_0.50_minus_fixed_0.93": {
+      "mean": 0.2714664936065674,
+      "sd": 0.0022388630071025757,
+      "per_seed": [
+        0.27317380905151367,
+        0.2679702043533325,
+        0.2736629247665405,
+        0.27121949195861816,
+        0.27130603790283203
+      ],
+      "wins": 0
+    },
+    "fixed_0.50_minus_calibrated_scalar_mix": {
+      "mean": 0.27290542125701905,
+      "sd": 0.0021636994026857388,
+      "per_seed": [
+        0.274556040763855,
+        0.2695279121398926,
+        0.2750295400619507,
+        0.27266502380371094,
+        0.27274858951568604
+      ],
+      "wins": 0
+    },
+    "fixed_0.70_minus_fixed_0.93": {
+      "mean": 0.09304029941558838,
+      "sd": 0.0010544917675407357,
+      "per_seed": [
+        0.0938417911529541,
+        0.0913926362991333,
+        0.09407591819763184,
+        0.09293615818023682,
+        0.09295499324798584
+      ],
+      "wins": 0
+    },
+    "fixed_0.70_minus_calibrated_scalar_mix": {
+      "mean": 0.09447922706604003,
+      "sd": 0.0009793299596461834,
+      "per_seed": [
+        0.09522402286529541,
+        0.09295034408569336,
+        0.09544253349304199,
+        0.09438169002532959,
+        0.09439754486083984
+      ],
+      "wins": 0
+    },
+    "fixed_0.93_minus_fixed_0.93": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "fixed_0.93_minus_calibrated_scalar_mix": {
+      "mean": 0.0014389276504516602,
+      "sd": 7.518140613566345e-05,
+      "per_seed": [
+        0.0013822317123413086,
+        0.0015577077865600586,
+        0.0013666152954101562,
+        0.0014455318450927734,
+        0.001442551612854004
+      ],
+      "wins": 0
+    },
+    "nll_calibrated_gate_minus_fixed_0.93": {
+      "mean": -0.04761149883270264,
+      "sd": 0.0003904408650505485,
+      "per_seed": [
+        -0.04816114902496338,
+        -0.04757416248321533,
+        -0.047647953033447266,
+        -0.04705929756164551,
+        -0.0476149320602417
+      ],
+      "wins": 5
+    },
+    "nll_calibrated_gate_minus_calibrated_scalar_mix": {
+      "mean": -0.046172571182250974,
+      "sd": 0.00042311988118686535,
+      "per_seed": [
+        -0.04677891731262207,
+        -0.04601645469665527,
+        -0.04628133773803711,
+        -0.045613765716552734,
+        -0.046172380447387695
+      ],
+      "wins": 5
+    },
+    "calibrated_scalar_mix_minus_fixed_0.93": {
+      "mean": -0.0014389276504516602,
+      "sd": 7.518140613566345e-05,
+      "per_seed": [
+        -0.0013822317123413086,
+        -0.0015577077865600586,
+        -0.0013666152954101562,
+        -0.0014455318450927734,
+        -0.001442551612854004
+      ],
+      "wins": 5
+    }
+  },
+  "limitations": [
+    "GRU and memory are fit on the first 80%; gate is fit on a separate 10% calibration section; final 10% is untouched.",
+    "Only every third byte is sampled for fusion calibration/evaluation to keep this CPU experiment bounded.",
+    "Gate optimization is on the same corpus calibration section; cross-corpus transfer of this NLL-trained gate is a subsequent test.",
+    "This is a small byte-GRU and n-gram memory experiment, not a competitive-scale LLM."
+  ]
+}

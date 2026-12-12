@@ -1,0 +1,23 @@
+{
+  "experiment_id": "M02-FAST-WEIGHT-INTERFERENCE-V27-PILOT-OVERCAPACITY",
+  "seeds": [27701, 27707, 27713, 27727, 27731],
+  "correlation_levels": [0.0, 0.5, 0.85],
+  "key_count": 64,
+  "key_dim": 16,
+  "revision_count": 8,
+  "initial_write_order": "all keys once in a seeded random permutation",
+  "stable_distractor_updates": 256,
+  "revision_updates": 512,
+  "revision_key_probability": 0.7,
+  "post_revision_distractor_updates": 512,
+  "distractor_key_distribution": "Zipf exponent 1.1 over unchanged keys",
+  "zipf_exponent": 1.1,
+  "write_strength": 1.0,
+  "covariance_ridge": 1.0,
+  "min_retention_gain": 0.05,
+  "revision_noninferiority_margin": 0.02,
+  "methods": ["additive_fast_weight", "delta_rule", "diagonal_preconditioned_delta", "full_covariance_preconditioned_delta", "exact_dictionary_upper_bound"],
+  "research_question": "Do covariance-preconditioned fast-weight writes reduce interference and preserve old associations under correlated keys and revisions at a small fixed memory budget?",
+  "decision_rule": "Report revision accuracy and unchanged-key retention separately. Keep a preconditioned rule only if it improves unchanged-key retention by at least 0.05 over standard delta on at least 4/5 seeds in at least 2/3 correlation profiles, while revision accuracy is no more than 0.02 lower. Show measured memory and update-time costs. The exact dictionary is an accuracy upper bound, not an equal-memory neural baseline."
+}
+

@@ -1,0 +1,1136 @@
+{
+  "experiment_id": "M02-ONLINE-RESIDUAL-MEMORY-V30",
+  "timestamp": "20261213_012551",
+  "config": {
+    "experiment_id": "M02-ONLINE-RESIDUAL-MEMORY-V30",
+    "dataset": "datasets/generated/tiny_shakespeare_byte/tiny_shakespeare.txt",
+    "seeds": [
+      28201,
+      28207,
+      28213,
+      28217,
+      28221
+    ],
+    "gru_train_fraction": 0.7,
+    "memory_fit_start_fraction": 0.7,
+    "memory_fit_end_fraction": 0.8,
+    "calibration_fraction_end": 0.9,
+    "context_length": 128,
+    "hidden_size": 20,
+    "batch_size": 16,
+    "steps": 250,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "cpu_threads": 4,
+    "feature_batch_size": 256,
+    "inference_chunk_size": 4096,
+    "memory_update_stride": 8,
+    "evaluation_stride": 16,
+    "alpha_grid": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.5,
+      2.0,
+      3.0,
+      4.0
+    ],
+    "methods": [
+      "additive_residual",
+      "delta_residual",
+      "diagonal_residual",
+      "full_covariance_residual"
+    ],
+    "primary_method": "full_covariance_residual",
+    "minimum_nll_gain": 0.01,
+    "minimum_seed_wins": 4,
+    "maximum_accuracy_loss": 0.01,
+    "research_question": "Does a fixed-size residual fast-weight state improve a frozen byte-GRU when it updates prequentially from each observed byte?",
+    "hypothesis": "Static memory failed because frozen hidden-state associations did not transfer to held-out text. Updating only after each scored target may let the state adapt to recurring context transitions while retaining previous associations.",
+    "decision_rule": "Support the primary full_covariance_residual online route only if it beats the same-seed GRU by at least 0.01 nats/byte on 4/5 seeds and mean byte-accuracy loss is no greater than 0.01. Report static and online versions of all methods. A pass supports prequential adaptation only; free-running generation and cross-corpus tests remain required.",
+    "related_work": "The full-covariance rule follows Interference-Aware DeltaNet (arXiv:2611.34985); this experiment is a natural-text continual-adaptation test, not a new update algorithm."
+  },
+  "dataset": {
+    "path": "datasets/generated/tiny_shakespeare_byte/tiny_shakespeare.txt",
+    "bytes": 1115394,
+    "split": "chronological 70/10/10/10; calibration and test memory reset to the post-fit state"
+  },
+  "environment": {
+    "python": "3.13.4 (tags/v3.13.4:8a526ec, Jun  3 2025, 17:46:04) [MSC v.1943 64 bit (AMD64)]",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.3.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "logical_cpus": 8,
+    "ram_bytes": 16950714368,
+    "device": "cpu",
+    "elapsed_seconds": 121.84656219999306
+  },
+  "rows": [
+    {
+      "seed": 28201,
+      "gru_train_bytes": 780775,
+      "memory_fit_bytes": 111540,
+      "memory_fit_writes": 13943,
+      "calibration_targets": 6972,
+      "test_targets": 6972,
+      "gru_parameters": 13056,
+      "gru_training_seconds": 12.694064199997229,
+      "hidden_extraction_seconds": 3.333164499999839,
+      "peak_rss_bytes": 428216320,
+      "gru_only": {
+        "calibration_nll": 3.2147719860076904,
+        "test_nll": 3.259835958480835,
+        "test_accuracy": 0.14687320711417096
+      },
+      "methods": {
+        "additive_residual": {
+          "state_bytes": 20480,
+          "initial_fit_seconds": 0.22793690000253264,
+          "static": {
+            "calibration_nll": 3.2147719860076904,
+            "alpha": 0.0,
+            "test_nll": 3.259835958480835,
+            "test_accuracy": 0.14687320711417096
+          },
+          "online": {
+            "calibration_nll": 3.2147719860076904,
+            "alpha": 0.0,
+            "test_nll": 3.259835958480835,
+            "test_accuracy": 0.14687320711417096,
+            "quartiles": [
+              {
+                "nll": 3.2643537521362305,
+                "accuracy": 0.15547905909351692
+              },
+              {
+                "nll": 3.237161636352539,
+                "accuracy": 0.1508892713711991
+              },
+              {
+                "nll": 3.2700517177581787,
+                "accuracy": 0.15433161216293748
+              },
+              {
+                "nll": 3.2677769660949707,
+                "accuracy": 0.1267928858290304
+              }
+            ],
+            "calibration_update_seconds": 0.4003867999999784,
+            "test_update_seconds": 0.3699085999978706,
+            "test_microseconds_per_update": 53.05631095781277,
+            "wall_seconds_including_scoring": 0.40716390000307
+          }
+        },
+        "delta_residual": {
+          "state_bytes": 20480,
+          "initial_fit_seconds": 0.2178220999921905,
+          "static": {
+            "calibration_nll": 3.2147719860076904,
+            "alpha": 0.0,
+            "test_nll": 3.259835958480835,
+            "test_accuracy": 0.14687320711417096
+          },
+          "online": {
+            "calibration_nll": 3.2147719860076904,
+            "alpha": 0.0,
+            "test_nll": 3.259835958480835,
+            "test_accuracy": 0.14687320711417096,
+            "quartiles": [
+              {
+                "nll": 3.2643537521362305,
+                "accuracy": 0.15547905909351692
+              },
+              {
+                "nll": 3.237161636352539,
+                "accuracy": 0.1508892713711991
+              },
+              {
+                "nll": 3.2700517177581787,
+                "accuracy": 0.15433161216293748
+              },
+              {
+                "nll": 3.2677769660949707,
+                "accuracy": 0.1267928858290304
+              }
+            ],
+            "calibration_update_seconds": 0.5292774000117788,
+            "test_update_seconds": 0.49189730000216514,
+            "test_microseconds_per_update": 70.55325588097607,
+            "wall_seconds_including_scoring": 0.5289233999938006
+          }
+        },
+        "diagonal_residual": {
+          "state_bytes": 20560,
+          "initial_fit_seconds": 0.38213230000110343,
+          "static": {
+            "calibration_nll": 3.2147719860076904,
+            "alpha": 0.0,
+            "test_nll": 3.259835958480835,
+            "test_accuracy": 0.14687320711417096
+          },
+          "online": {
+            "calibration_nll": 3.2147719860076904,
+            "alpha": 0.0,
+            "test_nll": 3.259835958480835,
+            "test_accuracy": 0.14687320711417096,
+            "quartiles": [
+              {
+                "nll": 3.2643537521362305,
+                "accuracy": 0.15547905909351692
+              },
+              {
+                "nll": 3.237161636352539,
+                "accuracy": 0.1508892713711991
+              },
+              {
+                "nll": 3.2700517177581787,
+                "accuracy": 0.15433161216293748
+              },
+              {
+                "nll": 3.2677769660949707,
+                "accuracy": 0.1267928858290304
+              }
+            ],
+            "calibration_update_seconds": 0.4766553999943426,
+            "test_update_seconds": 0.45940690000134055,
+            "test_microseconds_per_update": 65.89312966169543,
+            "wall_seconds_including_scoring": 0.49085879999620374
+          }
+        },
+        "full_covariance_residual": {
+          "state_bytes": 22080,
+          "initial_fit_seconds": 0.41230509999149945,
+          "static": {
+            "calibration_nll": 3.2147719860076904,
+            "alpha": 0.0,
+            "test_nll": 3.259835958480835,
+            "test_accuracy": 0.14687320711417096
+          },
+          "online": {
+            "calibration_nll": 3.2147719860076904,
+            "alpha": 0.0,
+            "test_nll": 3.259835958480835,
+            "test_accuracy": 0.14687320711417096,
+            "quartiles": [
+              {
+                "nll": 3.2643537521362305,
+                "accuracy": 0.15547905909351692
+              },
+              {
+                "nll": 3.237161636352539,
+                "accuracy": 0.1508892713711991
+              },
+              {
+                "nll": 3.2700517177581787,
+                "accuracy": 0.15433161216293748
+              },
+              {
+                "nll": 3.2677769660949707,
+                "accuracy": 0.1267928858290304
+              }
+            ],
+            "calibration_update_seconds": 0.5011427999997977,
+            "test_update_seconds": 0.5209789000073215,
+            "test_microseconds_per_update": 74.7244549637581,
+            "wall_seconds_including_scoring": 0.5572323000087636
+          }
+        }
+      }
+    },
+    {
+      "seed": 28207,
+      "gru_train_bytes": 780775,
+      "memory_fit_bytes": 111540,
+      "memory_fit_writes": 13943,
+      "calibration_targets": 6972,
+      "test_targets": 6972,
+      "gru_parameters": 13056,
+      "gru_training_seconds": 15.391325000004144,
+      "hidden_extraction_seconds": 3.1869651000015438,
+      "peak_rss_bytes": 429305856,
+      "gru_only": {
+        "calibration_nll": 3.216745615005493,
+        "test_nll": 3.2487499713897705,
+        "test_accuracy": 0.15992541594951235
+      },
+      "methods": {
+        "additive_residual": {
+          "state_bytes": 20480,
+          "initial_fit_seconds": 0.22958479999215342,
+          "static": {
+            "calibration_nll": 3.216745615005493,
+            "alpha": 0.0,
+            "test_nll": 3.2487499713897705,
+            "test_accuracy": 0.15992541594951235
+          },
+          "online": {
+            "calibration_nll": 3.216745615005493,
+            "alpha": 0.0,
+            "test_nll": 3.2487499713897705,
+            "test_accuracy": 0.15992541594951235,
+            "quartiles": [
+              {
+                "nll": 3.254138469696045,
+                "accuracy": 0.1686746987951807
+              },
+              {
+                "nll": 3.232527256011963,
+                "accuracy": 0.16351118760757316
+              },
+              {
+                "nll": 3.253187894821167,
+                "accuracy": 0.1646586345381526
+              },
+              {
+                "nll": 3.2551467418670654,
+                "accuracy": 0.14285714285714285
+              }
+            ],
+            "calibration_update_seconds": 0.45690509999985807,
+            "test_update_seconds": 0.39413349999813363,
+            "test_microseconds_per_update": 56.53090935142479,
+            "wall_seconds_including_scoring": 0.4251449000003049
+          }
+        },
+        "delta_residual": {
+          "state_bytes": 20480,
+          "initial_fit_seconds": 0.2153351000015391,
+          "static": {
+            "calibration_nll": 3.216745615005493,
+            "alpha": 0.0,
+            "test_nll": 3.2487499713897705,
+            "test_accuracy": 0.15992541594951235
+          },
+          "online": {
+            "calibration_nll": 3.216745615005493,
+            "alpha": 0.0,
+            "test_nll": 3.2487499713897705,
+            "test_accuracy": 0.15992541594951235,
+            "quartiles": [
+              {
+                "nll": 3.254138469696045,
+                "accuracy": 0.1686746987951807
+              },
+              {
+                "nll": 3.232527256011963,
+                "accuracy": 0.16351118760757316
+              },
+              {
+                "nll": 3.253187894821167,
+                "accuracy": 0.1646586345381526
+              },
+              {
+                "nll": 3.2551467418670654,
+                "accuracy": 0.14285714285714285
+              }
+            ],
+            "calibration_update_seconds": 0.39427610000711866,
+            "test_update_seconds": 0.4983267999923555,
+            "test_microseconds_per_update": 71.47544463458914,
+            "wall_seconds_including_scoring": 0.5316663999983575
+          }
+        },
+        "diagonal_residual": {
+          "state_bytes": 20560,
+          "initial_fit_seconds": 0.34265550000418443,
+          "static": {
+            "calibration_nll": 3.216745615005493,
+            "alpha": 0.0,
+            "test_nll": 3.2487499713897705,
+            "test_accuracy": 0.15992541594951235
+          },
+          "online": {
+            "calibration_nll": 3.216745615005493,
+            "alpha": 0.0,
+            "test_nll": 3.2487499713897705,
+            "test_accuracy": 0.15992541594951235,
+            "quartiles": [
+              {
+                "nll": 3.254138469696045,
+                "accuracy": 0.1686746987951807
+              },
+              {
+                "nll": 3.232527256011963,
+                "accuracy": 0.16351118760757316
+              },
+              {
+                "nll": 3.253187894821167,
+                "accuracy": 0.1646586345381526
+              },
+              {
+                "nll": 3.2551467418670654,
+                "accuracy": 0.14285714285714285
+              }
+            ],
+            "calibration_update_seconds": 0.4720258000015747,
+            "test_update_seconds": 0.5261601999955019,
+            "test_microseconds_per_update": 75.46761330973922,
+            "wall_seconds_including_scoring": 0.5602801000059117
+          }
+        },
+        "full_covariance_residual": {
+          "state_bytes": 22080,
+          "initial_fit_seconds": 0.4428353000112111,
+          "static": {
+            "calibration_nll": 3.216745615005493,
+            "alpha": 0.0,
+            "test_nll": 3.2487499713897705,
+            "test_accuracy": 0.15992541594951235
+          },
+          "online": {
+            "calibration_nll": 3.216745615005493,
+            "alpha": 0.0,
+            "test_nll": 3.2487499713897705,
+            "test_accuracy": 0.15992541594951235,
+            "quartiles": [
+              {
+                "nll": 3.254138469696045,
+                "accuracy": 0.1686746987951807
+              },
+              {
+                "nll": 3.232527256011963,
+                "accuracy": 0.16351118760757316
+              },
+              {
+                "nll": 3.253187894821167,
+                "accuracy": 0.1646586345381526
+              },
+              {
+                "nll": 3.2551467418670654,
+                "accuracy": 0.14285714285714285
+              }
+            ],
+            "calibration_update_seconds": 0.5124862000084249,
+            "test_update_seconds": 0.49673810000240337,
+            "test_microseconds_per_update": 71.24757601870387,
+            "wall_seconds_including_scoring": 0.5285565999947721
+          }
+        }
+      }
+    },
+    {
+      "seed": 28213,
+      "gru_train_bytes": 780775,
+      "memory_fit_bytes": 111540,
+      "memory_fit_writes": 13943,
+      "calibration_targets": 6972,
+      "test_targets": 6972,
+      "gru_parameters": 13056,
+      "gru_training_seconds": 14.902450299996417,
+      "hidden_extraction_seconds": 3.22105449999799,
+      "peak_rss_bytes": 429449216,
+      "gru_only": {
+        "calibration_nll": 3.1905243396759033,
+        "test_nll": 3.238563060760498,
+        "test_accuracy": 0.16480206540447503
+      },
+      "methods": {
+        "additive_residual": {
+          "state_bytes": 20480,
+          "initial_fit_seconds": 0.21389389999967534,
+          "static": {
+            "calibration_nll": 3.1905243396759033,
+            "alpha": 0.0,
+            "test_nll": 3.238563060760498,
+            "test_accuracy": 0.16480206540447503
+          },
+          "online": {
+            "calibration_nll": 3.1905243396759033,
+            "alpha": 0.0,
+            "test_nll": 3.238563060760498,
+            "test_accuracy": 0.16480206540447503,
+            "quartiles": [
+              {
+                "nll": 3.2369673252105713,
+                "accuracy": 0.1738382099827883
+              },
+              {
+                "nll": 3.2230305671691895,
+                "accuracy": 0.16924842226047046
+              },
+              {
+                "nll": 3.2414944171905518,
+                "accuracy": 0.17154331612162937
+              },
+              {
+                "nll": 3.252760410308838,
+                "accuracy": 0.14457831325301204
+              }
+            ],
+            "calibration_update_seconds": 0.45268550000037067,
+            "test_update_seconds": 0.3915990999958012,
+            "test_microseconds_per_update": 56.16739816348268,
+            "wall_seconds_including_scoring": 0.4244097999908263
+          }
+        },
+        "delta_residual": {
+          "state_bytes": 20480,
+          "initial_fit_seconds": 0.24902319999819156,
+          "static": {
+            "calibration_nll": 3.1905243396759033,
+            "alpha": 0.0,
+            "test_nll": 3.238563060760498,
+            "test_accuracy": 0.16480206540447503
+          },
+          "online": {
+            "calibration_nll": 3.1905243396759033,
+            "alpha": 0.0,
+            "test_nll": 3.238563060760498,
+            "test_accuracy": 0.16480206540447503,
+            "quartiles": [
+              {
+                "nll": 3.2369673252105713,
+                "accuracy": 0.1738382099827883
+              },
+              {
+                "nll": 3.2230305671691895,
+                "accuracy": 0.16924842226047046
+              },
+              {
+                "nll": 3.2414944171905518,
+                "accuracy": 0.17154331612162937
+              },
+              {
+                "nll": 3.252760410308838,
+                "accuracy": 0.14457831325301204
+              }
+            ],
+            "calibration_update_seconds": 0.44851919999928214,
+            "test_update_seconds": 0.4618106000125408,
+            "test_microseconds_per_update": 66.23789443668113,
+            "wall_seconds_including_scoring": 0.4951881000015419
+          }
+        },
+        "diagonal_residual": {
+          "state_bytes": 20560,
+          "initial_fit_seconds": 0.35435470000084024,
+          "static": {
+            "calibration_nll": 3.1905243396759033,
+            "alpha": 0.0,
+            "test_nll": 3.238563060760498,
+            "test_accuracy": 0.16480206540447503
+          },
+          "online": {
+            "calibration_nll": 3.1905243396759033,
+            "alpha": 0.0,
+            "test_nll": 3.238563060760498,
+            "test_accuracy": 0.16480206540447503,
+            "quartiles": [
+              {
+                "nll": 3.2369673252105713,
+                "accuracy": 0.1738382099827883
+              },
+              {
+                "nll": 3.2230305671691895,
+                "accuracy": 0.16924842226047046
+              },
+              {
+                "nll": 3.2414944171905518,
+                "accuracy": 0.17154331612162937
+              },
+              {
+                "nll": 3.252760410308838,
+                "accuracy": 0.14457831325301204
+              }
+            ],
+            "calibration_update_seconds": 0.4750953000038862,
+            "test_update_seconds": 0.4567448999878252,
+            "test_microseconds_per_update": 65.5113166936066,
+            "wall_seconds_including_scoring": 0.4863387999939732
+          }
+        },
+        "full_covariance_residual": {
+          "state_bytes": 22080,
+          "initial_fit_seconds": 0.4013561000028858,
+          "static": {
+            "calibration_nll": 3.1905243396759033,
+            "alpha": 0.0,
+            "test_nll": 3.238563060760498,
+            "test_accuracy": 0.16480206540447503
+          },
+          "online": {
+            "calibration_nll": 3.1905243396759033,
+            "alpha": 0.0,
+            "test_nll": 3.238563060760498,
+            "test_accuracy": 0.16480206540447503,
+            "quartiles": [
+              {
+                "nll": 3.2369673252105713,
+                "accuracy": 0.1738382099827883
+              },
+              {
+                "nll": 3.2230305671691895,
+                "accuracy": 0.16924842226047046
+              },
+              {
+                "nll": 3.2414944171905518,
+                "accuracy": 0.17154331612162937
+              },
+              {
+                "nll": 3.252760410308838,
+                "accuracy": 0.14457831325301204
+              }
+            ],
+            "calibration_update_seconds": 0.4868122000043513,
+            "test_update_seconds": 0.48336420000123326,
+            "test_microseconds_per_update": 69.32934595542646,
+            "wall_seconds_including_scoring": 0.5123375999974087
+          }
+        }
+      }
+    },
+    {
+      "seed": 28217,
+      "gru_train_bytes": 780775,
+      "memory_fit_bytes": 111540,
+      "memory_fit_writes": 13943,
+      "calibration_targets": 6972,
+      "test_targets": 6972,
+      "gru_parameters": 13056,
+      "gru_training_seconds": 14.372668700001668,
+      "hidden_extraction_seconds": 3.2436630000011064,
+      "peak_rss_bytes": 429522944,
+      "gru_only": {
+        "calibration_nll": 3.1275699138641357,
+        "test_nll": 3.1808085441589355,
+        "test_accuracy": 0.19678714859437751
+      },
+      "methods": {
+        "additive_residual": {
+          "state_bytes": 20480,
+          "initial_fit_seconds": 0.19520319999719504,
+          "static": {
+            "calibration_nll": 3.1275699138641357,
+            "alpha": 0.0,
+            "test_nll": 3.1808085441589355,
+            "test_accuracy": 0.19678714859437751
+          },
+          "online": {
+            "calibration_nll": 3.1275699138641357,
+            "alpha": 0.0,
+            "test_nll": 3.1808085441589355,
+            "test_accuracy": 0.19678714859437751,
+            "quartiles": [
+              {
+                "nll": 3.1838455200195312,
+                "accuracy": 0.2002294893861159
+              },
+              {
+                "nll": 3.178957462310791,
+                "accuracy": 0.19908204245553643
+              },
+              {
+                "nll": 3.1711018085479736,
+                "accuracy": 0.2076878944348824
+              },
+              {
+                "nll": 3.189328908920288,
+                "accuracy": 0.18014916810097534
+              }
+            ],
+            "calibration_update_seconds": 0.3984945999982301,
+            "test_update_seconds": 0.39024319998861756,
+            "test_microseconds_per_update": 55.97292025080573,
+            "wall_seconds_including_scoring": 0.421767899999395
+          }
+        },
+        "delta_residual": {
+          "state_bytes": 20480,
+          "initial_fit_seconds": 0.23539719999826048,
+          "static": {
+            "calibration_nll": 3.1275699138641357,
+            "alpha": 0.0,
+            "test_nll": 3.1808085441589355,
+            "test_accuracy": 0.19678714859437751
+          },
+          "online": {
+            "calibration_nll": 3.1275699138641357,
+            "alpha": 0.0,
+            "test_nll": 3.1808085441589355,
+            "test_accuracy": 0.19678714859437751,
+            "quartiles": [
+              {
+                "nll": 3.1838455200195312,
+                "accuracy": 0.2002294893861159
+              },
+              {
+                "nll": 3.178957462310791,
+                "accuracy": 0.19908204245553643
+              },
+              {
+                "nll": 3.1711018085479736,
+                "accuracy": 0.2076878944348824
+              },
+              {
+                "nll": 3.189328908920288,
+                "accuracy": 0.18014916810097534
+              }
+            ],
+            "calibration_update_seconds": 0.4558610999956727,
+            "test_update_seconds": 0.4190861999959452,
+            "test_microseconds_per_update": 60.109896729194666,
+            "wall_seconds_including_scoring": 0.4501940000045579
+          }
+        },
+        "diagonal_residual": {
+          "state_bytes": 20560,
+          "initial_fit_seconds": 0.32751470000948757,
+          "static": {
+            "calibration_nll": 3.1275699138641357,
+            "alpha": 0.0,
+            "test_nll": 3.1808085441589355,
+            "test_accuracy": 0.19678714859437751
+          },
+          "online": {
+            "calibration_nll": 3.1275699138641357,
+            "alpha": 0.0,
+            "test_nll": 3.1808085441589355,
+            "test_accuracy": 0.19678714859437751,
+            "quartiles": [
+              {
+                "nll": 3.1838455200195312,
+                "accuracy": 0.2002294893861159
+              },
+              {
+                "nll": 3.178957462310791,
+                "accuracy": 0.19908204245553643
+              },
+              {
+                "nll": 3.1711018085479736,
+                "accuracy": 0.2076878944348824
+              },
+              {
+                "nll": 3.189328908920288,
+                "accuracy": 0.18014916810097534
+              }
+            ],
+            "calibration_update_seconds": 0.4636927999963518,
+            "test_update_seconds": 0.46631600000546314,
+            "test_microseconds_per_update": 66.88410786079505,
+            "wall_seconds_including_scoring": 0.49653309999848716
+          }
+        },
+        "full_covariance_residual": {
+          "state_bytes": 22080,
+          "initial_fit_seconds": 0.4001155000005383,
+          "static": {
+            "calibration_nll": 3.1275699138641357,
+            "alpha": 0.0,
+            "test_nll": 3.1808085441589355,
+            "test_accuracy": 0.19678714859437751
+          },
+          "online": {
+            "calibration_nll": 3.1275699138641357,
+            "alpha": 0.0,
+            "test_nll": 3.1808085441589355,
+            "test_accuracy": 0.19678714859437751,
+            "quartiles": [
+              {
+                "nll": 3.1838455200195312,
+                "accuracy": 0.2002294893861159
+              },
+              {
+                "nll": 3.178957462310791,
+                "accuracy": 0.19908204245553643
+              },
+              {
+                "nll": 3.1711018085479736,
+                "accuracy": 0.2076878944348824
+              },
+              {
+                "nll": 3.189328908920288,
+                "accuracy": 0.18014916810097534
+              }
+            ],
+            "calibration_update_seconds": 0.4960107000079006,
+            "test_update_seconds": 0.5388653000118211,
+            "test_microseconds_per_update": 77.28991681179305,
+            "wall_seconds_including_scoring": 0.5690776999981608
+          }
+        }
+      }
+    },
+    {
+      "seed": 28221,
+      "gru_train_bytes": 780775,
+      "memory_fit_bytes": 111540,
+      "memory_fit_writes": 13943,
+      "calibration_targets": 6972,
+      "test_targets": 6972,
+      "gru_parameters": 13056,
+      "gru_training_seconds": 14.605122399996617,
+      "hidden_extraction_seconds": 3.1192047000076855,
+      "peak_rss_bytes": 429576192,
+      "gru_only": {
+        "calibration_nll": 3.201765775680542,
+        "test_nll": 3.258502244949341,
+        "test_accuracy": 0.17598967297762477
+      },
+      "methods": {
+        "additive_residual": {
+          "state_bytes": 20480,
+          "initial_fit_seconds": 0.1985407999891322,
+          "static": {
+            "calibration_nll": 3.201765775680542,
+            "alpha": 0.0,
+            "test_nll": 3.258502244949341,
+            "test_accuracy": 0.17598967297762477
+          },
+          "online": {
+            "calibration_nll": 3.201765775680542,
+            "alpha": 0.0,
+            "test_nll": 3.258502244949341,
+            "test_accuracy": 0.17598967297762477,
+            "quartiles": [
+              {
+                "nll": 3.2666966915130615,
+                "accuracy": 0.18014916810097534
+              },
+              {
+                "nll": 3.247908592224121,
+                "accuracy": 0.17613310384394723
+              },
+              {
+                "nll": 3.2441160678863525,
+                "accuracy": 0.18588640275387264
+              },
+              {
+                "nll": 3.2752878665924072,
+                "accuracy": 0.16179001721170397
+              }
+            ],
+            "calibration_update_seconds": 0.38366469999891706,
+            "test_update_seconds": 0.35564579999481793,
+            "test_microseconds_per_update": 51.010585197191325,
+            "wall_seconds_including_scoring": 0.38467149999632966
+          }
+        },
+        "delta_residual": {
+          "state_bytes": 20480,
+          "initial_fit_seconds": 0.2042492000036873,
+          "static": {
+            "calibration_nll": 3.201765775680542,
+            "alpha": 0.0,
+            "test_nll": 3.258502244949341,
+            "test_accuracy": 0.17598967297762477
+          },
+          "online": {
+            "calibration_nll": 3.201765775680542,
+            "alpha": 0.0,
+            "test_nll": 3.258502244949341,
+            "test_accuracy": 0.17598967297762477,
+            "quartiles": [
+              {
+                "nll": 3.2666966915130615,
+                "accuracy": 0.18014916810097534
+              },
+              {
+                "nll": 3.247908592224121,
+                "accuracy": 0.17613310384394723
+              },
+              {
+                "nll": 3.2441160678863525,
+                "accuracy": 0.18588640275387264
+              },
+              {
+                "nll": 3.2752878665924072,
+                "accuracy": 0.16179001721170397
+              }
+            ],
+            "calibration_update_seconds": 0.4241177000076277,
+            "test_update_seconds": 0.4220887999981642,
+            "test_microseconds_per_update": 60.54056224873267,
+            "wall_seconds_including_scoring": 0.453213799992227
+          }
+        },
+        "diagonal_residual": {
+          "state_bytes": 20560,
+          "initial_fit_seconds": 0.32211280000046827,
+          "static": {
+            "calibration_nll": 3.201765775680542,
+            "alpha": 0.0,
+            "test_nll": 3.258502244949341,
+            "test_accuracy": 0.17598967297762477
+          },
+          "online": {
+            "calibration_nll": 3.201765775680542,
+            "alpha": 0.0,
+            "test_nll": 3.258502244949341,
+            "test_accuracy": 0.17598967297762477,
+            "quartiles": [
+              {
+                "nll": 3.2666966915130615,
+                "accuracy": 0.18014916810097534
+              },
+              {
+                "nll": 3.247908592224121,
+                "accuracy": 0.17613310384394723
+              },
+              {
+                "nll": 3.2441160678863525,
+                "accuracy": 0.18588640275387264
+              },
+              {
+                "nll": 3.2752878665924072,
+                "accuracy": 0.16179001721170397
+              }
+            ],
+            "calibration_update_seconds": 0.44004149999818765,
+            "test_update_seconds": 0.46180860001186375,
+            "test_microseconds_per_update": 66.23760757485137,
+            "wall_seconds_including_scoring": 0.49370549999002833
+          }
+        },
+        "full_covariance_residual": {
+          "state_bytes": 22080,
+          "initial_fit_seconds": 0.4627371999958996,
+          "static": {
+            "calibration_nll": 3.201765775680542,
+            "alpha": 0.0,
+            "test_nll": 3.258502244949341,
+            "test_accuracy": 0.17598967297762477
+          },
+          "online": {
+            "calibration_nll": 3.201765775680542,
+            "alpha": 0.0,
+            "test_nll": 3.258502244949341,
+            "test_accuracy": 0.17598967297762477,
+            "quartiles": [
+              {
+                "nll": 3.2666966915130615,
+                "accuracy": 0.18014916810097534
+              },
+              {
+                "nll": 3.247908592224121,
+                "accuracy": 0.17613310384394723
+              },
+              {
+                "nll": 3.2441160678863525,
+                "accuracy": 0.18588640275387264
+              },
+              {
+                "nll": 3.2752878665924072,
+                "accuracy": 0.16179001721170397
+              }
+            ],
+            "calibration_update_seconds": 0.5038567000010516,
+            "test_update_seconds": 0.47673280000162777,
+            "test_microseconds_per_update": 68.37819850855246,
+            "wall_seconds_including_scoring": 0.5061272999882931
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "gru_only": {
+      "test_nll_mean": 3.237291955947876,
+      "test_nll_sd": 0.0327161506077736,
+      "test_accuracy_mean": 0.1688755020080321,
+      "test_accuracy_sd": 0.018778107935573402
+    },
+    "additive_residual_static": {
+      "test_nll_mean": 3.237291955947876,
+      "test_nll_sd": 0.0327161506077736,
+      "test_accuracy_mean": 0.1688755020080321,
+      "test_accuracy_sd": 0.018778107935573402
+    },
+    "additive_residual_online": {
+      "test_nll_mean": 3.237291955947876,
+      "test_nll_sd": 0.0327161506077736,
+      "test_accuracy_mean": 0.1688755020080321,
+      "test_accuracy_sd": 0.018778107935573402
+    },
+    "delta_residual_static": {
+      "test_nll_mean": 3.237291955947876,
+      "test_nll_sd": 0.0327161506077736,
+      "test_accuracy_mean": 0.1688755020080321,
+      "test_accuracy_sd": 0.018778107935573402
+    },
+    "delta_residual_online": {
+      "test_nll_mean": 3.237291955947876,
+      "test_nll_sd": 0.0327161506077736,
+      "test_accuracy_mean": 0.1688755020080321,
+      "test_accuracy_sd": 0.018778107935573402
+    },
+    "diagonal_residual_static": {
+      "test_nll_mean": 3.237291955947876,
+      "test_nll_sd": 0.0327161506077736,
+      "test_accuracy_mean": 0.1688755020080321,
+      "test_accuracy_sd": 0.018778107935573402
+    },
+    "diagonal_residual_online": {
+      "test_nll_mean": 3.237291955947876,
+      "test_nll_sd": 0.0327161506077736,
+      "test_accuracy_mean": 0.1688755020080321,
+      "test_accuracy_sd": 0.018778107935573402
+    },
+    "full_covariance_residual_static": {
+      "test_nll_mean": 3.237291955947876,
+      "test_nll_sd": 0.0327161506077736,
+      "test_accuracy_mean": 0.1688755020080321,
+      "test_accuracy_sd": 0.018778107935573402
+    },
+    "full_covariance_residual_online": {
+      "test_nll_mean": 3.237291955947876,
+      "test_nll_sd": 0.0327161506077736,
+      "test_accuracy_mean": 0.1688755020080321,
+      "test_accuracy_sd": 0.018778107935573402
+    }
+  },
+  "paired": {
+    "additive_residual_static_minus_gru": {
+      "nll_difference_mean": 0.0,
+      "nll_difference_sd": 0.0,
+      "per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "additive_residual_online_minus_gru": {
+      "nll_difference_mean": 0.0,
+      "nll_difference_sd": 0.0,
+      "per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "delta_residual_static_minus_gru": {
+      "nll_difference_mean": 0.0,
+      "nll_difference_sd": 0.0,
+      "per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "delta_residual_online_minus_gru": {
+      "nll_difference_mean": 0.0,
+      "nll_difference_sd": 0.0,
+      "per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "diagonal_residual_static_minus_gru": {
+      "nll_difference_mean": 0.0,
+      "nll_difference_sd": 0.0,
+      "per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "diagonal_residual_online_minus_gru": {
+      "nll_difference_mean": 0.0,
+      "nll_difference_sd": 0.0,
+      "per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "full_covariance_residual_static_minus_gru": {
+      "nll_difference_mean": 0.0,
+      "nll_difference_sd": 0.0,
+      "per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "full_covariance_residual_online_minus_gru": {
+      "nll_difference_mean": 0.0,
+      "nll_difference_sd": 0.0,
+      "per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "additive_residual_online_minus_static": {
+      "nll_difference_mean": 0.0,
+      "nll_difference_sd": 0.0,
+      "per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "delta_residual_online_minus_static": {
+      "nll_difference_mean": 0.0,
+      "nll_difference_sd": 0.0,
+      "per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "diagonal_residual_online_minus_static": {
+      "nll_difference_mean": 0.0,
+      "nll_difference_sd": 0.0,
+      "per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "full_covariance_residual_online_minus_static": {
+      "nll_difference_mean": 0.0,
+      "nll_difference_sd": 0.0,
+      "per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    }
+  },
+  "limitations": [
+    "Prequential updates use the observed true next byte after scoring; this measures online adaptation, not free-running generation.",
+    "Only sampled positions receive writes; bytes between evaluation positions are not inserted.",
+    "The GRU is frozen, the dataset is one small literary corpus, and only five seeds are used.",
+    "The full-covariance update is established IA-DeltaNet, not a new algorithm."
+  ]
+}

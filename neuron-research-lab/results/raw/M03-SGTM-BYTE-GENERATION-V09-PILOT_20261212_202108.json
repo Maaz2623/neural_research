@@ -1,0 +1,358 @@
+{
+  "experiment_id": "M03-SGTM-BYTE-GENERATION-V09-PILOT",
+  "config": {
+    "experiment_id": "M03-SGTM-BYTE-GENERATION-V09-PILOT",
+    "seeds": [
+      25001
+    ],
+    "routes": [
+      "sgtm_copy"
+    ],
+    "episodes_train": 12,
+    "episodes_validation": 2,
+    "episodes_test": 8,
+    "keys": 40,
+    "values": 16,
+    "stress_groups": [
+      "stale",
+      "unknown_collusion",
+      "trusted_collusion",
+      "missing_stale",
+      "source_churn"
+    ],
+    "parser_train_examples": 10000,
+    "parser_epochs": 8,
+    "parser_batch_size": 128,
+    "parser_learning_rate": 0.002,
+    "steps": 2,
+    "batch_size": 4,
+    "context_length": 128,
+    "hidden_size": 64,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "eval_batches": 1,
+    "cpu_threads": 2,
+    "generation_max_bytes": 24,
+    "training_objective": "Teacher-forced exact answer bytes plus matched next-byte Tiny Shakespeare objective; free greedy answer generation at evaluation. No answer byte hints or candidate list.",
+    "training_note": "Three-seed screening of a pointer-style copy/generate answer head over retrieved spelling bytes; compared against category-ID control on seen and held-out spellings.",
+    "decoder_initialization": "Matched category-ID embedding or learned byte-level attention pointer with copy/generate gate.",
+    "value_split": {
+      "decoder_training_seen_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "heldout_test_ids": [
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "_run_exp": "M03-SGTM-BYTE-GENERATION-V09-PILOT",
+    "_stamp": "20261212_202108"
+  },
+  "timestamp": "20261212_202108",
+  "environment": {
+    "python": "3.13.4 (tags/v3.13.4:8a526ec, Jun  3 2025, 17:46:04) [MSC v.1943 64 bit (AMD64)]",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.3.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "device": "cpu",
+    "threads": 2,
+    "peak_process_rss_bytes": 323518464
+  },
+  "parser_runs": [
+    {
+      "seed": 25001,
+      "parameters": 39082,
+      "vocab_size": 107,
+      "training_seconds": 10.317454499992891,
+      "final_loss": 0.031463200603670714
+    }
+  ],
+  "runs": [
+    {
+      "condition": "sgtm_copy",
+      "seed": 25001,
+      "parameters": 125185,
+      "training_seconds": 0.14862150000408292,
+      "peak_rss_bytes": 333934592,
+      "teacher_forced": {
+        "answer_byte_nll": 3.8829052172601224,
+        "answer_byte_perplexity": 48.56510249196721,
+        "byte_accuracy": 0.1425803951956606,
+        "seconds": 0.48184500000206754
+      },
+      "generation": {
+        "exact_match": 0.0,
+        "char_similarity": 0.161186837907217,
+        "termination_rate": 0.0,
+        "mean_bytes": 11.79375,
+        "repetition_stops": 260,
+        "seconds": 3.330013200000394,
+        "queries_per_second": 96.09571517613267,
+        "examples": [
+          {
+            "target": "zinc",
+            "generated": "zzzzzzzz",
+            "retrieved_value": 5,
+            "retrieval_correct": true,
+            "terminated": false
+          },
+          {
+            "target": "iridium",
+            "generated": "iiiiiiii",
+            "retrieved_value": 6,
+            "retrieval_correct": true,
+            "terminated": false
+          },
+          {
+            "target": "cobalt",
+            "generated": "lmmlmmlmmlmmlmmlmmlmmlmm",
+            "retrieved_value": 9,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "iridium",
+            "generated": "iiiiiiii",
+            "retrieved_value": 6,
+            "retrieval_correct": true,
+            "terminated": false
+          },
+          {
+            "target": "rhodium",
+            "generated": "rprpoprpo",
+            "retrieved_value": 0,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "silicon",
+            "generated": "zzzzzzzz",
+            "retrieved_value": 5,
+            "retrieval_correct": false,
+            "terminated": false
+          },
+          {
+            "target": "titanium",
+            "generated": "itititit",
+            "retrieved_value": 2,
+            "retrieval_correct": true,
+            "terminated": false
+          },
+          {
+            "target": "titanium",
+            "generated": "itititit",
+            "retrieved_value": 2,
+            "retrieval_correct": true,
+            "terminated": false
+          }
+        ],
+        "by_query_type": {
+          "seen_values": {
+            "exact_match": 0.0,
+            "char_similarity": 0.19651322074530952,
+            "termination_rate": 0.0,
+            "mean_bytes": 11.3875,
+            "repetition_stops": 142,
+            "seconds": 1.6484997000079602,
+            "queries_per_second": 97.05794911532432,
+            "examples": [
+              {
+                "target": "zinc",
+                "generated": "zzzzzzzz",
+                "retrieved_value": 5,
+                "retrieval_correct": true,
+                "terminated": false
+              },
+              {
+                "target": "iridium",
+                "generated": "iiiiiiii",
+                "retrieved_value": 6,
+                "retrieval_correct": true,
+                "terminated": false
+              },
+              {
+                "target": "cobalt",
+                "generated": "lmmlmmlmmlmmlmmlmmlmmlmm",
+                "retrieved_value": 9,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "iridium",
+                "generated": "iiiiiiii",
+                "retrieved_value": 6,
+                "retrieval_correct": true,
+                "terminated": false
+              },
+              {
+                "target": "rhodium",
+                "generated": "rprpoprpo",
+                "retrieved_value": 0,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "silicon",
+                "generated": "zzzzzzzz",
+                "retrieved_value": 5,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "titanium",
+                "generated": "itititit",
+                "retrieved_value": 2,
+                "retrieval_correct": true,
+                "terminated": false
+              },
+              {
+                "target": "titanium",
+                "generated": "itititit",
+                "retrieved_value": 2,
+                "retrieval_correct": true,
+                "terminated": false
+              }
+            ]
+          },
+          "heldout_values": {
+            "exact_match": 0.0,
+            "char_similarity": 0.1258604550691244,
+            "termination_rate": 0.0,
+            "mean_bytes": 12.2,
+            "repetition_stops": 118,
+            "seconds": 2.039120899993577,
+            "queries_per_second": 78.46518565942019,
+            "examples": [
+              {
+                "target": "selenium",
+                "generated": "eeeeeeee",
+                "retrieved_value": 15,
+                "retrieval_correct": true,
+                "terminated": false
+              },
+              {
+                "target": "selenium",
+                "generated": "iiiiiiii",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "selenium",
+                "generated": "iiiiiiii",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "selenium",
+                "generated": "hhhthhthhthhthhthhthhthh",
+                "retrieved_value": 12,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "bismuth",
+                "generated": "hhhthhthhthhthhthhthhthh",
+                "retrieved_value": 12,
+                "retrieval_correct": true,
+                "terminated": false
+              },
+              {
+                "target": "selenium",
+                "generated": "hhhthhthhthhthhthhthhthh",
+                "retrieved_value": 12,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "indium",
+                "generated": "eeeeeeee",
+                "retrieved_value": 15,
+                "retrieval_correct": false,
+                "terminated": false
+              },
+              {
+                "target": "tungsten",
+                "generated": "iiiiiiii",
+                "retrieved_value": 14,
+                "retrieval_correct": false,
+                "terminated": false
+              }
+            ]
+          }
+        }
+      },
+      "prose_nll": 5.501496315002441,
+      "prose_perplexity": 245.05834253767355,
+      "parser_training_seconds": 10.317454499992891,
+      "value_extraction_coverage": 1.0,
+      "query_diagnostics": {
+        "seen_values": {
+          "subject_accuracy": 1,
+          "retrieval_accuracy": 0.41875,
+          "n": 160
+        },
+        "heldout_values": {
+          "subject_accuracy": 1,
+          "retrieval_accuracy": 0.38125,
+          "n": 160
+        }
+      },
+      "retrieval_coverage": 1
+    }
+  ],
+  "summary": {
+    "sgtm_copy": {
+      "exact_generation": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "answer_byte_nll": {
+        "mean": 3.8829052172601224,
+        "sd": 0.0
+      },
+      "answer_byte_perplexity": {
+        "mean": 48.56510249196721,
+        "sd": 0.0
+      },
+      "prose_perplexity": {
+        "mean": 245.05834253767355,
+        "sd": 0.0
+      },
+      "parameters": 125185,
+      "training_seconds": {
+        "mean": 0.14862150000408292,
+        "sd": 0.0
+      },
+      "peak_rss_bytes": {
+        "mean": 333934592.0,
+        "sd": 0.0
+      },
+      "generation_qps": {
+        "mean": 96.09571517613267,
+        "sd": 0.0
+      }
+    }
+  },
+  "paired": [],
+  "limitations": [
+    "Generated finite-vocabulary facts and explicit source/date metadata; date/source extraction uses rules.",
+    "The byte-GRU generates answers but is not a general language model; prose NLL is a small Tiny Shakespeare side metric.",
+    "Five seeds; memory route differs from direct model through initial-state value embeddings; each route gets matched training steps and answer/prose batches."
+  ]
+}

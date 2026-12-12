@@ -1,0 +1,67 @@
+{
+  "experiment_id": "M03-SGTM-BYTE-GENERATION-V08",
+  "seeds": [
+    24001,
+    24011,
+    24017,
+    24023,
+    24029
+  ],
+  "routes": [
+    "direct",
+    "edrn_id",
+    "sgtm_id",
+    "edrn_byte",
+    "sgtm_byte"
+  ],
+  "episodes_train": 12,
+  "episodes_validation": 2,
+  "episodes_test": 8,
+  "keys": 40,
+  "values": 16,
+  "stress_groups": [
+    "stale",
+    "unknown_collusion",
+    "trusted_collusion",
+    "missing_stale",
+    "source_churn"
+  ],
+  "parser_train_examples": 10000,
+  "parser_epochs": 8,
+  "parser_batch_size": 128,
+  "parser_learning_rate": 0.002,
+  "steps": 480,
+  "batch_size": 32,
+  "context_length": 128,
+  "hidden_size": 64,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "eval_batches": 20,
+  "cpu_threads": 2,
+  "generation_max_bytes": 24,
+  "training_objective": "Teacher-forced exact answer bytes plus matched next-byte Tiny Shakespeare objective; free greedy answer generation at evaluation. No answer byte hints or candidate list.",
+  "training_note": "Held-out spelling challenge: 12 values in decoder training, four unseen spellings in half of test episodes; matched ID-embedding and byte-GRU spelling encoder routes. Rule lexicon extracts value strings to isolate memory representation and generation.",
+  "decoder_initialization": "Matched categorical ID embedding or byte-GRU spelling encoder; same parameter count in all routes.",
+  "value_split": {
+    "decoder_training_seen_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "heldout_test_ids": [
+      12,
+      13,
+      14,
+      15
+    ]
+  }
+}

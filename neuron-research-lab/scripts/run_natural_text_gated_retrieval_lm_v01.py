@@ -10,6 +10,7 @@ from torch import nn
 import torch.nn.functional as F
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from architectures.baselines.pytorch_sequence import RecurrentBaseline,parameter_count
+from architectures.experimental.compact_open_address_byte_ngram_v01 import CompactOpenAddressByteNgramV01
 
 class TrainingOnlyNgramIndex:
     key_bytes=None
@@ -265,7 +266,8 @@ class PackedFlatBackoffIndexV03(PackedFlatBackoffIndexV02):
 class RetrievalGRU(nn.Module):
     def __init__(self,hidden,route,gate_hidden,fixed_mix):
         super().__init__();self.backbone=RecurrentBaseline(256,hidden,cell='gru');self.route=route;self.fixed_mix=fixed_mix
-        self.gate=nn.Sequential(nn.Linear(hidden+4,gate_hidden),nn.Tanh(),nn.Linear(gate_hidden,1)) if route=='gru_learned_quality_gate' else None
+        self.gate=nn.Sequential(nn.Linear(hidden+4,gate_hidden),nn.Tanh(),nn.Linear(gate_hidden,1)) if route in ('gru_learned_quality_gate','gru_learned_backoff_quality_gate') else None
+        self.transfer_gate=None
     def forward(self,x,memdist=None,memstats=None):
         h,_=self.backbone.recurrent(self.backbone.embedding(x));logits=self.backbone.output(h);p_lm=logits.softmax(-1)
         if self.route=='gru_no_retrieval':return p_lm,None
@@ -273,6 +275,10 @@ class RetrievalGRU(nn.Module):
         if self.route.startswith('gru_fixed_retrieval_mix') or self.route.startswith('gru_backoff_retrieval_mix'):
             suffix=self.route.rsplit('_',1)[-1];mix=(int(suffix)/100.0) if suffix.isdigit() else self.fixed_mix
             alpha=mix*has
+        elif self.route=='gru_transferred_reliability_gate':
+            reliability_features=torch.cat([memstats[...,:3],memstats[...,4:5]],dim=-1)
+            z=(reliability_features-self.transfer_gate['mean'])/self.transfer_gate['scale']
+            alpha=torch.sigmoid((z*self.transfer_gate['coef']).sum(-1,keepdim=True)+self.transfer_gate['intercept'])*has
         else:alpha=self.gate(torch.cat([h,memstats],-1)).sigmoid()*has
         p= (1-alpha)*p_lm + alpha*memdist
         return p,alpha
@@ -293,7 +299,9 @@ def measure(model,route,data,stream,offset,index,cfg):
             if route=='gru_no_retrieval':d=s=None
             else:
                 positions=[offset+st+j+1 for j in range(y.shape[1])]
-                d,s=index.features(positions,stream,exclude_current=False,backoff=route.startswith('gru_backoff_'));backoff_hits+=getattr(index,'last_backoff_hits',0);d=d[None,:,:];s=s[None,:,:]
+                d,s=index.features(positions,stream,exclude_current=False,backoff=(route.startswith('gru_backoff_') or route.startswith('gru_learned_backoff_') or route=='gru_transferred_reliability_gate'));backoff_hits+=getattr(index,'last_backoff_hits',0)
+                if route=='gru_transferred_reliability_gate':s=torch.cat([s,torch.tensor(index.last_selected_orders,dtype=torch.float32)[:,None]/4.],dim=1)
+                d=d[None,:,:];s=s[None,:,:]
             p,alpha=model(x,d,s)
             loss_sum+=float(-p[0,torch.arange(len(target)),target].clamp_min(1e-9).log().sum());correct+=int((p[0].argmax(-1)==target).sum());total+=len(target)
             if route!='gru_no_retrieval':
@@ -314,20 +322,25 @@ def main():
     if primary_key not in comparison_keys: raise ValueError(f'Primary comparison {primary_key!r} must appear in paired_comparisons before training starts')
     torch.set_num_threads(cfg['cpu_threads']);torch.set_num_interop_threads(1)
     raw=(ROOT/cfg['dataset']).read_bytes();cut=int(cfg['split_fraction']*len(raw));train=list(raw[:cut]);valid=list(raw[cut:]);stream=train+valid
-    process=psutil.Process();rss_before_index=process.memory_info().rss;index_impl=cfg.get('index_implementation');index_cls=PackedFlatBackoffIndexV03 if index_impl=='packed_flat_backoff_v03' else (PackedFlatBackoffIndexV02 if index_impl=='packed_flat_backoff_v02' else (PackedFlatBackoffIndex if index_impl=='packed_flat_backoff_v01' else (PackedBackoffNgramIndex if index_impl=='packed_backoff_v01' else (PackedNgramIndex if index_impl=='packed_v01' else TrainingOnlyNgramIndex))));index=index_cls(cfg['ngram_order'],cfg.get('backoff_min_order',1)) if index_impl in ('packed_backoff_v01','packed_flat_backoff_v01','packed_flat_backoff_v02','packed_flat_backoff_v03') else index_cls(cfg['ngram_order']);index_s=index.build(train);rss_after_index=process.memory_info().rss;index_rss_delta=max(0,rss_after_index-rss_before_index);records=[];key_bytes=index.key_bytes if index.key_bytes is not None else cfg['ngram_order']*8;index_bytes=index.estimated_payload_bytes if hasattr(index,'estimated_payload_bytes') else sum(64+key_bytes+len(v)*32 for v in index.counts.values())
+    process=psutil.Process();rss_before_index=process.memory_info().rss;index_impl=cfg.get('index_implementation');index_cls=CompactOpenAddressByteNgramV01 if index_impl=='compact_open_backoff_v01' else (PackedFlatBackoffIndexV03 if index_impl=='packed_flat_backoff_v03' else (PackedFlatBackoffIndexV02 if index_impl=='packed_flat_backoff_v02' else (PackedFlatBackoffIndex if index_impl=='packed_flat_backoff_v01' else (PackedBackoffNgramIndex if index_impl=='packed_backoff_v01' else (PackedNgramIndex if index_impl=='packed_v01' else TrainingOnlyNgramIndex)))));index=index_cls(cfg['ngram_order'],cfg.get('backoff_min_order',1)) if index_impl in ('packed_backoff_v01','packed_flat_backoff_v01','packed_flat_backoff_v02','packed_flat_backoff_v03','compact_open_backoff_v01') else index_cls(cfg['ngram_order']);index_s=index.build(train);rss_after_index=process.memory_info().rss;index_rss_delta=max(0,rss_after_index-rss_before_index);records=[];key_bytes=index.key_bytes if index.key_bytes is not None else cfg['ngram_order']*8;index_bytes=index.estimated_payload_bytes if hasattr(index,'estimated_payload_bytes') else sum(64+key_bytes+len(v)*32 for v in index.counts.values())
     if hasattr(index,'short_counts') and not hasattr(index,'estimated_payload_bytes'):index_bytes+=sum(64+key_bytes+len(v)*32 for table in index.short_counts.values() for v in table.values())
     stamp=datetime.now().astimezone().strftime('%Y%m%d_%H%M%S');cfg['_stamp']=stamp;cfg['_config_path']=str(cp.relative_to(ROOT))
     for seed in cfg['seeds']:
       # Paired batches and initial states across routes.
       for route in cfg['routes']:
-        random.seed(seed);np.random.seed(seed);torch.manual_seed(seed);model=RetrievalGRU(cfg['hidden_size'],route,cfg['gate_hidden'],cfg['fixed_mix']);params=parameter_count(model);opt=torch.optim.AdamW(model.parameters(),lr=cfg['learning_rate'],weight_decay=cfg['weight_decay']);g=torch.Generator().manual_seed(seed+77);peak=process.memory_info().rss;t0=time.perf_counter()
+        random.seed(seed);np.random.seed(seed);torch.manual_seed(seed);model=RetrievalGRU(cfg['hidden_size'],route,cfg['gate_hidden'],cfg['fixed_mix'])
+        if route=='gru_transferred_reliability_gate':
+          rp=cfg['transferred_reliability'];model.transfer_gate={k:torch.tensor(rp[k],dtype=torch.float32) for k in ('mean','scale','coef')};model.transfer_gate['intercept']=float(rp['intercept'])
+        params=parameter_count(model);opt=torch.optim.AdamW(model.parameters(),lr=cfg['learning_rate'],weight_decay=cfg['weight_decay']);g=torch.Generator().manual_seed(seed+77);peak=process.memory_info().rss;t0=time.perf_counter()
         for step in range(cfg['steps']):
           starts=torch.randint(0,len(train)-cfg['context_length']-1,(cfg['batch_size'],),generator=g);x,y=windows(train,starts,cfg['context_length'])
           if route=='gru_no_retrieval':mem=stats=None
           else:
             flat=[]
             for st in starts.tolist():flat.extend([st+j+1 for j in range(y.shape[1])])
-            md,ms=index.features(flat,train,exclude_current=True,backoff=route.startswith('gru_backoff_'));mem=md.reshape(cfg['batch_size'],y.shape[1],256);stats=ms.reshape(cfg['batch_size'],y.shape[1],4)
+            md,ms=index.features(flat,train,exclude_current=True,backoff=(route.startswith('gru_backoff_') or route.startswith('gru_learned_backoff_') or route=='gru_transferred_reliability_gate'))
+            if route=='gru_transferred_reliability_gate':ms=torch.cat([ms,torch.tensor(index.last_selected_orders,dtype=torch.float32)[:,None]/4.],dim=1)
+            mem=md.reshape(cfg['batch_size'],y.shape[1],256);stats=ms.reshape(cfg['batch_size'],y.shape[1],ms.shape[1])
           probs,alpha=model(x,mem,stats);loss=F.nll_loss(probs.clamp_min(1e-9).log().reshape(-1,256),y.reshape(-1));opt.zero_grad(set_to_none=True);loss.backward();nn.utils.clip_grad_norm_(model.parameters(),1.);opt.step()
           if step%25==0:peak=max(peak,process.memory_info().rss)
         train_s=time.perf_counter()-t0;peak=max(peak,process.memory_info().rss);metrics=measure(model,route,valid,stream,len(train),index,cfg)

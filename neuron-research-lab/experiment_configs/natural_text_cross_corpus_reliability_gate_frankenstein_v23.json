@@ -1,0 +1,71 @@
+{
+  "experiment_id": "NATURAL-TEXT-CROSS-CORPUS-RELIABILITY-GATE-FRANKENSTEIN-V23",
+  "dataset": "datasets/generated/frankenstein_byte/frankenstein.txt",
+  "split_fraction": 0.9,
+  "seeds": [
+    27301,
+    27307,
+    27311,
+    27317,
+    27329
+  ],
+  "steps": 120,
+  "batch_size": 16,
+  "context_length": 96,
+  "hidden_size": 24,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0,
+  "eval_batches": 1000000000,
+  "ngram_order": 4,
+  "index_implementation": "compact_open_backoff_v01",
+  "fixed_mix": 0.2,
+  "gate_hidden": 16,
+  "cpu_threads": 2,
+  "routes": [
+    "gru_no_retrieval",
+    "gru_backoff_retrieval_mix_093",
+    "gru_transferred_reliability_gate"
+  ],
+  "paired_comparisons": [
+    [
+      "gru_transferred_reliability_gate",
+      "gru_backoff_retrieval_mix_093"
+    ],
+    [
+      "gru_transferred_reliability_gate",
+      "gru_no_retrieval"
+    ]
+  ],
+  "primary_comparison_key": "gru_transferred_reliability_gate_minus_gru_backoff_retrieval_mix_093_nll",
+  "primary_min_gain": 0.005,
+  "primary_min_negative_seeds": 4,
+  "research_question": "Does an out-of-time Shakespeare-calibrated memory reliability predictor improve retrieval fusion on Frankenstein?",
+  "decision_rule": "Train reliability predictor on Shakespeare 75\u201390% calibration slice only; freeze its coefficients and transfer to Frankenstein backoff retrieval. Compare with fixed 0.93 mix and GRU-only on five fresh paired seeds. Require 0.005 nats/byte gain on 4/5 seeds; report compute, gate values, and predictive quality.",
+  "transferred_reliability": {
+    "feature_order": [
+      "log_support",
+      "normalized_entropy",
+      "top_share",
+      "selected_order_div_4"
+    ],
+    "mean": [
+      4.529730319976807,
+      0.22266431152820587,
+      0.5771180391311646,
+      0.9746720194816589
+    ],
+    "scale": [
+      1.7299585342407227,
+      0.16208291053771973,
+      0.2882687747478485,
+      0.09925531595945358
+    ],
+    "coef": [
+      0.3712627833183842,
+      -0.4075589286584204,
+      0.9706412109208795,
+      0.4890797421900529
+    ],
+    "intercept": 0.05326081687674233
+  }
+}

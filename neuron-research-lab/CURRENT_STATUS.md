@@ -1,6 +1,53 @@
 # Current status
 
-## Active resume point — 2026-12-12
+## Active resume point — 2026-12-13, after V30
+
+**Roadmap: 41.5% complete; 58.5% remains.** The percentage is a weighted evidence-gate estimate, not model capability. No experiment in this cycle met a language-architecture milestone, so the estimate stays fixed.
+
+### Latest cycle: fast weights to byte language
+
+- **V27 pilot:** 64 synthetic keys in 16 dimensions was undercomplete and could not isolate update interference from capacity limits. It is preserved as a stress pilot.
+- **V27R1:** rank-feasible 16-key recall gave full-covariance delta a +0.20/+0.25/+0.30 revised-key accuracy signal at key-correlation profiles 0.0/0.5/0.85, with unchanged retention at ceiling. The original retention-gain criterion failed.
+- **V27R2:** five fresh seeds replicated a ≥0.15 revision gain only at high correlation (4/5 seeds); low and moderate profiles failed. The predeclared requirement across two of three profiles failed. The update direction is the existing IA-DeltaNet method, not a new primitive.
+- **V28:** four static fast-weight memories over frozen byte-GRU states all selected α=0 on five seeds. GRU NLL was **3.2168 ± 0.0272**; memory-only accuracy was below the GRU.
+- **V29:** six label/residual memories, fitted on a separate block the GRU did not train on, again selected α=0 on all five seeds. Held-out NLL remained **3.2063 ± 0.0420**; no route improved the GRU.
+- **V30:** prequential updates after each observed byte also selected α=0 on every seed. Held-out NLL stayed **3.2373 ± 0.0327**, exactly matching the GRU; update costs were added without useful prediction signal.
+
+**Decision:** stop iterating on post-hoc linear fast-weight memories over frozen GRU keys. This does not reject all continuous-learning architectures; it rejects this particular frozen representation/update interface on the tested text. The next research direction should train or adapt the address representation jointly with its memory objective, with a GRU and established retrieval methods as controls. Do not claim a breakthrough until the held-out loss and useful-generation gates move.
+
+Related work and novelty boundary: [fast-weight memory literature](docs/fast_weight_memory_related_work.md). V24–V26 retrieval-gate history: [retrieval fusion literature](docs/retrieval_fusion_related_work.md). Full cumulative results are in [RESEARCH_LOG.md](RESEARCH_LOG.md).
+
+Key reports: [V27R1](experiments/milestone_02/M02-FAST-WEIGHT-INTERFERENCE-V27R1-RANK-FEASIBLE_20261213_010542.md), [V27R2](experiments/milestone_02/M02-FAST-WEIGHT-INTERFERENCE-V27R2-FRESH-SEED-REPLICATION_20261213_010749.md), [V28](experiments/milestone_08/M02-FAST-WEIGHT-NATURAL-TEXT-V28_20261213_011405.md), [V29](experiments/milestone_08/M02-FAST-WEIGHT-RESIDUAL-MEMORY-V29_20261213_011953.md), [V30](experiments/milestone_03/M02-ONLINE-RESIDUAL-MEMORY-V30_20261213_012551.md).
+
+---
+
+## Previous resume point — 2026-12-12
+
+**V22/V23 separated memory correctness prediction from useful LM fusion.** V22 used compact n-gram counts from the first 75% of each corpus, calibrated on bytes 75–90%, and evaluated on the final 10%. A logistic predictor from support, entropy, top-byte share, and selected context order reached held-out AUC **0.796** on Tiny Shakespeare and **0.822** on Frankenstein. Cross-corpus transfer also held: Shakespeare-trained AUC **0.820** on Frankenstein; Frankenstein-trained AUC **0.789** on Shakespeare. High-entropy contexts were much less reliable (accuracy 31% Shakespeare / 30% Frankenstein) than low-entropy contexts (67% / 76%); backoff contexts were weaker than exact contexts. These features predict top-byte correctness, but that is not the same as the optimal LM mixture weight.
+
+V23 transferred the Shakespeare reliability predictor to the Frankenstein GRU. It set average retrieval mixture to 0.544 and scored **1.7074 ± 0.0041 nats/byte**, losing to fixed 0.93 backoff (**1.5034 ± 0.0008**) on 5/5 fresh paired seeds, by **+0.2040 ± 0.0044** nats/byte. So the reliability predictor transferred, but direct use as mixture weight failed badly. V20/V21 learned gates also failed to beat fixed backoff; V21 learned gate averaged 0.926 and showed no useful adaptation.
+
+**Interpretation:** a calibrated probability that memory top-1 is correct is not sufficient to choose the mixture weight between full memory distribution and GRU distribution. That is a substantive modeling distinction. The current count-based sidecar still beats this small GRU-only baseline on the tested text, but no learned new architecture does. Roadmap remains **41.5% complete (~42%); 58.5% remains (~59%)**.
+
+**Prior next step, completed in V24:** train a gate for the actual objective—held-out next-byte log loss—using only target-excluded training/calibration examples. V24 met its same-corpus criterion; its cross-corpus test is now pending.
+
+Reports: [V22 reliability diagnostic](experiments/milestone_08/NATURAL-TEXT-RETRIEVAL-RELIABILITY-V22_20261212_235005.md), [V20 exact learned gate](experiments/milestone_08/NATURAL-TEXT-COMPACT-LEARNED-FUSION-FRANKENSTEIN-V20_20261212_230523.md), [V21 learned backoff gate](experiments/milestone_08/NATURAL-TEXT-LEARNED-BACKOFF-FUSION-FRANKENSTEIN-V21_20261212_230935.md), [V23 transferred reliability gate](experiments/milestone_08/NATURAL-TEXT-CROSS-CORPUS-RELIABILITY-GATE-FRANKENSTEIN-V23_20261212_235122.md). Leaderboard: `results/leaderboard/natural_text_reliability_gate_v23.csv`.
+
+
+Corrected V11/V12/V13 reports: `experiments/milestone_03/M03-DYNAMIC-BYTE-INTERN-V11_20261212_212156.md`, `...M03-DYNAMIC-BYTE-INTERN-SCALING-V12_20261212_212406.md`, `...M03-DYNAMIC-BYTE-INTERN-CONFLICTS-V13_20261212_212406.md`. V14/V15/V16 reports: `experiments/milestone_03/M03-COMPACT-BYTE-ARENA-V14_20261212_212817.md`, `...M03-COMPACT-BYTE-ARENA-LINEAR-V15_20261212_212930.md`, `...M03-COMPACT-BYTE-ARENA-HASH-V16_20261212_213125.md`. Plot: `results/plots/M03-COMPACT-BYTE-ARENA-HASH-V16.svg`. Raw artifacts use matching IDs. Architecture note: `architectures/experimental/COMPACT_BYTE_ARENA_V01.md`.
+
+
+**V10R1 byte-payload copy reaches the retrieval ceiling on held-out spellings.** The first V10 implementation aliased shared lexicon byte objects, so it did not measure true per-slot payload storage; its report/state estimate is superseded. The corrected V10R1 stores an independent byte copy per committed slot and uses five fresh seeds, 8 test episodes/seed, 40 keys, and 800 seen plus 800 held-out queries. On held-out values, SGTM retrieved correctly **39.4% ± 2.4%** and payload-copy exact output was **39.4% ± 2.4%**, identical per seed. EDRN was **25.1% ± 2.5%**, also identical retrieval-to-copy. Subject parsing was 100% on this block. SGTM state estimate increased from **2,833 B** (ID core) to **4,820 B** (ID core + independent payloads), about +70%; EDRN rose 2,433→4,420 B (+82%). The static value schema estimate was 1,820 B. This proves exact copied spelling can remove the decoder OOV failure when memory retrieves the value; it is not learned composition or natural-language generation. Initial V10 raw/report remain preserved with a correction note; use V10R1 going forward.
+
+**At that point, the next experiment was:** replace fixed lexicon lookup with online byte-string interning. V11/V12 above completed that comparison. Roadmap stays **41.5% complete (~42%); 58.5% remains (~59%)**.
+
+Corrected report/plot/leaderboard: `experiments/milestone_03/M03-SGTM-BYTE-PAYLOAD-MEMORY-V10R1_20261212_205600.md`, `results/plots/M03-SGTM-BYTE-PAYLOAD-MEMORY-V10R1.svg`, `results/leaderboard/m03_sgtm_byte_payload_memory.csv`. Architecture note: `architectures/experimental/SOURCE_GATED_BYTE_PAYLOAD_MEMORY_V01.md`.
+
+**M03 held-out value-spelling generalization failed at the decoder.** V08 withheld four of 16 lexical values from decoder training (five seeds, 12 seen values, 480 updates). Even with SGTM retrieval correct on **38.8% ± 1.8%** of held-out-value questions, exact byte generation was **0%** for all routes. A byte-GRU pooled spelling encoder reduced seen-value generation (SGTM 35.0% ID vs 14.0% byte encoder). V09 tested a pointer-style copy/generate head in a three-seed screen: held-out exact generation again **0%** for all routes, despite SGTM retrieval **40.6% ± 2.3%**. Copy attention improved generation for seen values but remained slower. **Conclusion:** the categorical SGTM gain does not generalize to unseen value spellings; simple pooled or learned pointer byte interfaces do not solve it at this budget. V09 raw config confirms three seeds; the auto-report's five-seed label was corrected and noted.
+
+**Next:** test a byte-string payload memory / deterministic copy diagnostic, measuring the ceiling set by retrieval accuracy before optimizing learned copying. Compare store-ID, store-byte-string, and retrieve-plus-copy, including memory and runtime. No language-model roadmap credit; it remains **41.5% complete (~42%); 58.5% remains (~59%)**.
+
+V08 report/plot: `experiments/milestone_03/M03-SGTM-BYTE-GENERATION-V08_20261212_195342.md`, `results/plots/M03-SGTM-BYTE-GENERATION-V08-OOD-SPELLINGS.svg`. V09 report/plot: `experiments/milestone_03/M03-SGTM-BYTE-GENERATION-V09_20261212_202141.md`, `results/plots/M03-SGTM-BYTE-GENERATION-V09-OOD-SPELLINGS.svg`.
 
 **Replicated controlled answer-generation breakthrough — M03 SGTM V05/V06.** Two independent five-seed blocks compared direct, EDRN V1.1, and SGTM V0.2 byte-GRU answer routes at 480 matched decoder updates. Across ten seeds, SGTM reached **29.7% exact free-generation accuracy** (V05 30.7%, V06 28.6%), EDRN **16.8%** (16.1%, 17.4%), and direct **6.5%** (7.0%, 6.0%). SGTM beat EDRN on **10/10 seeds**, paired gain **+12.9 ± 5.8 percentage points** (mean ± SD), and lowered answer-byte NLL by **0.0183 ± 0.0115 nats/byte**, positive 10/10. Prose PPL did not improve (SGTM 9.03 vs EDRN 9.00). Each decoder has 77,568 parameters; parser has 39,082. This is a replicated breakthrough for controlled synthetic, memory-conditioned byte answer generation, not a natural-language model breakthrough; the setup uses a finite value vocabulary and rule-extracted source/date metadata.
 

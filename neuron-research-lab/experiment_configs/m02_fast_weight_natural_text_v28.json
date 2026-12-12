@@ -1,0 +1,45 @@
+{
+  "experiment_id": "M02-FAST-WEIGHT-NATURAL-TEXT-V28",
+  "dataset": "datasets/generated/tiny_shakespeare_byte/tiny_shakespeare.txt",
+  "seeds": [
+    28001,
+    28007,
+    28013,
+    28017,
+    28021
+  ],
+  "train_fraction": 0.8,
+  "calibration_fraction_end": 0.9,
+  "context_length": 128,
+  "hidden_size": 20,
+  "batch_size": 16,
+  "steps": 250,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "cpu_threads": 4,
+  "feature_batch_size": 256,
+  "inference_chunk_size": 4096,
+  "memory_update_stride": 32,
+  "evaluation_stride": 16,
+  "alpha_grid": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.5,
+    2.0,
+    3.0,
+    4.0
+  ],
+  "methods": [
+    "additive_fast_weight",
+    "delta_rule",
+    "diagonal_preconditioned_delta",
+    "full_covariance_preconditioned_delta"
+  ],
+  "research_question": "Does an existing interference-aware fast-weight update improve held-out byte prediction when its keys are hidden states from a trained GRU?",
+  "hypothesis": "Covariance-preconditioned writes will retain more useful next-byte associations than standard delta writes when recurrent keys overlap, improving final-tail NLL without changing the frozen GRU or its input representations.",
+  "decision_rule": "Compare each route against the same-seed GRU-only model on the untouched chronological final 10%. Report per-seed paired NLL and accuracy, state bytes, write time, and calibration alpha. Treat any single-corpus win as a language-task integration result only; require fresh-seed and second-corpus confirmation before crediting architecture progress.",
+  "related_work": "Interference-Aware DeltaNet for Streaming Data, arXiv:2611.34985, proposes the same inverse-key-covariance write direction tested here; this experiment tests transfer to byte-GRU hidden states and natural-text next-byte loss."
+}
