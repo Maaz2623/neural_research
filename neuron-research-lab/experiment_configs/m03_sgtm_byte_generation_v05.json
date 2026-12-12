@@ -1,0 +1,43 @@
+{
+  "experiment_id": "M03-SGTM-BYTE-GENERATION-V05",
+  "seeds": [
+    21001,
+    21011,
+    21017,
+    21023,
+    21029
+  ],
+  "routes": [
+    "direct",
+    "edrn_random",
+    "sgtm_random"
+  ],
+  "episodes_train": 12,
+  "episodes_validation": 2,
+  "episodes_test": 5,
+  "keys": 40,
+  "values": 16,
+  "stress_groups": [
+    "stale",
+    "unknown_collusion",
+    "trusted_collusion",
+    "missing_stale",
+    "source_churn"
+  ],
+  "parser_train_examples": 10000,
+  "parser_epochs": 8,
+  "parser_batch_size": 128,
+  "parser_learning_rate": 0.002,
+  "steps": 480,
+  "batch_size": 32,
+  "context_length": 128,
+  "hidden_size": 64,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "eval_batches": 20,
+  "cpu_threads": 2,
+  "generation_max_bytes": 24,
+  "training_objective": "Teacher-forced exact answer bytes plus matched next-byte Tiny Shakespeare objective; free greedy answer generation at evaluation. No answer byte hints or candidate list.",
+  "training_note": "Dose escalation from 120 to 480 decoder updates; five matched fresh seeds and three routes. Same answer/prose batches and no answer-byte hints.",
+  "decoder_initialization": "Standard random initialization for all routes; lexical embedding warm-start was rejected in V04."
+}

@@ -1,0 +1,71 @@
+{
+  "experiment_id": "M03-SGTM-BYTE-GENERATION-V01",
+  "status": "ABORTED_PARTIAL_RESOURCE_PILOT",
+  "config": {
+    "experiment_id": "M03-SGTM-BYTE-GENERATION-V01",
+    "seeds": [
+      19001,
+      19013,
+      19019,
+      19037,
+      19051
+    ],
+    "routes": [
+      "direct",
+      "last_write",
+      "temporal_v12",
+      "edrn_v11",
+      "sgtm_v02"
+    ],
+    "episodes_train": 12,
+    "episodes_validation": 2,
+    "episodes_test": 5,
+    "keys": 40,
+    "values": 16,
+    "stress_groups": [
+      "stale",
+      "unknown_collusion",
+      "trusted_collusion",
+      "missing_stale",
+      "source_churn"
+    ],
+    "parser_train_examples": 10000,
+    "parser_epochs": 8,
+    "parser_batch_size": 128,
+    "parser_learning_rate": 0.002,
+    "steps": 250,
+    "batch_size": 32,
+    "context_length": 128,
+    "hidden_size": 64,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "eval_batches": 20,
+    "cpu_threads": 2,
+    "generation_max_bytes": 24,
+    "training_objective": "Teacher-forced exact answer bytes plus matched next-byte Tiny Shakespeare objective; free greedy answer generation at evaluation. No answer byte hints or candidate list."
+  },
+  "completed": [
+    {
+      "seed": 19001,
+      "route": "direct",
+      "exact_generation": 0.03,
+      "answer_byte_nll": 0.7206500160694123,
+      "training_seconds": 44.80526779999491
+    },
+    {
+      "seed": 19001,
+      "route": "last_write",
+      "exact_generation": 0.075,
+      "answer_byte_nll": 0.6107255651056767,
+      "training_seconds": 52.4067264999976
+    }
+  ],
+  "reason": "Stopped after two of 25 route/seed jobs because 250-step CPU training was taking roughly 45\u201352 seconds per route; partial rows are not confirmatory and no full summary was produced.",
+  "environment": {
+    "python": "3.11.18",
+    "pytorch": "2.15.0+cpu",
+    "cpu": "Intel Core i7-8665U @ 1.90GHz",
+    "threads": 2,
+    "device": "cpu"
+  }
+}

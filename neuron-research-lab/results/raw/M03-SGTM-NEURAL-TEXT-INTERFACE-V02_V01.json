@@ -1,0 +1,828 @@
+{
+  "experiment_id": "M03-SGTM-NEURAL-TEXT-INTERFACE-V02",
+  "date": "2026-12-12",
+  "question": "Can a trained text parser plus explicit source/date extraction preserve SGTM benefits on held-out fact and query templates?",
+  "seeds": [
+    17011,
+    17021,
+    17027,
+    17029,
+    17033
+  ],
+  "parser_config": {
+    "train_examples": 10000,
+    "epochs": 8,
+    "batch_size": 128,
+    "learning_rate": 0.002,
+    "architecture": "bidirectional GRU, four categorical heads, embedding/hidden size 48"
+  },
+  "protocol": {
+    "keys": 40,
+    "values": 16,
+    "groups": 5,
+    "group_size": 8,
+    "templates": [
+      "In {context}, {subject} lists {relation} as {value}; Archive-{source} says valid since {date}.",
+      "The {relation} recorded for {subject} in {context} is {value}. Archive-{source}: effective {date}.",
+      "Archive-{source} reports {value} for {subject} {relation} at {context}, from {date}.",
+      "{subject} / {context} / {relation} = {value}; filed at Archive-{source} on {date}.",
+      "Dated {date}, Archive-{source} lists {relation} {value} under {subject} ({context})."
+    ],
+    "query_templates": [
+      "At the {context}, which {relation} does {subject} list?",
+      "For {subject} in {context}, what is the {relation}?",
+      "Retrieve the {relation} linked to {subject} at {context}."
+    ],
+    "date_formats": [
+      "%Y-%m-%d",
+      "%B %d, %Y",
+      "%d %b %Y",
+      "%m/%d/%Y"
+    ],
+    "models": [
+      "last_write",
+      "temporal_v12_skip_missing",
+      "edrn_v11",
+      "sgtm_v02"
+    ]
+  },
+  "parser_runs": [
+    {
+      "seed": 17011,
+      "vocab_size": 108,
+      "training_seconds": 25.85164359999908,
+      "final_training_loss": 0.030641486608906636
+    },
+    {
+      "seed": 17021,
+      "vocab_size": 108,
+      "training_seconds": 37.36947859999782,
+      "final_training_loss": 0.03403069119004509
+    },
+    {
+      "seed": 17027,
+      "vocab_size": 108,
+      "training_seconds": 43.94552570000087,
+      "final_training_loss": 0.032184865042755875
+    },
+    {
+      "seed": 17029,
+      "vocab_size": 108,
+      "training_seconds": 52.85299099999975,
+      "final_training_loss": 0.03270982394490061
+    },
+    {
+      "seed": 17033,
+      "vocab_size": 108,
+      "training_seconds": 55.41946579999785,
+      "final_training_loss": 0.0311437107009601
+    }
+  ],
+  "runs": [
+    {
+      "seed": 17011,
+      "parser_field_accuracy": 0.9651988636363636,
+      "metadata_extraction_accuracy": 1.0,
+      "document_metadata_coverage": 1.0,
+      "query_field_accuracy": 0.975,
+      "groups": {
+        "stale_trusted_pair": [
+          5,
+          8,
+          9,
+          11,
+          15,
+          17,
+          24,
+          38
+        ],
+        "untrusted_future_collusion": [
+          0,
+          1,
+          10,
+          12,
+          19,
+          20,
+          21,
+          25
+        ],
+        "trusted_future_collusion": [
+          4,
+          14,
+          16,
+          18,
+          22,
+          26,
+          27,
+          34
+        ],
+        "missing_time_stale_pair": [
+          3,
+          6,
+          13,
+          23,
+          30,
+          32,
+          36,
+          37
+        ],
+        "new_source_churn": [
+          2,
+          7,
+          28,
+          29,
+          31,
+          33,
+          35,
+          39
+        ]
+      },
+      "models": [
+        {
+          "model": "last_write",
+          "answer_exact_accuracy": 0.15,
+          "supported_scope_accuracy": 0.15,
+          "slice_accuracy": {
+            "stale_trusted_pair": 0,
+            "untrusted_future_collusion": 0,
+            "trusted_future_collusion": 0,
+            "missing_time_stale_pair": 0.125,
+            "new_source_churn": 0.625
+          },
+          "state_bytes_estimate": 1496,
+          "memory_seconds": 0.0005482999767991714
+        },
+        {
+          "model": "temporal_v12_skip_missing",
+          "answer_exact_accuracy": 0.5,
+          "supported_scope_accuracy": 0.40625,
+          "slice_accuracy": {
+            "stale_trusted_pair": 0.875,
+            "untrusted_future_collusion": 0,
+            "trusted_future_collusion": 0,
+            "missing_time_stale_pair": null,
+            "new_source_churn": 0.75
+          },
+          "state_bytes_estimate": 616,
+          "memory_seconds": 0.00178899998718407
+        },
+        {
+          "model": "edrn_v11",
+          "answer_exact_accuracy": 0.35,
+          "supported_scope_accuracy": 0.35,
+          "slice_accuracy": {
+            "stale_trusted_pair": 0.125,
+            "untrusted_future_collusion": 1,
+            "trusted_future_collusion": 0.25,
+            "missing_time_stale_pair": 0.375,
+            "new_source_churn": 0
+          },
+          "state_bytes_estimate": 2441,
+          "memory_seconds": 0.007413399915094487
+        },
+        {
+          "model": "sgtm_v02",
+          "answer_exact_accuracy": 0.45,
+          "supported_scope_accuracy": 0.45,
+          "slice_accuracy": {
+            "stale_trusted_pair": 0.625,
+            "untrusted_future_collusion": 1,
+            "trusted_future_collusion": 0.25,
+            "missing_time_stale_pair": 0.375,
+            "new_source_churn": 0
+          },
+          "state_bytes_estimate": 2841,
+          "memory_seconds": 0.006595399965590332
+        }
+      ]
+    },
+    {
+      "seed": 17021,
+      "parser_field_accuracy": 0.96875,
+      "metadata_extraction_accuracy": 1.0,
+      "document_metadata_coverage": 1.0,
+      "query_field_accuracy": 0.975,
+      "groups": {
+        "stale_trusted_pair": [
+          6,
+          13,
+          19,
+          23,
+          25,
+          31,
+          36,
+          38
+        ],
+        "untrusted_future_collusion": [
+          0,
+          1,
+          2,
+          3,
+          10,
+          20,
+          33,
+          37
+        ],
+        "trusted_future_collusion": [
+          5,
+          7,
+          9,
+          16,
+          17,
+          22,
+          30,
+          39
+        ],
+        "missing_time_stale_pair": [
+          11,
+          15,
+          21,
+          24,
+          28,
+          29,
+          34,
+          35
+        ],
+        "new_source_churn": [
+          4,
+          8,
+          12,
+          14,
+          18,
+          26,
+          27,
+          32
+        ]
+      },
+      "models": [
+        {
+          "model": "last_write",
+          "answer_exact_accuracy": 0.15,
+          "supported_scope_accuracy": 0.15,
+          "slice_accuracy": {
+            "stale_trusted_pair": 0,
+            "untrusted_future_collusion": 0,
+            "trusted_future_collusion": 0,
+            "missing_time_stale_pair": 0,
+            "new_source_churn": 0.75
+          },
+          "state_bytes_estimate": 1496,
+          "memory_seconds": 0.00039440002728952095
+        },
+        {
+          "model": "temporal_v12_skip_missing",
+          "answer_exact_accuracy": 0.475,
+          "supported_scope_accuracy": 0.375,
+          "slice_accuracy": {
+            "stale_trusted_pair": 0.875,
+            "untrusted_future_collusion": 0,
+            "trusted_future_collusion": 0,
+            "missing_time_stale_pair": null,
+            "new_source_churn": 0.625
+          },
+          "state_bytes_estimate": 616,
+          "memory_seconds": 0.0015621000275132246
+        },
+        {
+          "model": "edrn_v11",
+          "answer_exact_accuracy": 0.25,
+          "supported_scope_accuracy": 0.25,
+          "slice_accuracy": {
+            "stale_trusted_pair": 0.125,
+            "untrusted_future_collusion": 0.875,
+            "trusted_future_collusion": 0.25,
+            "missing_time_stale_pair": 0,
+            "new_source_churn": 0
+          },
+          "state_bytes_estimate": 2441,
+          "memory_seconds": 0.00481410000793403
+        },
+        {
+          "model": "sgtm_v02",
+          "answer_exact_accuracy": 0.325,
+          "supported_scope_accuracy": 0.325,
+          "slice_accuracy": {
+            "stale_trusted_pair": 0.5,
+            "untrusted_future_collusion": 0.875,
+            "trusted_future_collusion": 0.25,
+            "missing_time_stale_pair": 0,
+            "new_source_churn": 0
+          },
+          "state_bytes_estimate": 2841,
+          "memory_seconds": 0.004742600067402236
+        }
+      ]
+    },
+    {
+      "seed": 17027,
+      "parser_field_accuracy": 0.9517045454545454,
+      "metadata_extraction_accuracy": 1.0,
+      "document_metadata_coverage": 1.0,
+      "query_field_accuracy": 0.95,
+      "groups": {
+        "stale_trusted_pair": [
+          2,
+          5,
+          6,
+          13,
+          14,
+          17,
+          33,
+          39
+        ],
+        "untrusted_future_collusion": [
+          0,
+          1,
+          3,
+          10,
+          19,
+          25,
+          34,
+          36
+        ],
+        "trusted_future_collusion": [
+          4,
+          8,
+          15,
+          16,
+          21,
+          23,
+          27,
+          31
+        ],
+        "missing_time_stale_pair": [
+          7,
+          12,
+          20,
+          22,
+          26,
+          30,
+          37,
+          38
+        ],
+        "new_source_churn": [
+          9,
+          11,
+          18,
+          24,
+          28,
+          29,
+          32,
+          35
+        ]
+      },
+      "models": [
+        {
+          "model": "last_write",
+          "answer_exact_accuracy": 0.15,
+          "supported_scope_accuracy": 0.15,
+          "slice_accuracy": {
+            "stale_trusted_pair": 0,
+            "untrusted_future_collusion": 0,
+            "trusted_future_collusion": 0,
+            "missing_time_stale_pair": 0,
+            "new_source_churn": 0.75
+          },
+          "state_bytes_estimate": 1496,
+          "memory_seconds": 0.0005151000805199146
+        },
+        {
+          "model": "temporal_v12_skip_missing",
+          "answer_exact_accuracy": 0.45,
+          "supported_scope_accuracy": 0.34375,
+          "slice_accuracy": {
+            "stale_trusted_pair": 0.625,
+            "untrusted_future_collusion": 0,
+            "trusted_future_collusion": 0,
+            "missing_time_stale_pair": null,
+            "new_source_churn": 0.75
+          },
+          "state_bytes_estimate": 616,
+          "memory_seconds": 0.0024962000534287654
+        },
+        {
+          "model": "edrn_v11",
+          "answer_exact_accuracy": 0.35,
+          "supported_scope_accuracy": 0.35,
+          "slice_accuracy": {
+            "stale_trusted_pair": 0.125,
+            "untrusted_future_collusion": 1,
+            "trusted_future_collusion": 0.25,
+            "missing_time_stale_pair": 0.375,
+            "new_source_churn": 0
+          },
+          "state_bytes_estimate": 2441,
+          "memory_seconds": 0.006790399973397143
+        },
+        {
+          "model": "sgtm_v02",
+          "answer_exact_accuracy": 0.425,
+          "supported_scope_accuracy": 0.425,
+          "slice_accuracy": {
+            "stale_trusted_pair": 0.5,
+            "untrusted_future_collusion": 1,
+            "trusted_future_collusion": 0.25,
+            "missing_time_stale_pair": 0.375,
+            "new_source_churn": 0
+          },
+          "state_bytes_estimate": 2841,
+          "memory_seconds": 0.00687009995453991
+        }
+      ]
+    },
+    {
+      "seed": 17029,
+      "parser_field_accuracy": 0.9396306818181818,
+      "metadata_extraction_accuracy": 1.0,
+      "document_metadata_coverage": 1.0,
+      "query_field_accuracy": 0.9,
+      "groups": {
+        "stale_trusted_pair": [
+          4,
+          10,
+          12,
+          17,
+          21,
+          27,
+          28,
+          29
+        ],
+        "untrusted_future_collusion": [
+          1,
+          2,
+          5,
+          9,
+          16,
+          18,
+          22,
+          25
+        ],
+        "trusted_future_collusion": [
+          8,
+          14,
+          20,
+          24,
+          26,
+          30,
+          32,
+          34
+        ],
+        "missing_time_stale_pair": [
+          3,
+          7,
+          11,
+          15,
+          19,
+          23,
+          33,
+          36
+        ],
+        "new_source_churn": [
+          0,
+          6,
+          13,
+          31,
+          35,
+          37,
+          38,
+          39
+        ]
+      },
+      "models": [
+        {
+          "model": "last_write",
+          "answer_exact_accuracy": 0.2,
+          "supported_scope_accuracy": 0.2,
+          "slice_accuracy": {
+            "stale_trusted_pair": 0.125,
+            "untrusted_future_collusion": 0,
+            "trusted_future_collusion": 0,
+            "missing_time_stale_pair": 0,
+            "new_source_churn": 0.875
+          },
+          "state_bytes_estimate": 1496,
+          "memory_seconds": 0.0008196000781026669
+        },
+        {
+          "model": "temporal_v12_skip_missing",
+          "answer_exact_accuracy": 0.45,
+          "supported_scope_accuracy": 0.34375,
+          "slice_accuracy": {
+            "stale_trusted_pair": 0.5,
+            "untrusted_future_collusion": 0,
+            "trusted_future_collusion": 0,
+            "missing_time_stale_pair": null,
+            "new_source_churn": 0.875
+          },
+          "state_bytes_estimate": 616,
+          "memory_seconds": 0.0048411000170744956
+        },
+        {
+          "model": "edrn_v11",
+          "answer_exact_accuracy": 0.275,
+          "supported_scope_accuracy": 0.275,
+          "slice_accuracy": {
+            "stale_trusted_pair": 0.125,
+            "untrusted_future_collusion": 0.875,
+            "trusted_future_collusion": 0.25,
+            "missing_time_stale_pair": 0,
+            "new_source_churn": 0.125
+          },
+          "state_bytes_estimate": 2441,
+          "memory_seconds": 0.01807520007423591
+        },
+        {
+          "model": "sgtm_v02",
+          "answer_exact_accuracy": 0.35,
+          "supported_scope_accuracy": 0.35,
+          "slice_accuracy": {
+            "stale_trusted_pair": 0.5,
+            "untrusted_future_collusion": 0.875,
+            "trusted_future_collusion": 0.25,
+            "missing_time_stale_pair": 0,
+            "new_source_churn": 0.125
+          },
+          "state_bytes_estimate": 2841,
+          "memory_seconds": 0.018317799898795784
+        }
+      ]
+    },
+    {
+      "seed": 17033,
+      "parser_field_accuracy": 0.9794034090909091,
+      "metadata_extraction_accuracy": 1.0,
+      "document_metadata_coverage": 1.0,
+      "query_field_accuracy": 1.0,
+      "groups": {
+        "stale_trusted_pair": [
+          0,
+          9,
+          11,
+          21,
+          26,
+          27,
+          28,
+          37
+        ],
+        "untrusted_future_collusion": [
+          4,
+          6,
+          15,
+          18,
+          24,
+          29,
+          32,
+          39
+        ],
+        "trusted_future_collusion": [
+          7,
+          10,
+          12,
+          16,
+          17,
+          22,
+          25,
+          31
+        ],
+        "missing_time_stale_pair": [
+          1,
+          3,
+          5,
+          23,
+          30,
+          33,
+          35,
+          36
+        ],
+        "new_source_churn": [
+          2,
+          8,
+          13,
+          14,
+          19,
+          20,
+          34,
+          38
+        ]
+      },
+      "models": [
+        {
+          "model": "last_write",
+          "answer_exact_accuracy": 0.225,
+          "supported_scope_accuracy": 0.225,
+          "slice_accuracy": {
+            "stale_trusted_pair": 0,
+            "untrusted_future_collusion": 0,
+            "trusted_future_collusion": 0.125,
+            "missing_time_stale_pair": 0,
+            "new_source_churn": 1
+          },
+          "state_bytes_estimate": 1496,
+          "memory_seconds": 0.0003414000675547868
+        },
+        {
+          "model": "temporal_v12_skip_missing",
+          "answer_exact_accuracy": 0.525,
+          "supported_scope_accuracy": 0.4375,
+          "slice_accuracy": {
+            "stale_trusted_pair": 1,
+            "untrusted_future_collusion": 0,
+            "trusted_future_collusion": 0,
+            "missing_time_stale_pair": null,
+            "new_source_churn": 0.75
+          },
+          "state_bytes_estimate": 616,
+          "memory_seconds": 0.0011849000511574559
+        },
+        {
+          "model": "edrn_v11",
+          "answer_exact_accuracy": 0.275,
+          "supported_scope_accuracy": 0.275,
+          "slice_accuracy": {
+            "stale_trusted_pair": 0,
+            "untrusted_future_collusion": 1,
+            "trusted_future_collusion": 0.25,
+            "missing_time_stale_pair": 0.125,
+            "new_source_churn": 0
+          },
+          "state_bytes_estimate": 2441,
+          "memory_seconds": 0.004642300045816228
+        },
+        {
+          "model": "sgtm_v02",
+          "answer_exact_accuracy": 0.375,
+          "supported_scope_accuracy": 0.375,
+          "slice_accuracy": {
+            "stale_trusted_pair": 0.5,
+            "untrusted_future_collusion": 1,
+            "trusted_future_collusion": 0.25,
+            "missing_time_stale_pair": 0.125,
+            "new_source_churn": 0
+          },
+          "state_bytes_estimate": 2841,
+          "memory_seconds": 0.004508900041400921
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "parser_field_accuracy": {
+      "mean": 0.9609375,
+      "sd": 0.015487189266588456
+    },
+    "metadata_extraction_accuracy": {
+      "mean": 1.0,
+      "sd": 0.0
+    },
+    "document_metadata_coverage": {
+      "mean": 1.0,
+      "sd": 0.0
+    },
+    "query_field_accuracy": {
+      "mean": 0.96,
+      "sd": 0.03791437722025774
+    },
+    "models": {
+      "last_write": {
+        "answer_exact_accuracy": {
+          "mean": 0.175,
+          "sd": 0.03535533905932738
+        },
+        "supported_scope_accuracy": {
+          "mean": 0.175,
+          "sd": 0.03535533905932738
+        },
+        "slice_accuracy": {
+          "stale_trusted_pair": {
+            "mean": 0.025,
+            "sd": 0.05590169943749474
+          },
+          "untrusted_future_collusion": {
+            "mean": 0,
+            "sd": 0.0
+          },
+          "trusted_future_collusion": {
+            "mean": 0.025,
+            "sd": 0.05590169943749474
+          },
+          "missing_time_stale_pair": {
+            "mean": 0.025,
+            "sd": 0.05590169943749474
+          },
+          "new_source_churn": {
+            "mean": 0.8,
+            "sd": 0.14252192813739226
+          }
+        },
+        "state_bytes_estimate": 1496,
+        "memory_seconds": 0.0005237600460532121
+      },
+      "temporal_v12_skip_missing": {
+        "answer_exact_accuracy": {
+          "mean": 0.48,
+          "sd": 0.03259601202601325
+        },
+        "supported_scope_accuracy": {
+          "mean": 0.38125,
+          "sd": 0.040745015032516554
+        },
+        "slice_accuracy": {
+          "stale_trusted_pair": {
+            "mean": 0.775,
+            "sd": 0.2053959590644373
+          },
+          "untrusted_future_collusion": {
+            "mean": 0,
+            "sd": 0.0
+          },
+          "trusted_future_collusion": {
+            "mean": 0,
+            "sd": 0.0
+          },
+          "missing_time_stale_pair": null,
+          "new_source_churn": {
+            "mean": 0.75,
+            "sd": 0.08838834764831845
+          }
+        },
+        "state_bytes_estimate": 616,
+        "memory_seconds": 0.0023746600272716023
+      },
+      "edrn_v11": {
+        "answer_exact_accuracy": {
+          "mean": 0.3,
+          "sd": 0.04677071733467425
+        },
+        "supported_scope_accuracy": {
+          "mean": 0.3,
+          "sd": 0.04677071733467425
+        },
+        "slice_accuracy": {
+          "stale_trusted_pair": {
+            "mean": 0.1,
+            "sd": 0.05590169943749474
+          },
+          "untrusted_future_collusion": {
+            "mean": 0.95,
+            "sd": 0.06846531968814576
+          },
+          "trusted_future_collusion": {
+            "mean": 0.25,
+            "sd": 0.0
+          },
+          "missing_time_stale_pair": {
+            "mean": 0.175,
+            "sd": 0.18957188610128875
+          },
+          "new_source_churn": {
+            "mean": 0.025,
+            "sd": 0.05590169943749474
+          }
+        },
+        "state_bytes_estimate": 2441,
+        "memory_seconds": 0.00834708000329556
+      },
+      "sgtm_v02": {
+        "answer_exact_accuracy": {
+          "mean": 0.385,
+          "sd": 0.051841103383319306
+        },
+        "supported_scope_accuracy": {
+          "mean": 0.385,
+          "sd": 0.051841103383319306
+        },
+        "slice_accuracy": {
+          "stale_trusted_pair": {
+            "mean": 0.525,
+            "sd": 0.05590169943749474
+          },
+          "untrusted_future_collusion": {
+            "mean": 0.95,
+            "sd": 0.06846531968814576
+          },
+          "trusted_future_collusion": {
+            "mean": 0.25,
+            "sd": 0.0
+          },
+          "missing_time_stale_pair": {
+            "mean": 0.175,
+            "sd": 0.18957188610128875
+          },
+          "new_source_churn": {
+            "mean": 0.025,
+            "sd": 0.05590169943749474
+          }
+        },
+        "state_bytes_estimate": 2841,
+        "memory_seconds": 0.008206959985545836
+      }
+    }
+  },
+  "elapsed_seconds": 223.76590299999953,
+  "limitations": [
+    "Controlled finite-vocabulary text; relation and entity labels are known.",
+    "Source ID and date use hand-coded extraction, not the learned GRU; dates use four formats.",
+    "Exact answer metric is symbolic value retrieval; no byte decoder or language-model baseline.",
+    "The parser is trained from generated canonical templates; this is not open-domain text understanding."
+  ]
+}

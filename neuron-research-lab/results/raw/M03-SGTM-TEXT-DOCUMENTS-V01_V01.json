@@ -1,0 +1,736 @@
+{
+  "experiment_id": "M03-SGTM-TEXT-DOCUMENTS-V01",
+  "date": "2026-12-12",
+  "question": "Can lexical extraction of claims and dates from held-out generated document wording preserve SGTM\u2019s mixed-stream memory gain?",
+  "hypothesis": "A vocabulary-grounded slot/date extractor can recover facts across varied wording without exact sentence templates, allowing SGTM to retain the stale-corroboration advantage in a text-mediated pipeline.",
+  "seeds": [
+    16001,
+    16007,
+    16033,
+    16057,
+    16063
+  ],
+  "config": {
+    "keys": 40,
+    "values_per_key": 3,
+    "warmup_repeats": 6,
+    "templates": [
+      "Archive-{source}: for {subject}, status is {value}; effective {date}.",
+      "As of {date}, the status for {subject} reads {value}, according to Archive-{source}.",
+      "{subject} has status {value} since {date} (reported by Archive-{source}).",
+      "Record {subject} / status / {value}; valid starting {date}; source Archive-{source}.",
+      "The register lists {value} as {subject} status from {date}. Filed by Archive-{source}."
+    ],
+    "query_templates": [
+      "What status is filed for {subject}?",
+      "{subject} \u2014 which status is current?",
+      "Retrieve the status of {subject}."
+    ],
+    "date_formats": [
+      "%Y-%m-%d",
+      "%B %d, %Y",
+      "%d %b %Y",
+      "%m/%d/%Y"
+    ],
+    "groups": {
+      "stale_trusted_pair": 8,
+      "untrusted_future_collusion": 8,
+      "trusted_future_collusion": 8,
+      "missing_time_stale_pair": 8,
+      "new_source_churn": 8
+    }
+  },
+  "runs": [
+    {
+      "seed": 16001,
+      "document_extraction_coverage": 1.0,
+      "query_extraction_accuracy": 1.0,
+      "groups": {
+        "stale_trusted_pair": [
+          2,
+          6,
+          9,
+          12,
+          14,
+          18,
+          19,
+          34
+        ],
+        "untrusted_future_collusion": [
+          4,
+          16,
+          21,
+          26,
+          27,
+          28,
+          31,
+          33
+        ],
+        "trusted_future_collusion": [
+          1,
+          8,
+          25,
+          30,
+          32,
+          36,
+          37,
+          38
+        ],
+        "missing_time_stale_pair": [
+          3,
+          10,
+          20,
+          22,
+          23,
+          24,
+          29,
+          39
+        ],
+        "new_source_churn": [
+          0,
+          5,
+          7,
+          11,
+          13,
+          15,
+          17,
+          35
+        ]
+      },
+      "models": [
+        {
+          "model": "last_write",
+          "accuracy_supported_scope": 0.2,
+          "slice_accuracy": {
+            "stale_trusted_pair": 0,
+            "untrusted_future_collusion": 0,
+            "trusted_future_collusion": 0,
+            "missing_time_stale_pair": 0,
+            "new_source_churn": 1
+          },
+          "state_bytes_estimate": 1496,
+          "memory_seconds": 0.0002855999846360646
+        },
+        {
+          "model": "temporal_v12_skip_missing",
+          "accuracy_supported_scope": 0.5,
+          "slice_accuracy": {
+            "stale_trusted_pair": 1,
+            "untrusted_future_collusion": 0,
+            "trusted_future_collusion": 0,
+            "new_source_churn": 1
+          },
+          "state_bytes_estimate": 616,
+          "memory_seconds": 0.0009441000947845168
+        },
+        {
+          "model": "edrn_v11",
+          "accuracy_supported_scope": 0.2,
+          "slice_accuracy": {
+            "stale_trusted_pair": 0,
+            "untrusted_future_collusion": 1,
+            "trusted_future_collusion": 0,
+            "missing_time_stale_pair": 0,
+            "new_source_churn": 0
+          },
+          "state_bytes_estimate": 2441,
+          "memory_seconds": 0.003715000049851369
+        },
+        {
+          "model": "sgtm_v02",
+          "accuracy_supported_scope": 0.4,
+          "slice_accuracy": {
+            "stale_trusted_pair": 1,
+            "untrusted_future_collusion": 1,
+            "trusted_future_collusion": 0,
+            "missing_time_stale_pair": 0,
+            "new_source_churn": 0
+          },
+          "state_bytes_estimate": 2841,
+          "memory_seconds": 0.0036472000065259635
+        }
+      ],
+      "document_count": 352
+    },
+    {
+      "seed": 16007,
+      "document_extraction_coverage": 1.0,
+      "query_extraction_accuracy": 1.0,
+      "groups": {
+        "stale_trusted_pair": [
+          9,
+          14,
+          22,
+          28,
+          29,
+          32,
+          36,
+          38
+        ],
+        "untrusted_future_collusion": [
+          0,
+          2,
+          4,
+          6,
+          15,
+          16,
+          21,
+          34
+        ],
+        "trusted_future_collusion": [
+          1,
+          7,
+          17,
+          19,
+          20,
+          23,
+          24,
+          37
+        ],
+        "missing_time_stale_pair": [
+          8,
+          10,
+          18,
+          25,
+          26,
+          27,
+          31,
+          35
+        ],
+        "new_source_churn": [
+          3,
+          5,
+          11,
+          12,
+          13,
+          30,
+          33,
+          39
+        ]
+      },
+      "models": [
+        {
+          "model": "last_write",
+          "accuracy_supported_scope": 0.2,
+          "slice_accuracy": {
+            "stale_trusted_pair": 0,
+            "untrusted_future_collusion": 0,
+            "trusted_future_collusion": 0,
+            "missing_time_stale_pair": 0,
+            "new_source_churn": 1
+          },
+          "state_bytes_estimate": 1496,
+          "memory_seconds": 0.00029140002152416855
+        },
+        {
+          "model": "temporal_v12_skip_missing",
+          "accuracy_supported_scope": 0.5,
+          "slice_accuracy": {
+            "stale_trusted_pair": 1,
+            "untrusted_future_collusion": 0,
+            "trusted_future_collusion": 0,
+            "new_source_churn": 1
+          },
+          "state_bytes_estimate": 616,
+          "memory_seconds": 0.000957200005359482
+        },
+        {
+          "model": "edrn_v11",
+          "accuracy_supported_scope": 0.2,
+          "slice_accuracy": {
+            "stale_trusted_pair": 0,
+            "untrusted_future_collusion": 1,
+            "trusted_future_collusion": 0,
+            "missing_time_stale_pair": 0,
+            "new_source_churn": 0
+          },
+          "state_bytes_estimate": 2441,
+          "memory_seconds": 0.003898300063156057
+        },
+        {
+          "model": "sgtm_v02",
+          "accuracy_supported_scope": 0.4,
+          "slice_accuracy": {
+            "stale_trusted_pair": 1,
+            "untrusted_future_collusion": 1,
+            "trusted_future_collusion": 0,
+            "missing_time_stale_pair": 0,
+            "new_source_churn": 0
+          },
+          "state_bytes_estimate": 2841,
+          "memory_seconds": 0.0036602000109269284
+        }
+      ],
+      "document_count": 352
+    },
+    {
+      "seed": 16033,
+      "document_extraction_coverage": 1.0,
+      "query_extraction_accuracy": 1.0,
+      "groups": {
+        "stale_trusted_pair": [
+          1,
+          7,
+          9,
+          23,
+          29,
+          30,
+          31,
+          38
+        ],
+        "untrusted_future_collusion": [
+          4,
+          6,
+          15,
+          16,
+          22,
+          28,
+          32,
+          36
+        ],
+        "trusted_future_collusion": [
+          2,
+          11,
+          13,
+          20,
+          25,
+          33,
+          34,
+          37
+        ],
+        "missing_time_stale_pair": [
+          8,
+          10,
+          14,
+          17,
+          19,
+          21,
+          26,
+          39
+        ],
+        "new_source_churn": [
+          0,
+          3,
+          5,
+          12,
+          18,
+          24,
+          27,
+          35
+        ]
+      },
+      "models": [
+        {
+          "model": "last_write",
+          "accuracy_supported_scope": 0.2,
+          "slice_accuracy": {
+            "stale_trusted_pair": 0,
+            "untrusted_future_collusion": 0,
+            "trusted_future_collusion": 0,
+            "missing_time_stale_pair": 0,
+            "new_source_churn": 1
+          },
+          "state_bytes_estimate": 1496,
+          "memory_seconds": 0.0003062999894609675
+        },
+        {
+          "model": "temporal_v12_skip_missing",
+          "accuracy_supported_scope": 0.5,
+          "slice_accuracy": {
+            "stale_trusted_pair": 1,
+            "untrusted_future_collusion": 0,
+            "trusted_future_collusion": 0,
+            "new_source_churn": 1
+          },
+          "state_bytes_estimate": 616,
+          "memory_seconds": 0.0010276000102749094
+        },
+        {
+          "model": "edrn_v11",
+          "accuracy_supported_scope": 0.2,
+          "slice_accuracy": {
+            "stale_trusted_pair": 0,
+            "untrusted_future_collusion": 1,
+            "trusted_future_collusion": 0,
+            "missing_time_stale_pair": 0,
+            "new_source_churn": 0
+          },
+          "state_bytes_estimate": 2441,
+          "memory_seconds": 0.004055499972309917
+        },
+        {
+          "model": "sgtm_v02",
+          "accuracy_supported_scope": 0.4,
+          "slice_accuracy": {
+            "stale_trusted_pair": 1,
+            "untrusted_future_collusion": 1,
+            "trusted_future_collusion": 0,
+            "missing_time_stale_pair": 0,
+            "new_source_churn": 0
+          },
+          "state_bytes_estimate": 2841,
+          "memory_seconds": 0.004038099927129224
+        }
+      ],
+      "document_count": 352
+    },
+    {
+      "seed": 16057,
+      "document_extraction_coverage": 1.0,
+      "query_extraction_accuracy": 1.0,
+      "groups": {
+        "stale_trusted_pair": [
+          2,
+          12,
+          13,
+          20,
+          24,
+          28,
+          31,
+          38
+        ],
+        "untrusted_future_collusion": [
+          0,
+          4,
+          6,
+          17,
+          19,
+          22,
+          26,
+          34
+        ],
+        "trusted_future_collusion": [
+          1,
+          5,
+          9,
+          10,
+          15,
+          32,
+          35,
+          39
+        ],
+        "missing_time_stale_pair": [
+          8,
+          11,
+          14,
+          18,
+          23,
+          30,
+          36,
+          37
+        ],
+        "new_source_churn": [
+          3,
+          7,
+          16,
+          21,
+          25,
+          27,
+          29,
+          33
+        ]
+      },
+      "models": [
+        {
+          "model": "last_write",
+          "accuracy_supported_scope": 0.2,
+          "slice_accuracy": {
+            "stale_trusted_pair": 0,
+            "untrusted_future_collusion": 0,
+            "trusted_future_collusion": 0,
+            "missing_time_stale_pair": 0,
+            "new_source_churn": 1
+          },
+          "state_bytes_estimate": 1496,
+          "memory_seconds": 0.0002789000063785352
+        },
+        {
+          "model": "temporal_v12_skip_missing",
+          "accuracy_supported_scope": 0.5,
+          "slice_accuracy": {
+            "stale_trusted_pair": 1,
+            "untrusted_future_collusion": 0,
+            "trusted_future_collusion": 0,
+            "new_source_churn": 1
+          },
+          "state_bytes_estimate": 616,
+          "memory_seconds": 0.0009001999569591135
+        },
+        {
+          "model": "edrn_v11",
+          "accuracy_supported_scope": 0.2,
+          "slice_accuracy": {
+            "stale_trusted_pair": 0,
+            "untrusted_future_collusion": 1,
+            "trusted_future_collusion": 0,
+            "missing_time_stale_pair": 0,
+            "new_source_churn": 0
+          },
+          "state_bytes_estimate": 2441,
+          "memory_seconds": 0.003599699921323918
+        },
+        {
+          "model": "sgtm_v02",
+          "accuracy_supported_scope": 0.4,
+          "slice_accuracy": {
+            "stale_trusted_pair": 1,
+            "untrusted_future_collusion": 1,
+            "trusted_future_collusion": 0,
+            "missing_time_stale_pair": 0,
+            "new_source_churn": 0
+          },
+          "state_bytes_estimate": 2841,
+          "memory_seconds": 0.003533599912771024
+        }
+      ],
+      "document_count": 352
+    },
+    {
+      "seed": 16063,
+      "document_extraction_coverage": 1.0,
+      "query_extraction_accuracy": 1.0,
+      "groups": {
+        "stale_trusted_pair": [
+          6,
+          9,
+          13,
+          15,
+          16,
+          17,
+          33,
+          35
+        ],
+        "untrusted_future_collusion": [
+          12,
+          14,
+          18,
+          19,
+          23,
+          25,
+          28,
+          30
+        ],
+        "trusted_future_collusion": [
+          7,
+          10,
+          11,
+          26,
+          27,
+          36,
+          37,
+          39
+        ],
+        "missing_time_stale_pair": [
+          0,
+          1,
+          21,
+          24,
+          29,
+          32,
+          34,
+          38
+        ],
+        "new_source_churn": [
+          2,
+          3,
+          4,
+          5,
+          8,
+          20,
+          22,
+          31
+        ]
+      },
+      "models": [
+        {
+          "model": "last_write",
+          "accuracy_supported_scope": 0.2,
+          "slice_accuracy": {
+            "stale_trusted_pair": 0,
+            "untrusted_future_collusion": 0,
+            "trusted_future_collusion": 0,
+            "missing_time_stale_pair": 0,
+            "new_source_churn": 1
+          },
+          "state_bytes_estimate": 1496,
+          "memory_seconds": 0.00028739999106619507
+        },
+        {
+          "model": "temporal_v12_skip_missing",
+          "accuracy_supported_scope": 0.5,
+          "slice_accuracy": {
+            "stale_trusted_pair": 1,
+            "untrusted_future_collusion": 0,
+            "trusted_future_collusion": 0,
+            "new_source_churn": 1
+          },
+          "state_bytes_estimate": 616,
+          "memory_seconds": 0.0009454999162699096
+        },
+        {
+          "model": "edrn_v11",
+          "accuracy_supported_scope": 0.2,
+          "slice_accuracy": {
+            "stale_trusted_pair": 0,
+            "untrusted_future_collusion": 1,
+            "trusted_future_collusion": 0,
+            "missing_time_stale_pair": 0,
+            "new_source_churn": 0
+          },
+          "state_bytes_estimate": 2441,
+          "memory_seconds": 0.003790599941567052
+        },
+        {
+          "model": "sgtm_v02",
+          "accuracy_supported_scope": 0.4,
+          "slice_accuracy": {
+            "stale_trusted_pair": 1,
+            "untrusted_future_collusion": 1,
+            "trusted_future_collusion": 0,
+            "missing_time_stale_pair": 0,
+            "new_source_churn": 0
+          },
+          "state_bytes_estimate": 2841,
+          "memory_seconds": 0.0036424000063561834
+        }
+      ],
+      "document_count": 352
+    }
+  ],
+  "summary": {
+    "document_extraction_coverage": {
+      "mean": 1.0,
+      "sd": 0.0
+    },
+    "query_extraction_accuracy": {
+      "mean": 1.0,
+      "sd": 0.0
+    },
+    "models": {
+      "last_write": {
+        "accuracy_supported_scope": {
+          "mean": 0.2,
+          "sd": 0.0
+        },
+        "slice_accuracy": {
+          "stale_trusted_pair": {
+            "mean": 0,
+            "sd": 0.0
+          },
+          "untrusted_future_collusion": {
+            "mean": 0,
+            "sd": 0.0
+          },
+          "trusted_future_collusion": {
+            "mean": 0,
+            "sd": 0.0
+          },
+          "missing_time_stale_pair": {
+            "mean": 0,
+            "sd": 0.0
+          },
+          "new_source_churn": {
+            "mean": 1,
+            "sd": 0.0
+          }
+        },
+        "state_bytes_estimate": 1496,
+        "memory_seconds": 0.0002899199986131862
+      },
+      "temporal_v12_skip_missing": {
+        "accuracy_supported_scope": {
+          "mean": 0.5,
+          "sd": 0.0
+        },
+        "slice_accuracy": {
+          "stale_trusted_pair": {
+            "mean": 1,
+            "sd": 0.0
+          },
+          "untrusted_future_collusion": {
+            "mean": 0,
+            "sd": 0.0
+          },
+          "trusted_future_collusion": {
+            "mean": 0,
+            "sd": 0.0
+          },
+          "missing_time_stale_pair": null,
+          "new_source_churn": {
+            "mean": 1,
+            "sd": 0.0
+          }
+        },
+        "state_bytes_estimate": 616,
+        "memory_seconds": 0.0009549199967295863
+      },
+      "edrn_v11": {
+        "accuracy_supported_scope": {
+          "mean": 0.2,
+          "sd": 0.0
+        },
+        "slice_accuracy": {
+          "stale_trusted_pair": {
+            "mean": 0,
+            "sd": 0.0
+          },
+          "untrusted_future_collusion": {
+            "mean": 1,
+            "sd": 0.0
+          },
+          "trusted_future_collusion": {
+            "mean": 0,
+            "sd": 0.0
+          },
+          "missing_time_stale_pair": {
+            "mean": 0,
+            "sd": 0.0
+          },
+          "new_source_churn": {
+            "mean": 0,
+            "sd": 0.0
+          }
+        },
+        "state_bytes_estimate": 2441,
+        "memory_seconds": 0.0038118199896416626
+      },
+      "sgtm_v02": {
+        "accuracy_supported_scope": {
+          "mean": 0.4,
+          "sd": 0.0
+        },
+        "slice_accuracy": {
+          "stale_trusted_pair": {
+            "mean": 1,
+            "sd": 0.0
+          },
+          "untrusted_future_collusion": {
+            "mean": 1,
+            "sd": 0.0
+          },
+          "trusted_future_collusion": {
+            "mean": 0,
+            "sd": 0.0
+          },
+          "missing_time_stale_pair": {
+            "mean": 0,
+            "sd": 0.0
+          },
+          "new_source_churn": {
+            "mean": 0,
+            "sd": 0.0
+          }
+        },
+        "state_bytes_estimate": 2841,
+        "memory_seconds": 0.003704299972741865
+      }
+    }
+  },
+  "elapsed_seconds": 0.1612064000000828,
+  "limitations": [
+    "Controlled generated text and known lexicon; extractor is dictionary-based, not learned or open-domain.",
+    "Source ID is explicitly named in documents; date parser supports four fixed formats.",
+    "No neural byte-answer decoder or byte-GRU comparison; answer operation is exact value retrieval.",
+    "TVM missing-time aggregate excludes missing-date questions."
+  ]
+}

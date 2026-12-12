@@ -96,9 +96,13 @@ Three-seed screening found clean-only 50.81%, 80/20 44.06%, 10% corrupted inputs
 
 BRN retrieval accuracy was 63.59% ± 3.84%. Clean warmstart took 42.6 s/seed vs 35.3 s for standard BRN in this CPU run. The byte-LM family results from M09 use different model sizes and training setups, so they are not a fair direct comparison to M13's factual-answer metric or prose side metric.
 
-## Immediate next experiment
+## Latest experiment and immediate next experiment
 
-Test SGTM on generated documents with held-out phrasings, missing and well-formed false dates, source churn, and delayed stale claims. Compare against EDRN V1.1, timestamp-only V1.2, last-write, and byte-GRU/replay controls on matched data and update budgets. Measure extraction, exact byte-answer accuracy, and language loss separately from structured-memory accuracy. The synthetic improvement replicates at two scales but relies on trusted source/date metadata; no language-model progress credit is earned until text learning improves.
+M03-SGTM byte-generation V04 tested a value-embedding initialization derived from answer-byte embeddings against random initialization, across five fresh seeds and matched EDRN/SGTM memory routes. Lexical initialization yielded 0.0% exact free-generation accuracy for both systems; random SGTM averaged 0.5% ± 1.12%, with one seed at 2.5%. It did not reliably improve answer NLL or generation. This rejects the simple lexical-bridge hypothesis. Report/raw: `experiments/milestone_03/M03-SGTM-BYTE-GENERATION-V04_20261212_140749.md` and `results/raw/M03-SGTM-BYTE-GENERATION-V04_20261212_140749.json`.
+
+Two independent 480-update blocks (V05/V06, ten seeds) confirmed a controlled-task breakthrough: direct 6.5%, EDRN 16.8%, SGTM 29.7% exact answer generation. SGTM beat EDRN on 10/10 paired seeds (+12.90 ± 5.82 pp) and improved answer-byte NLL by 0.0183 ± 0.0115 nats/byte. Prose PPL did not improve (SGTM 9.031 vs EDRN 8.998). Combined report: `experiments/milestone_03/M03-SGTM-BYTE-GENERATION-480STEP-COMBINED_V01.md`; plot: `results/plots/M03-SGTM-BYTE-GENERATION-480STEP-COMBINED_V01.svg`.
+
+**Immediate next:** test unseen lexical value spellings and held-out query wording, reporting parser, retrieval, and decoder performance separately. If this generalizes, integrate into corpus-trained natural text. This is a breakthrough for controlled synthetic byte-answer generation, not a natural-language LM breakthrough. The weighted roadmap remains **41.5% complete (~42%); 58.5% remains (~59%)**.
 
 ## What counts as success
 

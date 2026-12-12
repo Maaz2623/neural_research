@@ -1,0 +1,167 @@
+"""Matched byte-GRU answer generation using text-parsed SGTM memory routes."""
+from __future__ import annotations
+import importlib.util,json,random,re,statistics,sys,time
+from datetime import date,datetime
+from pathlib import Path
+import numpy as np
+import torch
+ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
+def load(name,path):
+ spec=importlib.util.spec_from_file_location(name,path);mod=importlib.util.module_from_spec(spec);sys.modules[name]=mod;spec.loader.exec_module(mod);return mod
+m11=load('m11_decoder_for_sgtm',ROOT/'scripts/run_m11_relational_state_generation_v02.py')
+txt_helper=load('m03_sgtm_parser_helper',ROOT/'scripts/run_m03_sgtm_neural_text_interface_v02.py')
+m09=txt_helper.m09
+from architectures.experimental.temporal_validity_memory_v12 import TemporalValidityMemoryV12
+from architectures.experimental.edrn_per_fact_evidence_v11 import PerFactEvidenceMemoryV11
+from architectures.experimental.source_gated_temporal_memory_v02 import SourceGatedTemporalMemoryV02
+
+_BaseDecoder=m11.RelationalStateByteGRU
+class LexicallyInitializedDecoder(_BaseDecoder):
+    def __init__(self,hidden,route):
+        super().__init__(hidden,route)
+        if route.endswith('_lex'):
+            with torch.no_grad():
+                for i,value in enumerate(VALUES[0]):
+                    byte_ids=[b+1 for b in value.encode('utf-8')]
+                    self.value_embedding.weight[i+1].copy_(self.emb.weight[byte_ids].mean(0))
+m11.RelationalStateByteGRU=LexicallyInitializedDecoder
+
+SEEDS=[19001,19013,19019,19037,19051]
+NKEYS=40;NVALUES=16;EPISODES_TRAIN=12;EPISODES_VALID=2;EPISODES_TEST=5
+ROUTES=['direct','last_write','temporal_v12','edrn_v11','sgtm_v02']
+SUBJECTS=txt_helper.SUBJECTS;CONTEXTS=txt_helper.CONTEXTS;RELATIONS=txt_helper.RELATIONS;VALUES=txt_helper.VALUES
+TEMPLATES=txt_helper.TEMPLATES;QUERIES=txt_helper.QUERIES;DATE_FORMATS=txt_helper.DATE_FORMATS
+DATE_RE=txt_helper.DATE_RE
+
+def train_parser(seed):
+    # The helper's setup appends date-aware parser templates. Reset first to avoid cross-seed duplication.
+    m09.SUBJECTS[:]=SUBJECTS;m09.CONTEXTS[:]=CONTEXTS;m09.RELATIONS[:]=RELATIONS;m09.VALUES[:]=VALUES
+    base_templates=[
+      lambda c,s,r,v:f"in the {c}, {s}'s {r} is {v}.",
+      lambda c,s,r,v:f"{s} chose {v} for {r} in the {c}.",
+      lambda c,s,r,v:f"the {r} for {s} at the {c} is {v}.",
+      lambda c,s,r,v:f"{v} is the {r} of {s} in the {c}.",
+      lambda c,s,r,v:f"at {c}, {r} listed for {s} is {v}.",
+      lambda c,s,r,v:f"{s} lists {v} as {r} at {c}."]
+    m09.FACT_PARSER_TRAIN=base_templates+[
+      lambda c,s,r,v:f"Archive 1 says {s} has {r} {v}, valid on 2021-01-01.",
+      lambda c,s,r,v:f"{s} reports {v} for {r} in {c}; source Archive 2 effective January 02, 2022.",
+      lambda c,s,r,v:f"Registry 3: {s} {r} {v}; date 03 Feb 2023.",
+      lambda c,s,r,v:f"Filed by Archive 4, {s} lists {r} as {v} on 02/04/2024."]
+    m09.configure_base()
+    pcfg={'contexts':1,'subjects':NKEYS,'relations':1,'values':NVALUES,'train_parser_examples':10000,'parser_epochs':8,'batch_size':128,'learning_rate':.002}
+    vocab=m09.make_vocab(pcfg);parser,sec,losses,_=m09.base.train_parser(pcfg,vocab,seed,torch.device('cpu'))
+    return parser,vocab,sec,losses[-1],len(vocab)
+
+def render(rng,key,value,source,ts):
+    c=CONTEXTS[0];s=SUBJECTS[key];r=RELATIONS[0];v=VALUES[0][value]
+    ds='' if ts is None else date.fromordinal(ts).strftime(rng.choice(DATE_FORMATS))
+    text=rng.choice(TEMPLATES).format(context=c,subject=s,relation=r,value=v,source=source,date=ds)
+    if ts is None:text=text.replace('valid since .','validity date missing.').replace('effective .','validity date missing.').replace(', from .',', date unavailable.').replace('on .','without a date.').replace('Dated ,','Undated,')
+    return text
+
+def date_source(text):
+    sm=re.search(r'Archive-(\d+)',text,re.I);dm=DATE_RE.search(text)
+    if not sm:return None
+    valid=None
+    if dm:
+        for fmt in DATE_FORMATS:
+            try:valid=datetime.strptime(dm.group(),fmt).date().toordinal();break
+            except ValueError:pass
+        if valid is None:return None
+    return int(sm.group(1)),valid
+
+class LastWrite:
+    def __init__(self):self.v=[None]*NKEYS
+    def step(self,e,t):
+        if e['kind']=='query':return self.v[e['subject']]
+        self.v[e['subject']]=e['value']
+    def state_bytes_estimate(self):return sys.getsizeof(self.v)+sum(sys.getsizeof(x) for x in self.v)
+
+def make_episode(seed,ep,parser,vocab):
+    rng=random.Random(seed*100003+ep*9176);truth=[rng.randrange(NVALUES) for _ in range(NKEYS)];owners=[1 if k<NKEYS//2 else 2 for k in range(NKEYS)];base=date(2021,1,1).toordinal();docs=[];labels=[]
+    def add(k,v,src,ts):docs.append(render(rng,k,v,src,ts));labels.append((k,v,src,ts))
+    for _ in range(6):
+        for k in range(NKEYS):add(k,truth[k],owners[k],base)
+    order=list(range(NKEYS));rng.shuffle(order);groups={g:set(order[i*8:(i+1)*8]) for i,g in enumerate(['stale','unknown_collusion','trusted_collusion','missing_stale','source_churn'])}
+    for k in groups['stale']:
+        old=truth[k];new=rng.choice([v for v in range(NVALUES) if v!=old]);truth[k]=new
+        add(k,new,owners[k],base+100);add(k,new,3-owners[k],base+100);add(k,old,owners[k],base);add(k,old,3-owners[k],base)
+    for k in groups['unknown_collusion']:
+        bad=rng.choice([v for v in range(NVALUES) if v!=truth[k]]);add(k,bad,3,base+500);add(k,bad,4,base+500)
+    for k in groups['trusted_collusion']:
+        bad=rng.choice([v for v in range(NVALUES) if v!=truth[k]]);add(k,bad,owners[k],base+500);add(k,bad,3-owners[k],base+500)
+    for k in groups['missing_stale']:
+        old=truth[k];new=rng.choice([v for v in range(NVALUES) if v!=old]);truth[k]=new
+        add(k,new,owners[k],base+100);add(k,new,3-owners[k],base+100);add(k,old,owners[k],None);add(k,old,3-owners[k],None)
+    for k in groups['source_churn']:
+        new=rng.choice([v for v in range(NVALUES) if v!=truth[k]]);truth[k]=new;add(k,new,5,base+100);add(k,new,6,base+100)
+    preds=m09.parse_neural_batch(parser,docs,vocab,torch.device('cpu'))
+    models={'last_write':LastWrite(),'temporal_v12':TemporalValidityMemoryV12(1,NKEYS,1),
+      'edrn_v11':PerFactEvidenceMemoryV11(1,NKEYS,1,reputation_threshold=.8,min_resolved=3,half_life_events=256,local_evidence_window=4),
+      'sgtm_v02':SourceGatedTemporalMemoryV02(1,NKEYS,1,reputation_threshold=.8,min_resolved=3,half_life_events=256,local_evidence_window=4)}
+    for i,(text,gold,pred) in enumerate(zip(docs,labels,preds)):
+        meta=date_source(text)
+        if meta is None:continue
+        k,v,src,ts=gold;srcp,tsp=meta;pk=int(pred[1]);pv=int(pred[3])
+        if not (0<=pk<NKEYS and 0<=pv<NVALUES):continue
+        e={'kind':'observe','context':int(pred[0]) if int(pred[0])==0 else 0,'subject':pk,'relation':int(pred[2]) if int(pred[2])==0 else 0,'value':pv,'source_id':srcp,'valid_at':tsp}
+        for n,m in models.items():
+            if n=='temporal_v12' and tsp is None:continue
+            if n=='last_write':m.step(e,i)
+            elif n=='temporal_v12':m.step(dict(e,kind='write'),i)
+            else:m.step(e,i)
+    rows={n:[] for n in ['direct']+list(models)}
+    for k in range(NKEYS):
+        qtext=rng.choice(QUERIES).format(context=CONTEXTS[0],relation=RELATIONS[0],subject=SUBJECTS[k]);qp=m09.parse_neural_batch(parser,[qtext],vocab,torch.device('cpu'))[0]
+        pk=int(qp[1]) if 0<=int(qp[1])<NKEYS else NKEYS-1
+        prompt=(qtext+' answer: ').encode('utf-8');target=list(VALUES[0][truth[k]].encode('utf-8')+b'\n')
+        base_row={'prompt':prompt,'target':target,'target_value':truth[k],'confidence':1.0,'episode':ep,'query':k}
+        rows['direct'].append({**base_row,'memory_value':-1,'hint':[]})
+        for n,m in models.items():
+            got=m.step({'kind':'query','context':0,'subject':pk,'relation':0},len(docs)+k)
+            rows[n].append({**base_row,'memory_value':-1 if got is None else int(got),'hint':[] if got is None else list(VALUES[0][got].encode('utf-8')+b'\n')})
+    return rows
+
+def main():
+    import argparse,platform,psutil
+    ap=argparse.ArgumentParser();ap.add_argument('--config',default='experiment_configs/m03_sgtm_byte_generation_v04.json');args=ap.parse_args();cfg=json.loads((ROOT/args.config).read_text(encoding='utf-8'));ROUTES[:]=cfg['routes']
+    torch.set_num_threads(cfg['cpu_threads']);torch.set_num_interop_threads(1)
+    corpus=(ROOT/'datasets/generated/tiny_shakespeare_byte/tiny_shakespeare.txt').read_bytes();split=int(.9*len(corpus));train_bytes=torch.tensor(list(corpus[:split]));valid_bytes=torch.tensor(list(corpus[split:]))
+    records=[];parser_runs=[];stamp=datetime.now().astimezone().strftime('%Y%m%d_%H%M%S');cfg['_run_exp']=cfg['experiment_id'];cfg['_stamp']=stamp
+    for seed in cfg['seeds']:
+        parser,vocab,pt,pl,pv=train_parser(seed);parser_runs.append({'seed':seed,'parameters':39082,'vocab_size':pv,'training_seconds':pt,'final_loss':pl})
+        buckets={r:[] for r in ROUTES}
+        total=EPISODES_TRAIN+EPISODES_VALID+EPISODES_TEST
+        for ep in range(total):
+            episode=make_episode(seed,ep,parser,vocab)
+            splitname='train' if ep<EPISODES_TRAIN else ('valid' if ep<EPISODES_TRAIN+EPISODES_VALID else 'test')
+            for route in ROUTES:
+                base_route='edrn_v11' if route.startswith('edrn_') else ('sgtm_v02' if route.startswith('sgtm_') else route)
+                buckets[route].append((splitname,episode[base_route]))
+        seedrows=[]
+        for route in ROUTES:
+            tr=[row for phase,rows in buckets[route] if phase=='train' for row in rows]
+            te=[row for phase,rows in buckets[route] if phase=='test' for row in rows]
+            rec=m11.train_one(route,cfg,seed,tr,te,train_bytes,valid_bytes)
+            rec['parser_training_seconds']=pt;rec['retrieval_coverage']=statistics.mean([x['memory_value']>=0 for x in te])
+            seedrows.append(rec);records.append(rec)
+            print(json.dumps({'seed':seed,'route':route,'exact_generation':rec['generation']['exact_match'],'answer_nll':rec['teacher_forced']['answer_byte_nll'],'train_seconds':rec['training_seconds']}),flush=True)
+    summary={}
+    for route in ROUTES:
+        rr=[x for x in records if x['condition']==route]
+        summary[route]={'exact_generation':m11.mean_sd([x['generation']['exact_match'] for x in rr]),'answer_byte_nll':m11.mean_sd([x['teacher_forced']['answer_byte_nll'] for x in rr]),'answer_byte_perplexity':m11.mean_sd([x['teacher_forced']['answer_byte_perplexity'] for x in rr]),'prose_perplexity':m11.mean_sd([x['prose_perplexity'] for x in rr]),'parameters':rr[0]['parameters'],'training_seconds':m11.mean_sd([x['training_seconds'] for x in rr]),'peak_rss_bytes':m11.mean_sd([x['peak_rss_bytes'] for x in rr]),'generation_qps':m11.mean_sd([x['generation']['queries_per_second'] for x in rr])}
+    paired=[]
+    for seed in cfg['seeds']:
+        by={x['condition']:x for x in records if x['seed']==seed};paired.append({'seed':seed,'sgtm_random_minus_edrn_random_exact':by['sgtm_random']['generation']['exact_match']-by['edrn_random']['generation']['exact_match'],'sgtm_lex_minus_edrn_lex_exact':by['sgtm_lex']['generation']['exact_match']-by['edrn_lex']['generation']['exact_match'],'sgtm_lex_initialization_gain':by['sgtm_lex']['generation']['exact_match']-by['sgtm_random']['generation']['exact_match'],'edrn_lex_initialization_gain':by['edrn_lex']['generation']['exact_match']-by['edrn_random']['generation']['exact_match']})
+    out={'experiment_id':cfg['experiment_id'],'config':cfg,'timestamp':stamp,'environment':{'python':sys.version,'torch':torch.__version__,'numpy':np.__version__,'platform':platform.platform(),'cpu':platform.processor(),'device':'cpu','threads':cfg['cpu_threads'],'peak_process_rss_bytes':psutil.Process().memory_info().rss},'parser_runs':parser_runs,'runs':records,'summary':summary,'paired':paired,'limitations':['Generated finite-vocabulary facts and explicit source/date metadata; date/source extraction uses rules.','The byte-GRU generates answers but is not a general language model; prose NLL is a small Tiny Shakespeare side metric.','Five seeds; memory route differs from direct model through initial-state value embeddings; each route gets matched training steps and answer/prose batches.']}
+    raw=ROOT/f"results/raw/{cfg['experiment_id']}_{stamp}.json";raw.write_text(json.dumps(out,indent=2),encoding='utf-8')
+    lines=[f"# {cfg['experiment_id']}",'',f"Five paired seeds; trained fact/query parser plus rule-based source/date extraction; byte-GRU answers are generated autoregressively without answer-byte hints. Matched routes use {cfg['steps']} updates and the same prose batches.",'','| Route | Exact generated answer | Answer byte NLL | Prose PPL | Params | Train seconds |','|---|---:|---:|---:|---:|---:|']
+    for r in ROUTES:
+        s=summary[r];lines.append(f"| {r} | {s['exact_generation']['mean']:.3f} ± {s['exact_generation']['sd']:.3f} | {s['answer_byte_nll']['mean']:.3f} ± {s['answer_byte_nll']['sd']:.3f} | {s['prose_perplexity']['mean']:.2f} ± {s['prose_perplexity']['sd']:.2f} | {s['parameters']} | {s['training_seconds']['mean']:.1f} ± {s['training_seconds']['sd']:.1f} |")
+    lines += ['', '## Paired effects', '', '| Seed | SGTM − EDRN exact (random) | SGTM − EDRN exact (lexical) | SGTM lexical-init gain | EDRN lexical-init gain |','|---:|---:|---:|---:|---:|']+[f"| {x['seed']} | {x['sgtm_random_minus_edrn_random_exact']:+.3f} | {x['sgtm_lex_minus_edrn_lex_exact']:+.3f} | {x['sgtm_lex_initialization_gain']:+.3f} | {x['edrn_lex_initialization_gain']:+.3f} |" for x in paired]
+    lines += ['', '- **Decision:** Treat only replicated exact-generation gains with no material prose-loss regression as evidence for further LM integration. This synthetic task cannot earn an open-domain LM breakthrough by itself.','- **Raw:** `'+str(raw.relative_to(ROOT)).replace('\\','/')+'`','']
+    report=ROOT/'experiments/milestone_03'/f"{cfg['experiment_id']}_{stamp}.md";report.write_text('\n'.join(lines),encoding='utf-8')
+    print(json.dumps({'raw':str(raw),'report':str(report),'summary':summary,'paired':paired},indent=2))
+
+if __name__=='__main__':main()
