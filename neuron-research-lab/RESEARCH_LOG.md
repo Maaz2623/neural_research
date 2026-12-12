@@ -1,3 +1,15 @@
+## 2026-12-12 — SGTM robustness boundaries and source-churn identifiability
+
+SGTM V0.2 uses EDRN V1.1 when `valid_at` is missing; this intentionally retains source corroboration but gives up temporal stale filtering. Five-seed, 40-key mixed stress sweep results: SGTM V0.2 was correct on stale trusted pairs (1.00) and unknown-source future-date collusion (1.00), but failed on already-trusted-source collusion (0.00), missing-time stale pairs (0.00), and updates from two new sources without a trusted anchor (0.00). Full accuracy on its 40-key scope was 0.40. EDRN V1.1 scored 0.20; timestamp-only V1.2's fail-closed adapter scored 0.50 over 32 timestamp-supported keys (not directly comparable to the 40-key scores). Last-write scored 0.20. State estimate SGTM 2,841 B vs EDRN 2,441 B at 40 keys. Timings are microbenchmark scale only.
+
+A paired-world source-churn experiment gave the same two new-source reports under opposite truth labels. Last-write, TVM V1.2, EDRN V1.1, and SGTM all made identical predictions in each pair; balanced accuracy was 0.500. This confirms no observation-only method can infer which world is true without a trusted anchor, extra evidence, or an explicit abstention/latency policy.
+
+**Decision:** SGTM remains a narrow synthetic advance for stale *dated* corroboration when at least one trustworthy source anchor and truthful committed chronology are available. Trusted collusion, missing timestamps, and source churn are known failure boundaries. Still no language-model credit: **41.5% (~42%) complete, 58.5% (~59%) remains.**
+
+**Next:** test document-text extraction and byte-answer generation; represent missing/ambiguous provenance explicitly and compare against byte-GRU/replay. Do not try to tune around observationally identical worlds.
+
+Artifacts: `experiments/milestone_03/M03-SOURCE-GATED-ROBUSTNESS-V01_V01.md`; `...M03-SOURCE-CHURN-IDENTIFIABILITY-V01_V01.md`; raw files under matching IDs; configs under `experiment_configs/`.
+
 ## 2026-12-12 — Source-Gated Temporal Memory (SGTM V0.1)
 
 **Hypothesis:** Gate validity-time advances on an EDRN V1.1 stable-value commit. This combines provenance/corroboration against false future dates with a committed-time watermark against delayed stale reports.

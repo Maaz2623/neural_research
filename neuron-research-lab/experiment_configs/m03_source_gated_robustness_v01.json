@@ -1,0 +1,28 @@
+{
+  "experiment_id": "M03-SOURCE-GATED-ROBUSTNESS-V01",
+  "seeds": [
+    14009,
+    14011,
+    14029,
+    14033,
+    14051
+  ],
+  "keys": 40,
+  "values": 24,
+  "slice_size": 8,
+  "warmup_repeats_per_key": 6,
+  "models": [
+    "last_write",
+    "temporal_v12_skip_missing",
+    "edrn_v11",
+    "sgtm_v02_missing_fallback"
+  ],
+  "slices": [
+    "stale_trusted_pair",
+    "untrusted_future_collusion",
+    "trusted_future_collusion",
+    "missing_time_stale_pair",
+    "new_source_churn"
+  ],
+  "timestamp_missing_policy": "SGTM V0.2 falls back to EDRN V1.1; TVM V1.2 fail-closed adapter skips undated events, and its aggregate excludes that slice."
+}
