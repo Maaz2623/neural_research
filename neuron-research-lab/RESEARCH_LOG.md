@@ -1,3 +1,13 @@
+## 2026-12-12 — Text parser holdout and false-date attack (negative result)
+
+**Question:** Does V03's extraction-to-register signal generalize to held-out wording and false but well-formed dates? The frozen V03 regex parser achieved **0/192** parse coverage on three new phrasings (5 seeds × 64 examples). In a direct V1.2 register probe over 64 facts/seed, truthful timestamps produced 1.000 accuracy, while assigning the older value a well-formed date ten years in the future produced 0.000 accuracy and a 1.000 attack-induced flip rate across all five seeds. This is expected from the max-timestamp rule: it has no mechanism to verify provenance or date truth.
+
+**Hypothesis outcome:** reject timestamp-only memory as a robust natural-text learning path. Keep it only for trusted structured metadata. This is a clear failure against the generalization/security requirement, not an LM breakthrough; roadmap stays **41.5% (~42%)**, with **58.5% (~59%)** remaining.
+
+**Next:** test whether source-conditioned reliability can repair false dates without reintroducing the known source-turnover/collusion failures. Use shared streams and baselines (V1.2, EDRN V1.1/V0.8, last-write, byte-GRU), held-out language, and matched budgets. If a false date cannot be distinguished from a valid one under identical evidence, document the limit and stop this branch.
+
+Artifacts: `experiments/milestone_03/M03-TEMPORAL-CUE-ADVERSARIAL-V01_V01.md`; raw: `results/raw/M03-TEMPORAL-CUE-ADVERSARIAL-V01_V01.json`; runner: `scripts/run_m03_temporal_cue_adversarial_v01.py`.
+
 ## 2026-12-12 — Textual validity extraction V03 (synthetic templates)
 
 **Question:** Can visible validity dates extracted from text improve delayed fact revision over arrival-order last-write? Five seeds each used 64 keys, two claims per key, randomized arrival order, four hand-designed sentence forms, four date formats, and 10% corrupted-to-unparseable date strings (12/128 records due integer truncation). The fixed regex/date parser achieved 0.906 ± 0.000 record coverage; Temporal Validity Memory V1.2 achieved 0.916 ± 0.038 final fact accuracy versus 0.491 ± 0.075 for last-write. This is a useful extraction-to-register feasibility signal on templated synthetic text, not learned natural-language understanding. V01/V02 are retained as failed parser iterations: comma-bearing dates broke the “As of” form; V03 corrected the date boundary. Plausible false dates, unseen wording, byte answer generation, and a learned baseline remain untested. No LM roadmap credit: **41.5% complete, 58.5% remains**.
