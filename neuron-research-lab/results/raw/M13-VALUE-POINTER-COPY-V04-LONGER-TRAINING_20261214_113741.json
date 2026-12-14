@@ -1,0 +1,248 @@
+{
+  "experiment_id": "M13-VALUE-POINTER-COPY-V04-LONGER-TRAINING",
+  "timestamp": "20261214_113741",
+  "seeds": [
+    73301,
+    73307,
+    73313
+  ],
+  "hypothesis": "In-template evaluation separates lexical recombination from template-boundary transfer; training autoregressive exactness distinguishes learning failure from OOD failure.",
+  "protocol": {
+    "train_values": [
+      "amber-comet",
+      "amber-fox",
+      "amber-orbit",
+      "brisk-comet",
+      "brisk-fox",
+      "brisk-orbit",
+      "cedar-comet",
+      "cedar-fox",
+      "cedar-orbit",
+      "distant-comet",
+      "distant-fox",
+      "distant-orbit",
+      "eager-comet",
+      "eager-fox",
+      "eager-orbit",
+      "frosted-comet",
+      "frosted-fox",
+      "frosted-orbit"
+    ],
+    "heldout_values": [
+      "amber-harbor",
+      "amber-meadow",
+      "amber-willow",
+      "brisk-harbor",
+      "brisk-meadow",
+      "brisk-willow",
+      "cedar-harbor",
+      "cedar-meadow",
+      "cedar-willow",
+      "distant-harbor",
+      "distant-meadow",
+      "distant-willow",
+      "eager-harbor",
+      "eager-meadow",
+      "eager-willow",
+      "frosted-harbor",
+      "frosted-meadow",
+      "frosted-willow"
+    ],
+    "training_templates": [
+      "record {key} stores value {value}.",
+      "for key {key}, registered item is {value}.",
+      "entry {key} :: payload [{value}].",
+      "fact {key} -> {value} <end>",
+      "key={key}; observation: '{value}'",
+      "under {key}, the value is <<{value}>>"
+    ],
+    "evaluation_templates": "same six templates as training",
+    "training_examples": 1200,
+    "epochs": 16,
+    "evaluation": "exact copied UTF-8 value bytes; entity key is oracle-controlled to isolate the value-copy component"
+  },
+  "runs": [
+    {
+      "seed": 73301,
+      "training_seconds": 83.90991080000003,
+      "training_span_accuracy": 1,
+      "span_accuracy": 0,
+      "examples": [
+        {
+          "input": "for key unit 00, registered item is eager-harbor.",
+          "target": "eager-harbor",
+          "prediction": "eager-rbr",
+          "exact": false
+        },
+        {
+          "input": "under unit 01, the value is <<frosted-meadow>>",
+          "target": "frosted-meadow",
+          "prediction": "frosted-mew",
+          "exact": false
+        },
+        {
+          "input": "key=unit 02; observation: 'eager-harbor'",
+          "target": "eager-harbor",
+          "prediction": "eager-rbr",
+          "exact": false
+        },
+        {
+          "input": "record unit 03 stores value frosted-willow.",
+          "target": "frosted-willow",
+          "prediction": "frosted-wil",
+          "exact": false
+        },
+        {
+          "input": "record unit 04 stores value eager-willow.",
+          "target": "eager-willow",
+          "prediction": "eager-wil",
+          "exact": false
+        },
+        {
+          "input": "for key unit 05, registered item is amber-meadow.",
+          "target": "amber-meadow",
+          "prediction": "amber-mew",
+          "exact": false
+        },
+        {
+          "input": "record unit 06 stores value eager-willow.",
+          "target": "eager-willow",
+          "prediction": "eager-wil",
+          "exact": false
+        },
+        {
+          "input": "under unit 07, the value is <<amber-meadow>>",
+          "target": "amber-meadow",
+          "prediction": "amber-mew",
+          "exact": false
+        }
+      ],
+      "parameter_count": 67169
+    },
+    {
+      "seed": 73307,
+      "training_seconds": 88.51980010000011,
+      "training_span_accuracy": 1,
+      "span_accuracy": 0,
+      "examples": [
+        {
+          "input": "key=unit 00; observation: 'eager-meadow'",
+          "target": "eager-meadow",
+          "prediction": "eager-o",
+          "exact": false
+        },
+        {
+          "input": "for key unit 01, registered item is eager-meadow.",
+          "target": "eager-meadow",
+          "prediction": "eager-o",
+          "exact": false
+        },
+        {
+          "input": "fact unit 02 -> brisk-meadow <end>",
+          "target": "brisk-meadow",
+          "prediction": "brisk-o>",
+          "exact": false
+        },
+        {
+          "input": "record unit 03 stores value amber-harbor.",
+          "target": "amber-harbor",
+          "prediction": "amber-hror.",
+          "exact": false
+        },
+        {
+          "input": "for key unit 04, registered item is brisk-meadow.",
+          "target": "brisk-meadow",
+          "prediction": "brisk-o",
+          "exact": false
+        },
+        {
+          "input": "record unit 05 stores value brisk-harbor.",
+          "target": "brisk-harbor",
+          "prediction": "brisk-hror.",
+          "exact": false
+        },
+        {
+          "input": "key=unit 06; observation: 'eager-meadow'",
+          "target": "eager-meadow",
+          "prediction": "eager-o",
+          "exact": false
+        },
+        {
+          "input": "key=unit 07; observation: 'cedar-willow'",
+          "target": "cedar-willow",
+          "prediction": "cedar-low",
+          "exact": false
+        }
+      ],
+      "parameter_count": 67169
+    },
+    {
+      "seed": 73313,
+      "training_seconds": 89.94375309999987,
+      "training_span_accuracy": 1,
+      "span_accuracy": 0,
+      "examples": [
+        {
+          "input": "under unit 00, the value is <<eager-willow>>",
+          "target": "eager-willow",
+          "prediction": "veer-iow",
+          "exact": false
+        },
+        {
+          "input": "key=unit 01; observation: 'amber-meadow'",
+          "target": "amber-meadow",
+          "prediction": "ambeadow",
+          "exact": false
+        },
+        {
+          "input": "fact unit 02 -> cedar-harbor <end>",
+          "target": "cedar-harbor",
+          "prediction": "ced>",
+          "exact": false
+        },
+        {
+          "input": "fact unit 03 -> eager-willow <end>",
+          "target": "eager-willow",
+          "prediction": "0ed>",
+          "exact": false
+        },
+        {
+          "input": "key=unit 04; observation: 'distant-meadow'",
+          "target": "distant-meadow",
+          "prediction": "distadow",
+          "exact": false
+        },
+        {
+          "input": "under unit 05, the value is <<brisk-meadow>>",
+          "target": "brisk-meadow",
+          "prediction": "briadow>",
+          "exact": false
+        },
+        {
+          "input": "entry unit 06 :: payload [distant-harbor].",
+          "target": "distant-harbor",
+          "prediction": "dint-bor]",
+          "exact": false
+        },
+        {
+          "input": "record unit 07 stores value cedar-harbor.",
+          "target": "cedar-harbor",
+          "prediction": "cer-bor.",
+          "exact": false
+        }
+      ],
+      "parameter_count": 67169
+    }
+  ],
+  "summary": {
+    "heldout_span_exact_mean": 0,
+    "heldout_span_exact_sd": 0.0,
+    "per_seed": [
+      0,
+      0,
+      0
+    ],
+    "training_span_exact_mean": 1,
+    "training_span_exact_sd": 0.0
+  }
+}

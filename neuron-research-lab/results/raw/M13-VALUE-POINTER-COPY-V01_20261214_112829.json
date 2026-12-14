@@ -1,0 +1,245 @@
+{
+  "experiment_id": "M13-VALUE-POINTER-COPY-V01",
+  "timestamp": "20261214_112829",
+  "seeds": [
+    73301,
+    73307,
+    73313
+  ],
+  "hypothesis": "A monotonic learned pointer that copies bytes and predicts stop generalizes value extraction better than start/end or BIO span heads.",
+  "protocol": {
+    "train_values": [
+      "amber-comet",
+      "amber-fox",
+      "amber-orbit",
+      "brisk-comet",
+      "brisk-fox",
+      "brisk-orbit",
+      "cedar-comet",
+      "cedar-fox",
+      "cedar-orbit",
+      "distant-comet",
+      "distant-fox",
+      "distant-orbit",
+      "eager-comet",
+      "eager-fox",
+      "eager-orbit",
+      "frosted-comet",
+      "frosted-fox",
+      "frosted-orbit"
+    ],
+    "heldout_values": [
+      "amber-harbor",
+      "amber-meadow",
+      "amber-willow",
+      "brisk-harbor",
+      "brisk-meadow",
+      "brisk-willow",
+      "cedar-harbor",
+      "cedar-meadow",
+      "cedar-willow",
+      "distant-harbor",
+      "distant-meadow",
+      "distant-willow",
+      "eager-harbor",
+      "eager-meadow",
+      "eager-willow",
+      "frosted-harbor",
+      "frosted-meadow",
+      "frosted-willow"
+    ],
+    "training_templates": [
+      "record {key} stores value {value}.",
+      "for key {key}, registered item is {value}.",
+      "entry {key} :: payload [{value}].",
+      "fact {key} -> {value} <end>",
+      "key={key}; observation: '{value}'",
+      "under {key}, the value is <<{value}>>"
+    ],
+    "heldout_template": [
+      "item for {key} now reads :: {value} ::"
+    ],
+    "training_examples": 300,
+    "epochs": 4,
+    "evaluation": "exact copied UTF-8 value bytes; entity key is oracle-controlled to isolate the value-copy component"
+  },
+  "runs": [
+    {
+      "seed": 73301,
+      "training_seconds": 3.117514300000039,
+      "span_accuracy": 0,
+      "examples": [
+        {
+          "input": "item for unit 00 now reads :: eager-meadow ::",
+          "target": "eager-meadow",
+          "prediction": "eager-ea",
+          "exact": false
+        },
+        {
+          "input": "item for unit 01 now reads :: eager-willow ::",
+          "target": "eager-willow",
+          "prediction": "eager-:",
+          "exact": false
+        },
+        {
+          "input": "item for unit 02 now reads :: frosted-willow ::",
+          "target": "frosted-willow",
+          "prediction": "fros:",
+          "exact": false
+        },
+        {
+          "input": "item for unit 03 now reads :: eager-meadow ::",
+          "target": "eager-meadow",
+          "prediction": "eager-ea",
+          "exact": false
+        },
+        {
+          "input": "item for unit 04 now reads :: frosted-meadow ::",
+          "target": "frosted-meadow",
+          "prediction": "fros:",
+          "exact": false
+        },
+        {
+          "input": "item for unit 05 now reads :: frosted-meadow ::",
+          "target": "frosted-meadow",
+          "prediction": "fros:",
+          "exact": false
+        },
+        {
+          "input": "item for unit 06 now reads :: amber-harbor ::",
+          "target": "amber-harbor",
+          "prediction": "amber-a",
+          "exact": false
+        },
+        {
+          "input": "item for unit 07 now reads :: frosted-harbor ::",
+          "target": "frosted-harbor",
+          "prediction": "frost",
+          "exact": false
+        }
+      ],
+      "parameter_count": 67169
+    },
+    {
+      "seed": 73307,
+      "training_seconds": 3.3871913999998924,
+      "span_accuracy": 0,
+      "examples": [
+        {
+          "input": "item for unit 00 now reads :: eager-meadow ::",
+          "target": "eager-meadow",
+          "prediction": "eaer-o:",
+          "exact": false
+        },
+        {
+          "input": "item for unit 01 now reads :: brisk-meadow ::",
+          "target": "brisk-meadow",
+          "prediction": "brisk-o:",
+          "exact": false
+        },
+        {
+          "input": "item for unit 02 now reads :: frosted-harbor ::",
+          "target": "frosted-harbor",
+          "prediction": "ro::",
+          "exact": false
+        },
+        {
+          "input": "item for unit 03 now reads :: cedar-meadow ::",
+          "target": "cedar-meadow",
+          "prediction": "ear-o:",
+          "exact": false
+        },
+        {
+          "input": "item for unit 04 now reads :: brisk-harbor ::",
+          "target": "brisk-harbor",
+          "prediction": "bris-or:",
+          "exact": false
+        },
+        {
+          "input": "item for unit 05 now reads :: cedar-willow ::",
+          "target": "cedar-willow",
+          "prediction": "ear-w",
+          "exact": false
+        },
+        {
+          "input": "item for unit 06 now reads :: brisk-harbor ::",
+          "target": "brisk-harbor",
+          "prediction": "bris-or:",
+          "exact": false
+        },
+        {
+          "input": "item for unit 07 now reads :: brisk-meadow ::",
+          "target": "brisk-meadow",
+          "prediction": "brisk-o:",
+          "exact": false
+        }
+      ],
+      "parameter_count": 67169
+    },
+    {
+      "seed": 73313,
+      "training_seconds": 3.187071500000002,
+      "span_accuracy": 0,
+      "examples": [
+        {
+          "input": "item for unit 00 now reads :: eager-harbor ::",
+          "target": "eager-harbor",
+          "prediction": "eagr-rbor",
+          "exact": false
+        },
+        {
+          "input": "item for unit 01 now reads :: brisk-willow ::",
+          "target": "brisk-willow",
+          "prediction": "brsk-:",
+          "exact": false
+        },
+        {
+          "input": "item for unit 02 now reads :: brisk-willow ::",
+          "target": "brisk-willow",
+          "prediction": "brsk-:",
+          "exact": false
+        },
+        {
+          "input": "item for unit 03 now reads :: frosted-harbor ::",
+          "target": "frosted-harbor",
+          "prediction": "fr-rbor:",
+          "exact": false
+        },
+        {
+          "input": "item for unit 04 now reads :: amber-harbor ::",
+          "target": "amber-harbor",
+          "prediction": "ar-rbor:",
+          "exact": false
+        },
+        {
+          "input": "item for unit 05 now reads :: frosted-harbor ::",
+          "target": "frosted-harbor",
+          "prediction": "fr-rbor:",
+          "exact": false
+        },
+        {
+          "input": "item for unit 06 now reads :: eager-meadow ::",
+          "target": "eager-meadow",
+          "prediction": "eagr-mea",
+          "exact": false
+        },
+        {
+          "input": "item for unit 07 now reads :: amber-meadow ::",
+          "target": "amber-meadow",
+          "prediction": "amr-mea",
+          "exact": false
+        }
+      ],
+      "parameter_count": 67169
+    }
+  ],
+  "summary": {
+    "heldout_span_exact_mean": 0,
+    "heldout_span_exact_sd": 0.0,
+    "per_seed": [
+      0,
+      0,
+      0
+    ]
+  }
+}

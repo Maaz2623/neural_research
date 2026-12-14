@@ -1,0 +1,4324 @@
+{
+  "experiment_id": "M13-FACTORIZED-PAYLOAD-MEMORY-V01",
+  "timestamp": "20261214_114848",
+  "seeds": [
+    73601,
+    73607,
+    73613
+  ],
+  "hypothesis": "A learned factorized span parser with deterministic copying will preserve enough unseen value payloads for relational retrieval under repeated revisions and isolated noisy writes.",
+  "protocol": {
+    "slots": 48,
+    "held_out_combinations": 18,
+    "templates": [
+      "record {key} stores value {value}.",
+      "for key {key}, registered item is {value}.",
+      "entry {key} :: payload [{value}].",
+      "fact {key} -> {value} <end>",
+      "key={key}; observation: '{value}'",
+      "under {key}, the value is <<{value}>>"
+    ],
+    "train_examples_per_seed": 1200,
+    "epochs": 16,
+    "revisions": 9,
+    "revision_observations": 2,
+    "isolated_noise_writes": 5,
+    "key": "oracle controlled",
+    "query": "oracle slot key; payload retrieval evaluated directly",
+    "memory_policies": [
+      "learned parse + last write",
+      "learned parse + two-confirmation",
+      "oracle span + last write",
+      "oracle span + two-confirmation",
+      "fixed categorical ID"
+    ]
+  },
+  "runs": [
+    {
+      "seed": 73601,
+      "span_model_training_seconds": 22.9916146999999,
+      "integration_seconds": 0.717366100000163,
+      "parameters": 32034,
+      "events": 119,
+      "revisions": 9,
+      "isolated_noise_writes": 5,
+      "parser_exact": 0.8991596638655462,
+      "event_examples": [
+        {
+          "slot": 0,
+          "target": "brisk-comet",
+          "prediction": "brisk-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 0,
+          "target": "brisk-comet",
+          "prediction": "brisk-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 1,
+          "target": "cedar-meadow",
+          "prediction": "cedar-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 1,
+          "target": "cedar-meadow",
+          "prediction": "cedar-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 2,
+          "target": "frosted-fox",
+          "prediction": "frosted-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 2,
+          "target": "frosted-fox",
+          "prediction": "frosted-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 3,
+          "target": "frosted-meadow",
+          "prediction": "frosted-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 3,
+          "target": "frosted-meadow",
+          "prediction": "frosted-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 4,
+          "target": "distant-orbit",
+          "prediction": "distant-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 4,
+          "target": "distant-orbit",
+          "prediction": "distant-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 5,
+          "target": "amber-harbor",
+          "prediction": "amber-harbor",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 5,
+          "target": "amber-harbor",
+          "prediction": "amber-harbor",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 6,
+          "target": "amber-fox",
+          "prediction": "amber-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 6,
+          "target": "amber-fox",
+          "prediction": "amber-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 7,
+          "target": "frosted-harbor",
+          "prediction": "frosted-harbor",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 7,
+          "target": "frosted-harbor",
+          "prediction": "frosted-harbor]",
+          "exact": false,
+          "event_type": "truth"
+        },
+        {
+          "slot": 8,
+          "target": "amber-comet",
+          "prediction": "amber-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 8,
+          "target": "amber-comet",
+          "prediction": "amber-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 9,
+          "target": "cedar-harbor",
+          "prediction": "cedar-harbor",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 9,
+          "target": "cedar-harbor",
+          "prediction": "cedar-harbor",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 10,
+          "target": "brisk-fox",
+          "prediction": "brisk-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 10,
+          "target": "brisk-fox",
+          "prediction": "brisk-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 11,
+          "target": "amber-harbor",
+          "prediction": "amber-harbor",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 11,
+          "target": "amber-harbor",
+          "prediction": "amber-harbor",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 12,
+          "target": "distant-orbit",
+          "prediction": "distant-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 12,
+          "target": "distant-orbit",
+          "prediction": "distant-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 13,
+          "target": "brisk-harbor",
+          "prediction": "brisk-harbor",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 13,
+          "target": "brisk-harbor",
+          "prediction": "brisk-harbor",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 14,
+          "target": "cedar-fox",
+          "prediction": "cedar-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 14,
+          "target": "cedar-fox",
+          "prediction": "cedar-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 15,
+          "target": "frosted-meadow",
+          "prediction": "frosted-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 15,
+          "target": "frosted-meadow",
+          "prediction": "frosted-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 16,
+          "target": "eager-comet",
+          "prediction": "eager-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 16,
+          "target": "eager-comet",
+          "prediction": "eager-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 17,
+          "target": "cedar-meadow",
+          "prediction": "cedar-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 17,
+          "target": "cedar-meadow",
+          "prediction": "cedar-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 18,
+          "target": "distant-orbit",
+          "prediction": "distant-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 18,
+          "target": "distant-orbit",
+          "prediction": "distant-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 19,
+          "target": "brisk-harbor",
+          "prediction": "",
+          "exact": false,
+          "event_type": "truth"
+        },
+        {
+          "slot": 19,
+          "target": "brisk-harbor",
+          "prediction": "brisk-harbor",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 20,
+          "target": "eager-fox",
+          "prediction": "eager-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 20,
+          "target": "eager-fox",
+          "prediction": "eager-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 21,
+          "target": "brisk-harbor",
+          "prediction": "brisk-harbor",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 21,
+          "target": "brisk-harbor",
+          "prediction": "",
+          "exact": false,
+          "event_type": "truth"
+        },
+        {
+          "slot": 22,
+          "target": "brisk-fox",
+          "prediction": "brisk-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 22,
+          "target": "brisk-fox",
+          "prediction": "brisk-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 23,
+          "target": "distant-meadow",
+          "prediction": "distant-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 23,
+          "target": "distant-meadow",
+          "prediction": "distant-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 24,
+          "target": "amber-orbit",
+          "prediction": "amber-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 24,
+          "target": "amber-orbit",
+          "prediction": "amber-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 25,
+          "target": "amber-willow",
+          "prediction": "amber-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 25,
+          "target": "amber-willow",
+          "prediction": "amber-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 26,
+          "target": "frosted-orbit",
+          "prediction": "frosted-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 26,
+          "target": "frosted-orbit",
+          "prediction": "frosted-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 27,
+          "target": "distant-harbor",
+          "prediction": "distant-harbor",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 27,
+          "target": "distant-harbor",
+          "prediction": "distant-harbor]",
+          "exact": false,
+          "event_type": "truth"
+        },
+        {
+          "slot": 28,
+          "target": "frosted-orbit",
+          "prediction": "frosted-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 28,
+          "target": "frosted-orbit",
+          "prediction": "frosted-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 29,
+          "target": "amber-meadow",
+          "prediction": "amber-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 29,
+          "target": "amber-meadow",
+          "prediction": "amber-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 30,
+          "target": "brisk-fox",
+          "prediction": "brisk-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 30,
+          "target": "brisk-fox",
+          "prediction": "brisk-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 31,
+          "target": "amber-meadow",
+          "prediction": "amber-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 31,
+          "target": "amber-meadow",
+          "prediction": "amber-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 32,
+          "target": "amber-comet",
+          "prediction": "amber-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 32,
+          "target": "amber-comet",
+          "prediction": "amber-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 33,
+          "target": "amber-meadow",
+          "prediction": "amber-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 33,
+          "target": "amber-meadow",
+          "prediction": "amber-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 34,
+          "target": "eager-fox",
+          "prediction": "eager-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 34,
+          "target": "eager-fox",
+          "prediction": "eager-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 35,
+          "target": "distant-willow",
+          "prediction": "distant-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 35,
+          "target": "distant-willow",
+          "prediction": "distant-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 36,
+          "target": "eager-orbit",
+          "prediction": "eager-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 36,
+          "target": "eager-orbit",
+          "prediction": "eager-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 37,
+          "target": "frosted-willow",
+          "prediction": "frosted-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 37,
+          "target": "frosted-willow",
+          "prediction": "frosted-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 38,
+          "target": "eager-fox",
+          "prediction": "eager-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 38,
+          "target": "eager-fox",
+          "prediction": "eager-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 39,
+          "target": "eager-willow",
+          "prediction": "eager-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 39,
+          "target": "eager-willow",
+          "prediction": "eager-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 40,
+          "target": "frosted-orbit",
+          "prediction": "frosted-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 40,
+          "target": "frosted-orbit",
+          "prediction": "frosted-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 41,
+          "target": "cedar-harbor",
+          "prediction": "cedar-harbor]",
+          "exact": false,
+          "event_type": "truth"
+        },
+        {
+          "slot": 41,
+          "target": "cedar-harbor",
+          "prediction": "cedar-harbor",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 42,
+          "target": "brisk-fox",
+          "prediction": "brisk-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 42,
+          "target": "brisk-fox",
+          "prediction": "brisk-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 43,
+          "target": "frosted-meadow",
+          "prediction": "frosted-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 43,
+          "target": "frosted-meadow",
+          "prediction": "frosted-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 44,
+          "target": "frosted-fox",
+          "prediction": "frosted-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 44,
+          "target": "frosted-fox",
+          "prediction": "frosted-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 45,
+          "target": "brisk-willow",
+          "prediction": "brisk-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 45,
+          "target": "brisk-willow",
+          "prediction": "brisk-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 46,
+          "target": "cedar-orbit",
+          "prediction": "cedar-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 46,
+          "target": "cedar-orbit",
+          "prediction": "cedar-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 47,
+          "target": "frosted-harbor",
+          "prediction": "",
+          "exact": false,
+          "event_type": "truth"
+        },
+        {
+          "slot": 47,
+          "target": "frosted-harbor",
+          "prediction": "",
+          "exact": false,
+          "event_type": "truth"
+        },
+        {
+          "slot": 2,
+          "target": "frosted-comet",
+          "prediction": "frosted-comet",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 2,
+          "target": "frosted-comet",
+          "prediction": "frosted-comet",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 4,
+          "target": "frosted-fox",
+          "prediction": "frosted-fox",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 4,
+          "target": "frosted-fox",
+          "prediction": "frosted-fox",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 5,
+          "target": "eager-meadow",
+          "prediction": "eager-meadow",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 5,
+          "target": "eager-meadow",
+          "prediction": "eager-meadow",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 6,
+          "target": "distant-orbit",
+          "prediction": "distant-orbit",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 6,
+          "target": "distant-orbit",
+          "prediction": "distant-orbit",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 23,
+          "target": "eager-willow",
+          "prediction": "eager-willow",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 23,
+          "target": "eager-willow",
+          "prediction": "eager-willow",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 25,
+          "target": "brisk-meadow",
+          "prediction": "brisk-meadow",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 25,
+          "target": "brisk-meadow",
+          "prediction": "brisk-meadow",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 39,
+          "target": "eager-willow",
+          "prediction": "eager-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 39,
+          "target": "eager-willow",
+          "prediction": "eager-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 45,
+          "target": "amber-willow",
+          "prediction": "amber-willow",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 45,
+          "target": "amber-willow",
+          "prediction": "amber-willow",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 46,
+          "target": "amber-orbit",
+          "prediction": "amber-orbit",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 46,
+          "target": "amber-orbit",
+          "prediction": "amber-orbit",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 7,
+          "target": "cedar-meadow-noise",
+          "prediction": "cedar-meadow-noise]",
+          "exact": false,
+          "event_type": "noise"
+        },
+        {
+          "slot": 8,
+          "target": "distant-comet-noise",
+          "prediction": "distant-comet",
+          "exact": false,
+          "event_type": "noise"
+        },
+        {
+          "slot": 20,
+          "target": "amber-fox-noise",
+          "prediction": "amber-fox",
+          "exact": false,
+          "event_type": "noise"
+        },
+        {
+          "slot": 27,
+          "target": "amber-willow-noise",
+          "prediction": "amber-willow-noise.",
+          "exact": false,
+          "event_type": "noise"
+        },
+        {
+          "slot": 43,
+          "target": "frosted-harbor-noise",
+          "prediction": "frost",
+          "exact": false,
+          "event_type": "noise"
+        }
+      ],
+      "slots": [
+        {
+          "slot": 0,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "brisk-comet",
+          "confirm_prediction": "brisk-comet"
+        },
+        {
+          "slot": 1,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "cedar-meadow",
+          "confirm_prediction": "cedar-meadow"
+        },
+        {
+          "slot": 2,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "frosted-comet",
+          "confirm_prediction": "frosted-comet"
+        },
+        {
+          "slot": 3,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "frosted-meadow",
+          "confirm_prediction": "frosted-meadow"
+        },
+        {
+          "slot": 4,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "frosted-fox",
+          "confirm_prediction": "frosted-fox"
+        },
+        {
+          "slot": 5,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "eager-meadow",
+          "confirm_prediction": "eager-meadow"
+        },
+        {
+          "slot": 6,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "distant-orbit",
+          "confirm_prediction": "distant-orbit"
+        },
+        {
+          "slot": 7,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": false,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": false,
+          "oracle_confirm_exact": true,
+          "last_prediction": "cedar-meadow-noise]",
+          "confirm_prediction": "frosted-harbor"
+        },
+        {
+          "slot": 8,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": false,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": false,
+          "oracle_confirm_exact": true,
+          "last_prediction": "distant-comet",
+          "confirm_prediction": "amber-comet"
+        },
+        {
+          "slot": 9,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "cedar-harbor",
+          "confirm_prediction": "cedar-harbor"
+        },
+        {
+          "slot": 10,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "brisk-fox",
+          "confirm_prediction": "brisk-fox"
+        },
+        {
+          "slot": 11,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "amber-harbor",
+          "confirm_prediction": "amber-harbor"
+        },
+        {
+          "slot": 12,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "distant-orbit",
+          "confirm_prediction": "distant-orbit"
+        },
+        {
+          "slot": 13,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "brisk-harbor",
+          "confirm_prediction": "brisk-harbor"
+        },
+        {
+          "slot": 14,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "cedar-fox",
+          "confirm_prediction": "cedar-fox"
+        },
+        {
+          "slot": 15,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "frosted-meadow",
+          "confirm_prediction": "frosted-meadow"
+        },
+        {
+          "slot": 16,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "eager-comet",
+          "confirm_prediction": "eager-comet"
+        },
+        {
+          "slot": 17,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "cedar-meadow",
+          "confirm_prediction": "cedar-meadow"
+        },
+        {
+          "slot": 18,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "distant-orbit",
+          "confirm_prediction": "distant-orbit"
+        },
+        {
+          "slot": 19,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": false,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "brisk-harbor",
+          "confirm_prediction": ""
+        },
+        {
+          "slot": 20,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": false,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": false,
+          "oracle_confirm_exact": true,
+          "last_prediction": "amber-fox",
+          "confirm_prediction": "eager-fox"
+        },
+        {
+          "slot": 21,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": false,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "",
+          "confirm_prediction": "brisk-harbor"
+        },
+        {
+          "slot": 22,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "brisk-fox",
+          "confirm_prediction": "brisk-fox"
+        },
+        {
+          "slot": 23,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "eager-willow",
+          "confirm_prediction": "eager-willow"
+        },
+        {
+          "slot": 24,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "amber-orbit",
+          "confirm_prediction": "amber-orbit"
+        },
+        {
+          "slot": 25,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "brisk-meadow",
+          "confirm_prediction": "brisk-meadow"
+        },
+        {
+          "slot": 26,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "frosted-orbit",
+          "confirm_prediction": "frosted-orbit"
+        },
+        {
+          "slot": 27,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": false,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": false,
+          "oracle_confirm_exact": true,
+          "last_prediction": "amber-willow-noise.",
+          "confirm_prediction": "distant-harbor"
+        },
+        {
+          "slot": 28,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "frosted-orbit",
+          "confirm_prediction": "frosted-orbit"
+        },
+        {
+          "slot": 29,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "amber-meadow",
+          "confirm_prediction": "amber-meadow"
+        },
+        {
+          "slot": 30,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "brisk-fox",
+          "confirm_prediction": "brisk-fox"
+        },
+        {
+          "slot": 31,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "amber-meadow",
+          "confirm_prediction": "amber-meadow"
+        },
+        {
+          "slot": 32,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "amber-comet",
+          "confirm_prediction": "amber-comet"
+        },
+        {
+          "slot": 33,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "amber-meadow",
+          "confirm_prediction": "amber-meadow"
+        },
+        {
+          "slot": 34,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "eager-fox",
+          "confirm_prediction": "eager-fox"
+        },
+        {
+          "slot": 35,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "distant-willow",
+          "confirm_prediction": "distant-willow"
+        },
+        {
+          "slot": 36,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "eager-orbit",
+          "confirm_prediction": "eager-orbit"
+        },
+        {
+          "slot": 37,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "frosted-willow",
+          "confirm_prediction": "frosted-willow"
+        },
+        {
+          "slot": 38,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "eager-fox",
+          "confirm_prediction": "eager-fox"
+        },
+        {
+          "slot": 39,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "eager-willow",
+          "confirm_prediction": "eager-willow"
+        },
+        {
+          "slot": 40,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "frosted-orbit",
+          "confirm_prediction": "frosted-orbit"
+        },
+        {
+          "slot": 41,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": false,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "cedar-harbor",
+          "confirm_prediction": "cedar-harbor]"
+        },
+        {
+          "slot": 42,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "brisk-fox",
+          "confirm_prediction": "brisk-fox"
+        },
+        {
+          "slot": 43,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": false,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": false,
+          "oracle_confirm_exact": true,
+          "last_prediction": "frost",
+          "confirm_prediction": "frosted-meadow"
+        },
+        {
+          "slot": 44,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "frosted-fox",
+          "confirm_prediction": "frosted-fox"
+        },
+        {
+          "slot": 45,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "amber-willow",
+          "confirm_prediction": "amber-willow"
+        },
+        {
+          "slot": 46,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "amber-orbit",
+          "confirm_prediction": "amber-orbit"
+        },
+        {
+          "slot": 47,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": false,
+          "learned_confirm_exact": false,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "",
+          "confirm_prediction": ""
+        }
+      ],
+      "state_bytes": {
+        "learned_last": 629,
+        "learned_confirm": 730,
+        "oracle_last": 680,
+        "oracle_confirm": 750
+      }
+    },
+    {
+      "seed": 73607,
+      "span_model_training_seconds": 23.730591600000025,
+      "integration_seconds": 0.6270881000000372,
+      "parameters": 32034,
+      "events": 119,
+      "revisions": 9,
+      "isolated_noise_writes": 5,
+      "parser_exact": 0.7394957983193278,
+      "event_examples": [
+        {
+          "slot": 0,
+          "target": "cedar-orbit",
+          "prediction": "cedar-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 0,
+          "target": "cedar-orbit",
+          "prediction": "cedar-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 1,
+          "target": "amber-harbor",
+          "prediction": "amber-h",
+          "exact": false,
+          "event_type": "truth"
+        },
+        {
+          "slot": 1,
+          "target": "amber-harbor",
+          "prediction": "amber-h",
+          "exact": false,
+          "event_type": "truth"
+        },
+        {
+          "slot": 2,
+          "target": "distant-comet",
+          "prediction": "distant-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 2,
+          "target": "distant-comet",
+          "prediction": "distant-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 3,
+          "target": "eager-harbor",
+          "prediction": "eager-h",
+          "exact": false,
+          "event_type": "truth"
+        },
+        {
+          "slot": 3,
+          "target": "eager-harbor",
+          "prediction": "eager-h",
+          "exact": false,
+          "event_type": "truth"
+        },
+        {
+          "slot": 4,
+          "target": "frosted-comet",
+          "prediction": "frosted-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 4,
+          "target": "frosted-comet",
+          "prediction": "frosted-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 5,
+          "target": "brisk-harbor",
+          "prediction": "brisk-h",
+          "exact": false,
+          "event_type": "truth"
+        },
+        {
+          "slot": 5,
+          "target": "brisk-harbor",
+          "prediction": "brisk-h",
+          "exact": false,
+          "event_type": "truth"
+        },
+        {
+          "slot": 6,
+          "target": "amber-fox",
+          "prediction": "amber-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 6,
+          "target": "amber-fox",
+          "prediction": "amber-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 7,
+          "target": "cedar-harbor",
+          "prediction": "cedar-h",
+          "exact": false,
+          "event_type": "truth"
+        },
+        {
+          "slot": 7,
+          "target": "cedar-harbor",
+          "prediction": "cedar-h",
+          "exact": false,
+          "event_type": "truth"
+        },
+        {
+          "slot": 8,
+          "target": "amber-orbit",
+          "prediction": "amber-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 8,
+          "target": "amber-orbit",
+          "prediction": "amber-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 9,
+          "target": "amber-willow",
+          "prediction": "amber-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 9,
+          "target": "amber-willow",
+          "prediction": "amber-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 10,
+          "target": "distant-fox",
+          "prediction": "distant-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 10,
+          "target": "distant-fox",
+          "prediction": "distant-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 11,
+          "target": "amber-meadow",
+          "prediction": "amber-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 11,
+          "target": "amber-meadow",
+          "prediction": "amber-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 12,
+          "target": "eager-comet",
+          "prediction": "eager-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 12,
+          "target": "eager-comet",
+          "prediction": "eager-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 13,
+          "target": "frosted-harbor",
+          "prediction": "frosted-h",
+          "exact": false,
+          "event_type": "truth"
+        },
+        {
+          "slot": 13,
+          "target": "frosted-harbor",
+          "prediction": "frosted-h",
+          "exact": false,
+          "event_type": "truth"
+        },
+        {
+          "slot": 14,
+          "target": "brisk-comet",
+          "prediction": "brisk-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 14,
+          "target": "brisk-comet",
+          "prediction": "brisk-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 15,
+          "target": "distant-meadow",
+          "prediction": "distant-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 15,
+          "target": "distant-meadow",
+          "prediction": "distant-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 16,
+          "target": "brisk-fox",
+          "prediction": "brisk-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 16,
+          "target": "brisk-fox",
+          "prediction": "brisk-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 17,
+          "target": "brisk-willow",
+          "prediction": "brisk-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 17,
+          "target": "brisk-willow",
+          "prediction": "brisk-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 18,
+          "target": "eager-fox",
+          "prediction": "eager-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 18,
+          "target": "eager-fox",
+          "prediction": "eager-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 19,
+          "target": "brisk-meadow",
+          "prediction": "brisk-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 19,
+          "target": "brisk-meadow",
+          "prediction": "brisk-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 20,
+          "target": "eager-fox",
+          "prediction": "eager-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 20,
+          "target": "eager-fox",
+          "prediction": "eager-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 21,
+          "target": "eager-harbor",
+          "prediction": "eager-h",
+          "exact": false,
+          "event_type": "truth"
+        },
+        {
+          "slot": 21,
+          "target": "eager-harbor",
+          "prediction": "eager-h",
+          "exact": false,
+          "event_type": "truth"
+        },
+        {
+          "slot": 22,
+          "target": "amber-comet",
+          "prediction": "amber-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 22,
+          "target": "amber-comet",
+          "prediction": "amber-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 23,
+          "target": "eager-harbor",
+          "prediction": "eager-h",
+          "exact": false,
+          "event_type": "truth"
+        },
+        {
+          "slot": 23,
+          "target": "eager-harbor",
+          "prediction": "eager-h",
+          "exact": false,
+          "event_type": "truth"
+        },
+        {
+          "slot": 24,
+          "target": "distant-orbit",
+          "prediction": "distant-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 24,
+          "target": "distant-orbit",
+          "prediction": "distant-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 25,
+          "target": "brisk-willow",
+          "prediction": "brisk-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 25,
+          "target": "brisk-willow",
+          "prediction": "brisk-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 26,
+          "target": "cedar-comet",
+          "prediction": "cedar-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 26,
+          "target": "cedar-comet",
+          "prediction": "cedar-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 27,
+          "target": "brisk-willow",
+          "prediction": "brisk-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 27,
+          "target": "brisk-willow",
+          "prediction": "brisk-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 28,
+          "target": "frosted-orbit",
+          "prediction": "frosted-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 28,
+          "target": "frosted-orbit",
+          "prediction": "frosted-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 29,
+          "target": "amber-meadow",
+          "prediction": "amber-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 29,
+          "target": "amber-meadow",
+          "prediction": "amber-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 30,
+          "target": "distant-orbit",
+          "prediction": "distant-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 30,
+          "target": "distant-orbit",
+          "prediction": "distant-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 31,
+          "target": "eager-harbor",
+          "prediction": "eager-h",
+          "exact": false,
+          "event_type": "truth"
+        },
+        {
+          "slot": 31,
+          "target": "eager-harbor",
+          "prediction": "eager-h",
+          "exact": false,
+          "event_type": "truth"
+        },
+        {
+          "slot": 32,
+          "target": "cedar-fox",
+          "prediction": "cedar-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 32,
+          "target": "cedar-fox",
+          "prediction": "cedar-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 33,
+          "target": "frosted-harbor",
+          "prediction": "frost",
+          "exact": false,
+          "event_type": "truth"
+        },
+        {
+          "slot": 33,
+          "target": "frosted-harbor",
+          "prediction": "frost",
+          "exact": false,
+          "event_type": "truth"
+        },
+        {
+          "slot": 34,
+          "target": "amber-fox",
+          "prediction": "amber-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 34,
+          "target": "amber-fox",
+          "prediction": "amber-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 35,
+          "target": "cedar-harbor",
+          "prediction": "cedar-h",
+          "exact": false,
+          "event_type": "truth"
+        },
+        {
+          "slot": 35,
+          "target": "cedar-harbor",
+          "prediction": "cedar-h",
+          "exact": false,
+          "event_type": "truth"
+        },
+        {
+          "slot": 36,
+          "target": "brisk-fox",
+          "prediction": "brisk-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 36,
+          "target": "brisk-fox",
+          "prediction": "brisk-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 37,
+          "target": "brisk-willow",
+          "prediction": "brisk-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 37,
+          "target": "brisk-willow",
+          "prediction": "brisk-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 38,
+          "target": "cedar-orbit",
+          "prediction": "cedar-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 38,
+          "target": "cedar-orbit",
+          "prediction": "cedar-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 39,
+          "target": "frosted-harbor",
+          "prediction": "frosted-h",
+          "exact": false,
+          "event_type": "truth"
+        },
+        {
+          "slot": 39,
+          "target": "frosted-harbor",
+          "prediction": "frosted-h",
+          "exact": false,
+          "event_type": "truth"
+        },
+        {
+          "slot": 40,
+          "target": "eager-orbit",
+          "prediction": "eager-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 40,
+          "target": "eager-orbit",
+          "prediction": "eager-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 41,
+          "target": "brisk-meadow",
+          "prediction": "brisk-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 41,
+          "target": "brisk-meadow",
+          "prediction": "brisk-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 42,
+          "target": "eager-orbit",
+          "prediction": "eager-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 42,
+          "target": "eager-orbit",
+          "prediction": "eager-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 43,
+          "target": "eager-willow",
+          "prediction": "eager-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 43,
+          "target": "eager-willow",
+          "prediction": "eager-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 44,
+          "target": "eager-comet",
+          "prediction": "eager-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 44,
+          "target": "eager-comet",
+          "prediction": "eager-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 45,
+          "target": "cedar-harbor",
+          "prediction": "cedar-h",
+          "exact": false,
+          "event_type": "truth"
+        },
+        {
+          "slot": 45,
+          "target": "cedar-harbor",
+          "prediction": "cedar-h",
+          "exact": false,
+          "event_type": "truth"
+        },
+        {
+          "slot": 46,
+          "target": "cedar-orbit",
+          "prediction": "cedar-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 46,
+          "target": "cedar-orbit",
+          "prediction": "cedar-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 47,
+          "target": "distant-harbor",
+          "prediction": "dist",
+          "exact": false,
+          "event_type": "truth"
+        },
+        {
+          "slot": 47,
+          "target": "distant-harbor",
+          "prediction": "dist",
+          "exact": false,
+          "event_type": "truth"
+        },
+        {
+          "slot": 3,
+          "target": "cedar-meadow",
+          "prediction": "cedar-meadow",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 3,
+          "target": "cedar-meadow",
+          "prediction": "cedar-meadow",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 14,
+          "target": "amber-orbit",
+          "prediction": "amber-orbit",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 14,
+          "target": "amber-orbit",
+          "prediction": "amber-orbit",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 29,
+          "target": "brisk-willow",
+          "prediction": "brisk-willow",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 29,
+          "target": "brisk-willow",
+          "prediction": "brisk-willow",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 36,
+          "target": "cedar-fox",
+          "prediction": "cedar-fox",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 36,
+          "target": "cedar-fox",
+          "prediction": "cedar-fox",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 39,
+          "target": "amber-willow",
+          "prediction": "amber-willow",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 39,
+          "target": "amber-willow",
+          "prediction": "amber-willow",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 40,
+          "target": "distant-comet",
+          "prediction": "distant-comet",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 40,
+          "target": "distant-comet",
+          "prediction": "distant-comet",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 42,
+          "target": "brisk-orbit",
+          "prediction": "brisk-orbit",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 42,
+          "target": "brisk-orbit",
+          "prediction": "brisk-orbit",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 43,
+          "target": "frosted-willow",
+          "prediction": "frosted-willow",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 43,
+          "target": "frosted-willow",
+          "prediction": "frosted-willow",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 47,
+          "target": "distant-meadow",
+          "prediction": "distant-meadow",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 47,
+          "target": "distant-meadow",
+          "prediction": "distant-meadow",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 0,
+          "target": "eager-orbit-noise",
+          "prediction": "eager-orbit",
+          "exact": false,
+          "event_type": "noise"
+        },
+        {
+          "slot": 9,
+          "target": "frosted-willow-noise",
+          "prediction": "frosted-willow-noise]",
+          "exact": false,
+          "event_type": "noise"
+        },
+        {
+          "slot": 23,
+          "target": "frosted-willow-noise",
+          "prediction": "frosted-willow-noise]",
+          "exact": false,
+          "event_type": "noise"
+        },
+        {
+          "slot": 32,
+          "target": "frosted-comet-noise",
+          "prediction": "frosted-comet",
+          "exact": false,
+          "event_type": "noise"
+        },
+        {
+          "slot": 35,
+          "target": "cedar-meadow-noise",
+          "prediction": "cedar-meadow",
+          "exact": false,
+          "event_type": "noise"
+        }
+      ],
+      "slots": [
+        {
+          "slot": 0,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": false,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": false,
+          "oracle_confirm_exact": true,
+          "last_prediction": "eager-orbit",
+          "confirm_prediction": "cedar-orbit"
+        },
+        {
+          "slot": 1,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": false,
+          "learned_confirm_exact": false,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "amber-h",
+          "confirm_prediction": "amber-h"
+        },
+        {
+          "slot": 2,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "distant-comet",
+          "confirm_prediction": "distant-comet"
+        },
+        {
+          "slot": 3,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "cedar-meadow",
+          "confirm_prediction": "cedar-meadow"
+        },
+        {
+          "slot": 4,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "frosted-comet",
+          "confirm_prediction": "frosted-comet"
+        },
+        {
+          "slot": 5,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": false,
+          "learned_confirm_exact": false,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "brisk-h",
+          "confirm_prediction": "brisk-h"
+        },
+        {
+          "slot": 6,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "amber-fox",
+          "confirm_prediction": "amber-fox"
+        },
+        {
+          "slot": 7,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": false,
+          "learned_confirm_exact": false,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "cedar-h",
+          "confirm_prediction": "cedar-h"
+        },
+        {
+          "slot": 8,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "amber-orbit",
+          "confirm_prediction": "amber-orbit"
+        },
+        {
+          "slot": 9,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": false,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": false,
+          "oracle_confirm_exact": true,
+          "last_prediction": "frosted-willow-noise]",
+          "confirm_prediction": "amber-willow"
+        },
+        {
+          "slot": 10,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "distant-fox",
+          "confirm_prediction": "distant-fox"
+        },
+        {
+          "slot": 11,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "amber-meadow",
+          "confirm_prediction": "amber-meadow"
+        },
+        {
+          "slot": 12,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "eager-comet",
+          "confirm_prediction": "eager-comet"
+        },
+        {
+          "slot": 13,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": false,
+          "learned_confirm_exact": false,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "frosted-h",
+          "confirm_prediction": "frosted-h"
+        },
+        {
+          "slot": 14,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "amber-orbit",
+          "confirm_prediction": "amber-orbit"
+        },
+        {
+          "slot": 15,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "distant-meadow",
+          "confirm_prediction": "distant-meadow"
+        },
+        {
+          "slot": 16,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "brisk-fox",
+          "confirm_prediction": "brisk-fox"
+        },
+        {
+          "slot": 17,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "brisk-willow",
+          "confirm_prediction": "brisk-willow"
+        },
+        {
+          "slot": 18,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "eager-fox",
+          "confirm_prediction": "eager-fox"
+        },
+        {
+          "slot": 19,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "brisk-meadow",
+          "confirm_prediction": "brisk-meadow"
+        },
+        {
+          "slot": 20,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "eager-fox",
+          "confirm_prediction": "eager-fox"
+        },
+        {
+          "slot": 21,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": false,
+          "learned_confirm_exact": false,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "eager-h",
+          "confirm_prediction": "eager-h"
+        },
+        {
+          "slot": 22,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "amber-comet",
+          "confirm_prediction": "amber-comet"
+        },
+        {
+          "slot": 23,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": false,
+          "learned_confirm_exact": false,
+          "oracle_last_exact": false,
+          "oracle_confirm_exact": true,
+          "last_prediction": "frosted-willow-noise]",
+          "confirm_prediction": "eager-h"
+        },
+        {
+          "slot": 24,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "distant-orbit",
+          "confirm_prediction": "distant-orbit"
+        },
+        {
+          "slot": 25,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "brisk-willow",
+          "confirm_prediction": "brisk-willow"
+        },
+        {
+          "slot": 26,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "cedar-comet",
+          "confirm_prediction": "cedar-comet"
+        },
+        {
+          "slot": 27,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "brisk-willow",
+          "confirm_prediction": "brisk-willow"
+        },
+        {
+          "slot": 28,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "frosted-orbit",
+          "confirm_prediction": "frosted-orbit"
+        },
+        {
+          "slot": 29,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "brisk-willow",
+          "confirm_prediction": "brisk-willow"
+        },
+        {
+          "slot": 30,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "distant-orbit",
+          "confirm_prediction": "distant-orbit"
+        },
+        {
+          "slot": 31,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": false,
+          "learned_confirm_exact": false,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "eager-h",
+          "confirm_prediction": "eager-h"
+        },
+        {
+          "slot": 32,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": false,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": false,
+          "oracle_confirm_exact": true,
+          "last_prediction": "frosted-comet",
+          "confirm_prediction": "cedar-fox"
+        },
+        {
+          "slot": 33,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": false,
+          "learned_confirm_exact": false,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "frost",
+          "confirm_prediction": "frost"
+        },
+        {
+          "slot": 34,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "amber-fox",
+          "confirm_prediction": "amber-fox"
+        },
+        {
+          "slot": 35,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": false,
+          "learned_confirm_exact": false,
+          "oracle_last_exact": false,
+          "oracle_confirm_exact": true,
+          "last_prediction": "cedar-meadow",
+          "confirm_prediction": "cedar-h"
+        },
+        {
+          "slot": 36,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "cedar-fox",
+          "confirm_prediction": "cedar-fox"
+        },
+        {
+          "slot": 37,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "brisk-willow",
+          "confirm_prediction": "brisk-willow"
+        },
+        {
+          "slot": 38,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "cedar-orbit",
+          "confirm_prediction": "cedar-orbit"
+        },
+        {
+          "slot": 39,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "amber-willow",
+          "confirm_prediction": "amber-willow"
+        },
+        {
+          "slot": 40,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "distant-comet",
+          "confirm_prediction": "distant-comet"
+        },
+        {
+          "slot": 41,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "brisk-meadow",
+          "confirm_prediction": "brisk-meadow"
+        },
+        {
+          "slot": 42,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "brisk-orbit",
+          "confirm_prediction": "brisk-orbit"
+        },
+        {
+          "slot": 43,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "frosted-willow",
+          "confirm_prediction": "frosted-willow"
+        },
+        {
+          "slot": 44,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "eager-comet",
+          "confirm_prediction": "eager-comet"
+        },
+        {
+          "slot": 45,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": false,
+          "learned_confirm_exact": false,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "cedar-h",
+          "confirm_prediction": "cedar-h"
+        },
+        {
+          "slot": 46,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "cedar-orbit",
+          "confirm_prediction": "cedar-orbit"
+        },
+        {
+          "slot": 47,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "distant-meadow",
+          "confirm_prediction": "distant-meadow"
+        }
+      ],
+      "state_bytes": {
+        "learned_last": 624,
+        "learned_confirm": 678,
+        "oracle_last": 684,
+        "oracle_confirm": 748
+      }
+    },
+    {
+      "seed": 73613,
+      "span_model_training_seconds": 23.61087290000023,
+      "integration_seconds": 0.651100999999926,
+      "parameters": 32034,
+      "events": 119,
+      "revisions": 9,
+      "isolated_noise_writes": 5,
+      "parser_exact": 0.957983193277311,
+      "event_examples": [
+        {
+          "slot": 0,
+          "target": "distant-fox",
+          "prediction": "distant-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 0,
+          "target": "distant-fox",
+          "prediction": "distant-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 1,
+          "target": "distant-willow",
+          "prediction": "distant-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 1,
+          "target": "distant-willow",
+          "prediction": "distant-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 2,
+          "target": "cedar-comet",
+          "prediction": "cedar-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 2,
+          "target": "cedar-comet",
+          "prediction": "cedar-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 3,
+          "target": "eager-harbor",
+          "prediction": "eager-harbor",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 3,
+          "target": "eager-harbor",
+          "prediction": "eager-harbor",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 4,
+          "target": "brisk-fox",
+          "prediction": "brisk-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 4,
+          "target": "brisk-fox",
+          "prediction": "brisk-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 5,
+          "target": "frosted-meadow",
+          "prediction": "frosted-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 5,
+          "target": "frosted-meadow",
+          "prediction": "frosted-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 6,
+          "target": "cedar-fox",
+          "prediction": "cedar-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 6,
+          "target": "cedar-fox",
+          "prediction": "cedar-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 7,
+          "target": "brisk-willow",
+          "prediction": "brisk-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 7,
+          "target": "brisk-willow",
+          "prediction": "brisk-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 8,
+          "target": "distant-comet",
+          "prediction": "distant-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 8,
+          "target": "distant-comet",
+          "prediction": "distant-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 9,
+          "target": "brisk-meadow",
+          "prediction": "brisk-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 9,
+          "target": "brisk-meadow",
+          "prediction": "brisk-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 10,
+          "target": "amber-comet",
+          "prediction": "amber-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 10,
+          "target": "amber-comet",
+          "prediction": "amber-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 11,
+          "target": "frosted-harbor",
+          "prediction": "frosted-harbor",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 11,
+          "target": "frosted-harbor",
+          "prediction": "frosted-harbor",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 12,
+          "target": "frosted-orbit",
+          "prediction": "frosted-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 12,
+          "target": "frosted-orbit",
+          "prediction": "frosted-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 13,
+          "target": "brisk-meadow",
+          "prediction": "brisk-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 13,
+          "target": "brisk-meadow",
+          "prediction": "brisk-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 14,
+          "target": "brisk-comet",
+          "prediction": "brisk-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 14,
+          "target": "brisk-comet",
+          "prediction": "brisk-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 15,
+          "target": "frosted-meadow",
+          "prediction": "frosted-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 15,
+          "target": "frosted-meadow",
+          "prediction": "frosted-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 16,
+          "target": "distant-comet",
+          "prediction": "distant-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 16,
+          "target": "distant-comet",
+          "prediction": "distant-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 17,
+          "target": "cedar-willow",
+          "prediction": "cedar-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 17,
+          "target": "cedar-willow",
+          "prediction": "cedar-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 18,
+          "target": "distant-orbit",
+          "prediction": "distant-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 18,
+          "target": "distant-orbit",
+          "prediction": "distant-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 19,
+          "target": "eager-meadow",
+          "prediction": "eager-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 19,
+          "target": "eager-meadow",
+          "prediction": "eager-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 20,
+          "target": "amber-orbit",
+          "prediction": "amber-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 20,
+          "target": "amber-orbit",
+          "prediction": "amber-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 21,
+          "target": "distant-willow",
+          "prediction": "distant-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 21,
+          "target": "distant-willow",
+          "prediction": "distant-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 22,
+          "target": "cedar-comet",
+          "prediction": "cedar-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 22,
+          "target": "cedar-comet",
+          "prediction": "cedar-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 23,
+          "target": "eager-meadow",
+          "prediction": "eager-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 23,
+          "target": "eager-meadow",
+          "prediction": "eager-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 24,
+          "target": "brisk-fox",
+          "prediction": "brisk-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 24,
+          "target": "brisk-fox",
+          "prediction": "brisk-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 25,
+          "target": "frosted-willow",
+          "prediction": "frosted-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 25,
+          "target": "frosted-willow",
+          "prediction": "frosted-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 26,
+          "target": "brisk-comet",
+          "prediction": "brisk-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 26,
+          "target": "brisk-comet",
+          "prediction": "brisk-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 27,
+          "target": "brisk-meadow",
+          "prediction": "brisk-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 27,
+          "target": "brisk-meadow",
+          "prediction": "brisk-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 28,
+          "target": "amber-fox",
+          "prediction": "amber-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 28,
+          "target": "amber-fox",
+          "prediction": "amber-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 29,
+          "target": "distant-meadow",
+          "prediction": "distant-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 29,
+          "target": "distant-meadow",
+          "prediction": "distant-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 30,
+          "target": "amber-fox",
+          "prediction": "amber-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 30,
+          "target": "amber-fox",
+          "prediction": "amber-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 31,
+          "target": "frosted-meadow",
+          "prediction": "frosted-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 31,
+          "target": "frosted-meadow",
+          "prediction": "frosted-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 32,
+          "target": "cedar-comet",
+          "prediction": "cedar-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 32,
+          "target": "cedar-comet",
+          "prediction": "cedar-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 33,
+          "target": "brisk-meadow",
+          "prediction": "brisk-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 33,
+          "target": "brisk-meadow",
+          "prediction": "brisk-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 34,
+          "target": "amber-fox",
+          "prediction": "amber-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 34,
+          "target": "amber-fox",
+          "prediction": "amber-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 35,
+          "target": "brisk-willow",
+          "prediction": "brisk-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 35,
+          "target": "brisk-willow",
+          "prediction": "brisk-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 36,
+          "target": "eager-fox",
+          "prediction": "eager-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 36,
+          "target": "eager-fox",
+          "prediction": "eager-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 37,
+          "target": "brisk-meadow",
+          "prediction": "brisk-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 37,
+          "target": "brisk-meadow",
+          "prediction": "brisk-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 38,
+          "target": "eager-orbit",
+          "prediction": "eager-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 38,
+          "target": "eager-orbit",
+          "prediction": "eager-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 39,
+          "target": "brisk-meadow",
+          "prediction": "brisk-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 39,
+          "target": "brisk-meadow",
+          "prediction": "brisk-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 40,
+          "target": "eager-fox",
+          "prediction": "eager-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 40,
+          "target": "eager-fox",
+          "prediction": "eager-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 41,
+          "target": "cedar-harbor",
+          "prediction": "cedar-harbor",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 41,
+          "target": "cedar-harbor",
+          "prediction": "cedar-harbor",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 42,
+          "target": "distant-orbit",
+          "prediction": "distant-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 42,
+          "target": "distant-orbit",
+          "prediction": "distant-orbit",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 43,
+          "target": "distant-meadow",
+          "prediction": "distant-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 43,
+          "target": "distant-meadow",
+          "prediction": "distant-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 44,
+          "target": "eager-fox",
+          "prediction": "eager-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 44,
+          "target": "eager-fox",
+          "prediction": "eager-fox",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 45,
+          "target": "distant-willow",
+          "prediction": "distant-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 45,
+          "target": "distant-willow",
+          "prediction": "distant-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 46,
+          "target": "frosted-comet",
+          "prediction": "frosted-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 46,
+          "target": "frosted-comet",
+          "prediction": "frosted-comet",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 47,
+          "target": "frosted-harbor",
+          "prediction": "frosted-harbor",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 47,
+          "target": "frosted-harbor",
+          "prediction": "frosted-harbor",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 5,
+          "target": "amber-willow",
+          "prediction": "amber-willow",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 5,
+          "target": "amber-willow",
+          "prediction": "amber-willow",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 10,
+          "target": "distant-fox",
+          "prediction": "distant-fox",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 10,
+          "target": "distant-fox",
+          "prediction": "distant-fox",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 18,
+          "target": "brisk-orbit",
+          "prediction": "brisk-orbit",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 18,
+          "target": "brisk-orbit",
+          "prediction": "brisk-orbit",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 27,
+          "target": "brisk-willow",
+          "prediction": "brisk-willow",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 27,
+          "target": "brisk-willow",
+          "prediction": "brisk-willow",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 28,
+          "target": "cedar-orbit",
+          "prediction": "cedar-orbit",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 28,
+          "target": "cedar-orbit",
+          "prediction": "cedar-orbit",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 29,
+          "target": "eager-meadow",
+          "prediction": "eager-meadow",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 29,
+          "target": "eager-meadow",
+          "prediction": "eager-meadow",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 32,
+          "target": "cedar-fox",
+          "prediction": "cedar-fox",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 32,
+          "target": "cedar-fox",
+          "prediction": "cedar-fox",
+          "exact": true,
+          "event_type": "revision"
+        },
+        {
+          "slot": 35,
+          "target": "brisk-willow",
+          "prediction": "brisk-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 35,
+          "target": "brisk-willow",
+          "prediction": "brisk-willow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 39,
+          "target": "brisk-meadow",
+          "prediction": "brisk-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 39,
+          "target": "brisk-meadow",
+          "prediction": "brisk-meadow",
+          "exact": true,
+          "event_type": "truth"
+        },
+        {
+          "slot": 13,
+          "target": "frosted-meadow-noise",
+          "prediction": "frosted-meadow-nois",
+          "exact": false,
+          "event_type": "noise"
+        },
+        {
+          "slot": 20,
+          "target": "frosted-comet-noise",
+          "prediction": "frosted-comet",
+          "exact": false,
+          "event_type": "noise"
+        },
+        {
+          "slot": 21,
+          "target": "distant-willow-noise",
+          "prediction": "distant-willow-nois",
+          "exact": false,
+          "event_type": "noise"
+        },
+        {
+          "slot": 22,
+          "target": "eager-comet-noise",
+          "prediction": "eager-comet",
+          "exact": false,
+          "event_type": "noise"
+        },
+        {
+          "slot": 24,
+          "target": "distant-orbit-noise",
+          "prediction": "distant-orbit",
+          "exact": false,
+          "event_type": "noise"
+        }
+      ],
+      "slots": [
+        {
+          "slot": 0,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "distant-fox",
+          "confirm_prediction": "distant-fox"
+        },
+        {
+          "slot": 1,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "distant-willow",
+          "confirm_prediction": "distant-willow"
+        },
+        {
+          "slot": 2,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "cedar-comet",
+          "confirm_prediction": "cedar-comet"
+        },
+        {
+          "slot": 3,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "eager-harbor",
+          "confirm_prediction": "eager-harbor"
+        },
+        {
+          "slot": 4,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "brisk-fox",
+          "confirm_prediction": "brisk-fox"
+        },
+        {
+          "slot": 5,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "amber-willow",
+          "confirm_prediction": "amber-willow"
+        },
+        {
+          "slot": 6,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "cedar-fox",
+          "confirm_prediction": "cedar-fox"
+        },
+        {
+          "slot": 7,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "brisk-willow",
+          "confirm_prediction": "brisk-willow"
+        },
+        {
+          "slot": 8,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "distant-comet",
+          "confirm_prediction": "distant-comet"
+        },
+        {
+          "slot": 9,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "brisk-meadow",
+          "confirm_prediction": "brisk-meadow"
+        },
+        {
+          "slot": 10,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "distant-fox",
+          "confirm_prediction": "distant-fox"
+        },
+        {
+          "slot": 11,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "frosted-harbor",
+          "confirm_prediction": "frosted-harbor"
+        },
+        {
+          "slot": 12,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "frosted-orbit",
+          "confirm_prediction": "frosted-orbit"
+        },
+        {
+          "slot": 13,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": false,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": false,
+          "oracle_confirm_exact": true,
+          "last_prediction": "frosted-meadow-nois",
+          "confirm_prediction": "brisk-meadow"
+        },
+        {
+          "slot": 14,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "brisk-comet",
+          "confirm_prediction": "brisk-comet"
+        },
+        {
+          "slot": 15,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "frosted-meadow",
+          "confirm_prediction": "frosted-meadow"
+        },
+        {
+          "slot": 16,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "distant-comet",
+          "confirm_prediction": "distant-comet"
+        },
+        {
+          "slot": 17,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "cedar-willow",
+          "confirm_prediction": "cedar-willow"
+        },
+        {
+          "slot": 18,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "brisk-orbit",
+          "confirm_prediction": "brisk-orbit"
+        },
+        {
+          "slot": 19,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "eager-meadow",
+          "confirm_prediction": "eager-meadow"
+        },
+        {
+          "slot": 20,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": false,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": false,
+          "oracle_confirm_exact": true,
+          "last_prediction": "frosted-comet",
+          "confirm_prediction": "amber-orbit"
+        },
+        {
+          "slot": 21,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": false,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": false,
+          "oracle_confirm_exact": true,
+          "last_prediction": "distant-willow-nois",
+          "confirm_prediction": "distant-willow"
+        },
+        {
+          "slot": 22,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": false,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": false,
+          "oracle_confirm_exact": true,
+          "last_prediction": "eager-comet",
+          "confirm_prediction": "cedar-comet"
+        },
+        {
+          "slot": 23,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "eager-meadow",
+          "confirm_prediction": "eager-meadow"
+        },
+        {
+          "slot": 24,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": false,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": false,
+          "oracle_confirm_exact": true,
+          "last_prediction": "distant-orbit",
+          "confirm_prediction": "brisk-fox"
+        },
+        {
+          "slot": 25,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "frosted-willow",
+          "confirm_prediction": "frosted-willow"
+        },
+        {
+          "slot": 26,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "brisk-comet",
+          "confirm_prediction": "brisk-comet"
+        },
+        {
+          "slot": 27,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "brisk-willow",
+          "confirm_prediction": "brisk-willow"
+        },
+        {
+          "slot": 28,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "cedar-orbit",
+          "confirm_prediction": "cedar-orbit"
+        },
+        {
+          "slot": 29,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "eager-meadow",
+          "confirm_prediction": "eager-meadow"
+        },
+        {
+          "slot": 30,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "amber-fox",
+          "confirm_prediction": "amber-fox"
+        },
+        {
+          "slot": 31,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "frosted-meadow",
+          "confirm_prediction": "frosted-meadow"
+        },
+        {
+          "slot": 32,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "cedar-fox",
+          "confirm_prediction": "cedar-fox"
+        },
+        {
+          "slot": 33,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "brisk-meadow",
+          "confirm_prediction": "brisk-meadow"
+        },
+        {
+          "slot": 34,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "amber-fox",
+          "confirm_prediction": "amber-fox"
+        },
+        {
+          "slot": 35,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "brisk-willow",
+          "confirm_prediction": "brisk-willow"
+        },
+        {
+          "slot": 36,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "eager-fox",
+          "confirm_prediction": "eager-fox"
+        },
+        {
+          "slot": 37,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "brisk-meadow",
+          "confirm_prediction": "brisk-meadow"
+        },
+        {
+          "slot": 38,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "eager-orbit",
+          "confirm_prediction": "eager-orbit"
+        },
+        {
+          "slot": 39,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "brisk-meadow",
+          "confirm_prediction": "brisk-meadow"
+        },
+        {
+          "slot": 40,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "eager-fox",
+          "confirm_prediction": "eager-fox"
+        },
+        {
+          "slot": 41,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "cedar-harbor",
+          "confirm_prediction": "cedar-harbor"
+        },
+        {
+          "slot": 42,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "distant-orbit",
+          "confirm_prediction": "distant-orbit"
+        },
+        {
+          "slot": 43,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "distant-meadow",
+          "confirm_prediction": "distant-meadow"
+        },
+        {
+          "slot": 44,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "eager-fox",
+          "confirm_prediction": "eager-fox"
+        },
+        {
+          "slot": 45,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "distant-willow",
+          "confirm_prediction": "distant-willow"
+        },
+        {
+          "slot": 46,
+          "split": "seen_combination",
+          "fixed_id_exact": true,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "frosted-comet",
+          "confirm_prediction": "frosted-comet"
+        },
+        {
+          "slot": 47,
+          "split": "unseen_combination",
+          "fixed_id_exact": false,
+          "learned_last_exact": true,
+          "learned_confirm_exact": true,
+          "oracle_last_exact": true,
+          "oracle_confirm_exact": true,
+          "last_prediction": "frosted-harbor",
+          "confirm_prediction": "frosted-harbor"
+        }
+      ],
+      "state_bytes": {
+        "learned_last": 666,
+        "learned_confirm": 733,
+        "oracle_last": 686,
+        "oracle_confirm": 753
+      }
+    }
+  ],
+  "summary": {
+    "seen_combination": {
+      "fixed_id_exact": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "learned_last_exact": {
+        "mean": 0.9027777777777778,
+        "sd": 0.024056261216234387,
+        "per_seed": [
+          0.9166666666666666,
+          0.9166666666666666,
+          0.875
+        ]
+      },
+      "learned_confirm_exact": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "oracle_last_exact": {
+        "mean": 0.9027777777777778,
+        "sd": 0.024056261216234387,
+        "per_seed": [
+          0.9166666666666666,
+          0.9166666666666666,
+          0.875
+        ]
+      },
+      "oracle_confirm_exact": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "unseen_combination": {
+      "fixed_id_exact": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "learned_last_exact": {
+        "mean": 0.75,
+        "sd": 0.19094065395649334,
+        "per_seed": [
+          0.7916666666666666,
+          0.5416666666666666,
+          0.9166666666666666
+        ]
+      },
+      "learned_confirm_exact": {
+        "mean": 0.8194444444444444,
+        "sd": 0.21381672664362014,
+        "per_seed": [
+          0.875,
+          0.5833333333333334,
+          1.0
+        ]
+      },
+      "oracle_last_exact": {
+        "mean": 0.8888888888888888,
+        "sd": 0.024056261216234387,
+        "per_seed": [
+          0.875,
+          0.875,
+          0.9166666666666666
+        ]
+      },
+      "oracle_confirm_exact": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "all": {
+      "fixed_id_exact": {
+        "mean": 0.5,
+        "sd": 0.0,
+        "per_seed": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "learned_last_exact": {
+        "mean": 0.8263888888888888,
+        "sd": 0.0867360833110889,
+        "per_seed": [
+          0.8541666666666666,
+          0.7291666666666666,
+          0.8958333333333334
+        ]
+      },
+      "learned_confirm_exact": {
+        "mean": 0.9097222222222222,
+        "sd": 0.10690836332181011,
+        "per_seed": [
+          0.9375,
+          0.7916666666666666,
+          1.0
+        ]
+      },
+      "oracle_last_exact": {
+        "mean": 0.8958333333333334,
+        "sd": 0.0,
+        "per_seed": [
+          0.8958333333333334,
+          0.8958333333333334,
+          0.8958333333333334
+        ]
+      },
+      "oracle_confirm_exact": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  }
+}

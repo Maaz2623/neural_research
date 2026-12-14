@@ -1,0 +1,2746 @@
+{
+  "experiment_id": "M13-FACTORIZED-SPAN-COPY-V01",
+  "timestamp": "20261214_114239",
+  "seeds": [
+    73401,
+    73407,
+    73413
+  ],
+  "hypothesis": "If the span-boundary detector generalizes across unseen lexical combinations, deterministic contiguous copying will return them exactly without learning character generation.",
+  "protocol": {
+    "train_combinations": [
+      "amber-comet",
+      "amber-fox",
+      "amber-orbit",
+      "brisk-comet",
+      "brisk-fox",
+      "brisk-orbit",
+      "cedar-comet",
+      "cedar-fox",
+      "cedar-orbit",
+      "distant-comet",
+      "distant-fox",
+      "distant-orbit",
+      "eager-comet",
+      "eager-fox",
+      "eager-orbit",
+      "frosted-comet",
+      "frosted-fox",
+      "frosted-orbit"
+    ],
+    "heldout_combinations": [
+      "amber-harbor",
+      "amber-meadow",
+      "amber-willow",
+      "brisk-harbor",
+      "brisk-meadow",
+      "brisk-willow",
+      "cedar-harbor",
+      "cedar-meadow",
+      "cedar-willow",
+      "distant-harbor",
+      "distant-meadow",
+      "distant-willow",
+      "eager-harbor",
+      "eager-meadow",
+      "eager-willow",
+      "frosted-harbor",
+      "frosted-meadow",
+      "frosted-willow"
+    ],
+    "templates": [
+      "record {key} stores value {value}.",
+      "for key {key}, registered item is {value}.",
+      "entry {key} :: payload [{value}].",
+      "fact {key} -> {value} <end>",
+      "key={key}; observation: '{value}'",
+      "under {key}, the value is <<{value}>>"
+    ],
+    "training_examples_per_seed": 1200,
+    "epochs": 16,
+    "model": "byte embedding + bidirectional GRU + independent start/end pointer heads",
+    "output": "copy source bytes between predicted boundaries",
+    "entity_key": "oracle controlled; component-only screen"
+  },
+  "runs": [
+    {
+      "seed": 73401,
+      "training_seconds": 20.6944411999998,
+      "parameters": 32034,
+      "training": [
+        {
+          "key": 0,
+          "target": "amber-fox",
+          "prediction": "amber-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "key=unit 00; observation: 'amber-fox'"
+        },
+        {
+          "key": 1,
+          "target": "amber-comet",
+          "prediction": "amber-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 01 stores value amber-comet."
+        },
+        {
+          "key": 2,
+          "target": "brisk-orbit",
+          "prediction": "brisk-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 02, the value is <<brisk-orbit>>"
+        },
+        {
+          "key": 3,
+          "target": "frosted-orbit",
+          "prediction": "frosted-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "entry unit 03 :: payload [frosted-orbit]."
+        },
+        {
+          "key": 4,
+          "target": "cedar-comet",
+          "prediction": "cedar-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 04 stores value cedar-comet."
+        },
+        {
+          "key": 5,
+          "target": "distant-orbit",
+          "prediction": "distant-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "entry unit 05 :: payload [distant-orbit]."
+        },
+        {
+          "key": 6,
+          "target": "cedar-comet",
+          "prediction": "cedar-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 06, registered item is cedar-comet."
+        },
+        {
+          "key": 7,
+          "target": "frosted-orbit",
+          "prediction": "frosted-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 07, the value is <<frosted-orbit>>"
+        },
+        {
+          "key": 8,
+          "target": "cedar-comet",
+          "prediction": "cedar-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "key=unit 08; observation: 'cedar-comet'"
+        },
+        {
+          "key": 9,
+          "target": "eager-fox",
+          "prediction": "eager-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 09 stores value eager-fox."
+        },
+        {
+          "key": 10,
+          "target": "eager-comet",
+          "prediction": "eager-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 10, the value is <<eager-comet>>"
+        },
+        {
+          "key": 11,
+          "target": "brisk-orbit",
+          "prediction": "brisk-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 11 -> brisk-orbit <end>"
+        },
+        {
+          "key": 12,
+          "target": "amber-orbit",
+          "prediction": "amber-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "key=unit 12; observation: 'amber-orbit'"
+        },
+        {
+          "key": 13,
+          "target": "cedar-comet",
+          "prediction": "cedar-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 13 -> cedar-comet <end>"
+        },
+        {
+          "key": 14,
+          "target": "frosted-fox",
+          "prediction": "frosted-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "entry unit 14 :: payload [frosted-fox]."
+        },
+        {
+          "key": 15,
+          "target": "amber-comet",
+          "prediction": "amber-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 15 stores value amber-comet."
+        },
+        {
+          "key": 16,
+          "target": "amber-orbit",
+          "prediction": "amber-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "key=unit 16; observation: 'amber-orbit'"
+        },
+        {
+          "key": 17,
+          "target": "cedar-comet",
+          "prediction": "cedar-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 17 -> cedar-comet <end>"
+        },
+        {
+          "key": 18,
+          "target": "cedar-fox",
+          "prediction": "cedar-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 18, the value is <<cedar-fox>>"
+        },
+        {
+          "key": 19,
+          "target": "cedar-fox",
+          "prediction": "cedar-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 19 stores value cedar-fox."
+        },
+        {
+          "key": 20,
+          "target": "eager-orbit",
+          "prediction": "eager-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 20, the value is <<eager-orbit>>"
+        },
+        {
+          "key": 21,
+          "target": "brisk-orbit",
+          "prediction": "brisk-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 21 stores value brisk-orbit."
+        },
+        {
+          "key": 22,
+          "target": "distant-orbit",
+          "prediction": "distant-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 22 -> distant-orbit <end>"
+        },
+        {
+          "key": 23,
+          "target": "cedar-orbit",
+          "prediction": "cedar-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 23, registered item is cedar-orbit."
+        },
+        {
+          "key": 24,
+          "target": "brisk-orbit",
+          "prediction": "brisk-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 24 stores value brisk-orbit."
+        },
+        {
+          "key": 25,
+          "target": "cedar-fox",
+          "prediction": "cedar-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 25 -> cedar-fox <end>"
+        },
+        {
+          "key": 26,
+          "target": "distant-fox",
+          "prediction": "distant-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "entry unit 26 :: payload [distant-fox]."
+        },
+        {
+          "key": 27,
+          "target": "distant-fox",
+          "prediction": "distant-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 27 -> distant-fox <end>"
+        },
+        {
+          "key": 28,
+          "target": "frosted-orbit",
+          "prediction": "frosted-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "key=unit 28; observation: 'frosted-orbit'"
+        },
+        {
+          "key": 29,
+          "target": "amber-fox",
+          "prediction": "amber-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 29, the value is <<amber-fox>>"
+        },
+        {
+          "key": 30,
+          "target": "eager-comet",
+          "prediction": "eager-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "entry unit 30 :: payload [eager-comet]."
+        },
+        {
+          "key": 31,
+          "target": "eager-comet",
+          "prediction": "eager-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "key=unit 31; observation: 'eager-comet'"
+        },
+        {
+          "key": 32,
+          "target": "cedar-orbit",
+          "prediction": "cedar-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 32, the value is <<cedar-orbit>>"
+        },
+        {
+          "key": 33,
+          "target": "brisk-orbit",
+          "prediction": "brisk-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "entry unit 33 :: payload [brisk-orbit]."
+        },
+        {
+          "key": 34,
+          "target": "frosted-comet",
+          "prediction": "frosted-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "entry unit 34 :: payload [frosted-comet]."
+        },
+        {
+          "key": 35,
+          "target": "frosted-comet",
+          "prediction": "frosted-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 35 stores value frosted-comet."
+        },
+        {
+          "key": 36,
+          "target": "eager-comet",
+          "prediction": "eager-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "key=unit 36; observation: 'eager-comet'"
+        },
+        {
+          "key": 37,
+          "target": "amber-orbit",
+          "prediction": "amber-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 37, registered item is amber-orbit."
+        },
+        {
+          "key": 38,
+          "target": "frosted-fox",
+          "prediction": "frosted-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 38 -> frosted-fox <end>"
+        },
+        {
+          "key": 39,
+          "target": "brisk-orbit",
+          "prediction": "brisk-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 39 -> brisk-orbit <end>"
+        },
+        {
+          "key": 40,
+          "target": "eager-fox",
+          "prediction": "eager-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "entry unit 40 :: payload [eager-fox]."
+        },
+        {
+          "key": 41,
+          "target": "distant-comet",
+          "prediction": "distant-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 41, the value is <<distant-comet>>"
+        },
+        {
+          "key": 42,
+          "target": "frosted-fox",
+          "prediction": "frosted-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 42 -> frosted-fox <end>"
+        },
+        {
+          "key": 43,
+          "target": "amber-fox",
+          "prediction": "amber-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 43, registered item is amber-fox."
+        },
+        {
+          "key": 44,
+          "target": "brisk-fox",
+          "prediction": "brisk-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 44, registered item is brisk-fox."
+        },
+        {
+          "key": 45,
+          "target": "frosted-comet",
+          "prediction": "frosted-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 45 -> frosted-comet <end>"
+        },
+        {
+          "key": 46,
+          "target": "cedar-orbit",
+          "prediction": "cedar-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 46, registered item is cedar-orbit."
+        },
+        {
+          "key": 47,
+          "target": "cedar-fox",
+          "prediction": "cedar-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "key=unit 47; observation: 'cedar-fox'"
+        }
+      ],
+      "test": [
+        {
+          "key": 0,
+          "target": "amber-meadow",
+          "prediction": "amber-meadow'",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "key=unit 00; observation: 'amber-meadow'"
+        },
+        {
+          "key": 1,
+          "target": "amber-harbor",
+          "prediction": "amber-harbor",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 01 stores value amber-harbor."
+        },
+        {
+          "key": 2,
+          "target": "brisk-willow",
+          "prediction": "brisk-willo",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "under unit 02, the value is <<brisk-willow>>"
+        },
+        {
+          "key": 3,
+          "target": "frosted-willow",
+          "prediction": "frosted-willo",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "entry unit 03 :: payload [frosted-willow]."
+        },
+        {
+          "key": 4,
+          "target": "cedar-harbor",
+          "prediction": "cedar-harbor",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 04 stores value cedar-harbor."
+        },
+        {
+          "key": 5,
+          "target": "distant-willow",
+          "prediction": "distant-willo",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "entry unit 05 :: payload [distant-willow]."
+        },
+        {
+          "key": 6,
+          "target": "cedar-harbor",
+          "prediction": "cedar-harbor",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 06, registered item is cedar-harbor."
+        },
+        {
+          "key": 7,
+          "target": "frosted-willow",
+          "prediction": "frosted-willo",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "under unit 07, the value is <<frosted-willow>>"
+        },
+        {
+          "key": 8,
+          "target": "cedar-harbor",
+          "prediction": "cedar-harbor",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "key=unit 08; observation: 'cedar-harbor'"
+        },
+        {
+          "key": 9,
+          "target": "eager-meadow",
+          "prediction": "eager-mea",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "record unit 09 stores value eager-meadow."
+        },
+        {
+          "key": 10,
+          "target": "eager-harbor",
+          "prediction": "eager-harbor",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 10, the value is <<eager-harbor>>"
+        },
+        {
+          "key": 11,
+          "target": "brisk-willow",
+          "prediction": "brisk-willo",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "fact unit 11 -> brisk-willow <end>"
+        },
+        {
+          "key": 12,
+          "target": "amber-willow",
+          "prediction": "amber-willow'",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "key=unit 12; observation: 'amber-willow'"
+        },
+        {
+          "key": 13,
+          "target": "cedar-harbor",
+          "prediction": "cedar-harbor",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 13 -> cedar-harbor <end>"
+        },
+        {
+          "key": 14,
+          "target": "frosted-meadow",
+          "prediction": "frosted-mea",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "entry unit 14 :: payload [frosted-meadow]."
+        },
+        {
+          "key": 15,
+          "target": "amber-harbor",
+          "prediction": "amber-harbor",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 15 stores value amber-harbor."
+        },
+        {
+          "key": 16,
+          "target": "amber-willow",
+          "prediction": "amber-willow'",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "key=unit 16; observation: 'amber-willow'"
+        },
+        {
+          "key": 17,
+          "target": "cedar-harbor",
+          "prediction": "cedar-harbor",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 17 -> cedar-harbor <end>"
+        },
+        {
+          "key": 18,
+          "target": "cedar-meadow",
+          "prediction": "cedar-mea",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "under unit 18, the value is <<cedar-meadow>>"
+        },
+        {
+          "key": 19,
+          "target": "cedar-meadow",
+          "prediction": "cedar-mea",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "record unit 19 stores value cedar-meadow."
+        },
+        {
+          "key": 20,
+          "target": "eager-willow",
+          "prediction": "eager-willo",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "under unit 20, the value is <<eager-willow>>"
+        },
+        {
+          "key": 21,
+          "target": "brisk-willow",
+          "prediction": "brisk-willo",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "record unit 21 stores value brisk-willow."
+        },
+        {
+          "key": 22,
+          "target": "distant-willow",
+          "prediction": "distant-willo",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "fact unit 22 -> distant-willow <end>"
+        },
+        {
+          "key": 23,
+          "target": "cedar-willow",
+          "prediction": "cedar-willo",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "for key unit 23, registered item is cedar-willow."
+        },
+        {
+          "key": 24,
+          "target": "brisk-willow",
+          "prediction": "brisk-willo",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "record unit 24 stores value brisk-willow."
+        },
+        {
+          "key": 25,
+          "target": "cedar-meadow",
+          "prediction": "cedar-mea",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "fact unit 25 -> cedar-meadow <end>"
+        },
+        {
+          "key": 26,
+          "target": "distant-meadow",
+          "prediction": "distant-mea",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "entry unit 26 :: payload [distant-meadow]."
+        },
+        {
+          "key": 27,
+          "target": "distant-meadow",
+          "prediction": "distant",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "fact unit 27 -> distant-meadow <end>"
+        },
+        {
+          "key": 28,
+          "target": "frosted-willow",
+          "prediction": "frosted-willow'",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "key=unit 28; observation: 'frosted-willow'"
+        },
+        {
+          "key": 29,
+          "target": "amber-meadow",
+          "prediction": "amber-mea",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "under unit 29, the value is <<amber-meadow>>"
+        },
+        {
+          "key": 30,
+          "target": "eager-harbor",
+          "prediction": "eager-harbor",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "entry unit 30 :: payload [eager-harbor]."
+        },
+        {
+          "key": 31,
+          "target": "eager-harbor",
+          "prediction": "eager-harbor",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "key=unit 31; observation: 'eager-harbor'"
+        },
+        {
+          "key": 32,
+          "target": "cedar-willow",
+          "prediction": "cedar-willo",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "under unit 32, the value is <<cedar-willow>>"
+        },
+        {
+          "key": 33,
+          "target": "brisk-willow",
+          "prediction": "brisk-willo",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "entry unit 33 :: payload [brisk-willow]."
+        },
+        {
+          "key": 34,
+          "target": "frosted-harbor",
+          "prediction": "frosted-harbor",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "entry unit 34 :: payload [frosted-harbor]."
+        },
+        {
+          "key": 35,
+          "target": "frosted-harbor",
+          "prediction": "frosted-harbor",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 35 stores value frosted-harbor."
+        },
+        {
+          "key": 36,
+          "target": "eager-harbor",
+          "prediction": "eager-harbor",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "key=unit 36; observation: 'eager-harbor'"
+        },
+        {
+          "key": 37,
+          "target": "amber-willow",
+          "prediction": "amber-willo",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "for key unit 37, registered item is amber-willow."
+        },
+        {
+          "key": 38,
+          "target": "frosted-meadow",
+          "prediction": "frost",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "fact unit 38 -> frosted-meadow <end>"
+        },
+        {
+          "key": 39,
+          "target": "brisk-willow",
+          "prediction": "brisk-willo",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "fact unit 39 -> brisk-willow <end>"
+        },
+        {
+          "key": 40,
+          "target": "eager-meadow",
+          "prediction": "eager-mea",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "entry unit 40 :: payload [eager-meadow]."
+        },
+        {
+          "key": 41,
+          "target": "distant-harbor",
+          "prediction": "distant-harbor",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 41, the value is <<distant-harbor>>"
+        },
+        {
+          "key": 42,
+          "target": "frosted-meadow",
+          "prediction": "frost",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "fact unit 42 -> frosted-meadow <end>"
+        },
+        {
+          "key": 43,
+          "target": "amber-meadow",
+          "prediction": "amber-mea",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "for key unit 43, registered item is amber-meadow."
+        },
+        {
+          "key": 44,
+          "target": "brisk-meadow",
+          "prediction": "brisk-mea",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "for key unit 44, registered item is brisk-meadow."
+        },
+        {
+          "key": 45,
+          "target": "frosted-harbor",
+          "prediction": "frosted-harbor",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 45 -> frosted-harbor <end>"
+        },
+        {
+          "key": 46,
+          "target": "cedar-willow",
+          "prediction": "cedar-willo",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "for key unit 46, registered item is cedar-willow."
+        },
+        {
+          "key": 47,
+          "target": "cedar-meadow",
+          "prediction": "cedar-meadow'",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "key=unit 47; observation: 'cedar-meadow'"
+        }
+      ]
+    },
+    {
+      "seed": 73407,
+      "training_seconds": 16.228632500000003,
+      "parameters": 32034,
+      "training": [
+        {
+          "key": 0,
+          "target": "frosted-orbit",
+          "prediction": "frosted-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 00, registered item is frosted-orbit."
+        },
+        {
+          "key": 1,
+          "target": "frosted-fox",
+          "prediction": "frosted-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 01 stores value frosted-fox."
+        },
+        {
+          "key": 2,
+          "target": "frosted-fox",
+          "prediction": "frosted-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 02 stores value frosted-fox."
+        },
+        {
+          "key": 3,
+          "target": "cedar-orbit",
+          "prediction": "cedar-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "entry unit 03 :: payload [cedar-orbit]."
+        },
+        {
+          "key": 4,
+          "target": "brisk-fox",
+          "prediction": "brisk-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "key=unit 04; observation: 'brisk-fox'"
+        },
+        {
+          "key": 5,
+          "target": "distant-comet",
+          "prediction": "distant-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 05, registered item is distant-comet."
+        },
+        {
+          "key": 6,
+          "target": "brisk-comet",
+          "prediction": "brisk-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 06 stores value brisk-comet."
+        },
+        {
+          "key": 7,
+          "target": "brisk-orbit",
+          "prediction": "brisk-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 07 stores value brisk-orbit."
+        },
+        {
+          "key": 8,
+          "target": "frosted-fox",
+          "prediction": "frosted-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 08 stores value frosted-fox."
+        },
+        {
+          "key": 9,
+          "target": "amber-comet",
+          "prediction": "amber-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "entry unit 09 :: payload [amber-comet]."
+        },
+        {
+          "key": 10,
+          "target": "frosted-fox",
+          "prediction": "frosted-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 10, registered item is frosted-fox."
+        },
+        {
+          "key": 11,
+          "target": "distant-fox",
+          "prediction": "distant-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 11, registered item is distant-fox."
+        },
+        {
+          "key": 12,
+          "target": "distant-fox",
+          "prediction": "distant-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 12 stores value distant-fox."
+        },
+        {
+          "key": 13,
+          "target": "brisk-fox",
+          "prediction": "brisk-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "entry unit 13 :: payload [brisk-fox]."
+        },
+        {
+          "key": 14,
+          "target": "eager-orbit",
+          "prediction": "eager-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 14, registered item is eager-orbit."
+        },
+        {
+          "key": 15,
+          "target": "cedar-comet",
+          "prediction": "cedar-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "key=unit 15; observation: 'cedar-comet'"
+        },
+        {
+          "key": 16,
+          "target": "distant-comet",
+          "prediction": "distant-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 16, registered item is distant-comet."
+        },
+        {
+          "key": 17,
+          "target": "cedar-fox",
+          "prediction": "cedar-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 17, registered item is cedar-fox."
+        },
+        {
+          "key": 18,
+          "target": "frosted-fox",
+          "prediction": "frosted-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 18, registered item is frosted-fox."
+        },
+        {
+          "key": 19,
+          "target": "cedar-fox",
+          "prediction": "cedar-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 19 stores value cedar-fox."
+        },
+        {
+          "key": 20,
+          "target": "eager-orbit",
+          "prediction": "eager-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 20, the value is <<eager-orbit>>"
+        },
+        {
+          "key": 21,
+          "target": "cedar-orbit",
+          "prediction": "cedar-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 21, the value is <<cedar-orbit>>"
+        },
+        {
+          "key": 22,
+          "target": "brisk-comet",
+          "prediction": "brisk-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 22, the value is <<brisk-comet>>"
+        },
+        {
+          "key": 23,
+          "target": "amber-comet",
+          "prediction": "amber-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 23, registered item is amber-comet."
+        },
+        {
+          "key": 24,
+          "target": "amber-comet",
+          "prediction": "amber-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 24 -> amber-comet <end>"
+        },
+        {
+          "key": 25,
+          "target": "brisk-orbit",
+          "prediction": "brisk-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 25 -> brisk-orbit <end>"
+        },
+        {
+          "key": 26,
+          "target": "eager-orbit",
+          "prediction": "eager-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 26 -> eager-orbit <end>"
+        },
+        {
+          "key": 27,
+          "target": "frosted-orbit",
+          "prediction": "frosted-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "key=unit 27; observation: 'frosted-orbit'"
+        },
+        {
+          "key": 28,
+          "target": "distant-fox",
+          "prediction": "distant-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 28, the value is <<distant-fox>>"
+        },
+        {
+          "key": 29,
+          "target": "amber-orbit",
+          "prediction": "amber-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 29, registered item is amber-orbit."
+        },
+        {
+          "key": 30,
+          "target": "amber-fox",
+          "prediction": "amber-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 30, the value is <<amber-fox>>"
+        },
+        {
+          "key": 31,
+          "target": "eager-orbit",
+          "prediction": "eager-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "entry unit 31 :: payload [eager-orbit]."
+        },
+        {
+          "key": 32,
+          "target": "frosted-orbit",
+          "prediction": "frosted-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 32, the value is <<frosted-orbit>>"
+        },
+        {
+          "key": 33,
+          "target": "brisk-fox",
+          "prediction": "brisk-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 33 -> brisk-fox <end>"
+        },
+        {
+          "key": 34,
+          "target": "frosted-fox",
+          "prediction": "frosted-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 34 -> frosted-fox <end>"
+        },
+        {
+          "key": 35,
+          "target": "distant-orbit",
+          "prediction": "distant-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 35 -> distant-orbit <end>"
+        },
+        {
+          "key": 36,
+          "target": "eager-orbit",
+          "prediction": "eager-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "entry unit 36 :: payload [eager-orbit]."
+        },
+        {
+          "key": 37,
+          "target": "brisk-fox",
+          "prediction": "brisk-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 37, the value is <<brisk-fox>>"
+        },
+        {
+          "key": 38,
+          "target": "cedar-fox",
+          "prediction": "cedar-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 38, registered item is cedar-fox."
+        },
+        {
+          "key": 39,
+          "target": "frosted-orbit",
+          "prediction": "frosted-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 39 -> frosted-orbit <end>"
+        },
+        {
+          "key": 40,
+          "target": "frosted-comet",
+          "prediction": "frosted-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 40, the value is <<frosted-comet>>"
+        },
+        {
+          "key": 41,
+          "target": "frosted-orbit",
+          "prediction": "frosted-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "entry unit 41 :: payload [frosted-orbit]."
+        },
+        {
+          "key": 42,
+          "target": "cedar-comet",
+          "prediction": "cedar-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "entry unit 42 :: payload [cedar-comet]."
+        },
+        {
+          "key": 43,
+          "target": "frosted-orbit",
+          "prediction": "frosted-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 43 -> frosted-orbit <end>"
+        },
+        {
+          "key": 44,
+          "target": "distant-orbit",
+          "prediction": "distant-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "key=unit 44; observation: 'distant-orbit'"
+        },
+        {
+          "key": 45,
+          "target": "brisk-comet",
+          "prediction": "brisk-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 45 stores value brisk-comet."
+        },
+        {
+          "key": 46,
+          "target": "distant-comet",
+          "prediction": "distant-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 46, registered item is distant-comet."
+        },
+        {
+          "key": 47,
+          "target": "brisk-comet",
+          "prediction": "brisk-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 47 stores value brisk-comet."
+        }
+      ],
+      "test": [
+        {
+          "key": 0,
+          "target": "frosted-willow",
+          "prediction": "frosted-willow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 00, registered item is frosted-willow."
+        },
+        {
+          "key": 1,
+          "target": "frosted-meadow",
+          "prediction": "frosted-meadow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 01 stores value frosted-meadow."
+        },
+        {
+          "key": 2,
+          "target": "frosted-meadow",
+          "prediction": "frosted-meadow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 02 stores value frosted-meadow."
+        },
+        {
+          "key": 3,
+          "target": "cedar-willow",
+          "prediction": "cedar-willow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "entry unit 03 :: payload [cedar-willow]."
+        },
+        {
+          "key": 4,
+          "target": "brisk-meadow",
+          "prediction": "brisk-meadow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "key=unit 04; observation: 'brisk-meadow'"
+        },
+        {
+          "key": 5,
+          "target": "distant-harbor",
+          "prediction": "distant-harbor.",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "for key unit 05, registered item is distant-harbor."
+        },
+        {
+          "key": 6,
+          "target": "brisk-harbor",
+          "prediction": "brisk-harbor.",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "record unit 06 stores value brisk-harbor."
+        },
+        {
+          "key": 7,
+          "target": "brisk-willow",
+          "prediction": "brisk-willow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 07 stores value brisk-willow."
+        },
+        {
+          "key": 8,
+          "target": "frosted-meadow",
+          "prediction": "frosted-meadow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 08 stores value frosted-meadow."
+        },
+        {
+          "key": 9,
+          "target": "amber-harbor",
+          "prediction": "amber-harbor",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "entry unit 09 :: payload [amber-harbor]."
+        },
+        {
+          "key": 10,
+          "target": "frosted-meadow",
+          "prediction": "frosted-meadow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 10, registered item is frosted-meadow."
+        },
+        {
+          "key": 11,
+          "target": "distant-meadow",
+          "prediction": "distant-meadow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 11, registered item is distant-meadow."
+        },
+        {
+          "key": 12,
+          "target": "distant-meadow",
+          "prediction": "distant-meadow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 12 stores value distant-meadow."
+        },
+        {
+          "key": 13,
+          "target": "brisk-meadow",
+          "prediction": "brisk-meadow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "entry unit 13 :: payload [brisk-meadow]."
+        },
+        {
+          "key": 14,
+          "target": "eager-willow",
+          "prediction": "eager-willow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 14, registered item is eager-willow."
+        },
+        {
+          "key": 15,
+          "target": "cedar-harbor",
+          "prediction": "cedar-harbor'",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "key=unit 15; observation: 'cedar-harbor'"
+        },
+        {
+          "key": 16,
+          "target": "distant-harbor",
+          "prediction": "distant-harbor.",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "for key unit 16, registered item is distant-harbor."
+        },
+        {
+          "key": 17,
+          "target": "cedar-meadow",
+          "prediction": "cedar-meadow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 17, registered item is cedar-meadow."
+        },
+        {
+          "key": 18,
+          "target": "frosted-meadow",
+          "prediction": "frosted-meadow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 18, registered item is frosted-meadow."
+        },
+        {
+          "key": 19,
+          "target": "cedar-meadow",
+          "prediction": "cedar-meadow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 19 stores value cedar-meadow."
+        },
+        {
+          "key": 20,
+          "target": "eager-willow",
+          "prediction": "eager-willow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 20, the value is <<eager-willow>>"
+        },
+        {
+          "key": 21,
+          "target": "cedar-willow",
+          "prediction": "cedar-willow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 21, the value is <<cedar-willow>>"
+        },
+        {
+          "key": 22,
+          "target": "brisk-harbor",
+          "prediction": "brisk-harbor",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 22, the value is <<brisk-harbor>>"
+        },
+        {
+          "key": 23,
+          "target": "amber-harbor",
+          "prediction": "amber-harbor",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 23, registered item is amber-harbor."
+        },
+        {
+          "key": 24,
+          "target": "amber-harbor",
+          "prediction": "",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "fact unit 24 -> amber-harbor <end>"
+        },
+        {
+          "key": 25,
+          "target": "brisk-willow",
+          "prediction": "brisk-willow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 25 -> brisk-willow <end>"
+        },
+        {
+          "key": 26,
+          "target": "eager-willow",
+          "prediction": "eager-willow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 26 -> eager-willow <end>"
+        },
+        {
+          "key": 27,
+          "target": "frosted-willow",
+          "prediction": "frosted-willow'",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "key=unit 27; observation: 'frosted-willow'"
+        },
+        {
+          "key": 28,
+          "target": "distant-meadow",
+          "prediction": "distant-meadow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 28, the value is <<distant-meadow>>"
+        },
+        {
+          "key": 29,
+          "target": "amber-willow",
+          "prediction": "amber-willow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 29, registered item is amber-willow."
+        },
+        {
+          "key": 30,
+          "target": "amber-meadow",
+          "prediction": "amber-meadow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 30, the value is <<amber-meadow>>"
+        },
+        {
+          "key": 31,
+          "target": "eager-willow",
+          "prediction": "eager-willow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "entry unit 31 :: payload [eager-willow]."
+        },
+        {
+          "key": 32,
+          "target": "frosted-willow",
+          "prediction": "frosted-willow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 32, the value is <<frosted-willow>>"
+        },
+        {
+          "key": 33,
+          "target": "brisk-meadow",
+          "prediction": "brisk-meadow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 33 -> brisk-meadow <end>"
+        },
+        {
+          "key": 34,
+          "target": "frosted-meadow",
+          "prediction": "frosted-meadow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 34 -> frosted-meadow <end>"
+        },
+        {
+          "key": 35,
+          "target": "distant-willow",
+          "prediction": "distant-willow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 35 -> distant-willow <end>"
+        },
+        {
+          "key": 36,
+          "target": "eager-willow",
+          "prediction": "eager-willow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "entry unit 36 :: payload [eager-willow]."
+        },
+        {
+          "key": 37,
+          "target": "brisk-meadow",
+          "prediction": "brisk-meadow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 37, the value is <<brisk-meadow>>"
+        },
+        {
+          "key": 38,
+          "target": "cedar-meadow",
+          "prediction": "cedar-meadow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 38, registered item is cedar-meadow."
+        },
+        {
+          "key": 39,
+          "target": "frosted-willow",
+          "prediction": "frosted-willow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 39 -> frosted-willow <end>"
+        },
+        {
+          "key": 40,
+          "target": "frosted-harbor",
+          "prediction": "frosted-harbor",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 40, the value is <<frosted-harbor>>"
+        },
+        {
+          "key": 41,
+          "target": "frosted-willow",
+          "prediction": "frosted-willow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "entry unit 41 :: payload [frosted-willow]."
+        },
+        {
+          "key": 42,
+          "target": "cedar-harbor",
+          "prediction": "cedar-harbor",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "entry unit 42 :: payload [cedar-harbor]."
+        },
+        {
+          "key": 43,
+          "target": "frosted-willow",
+          "prediction": "frosted-willow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 43 -> frosted-willow <end>"
+        },
+        {
+          "key": 44,
+          "target": "distant-willow",
+          "prediction": "distant-willow'",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "key=unit 44; observation: 'distant-willow'"
+        },
+        {
+          "key": 45,
+          "target": "brisk-harbor",
+          "prediction": "brisk-harbor.",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "record unit 45 stores value brisk-harbor."
+        },
+        {
+          "key": 46,
+          "target": "distant-harbor",
+          "prediction": "distant-harbor.",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "for key unit 46, registered item is distant-harbor."
+        },
+        {
+          "key": 47,
+          "target": "brisk-harbor",
+          "prediction": "brisk-harbor.",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "record unit 47 stores value brisk-harbor."
+        }
+      ]
+    },
+    {
+      "seed": 73413,
+      "training_seconds": 18.220555599999898,
+      "parameters": 32034,
+      "training": [
+        {
+          "key": 0,
+          "target": "distant-comet",
+          "prediction": "distant-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 00, the value is <<distant-comet>>"
+        },
+        {
+          "key": 1,
+          "target": "brisk-comet",
+          "prediction": "brisk-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 01, registered item is brisk-comet."
+        },
+        {
+          "key": 2,
+          "target": "brisk-orbit",
+          "prediction": "brisk-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 02 stores value brisk-orbit."
+        },
+        {
+          "key": 3,
+          "target": "amber-comet",
+          "prediction": "amber-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 03 -> amber-comet <end>"
+        },
+        {
+          "key": 4,
+          "target": "cedar-comet",
+          "prediction": "cedar-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 04, the value is <<cedar-comet>>"
+        },
+        {
+          "key": 5,
+          "target": "eager-fox",
+          "prediction": "eager-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "key=unit 05; observation: 'eager-fox'"
+        },
+        {
+          "key": 6,
+          "target": "frosted-comet",
+          "prediction": "frosted-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 06 -> frosted-comet <end>"
+        },
+        {
+          "key": 7,
+          "target": "brisk-comet",
+          "prediction": "brisk-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 07 -> brisk-comet <end>"
+        },
+        {
+          "key": 8,
+          "target": "eager-comet",
+          "prediction": "eager-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 08 stores value eager-comet."
+        },
+        {
+          "key": 9,
+          "target": "eager-comet",
+          "prediction": "eager-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "key=unit 09; observation: 'eager-comet'"
+        },
+        {
+          "key": 10,
+          "target": "eager-orbit",
+          "prediction": "eager-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 10, registered item is eager-orbit."
+        },
+        {
+          "key": 11,
+          "target": "distant-fox",
+          "prediction": "distant-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 11 -> distant-fox <end>"
+        },
+        {
+          "key": 12,
+          "target": "amber-fox",
+          "prediction": "amber-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 12 -> amber-fox <end>"
+        },
+        {
+          "key": 13,
+          "target": "distant-comet",
+          "prediction": "distant-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "entry unit 13 :: payload [distant-comet]."
+        },
+        {
+          "key": 14,
+          "target": "distant-comet",
+          "prediction": "distant-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 14 stores value distant-comet."
+        },
+        {
+          "key": 15,
+          "target": "brisk-comet",
+          "prediction": "brisk-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "key=unit 15; observation: 'brisk-comet'"
+        },
+        {
+          "key": 16,
+          "target": "amber-fox",
+          "prediction": "amber-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 16 stores value amber-fox."
+        },
+        {
+          "key": 17,
+          "target": "frosted-orbit",
+          "prediction": "frosted-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 17, the value is <<frosted-orbit>>"
+        },
+        {
+          "key": 18,
+          "target": "brisk-orbit",
+          "prediction": "brisk-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 18, the value is <<brisk-orbit>>"
+        },
+        {
+          "key": 19,
+          "target": "frosted-fox",
+          "prediction": "frosted-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 19 stores value frosted-fox."
+        },
+        {
+          "key": 20,
+          "target": "cedar-fox",
+          "prediction": "cedar-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 20 stores value cedar-fox."
+        },
+        {
+          "key": 21,
+          "target": "brisk-orbit",
+          "prediction": "brisk-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "entry unit 21 :: payload [brisk-orbit]."
+        },
+        {
+          "key": 22,
+          "target": "distant-comet",
+          "prediction": "distant-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 22, the value is <<distant-comet>>"
+        },
+        {
+          "key": 23,
+          "target": "distant-comet",
+          "prediction": "distant-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 23, registered item is distant-comet."
+        },
+        {
+          "key": 24,
+          "target": "distant-orbit",
+          "prediction": "distant-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 24 stores value distant-orbit."
+        },
+        {
+          "key": 25,
+          "target": "cedar-fox",
+          "prediction": "cedar-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "entry unit 25 :: payload [cedar-fox]."
+        },
+        {
+          "key": 26,
+          "target": "eager-orbit",
+          "prediction": "eager-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "entry unit 26 :: payload [eager-orbit]."
+        },
+        {
+          "key": 27,
+          "target": "eager-fox",
+          "prediction": "eager-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 27 stores value eager-fox."
+        },
+        {
+          "key": 28,
+          "target": "distant-comet",
+          "prediction": "distant-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 28 -> distant-comet <end>"
+        },
+        {
+          "key": 29,
+          "target": "frosted-fox",
+          "prediction": "frosted-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "key=unit 29; observation: 'frosted-fox'"
+        },
+        {
+          "key": 30,
+          "target": "eager-fox",
+          "prediction": "eager-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 30, the value is <<eager-fox>>"
+        },
+        {
+          "key": 31,
+          "target": "brisk-comet",
+          "prediction": "brisk-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "entry unit 31 :: payload [brisk-comet]."
+        },
+        {
+          "key": 32,
+          "target": "brisk-comet",
+          "prediction": "brisk-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 32 stores value brisk-comet."
+        },
+        {
+          "key": 33,
+          "target": "cedar-orbit",
+          "prediction": "cedar-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 33, the value is <<cedar-orbit>>"
+        },
+        {
+          "key": 34,
+          "target": "cedar-fox",
+          "prediction": "cedar-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 34, the value is <<cedar-fox>>"
+        },
+        {
+          "key": 35,
+          "target": "amber-comet",
+          "prediction": "amber-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "entry unit 35 :: payload [amber-comet]."
+        },
+        {
+          "key": 36,
+          "target": "brisk-fox",
+          "prediction": "brisk-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "fact unit 36 -> brisk-fox <end>"
+        },
+        {
+          "key": 37,
+          "target": "cedar-comet",
+          "prediction": "cedar-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 37, the value is <<cedar-comet>>"
+        },
+        {
+          "key": 38,
+          "target": "frosted-orbit",
+          "prediction": "frosted-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "key=unit 38; observation: 'frosted-orbit'"
+        },
+        {
+          "key": 39,
+          "target": "frosted-comet",
+          "prediction": "frosted-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "entry unit 39 :: payload [frosted-comet]."
+        },
+        {
+          "key": 40,
+          "target": "eager-fox",
+          "prediction": "eager-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 40 stores value eager-fox."
+        },
+        {
+          "key": 41,
+          "target": "distant-orbit",
+          "prediction": "distant-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 41, registered item is distant-orbit."
+        },
+        {
+          "key": 42,
+          "target": "amber-orbit",
+          "prediction": "amber-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "key=unit 42; observation: 'amber-orbit'"
+        },
+        {
+          "key": 43,
+          "target": "brisk-comet",
+          "prediction": "brisk-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 43 stores value brisk-comet."
+        },
+        {
+          "key": 44,
+          "target": "amber-fox",
+          "prediction": "amber-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 44, the value is <<amber-fox>>"
+        },
+        {
+          "key": 45,
+          "target": "distant-comet",
+          "prediction": "distant-comet",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 45, the value is <<distant-comet>>"
+        },
+        {
+          "key": 46,
+          "target": "amber-orbit",
+          "prediction": "amber-orbit",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "key=unit 46; observation: 'amber-orbit'"
+        },
+        {
+          "key": 47,
+          "target": "cedar-fox",
+          "prediction": "cedar-fox",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 47 stores value cedar-fox."
+        }
+      ],
+      "test": [
+        {
+          "key": 0,
+          "target": "distant-harbor",
+          "prediction": "dist",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "under unit 00, the value is <<distant-harbor>>"
+        },
+        {
+          "key": 1,
+          "target": "brisk-harbor",
+          "prediction": "brisk-harbor",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 01, registered item is brisk-harbor."
+        },
+        {
+          "key": 2,
+          "target": "brisk-willow",
+          "prediction": "brisk-willow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 02 stores value brisk-willow."
+        },
+        {
+          "key": 3,
+          "target": "amber-harbor",
+          "prediction": "amber-",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "fact unit 03 -> amber-harbor <end>"
+        },
+        {
+          "key": 4,
+          "target": "cedar-harbor",
+          "prediction": "cedar-harbor>",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "under unit 04, the value is <<cedar-harbor>>"
+        },
+        {
+          "key": 5,
+          "target": "eager-meadow",
+          "prediction": "eager-mea",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "key=unit 05; observation: 'eager-meadow'"
+        },
+        {
+          "key": 6,
+          "target": "frosted-harbor",
+          "prediction": "frost",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "fact unit 06 -> frosted-harbor <end>"
+        },
+        {
+          "key": 7,
+          "target": "brisk-harbor",
+          "prediction": "",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "fact unit 07 -> brisk-harbor <end>"
+        },
+        {
+          "key": 8,
+          "target": "eager-harbor",
+          "prediction": "ea",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "record unit 08 stores value eager-harbor."
+        },
+        {
+          "key": 9,
+          "target": "eager-harbor",
+          "prediction": "ea",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "key=unit 09; observation: 'eager-harbor'"
+        },
+        {
+          "key": 10,
+          "target": "eager-willow",
+          "prediction": "eager-willow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 10, registered item is eager-willow."
+        },
+        {
+          "key": 11,
+          "target": "distant-meadow",
+          "prediction": "dist",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "fact unit 11 -> distant-meadow <end>"
+        },
+        {
+          "key": 12,
+          "target": "amber-meadow",
+          "prediction": "amber-mea",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "fact unit 12 -> amber-meadow <end>"
+        },
+        {
+          "key": 13,
+          "target": "distant-harbor",
+          "prediction": "distant",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "entry unit 13 :: payload [distant-harbor]."
+        },
+        {
+          "key": 14,
+          "target": "distant-harbor",
+          "prediction": "distant",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "record unit 14 stores value distant-harbor."
+        },
+        {
+          "key": 15,
+          "target": "brisk-harbor",
+          "prediction": "",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "key=unit 15; observation: 'brisk-harbor'"
+        },
+        {
+          "key": 16,
+          "target": "amber-meadow",
+          "prediction": "amber-mea",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "record unit 16 stores value amber-meadow."
+        },
+        {
+          "key": 17,
+          "target": "frosted-willow",
+          "prediction": "frosted-willow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 17, the value is <<frosted-willow>>"
+        },
+        {
+          "key": 18,
+          "target": "brisk-willow",
+          "prediction": "brisk-willow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 18, the value is <<brisk-willow>>"
+        },
+        {
+          "key": 19,
+          "target": "frosted-meadow",
+          "prediction": "frosted-mea",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "record unit 19 stores value frosted-meadow."
+        },
+        {
+          "key": 20,
+          "target": "cedar-meadow",
+          "prediction": "cedar-mea",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "record unit 20 stores value cedar-meadow."
+        },
+        {
+          "key": 21,
+          "target": "brisk-willow",
+          "prediction": "",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "entry unit 21 :: payload [brisk-willow]."
+        },
+        {
+          "key": 22,
+          "target": "distant-harbor",
+          "prediction": "dist",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "under unit 22, the value is <<distant-harbor>>"
+        },
+        {
+          "key": 23,
+          "target": "distant-harbor",
+          "prediction": "distant",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "for key unit 23, registered item is distant-harbor."
+        },
+        {
+          "key": 24,
+          "target": "distant-willow",
+          "prediction": "distant-willow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 24 stores value distant-willow."
+        },
+        {
+          "key": 25,
+          "target": "cedar-meadow",
+          "prediction": "cedar-meadow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "entry unit 25 :: payload [cedar-meadow]."
+        },
+        {
+          "key": 26,
+          "target": "eager-willow",
+          "prediction": "",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "entry unit 26 :: payload [eager-willow]."
+        },
+        {
+          "key": 27,
+          "target": "eager-meadow",
+          "prediction": "eager-mea",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "record unit 27 stores value eager-meadow."
+        },
+        {
+          "key": 28,
+          "target": "distant-harbor",
+          "prediction": "dist",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "fact unit 28 -> distant-harbor <end>"
+        },
+        {
+          "key": 29,
+          "target": "frosted-meadow",
+          "prediction": "frost",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "key=unit 29; observation: 'frosted-meadow'"
+        },
+        {
+          "key": 30,
+          "target": "eager-meadow",
+          "prediction": "eager-mea",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "under unit 30, the value is <<eager-meadow>>"
+        },
+        {
+          "key": 31,
+          "target": "brisk-harbor",
+          "prediction": "",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "entry unit 31 :: payload [brisk-harbor]."
+        },
+        {
+          "key": 32,
+          "target": "brisk-harbor",
+          "prediction": "brisk-harbor",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 32 stores value brisk-harbor."
+        },
+        {
+          "key": 33,
+          "target": "cedar-willow",
+          "prediction": "cedar-willow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "under unit 33, the value is <<cedar-willow>>"
+        },
+        {
+          "key": 34,
+          "target": "cedar-meadow",
+          "prediction": "cedar-mea",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "under unit 34, the value is <<cedar-meadow>>"
+        },
+        {
+          "key": 35,
+          "target": "amber-harbor",
+          "prediction": "amber-",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "entry unit 35 :: payload [amber-harbor]."
+        },
+        {
+          "key": 36,
+          "target": "brisk-meadow",
+          "prediction": "brisk-mea",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "fact unit 36 -> brisk-meadow <end>"
+        },
+        {
+          "key": 37,
+          "target": "cedar-harbor",
+          "prediction": "cedar-harbor>",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "under unit 37, the value is <<cedar-harbor>>"
+        },
+        {
+          "key": 38,
+          "target": "frosted-willow",
+          "prediction": "",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "key=unit 38; observation: 'frosted-willow'"
+        },
+        {
+          "key": 39,
+          "target": "frosted-harbor",
+          "prediction": "frost",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "entry unit 39 :: payload [frosted-harbor]."
+        },
+        {
+          "key": 40,
+          "target": "eager-meadow",
+          "prediction": "eager-mea",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "record unit 40 stores value eager-meadow."
+        },
+        {
+          "key": 41,
+          "target": "distant-willow",
+          "prediction": "distant-willow",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "for key unit 41, registered item is distant-willow."
+        },
+        {
+          "key": 42,
+          "target": "amber-willow",
+          "prediction": "",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "key=unit 42; observation: 'amber-willow'"
+        },
+        {
+          "key": 43,
+          "target": "brisk-harbor",
+          "prediction": "brisk-harbor",
+          "start_ok": true,
+          "end_ok": true,
+          "exact": true,
+          "text": "record unit 43 stores value brisk-harbor."
+        },
+        {
+          "key": 44,
+          "target": "amber-meadow",
+          "prediction": "amber-mea",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "under unit 44, the value is <<amber-meadow>>"
+        },
+        {
+          "key": 45,
+          "target": "distant-harbor",
+          "prediction": "dist",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "under unit 45, the value is <<distant-harbor>>"
+        },
+        {
+          "key": 46,
+          "target": "amber-willow",
+          "prediction": "",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "key=unit 46; observation: 'amber-willow'"
+        },
+        {
+          "key": 47,
+          "target": "cedar-meadow",
+          "prediction": "cedar-mea",
+          "start_ok": true,
+          "end_ok": false,
+          "exact": false,
+          "text": "record unit 47 stores value cedar-meadow."
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "training": {
+      "start_ok": {
+        "mean": 1,
+        "sd": 0.0,
+        "per_seed": [
+          1,
+          1,
+          1
+        ]
+      },
+      "end_ok": {
+        "mean": 1,
+        "sd": 0.0,
+        "per_seed": [
+          1,
+          1,
+          1
+        ]
+      },
+      "exact": {
+        "mean": 1,
+        "sd": 0.0,
+        "per_seed": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "test": {
+      "start_ok": {
+        "mean": 1,
+        "sd": 0.0,
+        "per_seed": [
+          1,
+          1,
+          1
+        ]
+      },
+      "end_ok": {
+        "mean": 0.4444444444444444,
+        "sd": 0.303576291588811,
+        "per_seed": [
+          0.3125,
+          0.7916666666666666,
+          0.22916666666666666
+        ]
+      },
+      "exact": {
+        "mean": 0.4444444444444444,
+        "sd": 0.303576291588811,
+        "per_seed": [
+          0.3125,
+          0.7916666666666666,
+          0.22916666666666666
+        ]
+      }
+    }
+  }
+}
