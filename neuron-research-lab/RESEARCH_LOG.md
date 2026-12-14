@@ -1,5 +1,79 @@
 # Research log — fast-weight memory from synthetic recall to byte language — 2026-12-13
 
+## V31: jointly learned associative address for byte prediction
+
+### Why this direction
+
+The status-history audit found a gap: a planned BRN/EDRN natural-document-context path into prose continuation was never completed. The lab instead spent several cycles on established n-gram retrieval fusion and post-hoc fast weights over frozen GRU states. V28–V30 rejected that frozen-state interface. V31 is a deliberately separate candidate: a causal byte-GRU learns its query/key address jointly with a top-k latent key/value memory. It does **not** implement symbolic BRN/EDRN state discovery or relation parsing, and therefore does not close that earlier gap by itself.
+
+Nearest-neighbor retrieval for LMs is established work, including [kNN-LM](https://arxiv.org/abs/1911.00172) and [Memorizing Transformers](https://arxiv.org/abs/2203.08913). A separate [generation study](https://aclanthology.org/2023.emnlp-main.929/) cautions that perplexity improvements need not improve open-ended text quality. V31 tests a small, joint-learning variant and keeps free generation as a separate criterion; it makes no novelty claim.
+
+### Screening protocol
+
+Tiny Shakespeare raw bytes; chronological 80/10/10 train/calibration/test; five paired seeds `[29101, 29107, 29117, 29123, 29129]`; context 128; batch 16; 250 shared pretraining updates plus 250 memory-objective updates; matched GRUs trained for 500 updates; 4 CPU threads. Test positions sampled every 16 bytes. Controls include GRU20-500, parameter-matched GRU21-500, frozen-address retrieval, joint memory with external lookup disabled, local causal memory, and compact 4-to-1-byte n-gram backoff. Calibration selects memory scale and n-gram mixture; the final 10% is untouched. Primary rule: joint-global must improve at least 0.02 nats/byte over both GRUs on ≥4/5 seeds with no more than a 1 pp mean accuracy loss.
+
+### Screening results
+
+- Joint global memory: **2.63573 ± 0.04808 nats/byte**, byte accuracy **28.02% ± 1.30%**, 14,081 parameters, 37.80 s/seed training, 1.00 MB global bank.
+- Parameter-matched GRU21-500: **2.77682 ± 0.04893**, accuracy **25.36% ± 1.83%**, 13,822 parameters.
+- Paired joint-global gains: **0.14108 ± 0.09226 nats/byte** vs GRU21 and **0.19350 ± 0.04378** vs same-width GRU20; 5/5 lower NLL. Joint-global also beat joint-no-memory by **0.04785 ± 0.02417**, 5/5.
+- Frozen-address memory did not transfer the gain: 3.13337 ± 0.07917 NLL and worse than both GRU controls.
+- Four-gram backoff remained the strongest control at **1.88853 ± 0.00674 NLL** and **48.60% ± 0.10%** byte accuracy. Joint/local memory routes were slower than the plain GRU in this screen; the global association bank adds substantial state.
+- **Gate passed** for the narrow language-model loss comparison. Free samples were still garbled; no working-generation or efficiency result.
+
+### V31R1 fresh-seed reproduction
+
+Same Tiny Shakespeare bytes, split, model, optimizer budget, and evaluation; seeds changed to `[29201, 29207, 29217, 29223, 29229]`. Results: joint-global **2.66859 ± 0.06965** nats/byte, accuracy **27.86% ± 1.43%**; matched GRU21 **2.75068 ± 0.04037**, accuracy **26.30% ± 2.07%**. Paired gains were **0.08208 ± 0.04932 nats/byte** vs GRU21 and **0.20767 ± 0.07470** vs GRU20, lower NLL on 5/5 seeds. Joint-global beat joint-no-memory by **0.07420 ± 0.05261**, 5/5. Thus the preregistered threshold passed on all five fresh seeds. Four-gram backoff remained much stronger at **1.89954 ± 0.00722**. The generation sample remains incoherent. Joint-global uses 14,081 parameters and a 1,003,752-byte bank; its mean training was 41.55 s vs 33.47 s for GRU21. The route inference timings varied materially between runs, so no throughput conclusion is made.
+
+### V31R2 fresh-corpus reproduction
+
+Frankenstein raw bytes; new 80/10/10 chronological split; five fresh seeds `[29301, 29307, 29317, 29323, 29329]`; identical model code, context, optimizer updates, calibration, sampling, and baseline controls. Joint-global scored **2.57907 ± 0.03880 nats/byte**, byte accuracy **27.75% ± 0.68%**, vs parameter-matched GRU21 **2.71212 ± 0.03396** and **25.10% ± 2.13%**. Paired NLL gains were **0.13305 ± 0.04369** vs GRU21 and **0.12683 ± 0.03206** vs GRU20; 5/5 seeds in each comparison, so the predeclared gate passed. The key ablation changed the interpretation: joint-no-memory scored **2.58425 ± 0.03769**, and joint-global improved it by only **0.00517 ± 0.00332** (5/5), with byte accuracy 0.51 pp lower. The learned gate averaged **0.044** and global retrieval top-1 byte accuracy was **13.35% ± 3.35%**. The four-gram baseline scored **1.53541 ± 0.00444**, much lower loss and higher accuracy (55.91%). Joint-global had 14,081 parameters, 385,920-byte association bank, 37.83 s/seed training vs 29.79 s for GRU21, and 0.72 s test inference vs 0.53 s for GRU21. The generated sample was incoherent.
+
+**Interpretation:** the jointly trained route beats matched GRUs in both books, but the persistent external bank is not the main source of the Frankenstein gain; the joint-no-memory model accounts for nearly all of it. The bank's incremental benefit is corpus-sensitive (0.048–0.074 NLL on Shakespeare blocks, 0.005 on Frankenstein). The established 4-gram remains ahead by about 0.75–1.04 nats/byte. No generation, efficiency, BRN/EDRN, or architecture breakthrough is established. Roadmap remains **41.5% complete / 58.5% remaining**.
+
+### Decision and next experiment
+
+The joint training path reproduces across two books and beats matched GRUs on teacher-forced held-out loss. The external bank provides a small consistent increment on Frankenstein but does not account for most of the gain; it remains much weaker than the n-gram control. This is not a breakthrough or a useful language generator: outputs are garbled, costs are higher, and the model is not BRN/EDRN. Do not add milestone credit yet. V32 completed a post-hoc bank-density screen; see below. The later open gap remains a BRN/EDRN natural-document-context path into actual prose learning, tested separately from standard nearest-neighbor retrieval.
+
+## V32: global-bank density screen (secondary diagnostic)
+
+**Hypothesis:** the low-gate Frankenstein memory is being suppressed by too many distractor addresses. Thin the global bank using byte write strides 64/128/256/512/1024, calibrate the memory-scale multiplier on the middle 10%, then score the final 10%. No model was retrained. The final block had already been scored in V31R2 and is reused here; V32 is exploratory, not independent confirmation.
+
+On five saved V31R2 checkpoints, calibration selected stride 128 on two seeds and stride 256 on three. Fixed stride 128 halved bank state from **385,920 B to 192,960 B**, cut mean build time from **0.835 s to 0.432 s**, and lowered query time from **0.728 s to 0.420 s**. Test NLL changed from **2.57907 ± 0.03880** at stride 64 to **2.57814 ± 0.03874** at stride 128 (paired Δ **−0.00094 ± 0.00099**, lower on 4/5); top-1 retrieval rose from 13.35% to 14.37%. This is a tiny held-out effect on a reused test block. The per-seed calibration-selected density scored **2.57847 ± 0.03839**, only 0.00060 lower than stride 64 on average and better on 3/5 seeds. It did not meaningfully improve over the no-memory ablation (selected route vs joint-no-memory Δ **−0.00577 ± 0.00136**). Thus the density hypothesis is not supported as a quality improvement; the only practical signal is a smaller, faster bank with nearly unchanged quality. Stop tuning bank stride.
+
+Report: `experiments/milestone_08/M09-ASSOCIATIVE-MEMORY-DENSITY-V32_20261213_131711.md`; config `experiment_configs/m09_associative_memory_density_v32.json`; runner `scripts/run_m09_associative_memory_density_v32.py`; raw and SVG share the report stem.
+
+## V33: longer training budget and free-generation screen
+
+**Question:** were V31's garbled samples mainly caused by the 500-update training budget? Use the same three seeds `[29101, 29107, 29117]` as the V31 screen, and extend the shared pretraining from 250 to 250 plus 1,750 joint memory-objective updates. Controls receive 2,000 optimizer updates; models use the same 80/10/10 Tiny Shakespeare split and calibration/test positions. Generate 512 bytes from `ROMEO:` and preserve the first 240 decoded characters for paired comparison with the 500-update samples. The character measures (UTF-8 replacement fraction, alphabetic/space ratios, unique bigram ratio, repeated 4-gram fraction) are descriptive only, not validated fluency metrics.
+
+**Results:** joint-global test NLL **2.15257 ± 0.02679**, byte accuracy **37.22% ± 0.36%**, vs parameter-matched GRU21-2000 **2.28037 ± 0.04270**, accuracy **34.93% ± 1.16%**. Paired gain was **0.12780 ± 0.06680 nats/byte**, lower loss on 3/3; the predeclared screening gate passed. It also beat joint-no-memory by **0.06707 ± 0.01177**, 3/3. Against the same seeds' 500-update joint-global runs, the NLL reduction was **0.50293 ± 0.06376**. The four-gram control still scored **1.81855 ± 0.00571** and 48.73% byte accuracy.
+
+The samples improved in visible source-style structure (speaker-like headers, line breaks, more frequent familiar English fragments) but remained ungrammatical; e.g. the joint output begins `Norger / And mace wece the to so crotherollen...`. The descriptive metrics did not support a broad quality improvement: paired distinct-bigram ratio fell **0.0614 ± 0.0285**, and repeated 4-gram fraction rose **0.0506 ± 0.0169** vs the 500-update outputs. Joint-global used 14,081 parameters plus a 1,003,752-byte bank, took **128.03 s/seed** to train vs **100.93 s** for GRU21, and **1.44 s** test inference vs **1.00 s**; no efficiency advantage. Frozen-address retrieval remained much worse than GRU. **Conclusion:** undertraining explains part of the loss gap and yields more language-shaped samples, but the model is still not a working text generator by the stated practical goal. This is not a breakthrough. Roadmap remains **41.5% complete / 58.5% remaining**.
+
+Report: `experiments/milestone_08/M09-LEARNED-ASSOCIATIVE-BYTE-LM-V01V33-LONG-BUDGET_20261213_132458.md`; config `experiment_configs/m09_learned_associative_byte_lm_v01v33_long_budget.json`; source paired screen `results/raw/M09-LEARNED-ASSOCIATIVE-BYTE-LM-V01_20261213_122301_DIAGNOSTIC_CORRECTED.json`.
+
+## V34: long-budget transfer to Frankenstein
+
+**Question:** does V33's 2,000-update result transfer to another book, and does extra training make free output more readable? Three paired seeds `[29301, 29307, 29317]` reused the V31R2 Frankenstein split and compared 2,000-update GRU controls, joint latent-memory routes, frozen-address controls, and calibrated four-gram backoff. The protocol kept the chronological 80/10/10 split; the final tail remained untouched for training and calibration.
+
+**Results:** joint-global scored **2.14435 ± 0.01046 nats/byte**, versus **2.22437 ± 0.01698** for parameter-matched GRU21, a paired gain of **0.08002 ± 0.01363** (lower NLL on 3/3 seeds). It beat joint-no-memory by **0.01359 ± 0.01442** (3/3), with paired gains `[0.00164, 0.02960, 0.00952]`; the external bank's incremental benefit is small. The four-gram mixture remained far ahead at **1.48763 ± 0.00185**. Against matched GRU, the primary NLL screen passed; this is a narrow held-out-loss result, not a readable-generation gate.
+
+**Longer-budget comparison:** relative to same-seed 500-update models, joint-global NLL fell **0.43111 ± 0.03600**. The same reduction was **0.50319 ± 0.04708** for GRU21, **0.42144 ± 0.03147** for joint-no-memory, and only **0.04767 ± 0.00458** for the four-gram mixture. Thus more optimization improves the learned models, but the associative route did not have the largest paired reduction.
+
+**Generation and cost:** Frankenstein samples remained garbled; joint-global's distinct-bigram ratio fell **0.03838 ± 0.02352** and repeated-fourgram fraction rose **0.07030 ± 0.01354** versus paired 500-update samples. The model used 14,081 parameters and a 385,920-byte global bank; training took **144.01 s/seed** versus **113.15 s** for GRU21. Test inference was 0.49 s versus 0.43 s. No efficiency or working-generation improvement is established. The V34 bank is a learned latent next-byte association, not BRN/EDRN relational state.
+
+**Decision:** retain V31–V34 as a reproducible but weak byte-prediction branch; do not continue bank-density tuning or call it a breakthrough. Resume the open BRN/EDRN language path. The explicit M13 compositional value/query-transfer gate is still marked pending, while M10's planned natural-document-context-to-prose experiment was never completed; check existing artifacts before selecting the next protocol. Keep the language roadmap at **41.5% complete / 58.5% remaining**.
+
+Report: `experiments/milestone_08/M09-LEARNED-ASSOCIATIVE-BYTE-LM-V01V34-FRANKENSTEIN-LONG-BUDGET_20261213_135153.md`; raw JSON, plot, and config use the same V34 stem (config `experiment_configs/m09_learned_associative_byte_lm_v01v34_frankenstein_long_budget.json`).
+
+Artifacts:
+
+- V31 screen: corrected report `experiments/milestone_08/M09-LEARNED-ASSOCIATIVE-BYTE-LM-V01_20261213_122301_DIAGNOSTIC_CORRECTED.md`; config `experiment_configs/m09_learned_associative_byte_lm_v01.json`; corrected raw and diagnostic in `results/raw/` with the `...20261213_122301_DIAGNOSTIC_CORRECTED` stem.
+- V31R1: `experiments/milestone_08/M09-LEARNED-ASSOCIATIVE-BYTE-LM-V01R1-FRESH-SEEDS_20261213_124533.md`; config `experiment_configs/m09_learned_associative_byte_lm_v01r1_fresh_seeds.json`.
+- V31 architecture: `architectures/experimental/learned_associative_byte_lm_v01.md`; runner `scripts/run_m09_learned_associative_byte_lm_v01.py`.
+- V31R2: `experiments/milestone_08/M09-LEARNED-ASSOCIATIVE-BYTE-LM-V01R2-FRANKENSTEIN_20261213_130016.md`; config `experiment_configs/m09_learned_associative_byte_lm_v01r2_frankenstein.json`.
+
 ## V27: correlation, revision, and capacity screen
 
 **Question:** do covariance-aware delta writes preserve associations under correlated keys and revisions?
@@ -33,7 +107,39 @@
 
 ## Next experiment
 
-V31 should jointly train the address representation with the memory objective. Compare frozen GRU keys, a trainable low-rank key projection, and jointly learned memory on the same chronological byte task, with GRU-only and established n-gram/nearest-neighbor controls. Require an untouched-tail NLL gain and account for parameter, compute, memory, and latency costs before any generation follow-up.
+V34 is complete. The first follow-up, M13 raw-byte payload V01, is now implemented and run; see the result below. Next work is to replace its perfect regex parser with a learned text interface while preserving raw payloads, then evaluate BRN/EDRN update behavior under held-out spellings. M10 natural-document-context-to-prose remains the integration target. Do not change the language roadmap score for the synthetic payload diagnostic.
+
+## 2026-12-14 — M13 BRN byte-payload V01
+
+**Question:** can memory return an observed value spelling that was never present in the fixed categorical decoder vocabulary, and how does confirmation compare with last-write under isolated noise?
+
+**Protocol:** five paired seeds `[73101, 73107, 73113, 73119, 73129]`; 48 relation slots per seed; 16 training spellings and 16 unseen combinations of seen morphemes; three templated fact forms; 20% two-confirmation revisions and 10% isolated conflicting writes. A matched template regex extracted `(slot, raw value bytes)`. Compared a fixed-ID table, payload last-write, and payload memory requiring two agreeing observations to commit a changed value. No decoder was trained; output was literal retrieval/copy.
+
+**Results:** regex extraction exactness was 100% on these generated templates. For unseen combinations, fixed-ID exact output was **0.0% ± 0.0%**, payload last-write **90.8% ± 3.5%**, and two-confirmation payload memory **100.0% ± 0.0%** across seed-level slot accuracy. For seen values, the corresponding results were 100.0%, 92.5% ± 3.5%, and 100.0%. The two-confirmation route rejected the injected isolated bad writes and committed the designed paired revisions. Estimated payload state averaged 734 B for last-write and 793 B for confirmation.
+
+**Interpretation:** supports the raw-byte memory interface over a fixed ID-to-spelling table and demonstrates the expected revision/noise tradeoff in this controlled stream. It does **not** show learned parsing, semantic composition, neural BRN superiority, or language generation: the exact answer string is copied from the source fact using a perfect template-specific extractor. Keep roadmap at **41.5% / 58.5% remaining**.
+
+**Artifacts:** report `experiments/milestone_08/M13-BRN-BYTE-PAYLOAD-V01_20261214_003518.md`; raw `results/raw/M13-BRN-BYTE-PAYLOAD-V01_20261214_003518.json`; plot `results/plots/M13-BRN-BYTE-PAYLOAD-V01_20261214_003518.svg`; runner `scripts/run_m13_brn_byte_payload_v01.py`.
+
+**Next experiment:** V02 should swap the template regex for the existing learned parser and stress unseen value strings and held-out wording, while the memory stores raw spans. Report parser key accuracy, span accuracy, retrieval accuracy, payload exactness, revisions/noise, state, and runtime separately. Keep fixed-ID BRN, last-write payload, confirmation payload, and direct-span oracle. If the parser cannot extract unseen spans, that is the blocker; do not credit the memory. A pass remains a controlled memory/text-interface result, after which the M10 natural-document-to-prose experiment is required.
+
+## 2026-12-14 — M13 byte-payload V02 learned-parser screen
+
+**V02 initial pooled-key screen:** three seeds found low key classification (20.1% fact / 28.5% query), zero exact value spans, and zero exact answers. This indicated a poor fit between pooled sequence classification and exact identifier extraction; it was not evidence against payload memory. Report/raw: `experiments/milestone_08/M13-BRN-BYTE-PAYLOAD-V02-LEARNED-PARSER_20261214_003916.md` and matching raw JSON.
+
+**V02R1 targeted span-pointer revision:** replaced pooled entity classification with learned start/end pointers for the textual key and value; digits in the predicted key span are decoded to the slot ID. Three seeds trained on two fact/query forms and tested on an unseen fact template plus held-out query wording. Fact/query key span accuracy reached **100%** on all seeds, but unseen value-span exactness was **0%** and end-to-end answer exactness **0%** on all seeds. Value boundaries did not transfer from `value ...` forms to the held-out `payload [...]` form. The memory cannot help because the learned extractor returns no correct unseen value string. This does not refute payload copying under accurate span extraction.
+
+The first V02R1 invocation failed before measurements due to a tuple/text handoff bug; it produced no records. The corrected runner completed and is the only measured result. Artifacts: report `experiments/milestone_08/M13-BRN-BYTE-PAYLOAD-V02R1-SPAN-PARSER_20261214_004141.md`, raw `results/raw/M13-BRN-BYTE-PAYLOAD-V02R1-SPAN-PARSER_20261214_004141.json`, plot `results/plots/M13-BRN-BYTE-PAYLOAD-V02R1-SPAN-PARSER_20261214_004141.svg`, runner `scripts/run_m13_brn_byte_payload_v02r1.py`.
+
+**Next:** do not scale the decoder. Broaden local boundary-marker augmentation and add example-level predicted span traces plus training-span accuracy before another seed block. Test held-out templates whose boundary markers are represented compositionally during training. Keep roadmap at **41.5%**; this diagnostic earns no language-model credit.
+
+**V02R2/V02R3 follow-up:** V02R2 trained on six fact layouts (rather than two), reached 100% training-span/key accuracy, and produced 21.5% ± 37.3% held-out span exactness (per-seed 0%, 64.6%, 0%). Its initial end-to-end protocol omitted writing test facts before query; report now explicitly invalidates that score. V02R3 fixes causal order and reuses the boundary-augmented parser: each held-out fact is parsed and written before its held-out query. Key extraction remained 100%; held-out span exactness **18.1% ± 31.3%** (0%, 54.2%, 0%); payload retrieval exactness **39.6% ± 12.7%**; gold exact answers **18.1% ± 31.3%**. So V01's perfect-regex ceiling is not approached by the current learned span pointer. The signal is concentrated in one seed, and overall the predeclared quality goal fails. Artifacts: `experiments/milestone_08/M13-BRN-BYTE-PAYLOAD-V02R3-CAUSAL-ORDER_20261214_111518.md`, matching raw JSON and SVG in `results/raw/` and `results/plots/`, runner `scripts/run_m13_brn_byte_payload_v02r3.py`.
+
+**Next:** replace independent start/end selection with a per-byte BIO/span-tagging head and add error examples; current test suggests boundary positional generalization remains weak despite training augmentation. Keep this as a parser research problem and do not claim a language-model gain.
+
+## 2026-12-14 — M13 byte-payload V02R2 boundary augmentation
+
+Six fact layouts were used to train key/value span pointers; one distinct layout composed familiar boundary markers for evaluation. On three seeds, training key and value span accuracy were 100%, and fact/query key accuracy was 100%. Held-out value-span exactness averaged **21.5% ± 37.3%** (per-seed 0%, 64.6%, 0%). This is a modest, unstable span-generalization signal, not a pass. **Protocol caveat:** the runner wrote seen training values to memory, then evaluated different unseen values without first writing those test facts; its 0% end-to-end score is therefore not a valid retrieval measure and must not be interpreted as such. Preserve V02R2 as a parser-only diagnostic; the report has this caveat and no end-to-end claim should be used. Next version must first feed the held-out fact through the learned parser and memory update, then issue the held-out query, recording span error and retrieved answer separately. The ideal fixed-ID 0% reference remains an analytic OOV ceiling, not a measured learned baseline. Roadmap remains **41.5%**.
 
 ---
 

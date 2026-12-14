@@ -1,0 +1,2105 @@
+{
+  "experiment_id": "M09-LEARNED-ASSOCIATIVE-BYTE-LM-V01V34-FRANKENSTEIN-LONG-BUDGET",
+  "timestamp": "20261213_135153",
+  "config": {
+    "experiment_id": "M09-LEARNED-ASSOCIATIVE-BYTE-LM-V01V34-FRANKENSTEIN-LONG-BUDGET",
+    "corpus_name": "Frankenstein",
+    "dataset": "datasets/generated/frankenstein_byte/frankenstein.txt",
+    "split": "chronological 80/10/10: train, calibration, untouched test",
+    "seeds": [
+      29301,
+      29307,
+      29317
+    ],
+    "comparison_source_raw": "results/raw/M09-LEARNED-ASSOCIATIVE-BYTE-LM-V01R2-FRANKENSTEIN_20261213_130016.json",
+    "context_length": 128,
+    "batch_size": 16,
+    "pretrain_steps": 250,
+    "memory_steps": 1750,
+    "matched_gru_steps": 2000,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "gradient_clip": 1.0,
+    "base_hidden_size": 20,
+    "matched_gru_hidden_size": 21,
+    "key_dim": 16,
+    "top_k": 16,
+    "logit_scale": 10.0,
+    "gate_width": 16,
+    "memory_write_stride": 64,
+    "evaluation_stride": 16,
+    "inference_batch_size": 128,
+    "ngram_order": 4,
+    "memory_scale_grid": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.25,
+      1.5,
+      2.0
+    ],
+    "ngram_mix_grid": [
+      0.0,
+      0.25,
+      0.5,
+      0.7,
+      0.85,
+      0.93,
+      1.0
+    ],
+    "cpu_threads": 4,
+    "generation": {
+      "prompt": "Chapter 1",
+      "new_bytes": 512,
+      "temperature": 0.8
+    },
+    "primary_hypothesis": "A 2,000-update budget reproduces the V33 improvement in untouched-tail NLL over equal-step GRUs on Frankenstein and improves generated-text structure versus the paired 500-update model.",
+    "primary_candidate": "joint_global",
+    "decision_rule": "Screening rule: require joint_global to improve test NLL by at least 0.02 nats/byte over both 2,000-update GRU controls on at least two of three paired seeds, with no more than 1 percentage point mean byte-accuracy loss. Compare generation samples and descriptive diagnostics against the same-seed 500-update source; diagnostics are not validated fluency metrics.",
+    "primary_min_seed_wins": 2,
+    "primary_nll_margin": 0.02,
+    "primary_max_accuracy_loss": 0.01,
+    "controls": [
+      "GRU20_250: shared pretrained byte-GRU checkpoint after 250 updates",
+      "GRU20_2000: same-width GRU trained for 2,000 updates total",
+      "GRU21_2000: parameter-matched plain GRU control trained for 2,000 updates",
+      "frozen_global: train address/query/gate while freezing the pretrained recurrent representation",
+      "joint_global: train the recurrent model and address/memory path together",
+      "compact 4-to-1-byte training-only n-gram backoff calibrated on the middle split",
+      "V31R2 same-seed 500-update raw results and generated samples for paired budget comparison"
+    ],
+    "notes": [
+      "Uses the first three exact V31R2 seeds so 500 vs 2,000 updates can be compared within seed; training batches share the same random prefix.",
+      "All models train only on the first 80%; calibration uses the middle 10%, and the final 10% is untouched test.",
+      "The 2,000-update setting gives the joint candidate 250 pretraining updates plus 1,750 associative-objective updates. GRU controls receive 2,000 updates.",
+      "Text diagnostics are basic character-level descriptors; they cannot establish coherence or human-rated quality.",
+      "The strong n-gram baseline remains an established non-neural control. No architecture novelty claim is made."
+    ],
+    "config_file": "experiment_configs/m09_learned_associative_byte_lm_v01v34_frankenstein_long_budget.json",
+    "run_stamp": "20261213_135153"
+  },
+  "comparison_source_raw": "results/raw/M09-LEARNED-ASSOCIATIVE-BYTE-LM-V01R2-FRANKENSTEIN_20261213_130016.json",
+  "dataset": {
+    "path": "datasets/generated/frankenstein_byte/frankenstein.txt",
+    "bytes": 428891,
+    "train_bytes": 343112,
+    "calibration_bytes": 42889,
+    "test_bytes": 42890,
+    "sha256": "8e0c6ed6579d5ea0d1844d0e20a3ec6fadbed48e54ef93291dfadceb2f1f8069"
+  },
+  "environment": {
+    "python": "3.11.18",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.4.6",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "cpu_threads": 4,
+    "device": "CPU",
+    "cuda_available": false,
+    "process_rss_bytes": 322867200,
+    "peak_rss_observed_bytes": 432685056,
+    "elapsed_seconds": 1313.8299174999993,
+    "ngram_index_rss_delta_bytes": 8445952
+  },
+  "runs": [
+    {
+      "seed": 29301,
+      "train_bytes": 343112,
+      "calibration_positions": 2673,
+      "test_positions": 2673,
+      "memory_write_entries": 5360,
+      "train_steps": {
+        "pretrain": 250,
+        "memory": 1750,
+        "matched_gru": 2000
+      },
+      "training_seconds": {
+        "pretrain": 15.342837100004544,
+        "gru20_extra": 100.3966686000058,
+        "gru21_total": 114.7675978000043,
+        "frozen_adapter": 40.300441300001694,
+        "joint_memory": 117.91112209999119
+      },
+      "routes": {
+        "gru20_250": {
+          "calibration": {
+            "nll": 2.871570587158203,
+            "accuracy": 0.22334454953670502
+          },
+          "test": {
+            "nll": 2.9449145793914795,
+            "accuracy": 0.19940142333507538
+          },
+          "parameters": 13056,
+          "train_seconds": 15.342837100004544,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "gru20_2000": {
+          "calibration": {
+            "nll": 2.103654146194458,
+            "accuracy": 0.39281705021858215
+          },
+          "test": {
+            "nll": 2.2228071689605713,
+            "accuracy": 0.3527871370315552
+          },
+          "parameters": 13056,
+          "train_seconds": 115.73950570001034,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "gru21_2000": {
+          "calibration": {
+            "nll": 2.0847723484039307,
+            "accuracy": 0.40441450476646423
+          },
+          "test": {
+            "nll": 2.240821599960327,
+            "accuracy": 0.3400673270225525
+          },
+          "parameters": 13822,
+          "train_seconds": 114.7675978000043,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "frozen_none": {
+          "calibration": {
+            "nll": 2.871570587158203,
+            "accuracy": 0.22334454953670502
+          },
+          "test": {
+            "nll": 2.9449145793914795,
+            "accuracy": 0.19940142333507538
+          },
+          "parameters": 14081,
+          "train_seconds": 55.64327840000624,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "frozen_global": {
+          "calibration": {
+            "nll": 2.643007516860962
+          },
+          "test": {
+            "nll": 2.7255775928497314,
+            "accuracy": 0.2457912415266037,
+            "mean_gate": 0.32374995946884155,
+            "retrieval_top1_accuracy": 0.2132435441017151
+          },
+          "scale_multiplier": 0.75,
+          "scale_grid": [
+            {
+              "scale": 0.0,
+              "nll": 2.871570587158203
+            },
+            {
+              "scale": 0.25,
+              "nll": 2.7293624877929688
+            },
+            {
+              "scale": 0.5,
+              "nll": 2.6681647300720215
+            },
+            {
+              "scale": 0.75,
+              "nll": 2.643007516860962
+            },
+            {
+              "scale": 1.0,
+              "nll": 2.6474721431732178
+            },
+            {
+              "scale": 1.25,
+              "nll": 2.7334251403808594
+            },
+            {
+              "scale": 1.5,
+              "nll": 3.1558995246887207
+            },
+            {
+              "scale": 2.0,
+              "nll": 4.07512092590332
+            }
+          ],
+          "parameters": 14081,
+          "train_seconds": 55.64327840000624,
+          "index_build_seconds": 0.8477502000168897,
+          "index_entries": 5360,
+          "memory_state_bytes": 385920,
+          "mean_gate": 0.32374995946884155,
+          "gate_sd": 0.1455858200788498
+        },
+        "frozen_local": {
+          "calibration": {
+            "nll": 2.7106823921203613
+          },
+          "test": {
+            "nll": 2.7893645763397217,
+            "accuracy": 0.22858211398124695,
+            "mean_gate": 0.325923889875412
+          },
+          "scale_multiplier": 1.0,
+          "scale_grid": [
+            {
+              "scale": 0.0,
+              "nll": 2.871570587158203
+            },
+            {
+              "scale": 0.25,
+              "nll": 2.793506622314453
+            },
+            {
+              "scale": 0.5,
+              "nll": 2.749115467071533
+            },
+            {
+              "scale": 0.75,
+              "nll": 2.7228031158447266
+            },
+            {
+              "scale": 1.0,
+              "nll": 2.7106823921203613
+            },
+            {
+              "scale": 1.25,
+              "nll": 2.7147159576416016
+            },
+            {
+              "scale": 1.5,
+              "nll": 2.760348081588745
+            },
+            {
+              "scale": 2.0,
+              "nll": 3.205325126647949
+            }
+          ],
+          "parameters": 14081,
+          "train_seconds": 55.64327840000624,
+          "memory_state_bytes": 9216,
+          "mean_gate": 0.325923889875412
+        },
+        "joint_none": {
+          "calibration": {
+            "nll": 2.0530266761779785,
+            "accuracy": 0.4002992808818817
+          },
+          "test": {
+            "nll": 2.157304048538208,
+            "accuracy": 0.36326226592063904
+          },
+          "parameters": 14081,
+          "train_seconds": 133.25395919999573,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "joint_global": {
+          "calibration": {
+            "nll": 2.0526504516601562
+          },
+          "test": {
+            "nll": 2.155665636062622,
+            "accuracy": 0.36326226592063904,
+            "mean_gate": 0.009378504939377308,
+            "retrieval_top1_accuracy": 0.1690983921289444
+          },
+          "scale_multiplier": 2.0,
+          "scale_grid": [
+            {
+              "scale": 0.0,
+              "nll": 2.0530266761779785
+            },
+            {
+              "scale": 0.25,
+              "nll": 2.052927017211914
+            },
+            {
+              "scale": 0.5,
+              "nll": 2.0528464317321777
+            },
+            {
+              "scale": 0.75,
+              "nll": 2.0527822971343994
+            },
+            {
+              "scale": 1.0,
+              "nll": 2.052732229232788
+            },
+            {
+              "scale": 1.25,
+              "nll": 2.0526950359344482
+            },
+            {
+              "scale": 1.5,
+              "nll": 2.0526700019836426
+            },
+            {
+              "scale": 2.0,
+              "nll": 2.0526504516601562
+            }
+          ],
+          "parameters": 14081,
+          "train_seconds": 133.25395919999573,
+          "index_build_seconds": 0.8079794000077527,
+          "index_entries": 5360,
+          "memory_state_bytes": 385920,
+          "mean_gate": 0.009378504939377308,
+          "gate_sd": 0.004668896552175283
+        },
+        "joint_local": {
+          "calibration": {
+            "nll": 2.0530238151550293
+          },
+          "test": {
+            "nll": 2.1571099758148193,
+            "accuracy": 0.36326226592063904,
+            "mean_gate": 0.0012211580760776997
+          },
+          "scale_multiplier": 0.25,
+          "scale_grid": [
+            {
+              "scale": 0.0,
+              "nll": 2.0530266761779785
+            },
+            {
+              "scale": 0.25,
+              "nll": 2.0530238151550293
+            },
+            {
+              "scale": 0.5,
+              "nll": 2.053039312362671
+            },
+            {
+              "scale": 0.75,
+              "nll": 2.0530712604522705
+            },
+            {
+              "scale": 1.0,
+              "nll": 2.0531177520751953
+            },
+            {
+              "scale": 1.25,
+              "nll": 2.0531773567199707
+            },
+            {
+              "scale": 1.5,
+              "nll": 2.053248882293701
+            },
+            {
+              "scale": 2.0,
+              "nll": 2.0534253120422363
+            }
+          ],
+          "parameters": 14081,
+          "train_seconds": 133.25395919999573,
+          "memory_state_bytes": 9216,
+          "mean_gate": 0.0012211580760776997
+        },
+        "ngram_backoff_mix": {
+          "calibration": {
+            "nll": 1.414726734161377,
+            "accuracy": 0.5783763527870178,
+            "alpha": 0.85,
+            "retrieval_top1_accuracy": 0.5783763527870178
+          },
+          "test": {
+            "nll": 1.4861152172088623,
+            "accuracy": 0.5596708059310913,
+            "alpha": 0.85,
+            "retrieval_top1_accuracy": 0.5604190230369568,
+            "mean_gate": 0.85
+          },
+          "alpha": 0.85,
+          "parameters": 13056,
+          "train_seconds": 115.73950570001034,
+          "index_build_seconds": 1.8234291000117082,
+          "index_entries": 343108,
+          "memory_state_bytes": 1503046
+        }
+      },
+      "inference_seconds": {
+        "gru20_250": 0.3914267999934964,
+        "gru20_2000": 0.3492841999977827,
+        "gru21_2000": 0.4322501000133343,
+        "frozen_none": 0.32851550000486895,
+        "frozen_global": 0.4046675999998115,
+        "frozen_local": 1.1532185999967624,
+        "joint_none": 0.330592299986165,
+        "joint_global": 0.42894549999618903,
+        "joint_local": 1.0944730000046548,
+        "ngram_backoff_mix": 0.41180589998839423
+      },
+      "memory_banks": {
+        "frozen": {
+          "entries": 5360,
+          "estimated_bytes": 385920,
+          "build_seconds": 0.8477502000168897
+        },
+        "joint": {
+          "entries": 5360,
+          "estimated_bytes": 385920,
+          "build_seconds": 0.8079794000077527
+        }
+      },
+      "ngram_index": {
+        "entries": 343108,
+        "estimated_bytes": 1503046,
+        "build_seconds": 1.8234291000117082
+      },
+      "paired_differences": {
+        "joint_global": {
+          "minus_gru20_2000_nll": {
+            "mean": -0.06714153289794922,
+            "sd": 0.0,
+            "per_seed": [
+              -0.06714153289794922
+            ],
+            "wins": 1
+          },
+          "minus_gru21_2000_nll": {
+            "mean": -0.08515596389770508,
+            "sd": 0.0,
+            "per_seed": [
+              -0.08515596389770508
+            ],
+            "wins": 1
+          }
+        },
+        "joint_local": {
+          "minus_gru20_2000_nll": {
+            "mean": -0.06569719314575195,
+            "sd": 0.0,
+            "per_seed": [
+              -0.06569719314575195
+            ],
+            "wins": 1
+          },
+          "minus_gru21_2000_nll": {
+            "mean": -0.08371162414550781,
+            "sd": 0.0,
+            "per_seed": [
+              -0.08371162414550781
+            ],
+            "wins": 1
+          }
+        },
+        "frozen_global": {
+          "minus_gru20_2000_nll": {
+            "mean": 0.5027704238891602,
+            "sd": 0.0,
+            "per_seed": [
+              0.5027704238891602
+            ],
+            "wins": 0
+          },
+          "minus_gru21_2000_nll": {
+            "mean": 0.4847559928894043,
+            "sd": 0.0,
+            "per_seed": [
+              0.4847559928894043
+            ],
+            "wins": 0
+          }
+        },
+        "frozen_local": {
+          "minus_gru20_2000_nll": {
+            "mean": 0.5665574073791504,
+            "sd": 0.0,
+            "per_seed": [
+              0.5665574073791504
+            ],
+            "wins": 0
+          },
+          "minus_gru21_2000_nll": {
+            "mean": 0.5485429763793945,
+            "sd": 0.0,
+            "per_seed": [
+              0.5485429763793945
+            ],
+            "wins": 0
+          }
+        },
+        "ngram_backoff_mix": {
+          "minus_gru20_2000_nll": {
+            "mean": -0.736691951751709,
+            "sd": 0.0,
+            "per_seed": [
+              -0.736691951751709
+            ],
+            "wins": 1
+          },
+          "minus_gru21_2000_nll": {
+            "mean": -0.7547063827514648,
+            "sd": 0.0,
+            "per_seed": [
+              -0.7547063827514648
+            ],
+            "wins": 1
+          }
+        }
+      },
+      "samples": {
+        "gru20_2000": "��ind heind heir cural oftindueon veed al, thounderntis\r\nthan wreent me prame plofel thoung peat ey thon\r\nattted thpsy, I\r\nhive a and aste coucthinas fcofrat thes the my and the soulacey ins beat me zors the stes thaanf my fith kerithimes sturons parilceis and of ik ood and a, gat of horat\r\njeed ing\r\nanglared abs hastee rebelind orste hechind?\r\n\r\nand nof sentor con of thathe mat of the and in; pas the anat the and I peerstent sar shased. I gre of cof cean wreerrteintisurbert of here fus and mind\r\nforleat tu",
+        "joint_local": "�“Nastine w\r\n\r\ncut lery in ano the dasatet I ans\r\nto attt um reto wed pramed fore the band eonce the ard thas soups I dan my to and aste corcthinastectorang my fre sould thich shalang yousture to of the presteu thaanf anguince apiter thesturons parilcence welage it of ants the to for of com the sore to andifabs bestee me glind or the actine?\r\n\r\n“Med to nhor corver thathe mat of the pratiou pas the anat of coud stpee stainds of faled. I gre of comice nibreterteintisurbore in thiendulraded wat\r\nfor coud u",
+        "joint_global": "�“Nastine w\r\n\r\ncut lery in ano the dasatet I ans\r\nto attt um reto wed pramed fore the band eonce the ard thas soups I dan my to and aste corcthinastectorang my fre sould thich shalang yousture to of the presteu thaanf anguince apiter thesturons parilcence welage it of ants the to for of com the sore to andifabs bestee me glind or the actine?\r\n\r\n“Med to nhor corver thathe mat of the pratiou pas the anat of coud stpee stainds of faled. I gre of comice nibreterteintisurbore in thiendulraded wat\r\nfor vaed u",
+        "ngram_backoff_mix": "2\r\n Chaggar. It was allow me anothere I am to peasantly\r\ntwould not the present she was a mixed with to restroy thephers,\r\nher. Justing which cloud.\r\n\r\nWhile to secretly dear of sever by instruction of th pleased that full of his with my deter, shallies of a corrence of any\r\nher to the care me, guilt, I laying babe fall my still be the schangered and ever, and accordings the mate\r\nexpresention permine and from and I peristine sight sledge. The old mak fog. We return\r\nsurprison, but not task in the subjectuu"
+      },
+      "generation_diagnostics_first_240_chars": {
+        "gru20_2000": {
+          "replacement_fraction": 0.008333333333333333,
+          "alphabetic_fraction": 0.7958333333333333,
+          "whitespace_fraction": 0.1875,
+          "distinct_bigram_ratio": 0.502092050209205,
+          "repeated_fourgram_fraction": 0.10548523206751059
+        },
+        "joint_local": {
+          "replacement_fraction": 0.004166666666666667,
+          "alphabetic_fraction": 0.7916666666666666,
+          "whitespace_fraction": 0.2,
+          "distinct_bigram_ratio": 0.48535564853556484,
+          "repeated_fourgram_fraction": 0.08016877637130804
+        },
+        "joint_global": {
+          "replacement_fraction": 0.004166666666666667,
+          "alphabetic_fraction": 0.7916666666666666,
+          "whitespace_fraction": 0.2,
+          "distinct_bigram_ratio": 0.48535564853556484,
+          "repeated_fourgram_fraction": 0.08016877637130804
+        },
+        "ngram_backoff_mix": {
+          "replacement_fraction": 0.0,
+          "alphabetic_fraction": 0.7666666666666667,
+          "whitespace_fraction": 0.2125,
+          "distinct_bigram_ratio": 0.5564853556485355,
+          "repeated_fourgram_fraction": 0.05063291139240511
+        }
+      },
+      "peak_rss_bytes": 432685056,
+      "parameters": {
+        "gru20": 13056,
+        "gru21": 13822,
+        "frozen_memory_model": 14081,
+        "joint_memory_model": 14081
+      }
+    },
+    {
+      "seed": 29307,
+      "train_bytes": 343112,
+      "calibration_positions": 2673,
+      "test_positions": 2673,
+      "memory_write_entries": 5360,
+      "train_steps": {
+        "pretrain": 250,
+        "memory": 1750,
+        "matched_gru": 2000
+      },
+      "training_seconds": {
+        "pretrain": 20.388570799987065,
+        "gru20_extra": 90.20216570000048,
+        "gru21_total": 103.84886230001575,
+        "frozen_adapter": 36.58039009998902,
+        "joint_memory": 121.6410826999927
+      },
+      "routes": {
+        "gru20_250": {
+          "calibration": {
+            "nll": 2.934619188308716,
+            "accuracy": 0.18032173812389374
+          },
+          "test": {
+            "nll": 2.9986412525177,
+            "accuracy": 0.17246539890766144
+          },
+          "parameters": 13056,
+          "train_seconds": 20.388570799987065,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "gru20_2000": {
+          "calibration": {
+            "nll": 2.106581687927246,
+            "accuracy": 0.39169472455978394
+          },
+          "test": {
+            "nll": 2.228512763977051,
+            "accuracy": 0.3404414653778076
+          },
+          "parameters": 13056,
+          "train_seconds": 110.59073649998754,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "gru21_2000": {
+          "calibration": {
+            "nll": 2.082129955291748,
+            "accuracy": 0.39094650745391846
+          },
+          "test": {
+            "nll": 2.225376844406128,
+            "accuracy": 0.34455668926239014
+          },
+          "parameters": 13822,
+          "train_seconds": 103.84886230001575,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "frozen_none": {
+          "calibration": {
+            "nll": 2.934619188308716,
+            "accuracy": 0.18032173812389374
+          },
+          "test": {
+            "nll": 2.9986412525177,
+            "accuracy": 0.17246539890766144
+          },
+          "parameters": 14081,
+          "train_seconds": 56.96896089997608,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "frozen_global": {
+          "calibration": {
+            "nll": 2.833399534225464
+          },
+          "test": {
+            "nll": 2.9057676792144775,
+            "accuracy": 0.18106995522975922,
+            "mean_gate": 0.2226077914237976,
+            "retrieval_top1_accuracy": 0.1032547727227211
+          },
+          "scale_multiplier": 1.0,
+          "scale_grid": [
+            {
+              "scale": 0.0,
+              "nll": 2.934619188308716
+            },
+            {
+              "scale": 0.25,
+              "nll": 2.878533124923706
+            },
+            {
+              "scale": 0.5,
+              "nll": 2.8509700298309326
+            },
+            {
+              "scale": 0.75,
+              "nll": 2.8364672660827637
+            },
+            {
+              "scale": 1.0,
+              "nll": 2.833399534225464
+            },
+            {
+              "scale": 1.25,
+              "nll": 2.8699169158935547
+            },
+            {
+              "scale": 1.5,
+              "nll": 2.903548002243042
+            },
+            {
+              "scale": 2.0,
+              "nll": 3.031608819961548
+            }
+          ],
+          "parameters": 14081,
+          "train_seconds": 56.96896089997608,
+          "index_build_seconds": 0.9114191000116989,
+          "index_entries": 5360,
+          "memory_state_bytes": 385920,
+          "mean_gate": 0.2226077914237976,
+          "gate_sd": 0.17105521261692047
+        },
+        "frozen_local": {
+          "calibration": {
+            "nll": 2.852870464324951
+          },
+          "test": {
+            "nll": 2.9138641357421875,
+            "accuracy": 0.17919939756393433,
+            "mean_gate": 0.1710013747215271
+          },
+          "scale_multiplier": 1.0,
+          "scale_grid": [
+            {
+              "scale": 0.0,
+              "nll": 2.934619188308716
+            },
+            {
+              "scale": 0.25,
+              "nll": 2.8973190784454346
+            },
+            {
+              "scale": 0.5,
+              "nll": 2.875979423522949
+            },
+            {
+              "scale": 0.75,
+              "nll": 2.861751079559326
+            },
+            {
+              "scale": 1.0,
+              "nll": 2.852870464324951
+            },
+            {
+              "scale": 1.25,
+              "nll": 2.8669304847717285
+            },
+            {
+              "scale": 1.5,
+              "nll": 2.8877272605895996
+            },
+            {
+              "scale": 2.0,
+              "nll": 2.9258763790130615
+            }
+          ],
+          "parameters": 14081,
+          "train_seconds": 56.96896089997608,
+          "memory_state_bytes": 9216,
+          "mean_gate": 0.1710013747215271
+        },
+        "joint_none": {
+          "calibration": {
+            "nll": 2.0419631004333496,
+            "accuracy": 0.41040030121803284
+          },
+          "test": {
+            "nll": 2.164638042449951,
+            "accuracy": 0.37710437178611755
+          },
+          "parameters": 14081,
+          "train_seconds": 142.02965349997976,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "joint_global": {
+          "calibration": {
+            "nll": 2.010019540786743
+          },
+          "test": {
+            "nll": 2.1350345611572266,
+            "accuracy": 0.3823419511318207,
+            "mean_gate": 0.031496938318014145,
+            "retrieval_top1_accuracy": 0.18144406378269196
+          },
+          "scale_multiplier": 1.5,
+          "scale_grid": [
+            {
+              "scale": 0.0,
+              "nll": 2.0419631004333496
+            },
+            {
+              "scale": 0.25,
+              "nll": 2.021252155303955
+            },
+            {
+              "scale": 0.5,
+              "nll": 2.016225814819336
+            },
+            {
+              "scale": 0.75,
+              "nll": 2.0133886337280273
+            },
+            {
+              "scale": 1.0,
+              "nll": 2.011625289916992
+            },
+            {
+              "scale": 1.25,
+              "nll": 2.010554075241089
+            },
+            {
+              "scale": 1.5,
+              "nll": 2.010019540786743
+            },
+            {
+              "scale": 2.0,
+              "nll": 2.0104079246520996
+            }
+          ],
+          "parameters": 14081,
+          "train_seconds": 142.02965349997976,
+          "index_build_seconds": 0.9884670999890659,
+          "index_entries": 5360,
+          "memory_state_bytes": 385920,
+          "mean_gate": 0.031496938318014145,
+          "gate_sd": 0.05407857522368431
+        },
+        "joint_local": {
+          "calibration": {
+            "nll": 2.018813371658325
+          },
+          "test": {
+            "nll": 2.141603469848633,
+            "accuracy": 0.3797231614589691,
+            "mean_gate": 0.025088418275117874
+          },
+          "scale_multiplier": 1.25,
+          "scale_grid": [
+            {
+              "scale": 0.0,
+              "nll": 2.0419631004333496
+            },
+            {
+              "scale": 0.25,
+              "nll": 2.0254952907562256
+            },
+            {
+              "scale": 0.5,
+              "nll": 2.021716356277466
+            },
+            {
+              "scale": 0.75,
+              "nll": 2.0198991298675537
+            },
+            {
+              "scale": 1.0,
+              "nll": 2.019044876098633
+            },
+            {
+              "scale": 1.25,
+              "nll": 2.018813371658325
+            },
+            {
+              "scale": 1.5,
+              "nll": 2.0190513134002686
+            },
+            {
+              "scale": 2.0,
+              "nll": 2.020841598510742
+            }
+          ],
+          "parameters": 14081,
+          "train_seconds": 142.02965349997976,
+          "memory_state_bytes": 9216,
+          "mean_gate": 0.025088418275117874
+        },
+        "ngram_backoff_mix": {
+          "calibration": {
+            "nll": 1.416285514831543,
+            "accuracy": 0.5794987082481384,
+            "alpha": 0.85,
+            "retrieval_top1_accuracy": 0.5783763527870178
+          },
+          "test": {
+            "nll": 1.487090826034546,
+            "accuracy": 0.5615413188934326,
+            "alpha": 0.85,
+            "retrieval_top1_accuracy": 0.5604190230369568,
+            "mean_gate": 0.85
+          },
+          "alpha": 0.85,
+          "parameters": 13056,
+          "train_seconds": 110.59073649998754,
+          "index_build_seconds": 1.8234291000117082,
+          "index_entries": 343108,
+          "memory_state_bytes": 1503046
+        }
+      },
+      "inference_seconds": {
+        "gru20_250": 0.48068909998983145,
+        "gru20_2000": 0.576786700024968,
+        "gru21_2000": 0.43548569999984466,
+        "frozen_none": 0.41474470001412556,
+        "frozen_global": 0.4642273000208661,
+        "frozen_local": 1.4137623000133317,
+        "joint_none": 0.40053910002461635,
+        "joint_global": 0.4822969000088051,
+        "joint_local": 1.3209844999946654,
+        "ngram_backoff_mix": 0.687162200018065
+      },
+      "memory_banks": {
+        "frozen": {
+          "entries": 5360,
+          "estimated_bytes": 385920,
+          "build_seconds": 0.9114191000116989
+        },
+        "joint": {
+          "entries": 5360,
+          "estimated_bytes": 385920,
+          "build_seconds": 0.9884670999890659
+        }
+      },
+      "ngram_index": {
+        "entries": 343108,
+        "estimated_bytes": 1503046,
+        "build_seconds": 1.8234291000117082
+      },
+      "paired_differences": {
+        "joint_global": {
+          "minus_gru20_2000_nll": {
+            "mean": -0.09347820281982422,
+            "sd": 0.0,
+            "per_seed": [
+              -0.09347820281982422
+            ],
+            "wins": 1
+          },
+          "minus_gru21_2000_nll": {
+            "mean": -0.09034228324890137,
+            "sd": 0.0,
+            "per_seed": [
+              -0.09034228324890137
+            ],
+            "wins": 1
+          }
+        },
+        "joint_local": {
+          "minus_gru20_2000_nll": {
+            "mean": -0.08690929412841797,
+            "sd": 0.0,
+            "per_seed": [
+              -0.08690929412841797
+            ],
+            "wins": 1
+          },
+          "minus_gru21_2000_nll": {
+            "mean": -0.08377337455749512,
+            "sd": 0.0,
+            "per_seed": [
+              -0.08377337455749512
+            ],
+            "wins": 1
+          }
+        },
+        "frozen_global": {
+          "minus_gru20_2000_nll": {
+            "mean": 0.6772549152374268,
+            "sd": 0.0,
+            "per_seed": [
+              0.6772549152374268
+            ],
+            "wins": 0
+          },
+          "minus_gru21_2000_nll": {
+            "mean": 0.6803908348083496,
+            "sd": 0.0,
+            "per_seed": [
+              0.6803908348083496
+            ],
+            "wins": 0
+          }
+        },
+        "frozen_local": {
+          "minus_gru20_2000_nll": {
+            "mean": 0.6853513717651367,
+            "sd": 0.0,
+            "per_seed": [
+              0.6853513717651367
+            ],
+            "wins": 0
+          },
+          "minus_gru21_2000_nll": {
+            "mean": 0.6884872913360596,
+            "sd": 0.0,
+            "per_seed": [
+              0.6884872913360596
+            ],
+            "wins": 0
+          }
+        },
+        "ngram_backoff_mix": {
+          "minus_gru20_2000_nll": {
+            "mean": -0.7414219379425049,
+            "sd": 0.0,
+            "per_seed": [
+              -0.7414219379425049
+            ],
+            "wins": 1
+          },
+          "minus_gru21_2000_nll": {
+            "mean": -0.738286018371582,
+            "sd": 0.0,
+            "per_seed": [
+              -0.738286018371582
+            ],
+            "wins": 1
+          }
+        }
+      },
+      "samples": {
+        "gru20_2000": "at and must pyext whered. “dher serso ther onkly shight byoaly hed yer the the\r\nthe buned ire if ind theut wood a wasce pors itusumy if whes wamins orc to’ed hand wher and of ont. I stigh quane to reciate kif fou fis an I he, wand by aliast hady cun in and and ist atres wat ay the ad tand mild oonce o I decorund thouin we fagne mance of and cetof move on and ond mazecert my al which wirupate\r\nwapre tint whe fast rorg in be, hand Ix the af int the domend once ferenelp if formitonticcastes bame. He bescus",
+        "joint_local": "at and my theye my waddich was my sers\r\nthery oke we in wet oalat I hy gother of\r\npleon, beagre inting the the of the sou porse tutumy of whess beres orcwes�—ang ang heril, and the. I she, manate to recianed hand he that avagn, whas bers and the the heil and a hive of the wat the cheare and my theorcat the plerund thy mange and som and of those that ove of the reate and wheng alk, put witupe yes the this the my I\r\nrorghin ber. The I hea the conat the monatercate of in  The bras I thad of seme nanas coscus",
+        "joint_global": "at and my theye my waddich was my sers\r\nthery oke we in wet oalat I hy gother fealteror, beagre inting the the of the sou porse tutumy of whess beres orcwes�—and and hagil, and the. I she, manate to recianed hand hat a was a nemes firy aliar the the heil and a hive of the wat the cheare and my theorcat the plerund thy mange and som and of those that ove of the reate and wheng alow put witupe yes the this the my I\r\nrorghin ber. The I hea this tost of to the shay, and la pase rhit a these were he. He coscus",
+        "ngram_backoff_mix": "at he housand damp in you ared my serve the conce of in thison an educed the sounds horrow\r\ncreated and ender to pure I awoke extinguished, but she seasowned the had give intered the according in\r\nthat perate; the death; and a new scenes and sound the had be country.\r\n\r\n““‘Now and at that precord for the me to the mount and smiles of my contrate of fury to me, and complete was pursuit. He as the the take my story, but I was a Christ time I shootitude to cause, and his from the ices of my heart\r\nmyself"
+      },
+      "generation_diagnostics_first_240_chars": {
+        "gru20_2000": {
+          "replacement_fraction": 0.0,
+          "alphabetic_fraction": 0.7708333333333334,
+          "whitespace_fraction": 0.20833333333333334,
+          "distinct_bigram_ratio": 0.497907949790795,
+          "repeated_fourgram_fraction": 0.05907172995780585
+        },
+        "joint_local": {
+          "replacement_fraction": 0.004166666666666667,
+          "alphabetic_fraction": 0.7625,
+          "whitespace_fraction": 0.20833333333333334,
+          "distinct_bigram_ratio": 0.46443514644351463,
+          "repeated_fourgram_fraction": 0.08438818565400841
+        },
+        "joint_global": {
+          "replacement_fraction": 0.004166666666666667,
+          "alphabetic_fraction": 0.7708333333333334,
+          "whitespace_fraction": 0.20416666666666666,
+          "distinct_bigram_ratio": 0.47280334728033474,
+          "repeated_fourgram_fraction": 0.09704641350210974
+        },
+        "ngram_backoff_mix": {
+          "replacement_fraction": 0.0,
+          "alphabetic_fraction": 0.7916666666666666,
+          "whitespace_fraction": 0.19583333333333333,
+          "distinct_bigram_ratio": 0.4895397489539749,
+          "repeated_fourgram_fraction": 0.08016877637130804
+        }
+      },
+      "peak_rss_bytes": 422035456,
+      "parameters": {
+        "gru20": 13056,
+        "gru21": 13822,
+        "frozen_memory_model": 14081,
+        "joint_memory_model": 14081
+      }
+    },
+    {
+      "seed": 29317,
+      "train_bytes": 343112,
+      "calibration_positions": 2673,
+      "test_positions": 2673,
+      "memory_write_entries": 5360,
+      "train_steps": {
+        "pretrain": 250,
+        "memory": 1750,
+        "matched_gru": 2000
+      },
+      "training_seconds": {
+        "pretrain": 31.310771999997087,
+        "gru20_extra": 139.21752299999935,
+        "gru21_total": 120.82078290000209,
+        "frozen_adapter": 48.7155122999975,
+        "joint_memory": 125.42245589999948
+      },
+      "routes": {
+        "gru20_250": {
+          "calibration": {
+            "nll": 2.9787654876708984,
+            "accuracy": 0.18630751967430115
+          },
+          "test": {
+            "nll": 3.0426199436187744,
+            "accuracy": 0.17620651423931122
+          },
+          "parameters": 13056,
+          "train_seconds": 31.310771999997087,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "gru20_2000": {
+          "calibration": {
+            "nll": 2.0915184020996094,
+            "accuracy": 0.3980546295642853
+          },
+          "test": {
+            "nll": 2.221477508544922,
+            "accuracy": 0.36139169335365295
+          },
+          "parameters": 13056,
+          "train_seconds": 170.52829499999643,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "gru21_2000": {
+          "calibration": {
+            "nll": 2.073960542678833,
+            "accuracy": 0.390198290348053
+          },
+          "test": {
+            "nll": 2.2069106101989746,
+            "accuracy": 0.33670035004615784
+          },
+          "parameters": 13822,
+          "train_seconds": 120.82078290000209,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "frozen_none": {
+          "calibration": {
+            "nll": 2.9787654876708984,
+            "accuracy": 0.18630751967430115
+          },
+          "test": {
+            "nll": 3.0426199436187744,
+            "accuracy": 0.17620651423931122
+          },
+          "parameters": 14081,
+          "train_seconds": 80.02628429999459,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "frozen_global": {
+          "calibration": {
+            "nll": 2.7404143810272217
+          },
+          "test": {
+            "nll": 2.83727765083313,
+            "accuracy": 0.23157501220703125,
+            "mean_gate": 0.2843203842639923,
+            "retrieval_top1_accuracy": 0.20800597965717316
+          },
+          "scale_multiplier": 0.75,
+          "scale_grid": [
+            {
+              "scale": 0.0,
+              "nll": 2.9787654876708984
+            },
+            {
+              "scale": 0.25,
+              "nll": 2.8322577476501465
+            },
+            {
+              "scale": 0.5,
+              "nll": 2.7674057483673096
+            },
+            {
+              "scale": 0.75,
+              "nll": 2.7404143810272217
+            },
+            {
+              "scale": 1.0,
+              "nll": 2.7495126724243164
+            },
+            {
+              "scale": 1.25,
+              "nll": 2.9638750553131104
+            },
+            {
+              "scale": 1.5,
+              "nll": 3.7924704551696777
+            },
+            {
+              "scale": 2.0,
+              "nll": 4.701196670532227
+            }
+          ],
+          "parameters": 14081,
+          "train_seconds": 80.02628429999459,
+          "index_build_seconds": 0.7891961999994237,
+          "index_entries": 5360,
+          "memory_state_bytes": 385920,
+          "mean_gate": 0.2843203842639923,
+          "gate_sd": 0.18460726737976074
+        },
+        "frozen_local": {
+          "calibration": {
+            "nll": 2.8064754009246826
+          },
+          "test": {
+            "nll": 2.8752472400665283,
+            "accuracy": 0.21960344910621643,
+            "mean_gate": 0.2827380299568176
+          },
+          "scale_multiplier": 1.0,
+          "scale_grid": [
+            {
+              "scale": 0.0,
+              "nll": 2.9787654876708984
+            },
+            {
+              "scale": 0.25,
+              "nll": 2.894702672958374
+            },
+            {
+              "scale": 0.5,
+              "nll": 2.8475394248962402
+            },
+            {
+              "scale": 0.75,
+              "nll": 2.819369077682495
+            },
+            {
+              "scale": 1.0,
+              "nll": 2.8064754009246826
+            },
+            {
+              "scale": 1.25,
+              "nll": 2.8349084854125977
+            },
+            {
+              "scale": 1.5,
+              "nll": 2.9640674591064453
+            },
+            {
+              "scale": 2.0,
+              "nll": 3.403984785079956
+            }
+          ],
+          "parameters": 14081,
+          "train_seconds": 80.02628429999459,
+          "memory_state_bytes": 9216,
+          "mean_gate": 0.2827380299568176
+        },
+        "joint_none": {
+          "calibration": {
+            "nll": 2.0321426391601562,
+            "accuracy": 0.4062850773334503
+          },
+          "test": {
+            "nll": 2.151859760284424,
+            "accuracy": 0.3714927136898041
+          },
+          "parameters": 14081,
+          "train_seconds": 156.73322789999656,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "joint_global": {
+          "calibration": {
+            "nll": 2.0235583782196045
+          },
+          "test": {
+            "nll": 2.1423373222351074,
+            "accuracy": 0.3737373650074005,
+            "mean_gate": 0.014186583459377289,
+            "retrieval_top1_accuracy": 0.17732883989810944
+          },
+          "scale_multiplier": 1.0,
+          "scale_grid": [
+            {
+              "scale": 0.0,
+              "nll": 2.0321426391601562
+            },
+            {
+              "scale": 0.25,
+              "nll": 2.026733875274658
+            },
+            {
+              "scale": 0.5,
+              "nll": 2.025029182434082
+            },
+            {
+              "scale": 0.75,
+              "nll": 2.024033784866333
+            },
+            {
+              "scale": 1.0,
+              "nll": 2.0235583782196045
+            },
+            {
+              "scale": 1.25,
+              "nll": 2.0251224040985107
+            },
+            {
+              "scale": 1.5,
+              "nll": 2.0345699787139893
+            },
+            {
+              "scale": 2.0,
+              "nll": 2.0341906547546387
+            }
+          ],
+          "parameters": 14081,
+          "train_seconds": 156.73322789999656,
+          "index_build_seconds": 0.9364896999904886,
+          "index_entries": 5360,
+          "memory_state_bytes": 385920,
+          "mean_gate": 0.014186583459377289,
+          "gate_sd": 0.05592802166938782
+        },
+        "joint_local": {
+          "calibration": {
+            "nll": 2.0217700004577637
+          },
+          "test": {
+            "nll": 2.141094446182251,
+            "accuracy": 0.374485582113266,
+            "mean_gate": 0.010088397189974785
+          },
+          "scale_multiplier": 0.75,
+          "scale_grid": [
+            {
+              "scale": 0.0,
+              "nll": 2.0321426391601562
+            },
+            {
+              "scale": 0.25,
+              "nll": 2.0240187644958496
+            },
+            {
+              "scale": 0.5,
+              "nll": 2.0224246978759766
+            },
+            {
+              "scale": 0.75,
+              "nll": 2.0217700004577637
+            },
+            {
+              "scale": 1.0,
+              "nll": 2.021801471710205
+            },
+            {
+              "scale": 1.25,
+              "nll": 2.0335519313812256
+            },
+            {
+              "scale": 1.5,
+              "nll": 2.0338823795318604
+            },
+            {
+              "scale": 2.0,
+              "nll": 2.0350818634033203
+            }
+          ],
+          "parameters": 14081,
+          "train_seconds": 156.73322789999656,
+          "memory_state_bytes": 9216,
+          "mean_gate": 0.010088397189974785
+        },
+        "ngram_backoff_mix": {
+          "calibration": {
+            "nll": 1.4146654605865479,
+            "accuracy": 0.5776281356811523,
+            "alpha": 0.85,
+            "retrieval_top1_accuracy": 0.5783763527870178
+          },
+          "test": {
+            "nll": 1.4896880388259888,
+            "accuracy": 0.5604190230369568,
+            "alpha": 0.85,
+            "retrieval_top1_accuracy": 0.5604190230369568,
+            "mean_gate": 0.85
+          },
+          "alpha": 0.85,
+          "parameters": 13056,
+          "train_seconds": 170.52829499999643,
+          "index_build_seconds": 1.8234291000117082,
+          "index_entries": 343108,
+          "memory_state_bytes": 1503046
+        }
+      },
+      "inference_seconds": {
+        "gru20_250": 0.4708029000030365,
+        "gru20_2000": 0.41818220002460293,
+        "gru21_2000": 0.41189590000431053,
+        "frozen_none": 0.41186770002241246,
+        "frozen_global": 0.47271919998456724,
+        "frozen_local": 1.4726083000132348,
+        "joint_none": 0.381844599993201,
+        "joint_global": 0.5440860000089742,
+        "joint_local": 1.601799199997913,
+        "ngram_backoff_mix": 0.5169884000206366
+      },
+      "memory_banks": {
+        "frozen": {
+          "entries": 5360,
+          "estimated_bytes": 385920,
+          "build_seconds": 0.7891961999994237
+        },
+        "joint": {
+          "entries": 5360,
+          "estimated_bytes": 385920,
+          "build_seconds": 0.9364896999904886
+        }
+      },
+      "ngram_index": {
+        "entries": 343108,
+        "estimated_bytes": 1503046,
+        "build_seconds": 1.8234291000117082
+      },
+      "paired_differences": {
+        "joint_global": {
+          "minus_gru20_2000_nll": {
+            "mean": -0.07914018630981445,
+            "sd": 0.0,
+            "per_seed": [
+              -0.07914018630981445
+            ],
+            "wins": 1
+          },
+          "minus_gru21_2000_nll": {
+            "mean": -0.06457328796386719,
+            "sd": 0.0,
+            "per_seed": [
+              -0.06457328796386719
+            ],
+            "wins": 1
+          }
+        },
+        "joint_local": {
+          "minus_gru20_2000_nll": {
+            "mean": -0.0803830623626709,
+            "sd": 0.0,
+            "per_seed": [
+              -0.0803830623626709
+            ],
+            "wins": 1
+          },
+          "minus_gru21_2000_nll": {
+            "mean": -0.06581616401672363,
+            "sd": 0.0,
+            "per_seed": [
+              -0.06581616401672363
+            ],
+            "wins": 1
+          }
+        },
+        "frozen_global": {
+          "minus_gru20_2000_nll": {
+            "mean": 0.615800142288208,
+            "sd": 0.0,
+            "per_seed": [
+              0.615800142288208
+            ],
+            "wins": 0
+          },
+          "minus_gru21_2000_nll": {
+            "mean": 0.6303670406341553,
+            "sd": 0.0,
+            "per_seed": [
+              0.6303670406341553
+            ],
+            "wins": 0
+          }
+        },
+        "frozen_local": {
+          "minus_gru20_2000_nll": {
+            "mean": 0.6537697315216064,
+            "sd": 0.0,
+            "per_seed": [
+              0.6537697315216064
+            ],
+            "wins": 0
+          },
+          "minus_gru21_2000_nll": {
+            "mean": 0.6683366298675537,
+            "sd": 0.0,
+            "per_seed": [
+              0.6683366298675537
+            ],
+            "wins": 0
+          }
+        },
+        "ngram_backoff_mix": {
+          "minus_gru20_2000_nll": {
+            "mean": -0.7317894697189331,
+            "sd": 0.0,
+            "per_seed": [
+              -0.7317894697189331
+            ],
+            "wins": 1
+          },
+          "minus_gru21_2000_nll": {
+            "mean": -0.7172225713729858,
+            "sd": 0.0,
+            "per_seed": [
+              -0.7172225713729858
+            ],
+            "wins": 1
+          }
+        }
+      },
+      "samples": {
+        "gru20_2000": "her my cungess My I f thorss a looxg I sute if mimat cor betula en the, in\r\nme her enceres int pisores\nceres fa hougred mhing hing wiss I plered withs hand wen arned day on my yore ana I saded the por anged Ntoor feebere of lore the coume fuw dosty in moming jurre in erint thilllomiang thed and on mast in hour bege te me of hot the deis yin, miuren fond whe in the ptep to mased sthe the yooren he ensert mit cor she on tom the of sares fon and praser and in of the urige nice of sithanges\r\nfand ty toeraI des\r",
+        "joint_local": "�� ams cunt as me I betto sate lioxge my the see my on in whula the not in the hel enceress otter ored cot as a hough. Buxt a his ow of I plofere mousthand wen as I sdey of many me anam of deelt to budanged the yourebere of lorsed she in of wart, yo demen, I jus dichessint this forturant besancion mast in houn begwige me of hot the diss yal, miuten found the cofse peapith mased ster the yatint he enled am the Elabeconded foredoums feed me and pippere as in of the and to wapnofing has wowangalfty. I rast cor",
+        "joint_global": "xhe my cunt as me I betto sate lioxge my the see my on in whula the not in the hel enceress otter ored cot as a gough. Buxt a his ow of I plofere mousthand wen as I sdey of many me anam of deelt to budanged the yourebere of lorsed she in of wart, yo demen, I jus dichessint this forturant besancion mast in houn begwige me of hot the diss yal, miuten found the cofse peapith ove hout o nover. I nendateled am the Ely. Anged mis beom sares fon as refpepreateristorgey. I syrent pants ingh awowge and\r\ningh and cor",
+        "ngram_backoff_mix": "2\r\n\r\nMorning some to with speaked when I their entired in while to life in the heaven, my\r\nimpensaties and a father—he wreakin the same pleasure; as have we were nod the played in taught deeply occupation the youred bowing or\r\nthe could now down in and my heard his emigrate; and taken indeed in the forced in began to embered the undiscoveral atonest of their favoured to my enjoyme the greatinguide, formit my own moved myself instruggle of eradise had been for the sympath and sing spiright became had\r\ndesp"
+      },
+      "generation_diagnostics_first_240_chars": {
+        "gru20_2000": {
+          "replacement_fraction": 0.0,
+          "alphabetic_fraction": 0.7791666666666667,
+          "whitespace_fraction": 0.21666666666666667,
+          "distinct_bigram_ratio": 0.4769874476987448,
+          "repeated_fourgram_fraction": 0.05485232067510548
+        },
+        "joint_local": {
+          "replacement_fraction": 0.008333333333333333,
+          "alphabetic_fraction": 0.7625,
+          "whitespace_fraction": 0.225,
+          "distinct_bigram_ratio": 0.48535564853556484,
+          "repeated_fourgram_fraction": 0.08016877637130804
+        },
+        "joint_global": {
+          "replacement_fraction": 0.0,
+          "alphabetic_fraction": 0.7708333333333334,
+          "whitespace_fraction": 0.225,
+          "distinct_bigram_ratio": 0.4811715481171548,
+          "repeated_fourgram_fraction": 0.08438818565400841
+        },
+        "ngram_backoff_mix": {
+          "replacement_fraction": 0.0,
+          "alphabetic_fraction": 0.7833333333333333,
+          "whitespace_fraction": 0.2,
+          "distinct_bigram_ratio": 0.5355648535564853,
+          "repeated_fourgram_fraction": 0.09282700421940926
+        }
+      },
+      "peak_rss_bytes": 413495296,
+      "parameters": {
+        "gru20": 13056,
+        "gru21": 13822,
+        "frozen_memory_model": 14081,
+        "joint_memory_model": 14081
+      }
+    }
+  ],
+  "summary": {
+    "routes": {
+      "gru20_250": {
+        "nll": {
+          "mean": 2.995391925175985,
+          "sd": 0.04893366066244488
+        },
+        "accuracy": {
+          "mean": 0.18269111216068268,
+          "sd": 0.014591945060201927
+        },
+        "parameters_mean": 13056,
+        "memory_state_bytes_mean": 0,
+        "train_seconds_mean": 22.34739329999623,
+        "inference_seconds_mean": 0.4476395999954548
+      },
+      "gru20_2000": {
+        "nll": {
+          "mean": 2.2242658138275146,
+          "sd": 0.0037375711879133458
+        },
+        "accuracy": {
+          "mean": 0.35154009858767193,
+          "sd": 0.010530638238984627
+        },
+        "parameters_mean": 13056,
+        "memory_state_bytes_mean": 0,
+        "train_seconds_mean": 132.28617906666477,
+        "inference_seconds_mean": 0.4480843666824512
+      },
+      "gru21_2000": {
+        "nll": {
+          "mean": 2.224369684855143,
+          "sd": 0.016977914607498
+        },
+        "accuracy": {
+          "mean": 0.34044145544370014,
+          "sd": 0.003941509295531373
+        },
+        "parameters_mean": 13822,
+        "memory_state_bytes_mean": 0,
+        "train_seconds_mean": 113.14574766667404,
+        "inference_seconds_mean": 0.4265439000058298
+      },
+      "frozen_none": {
+        "nll": {
+          "mean": 2.995391925175985,
+          "sd": 0.04893366066244488
+        },
+        "accuracy": {
+          "mean": 0.18269111216068268,
+          "sd": 0.014591945060201927
+        },
+        "parameters_mean": 14081,
+        "memory_state_bytes_mean": 0,
+        "train_seconds_mean": 64.2128411999923,
+        "inference_seconds_mean": 0.3850426333471357
+      },
+      "frozen_global": {
+        "nll": {
+          "mean": 2.8228743076324463,
+          "sd": 0.09095443379820015
+        },
+        "accuracy": {
+          "mean": 0.21947873632113138,
+          "sd": 0.034013984516818654
+        },
+        "mean_gate": {
+          "mean": 0.27689271171887714,
+          "sd": 0.05097854724088428
+        },
+        "retrieval_top1_accuracy": {
+          "mean": 0.17483476549386978,
+          "sd": 0.06204538293995739
+        },
+        "parameters_mean": 14081,
+        "memory_state_bytes_mean": 385920,
+        "train_seconds_mean": 64.2128411999923,
+        "inference_seconds_mean": 0.4472047000017483,
+        "calibrated_scale_mean": 0.8333333333333334,
+        "calibrated_scale_sd": 0.14433756729740643
+      },
+      "frozen_local": {
+        "nll": {
+          "mean": 2.859491984049479,
+          "sd": 0.06372759325421054
+        },
+        "accuracy": {
+          "mean": 0.20912832021713257,
+          "sd": 0.026305121442798337
+        },
+        "mean_gate": {
+          "mean": 0.25988776485125226,
+          "sd": 0.07994902993124674
+        },
+        "parameters_mean": 14081,
+        "memory_state_bytes_mean": 9216,
+        "train_seconds_mean": 64.2128411999923,
+        "inference_seconds_mean": 1.3465297333411097,
+        "calibrated_scale_mean": 1.0,
+        "calibrated_scale_sd": 0.0
+      },
+      "joint_none": {
+        "nll": {
+          "mean": 2.1579339504241943,
+          "sd": 0.006412386924144191
+        },
+        "accuracy": {
+          "mean": 0.3706197837988536,
+          "sd": 0.006962217939971776
+        },
+        "parameters_mean": 14081,
+        "memory_state_bytes_mean": 0,
+        "train_seconds_mean": 144.005613533324,
+        "inference_seconds_mean": 0.3709920000013274
+      },
+      "joint_global": {
+        "nll": {
+          "mean": 2.144345839818319,
+          "sd": 0.01046116246406496
+        },
+        "accuracy": {
+          "mean": 0.37311386068662006,
+          "sd": 0.009555111991388157
+        },
+        "mean_gate": {
+          "mean": 0.01835400890558958,
+          "sd": 0.01163322182022686
+        },
+        "retrieval_top1_accuracy": {
+          "mean": 0.1759570986032486,
+          "sd": 0.006286108317596537
+        },
+        "parameters_mean": 14081,
+        "memory_state_bytes_mean": 385920,
+        "train_seconds_mean": 144.005613533324,
+        "inference_seconds_mean": 0.48510946667132276,
+        "calibrated_scale_mean": 1.5,
+        "calibrated_scale_sd": 0.5
+      },
+      "joint_local": {
+        "nll": {
+          "mean": 2.1466026306152344,
+          "sd": 0.009103186454789611
+        },
+        "accuracy": {
+          "mean": 0.3724903364976247,
+          "sd": 0.008409876591306532
+        },
+        "mean_gate": {
+          "mean": 0.012132657847056786,
+          "sd": 0.012064235515677809
+        },
+        "parameters_mean": 14081,
+        "memory_state_bytes_mean": 9216,
+        "train_seconds_mean": 144.005613533324,
+        "inference_seconds_mean": 1.3390855666657444,
+        "calibrated_scale_mean": 0.75,
+        "calibrated_scale_sd": 0.5
+      },
+      "ngram_backoff_mix": {
+        "nll": {
+          "mean": 1.487631360689799,
+          "sd": 0.001846725984573436
+        },
+        "accuracy": {
+          "mean": 0.5605437159538269,
+          "sd": 0.0009414700888556672
+        },
+        "mean_gate": {
+          "mean": 0.85,
+          "sd": 0.0
+        },
+        "retrieval_top1_accuracy": {
+          "mean": 0.5604190230369568,
+          "sd": 0.0
+        },
+        "parameters_mean": 13056,
+        "memory_state_bytes_mean": 1503046,
+        "train_seconds_mean": 132.28617906666477,
+        "inference_seconds_mean": 0.5386521666756986,
+        "calibrated_scale_mean": 0.85,
+        "calibrated_scale_sd": 0.0
+      }
+    },
+    "paired": {
+      "joint_global": {
+        "minus_gru20_2000_nll": {
+          "mean": -0.07991997400919597,
+          "sd": 0.013185639813279023,
+          "per_seed": [
+            -0.06714153289794922,
+            -0.09347820281982422,
+            -0.07914018630981445
+          ],
+          "wins": 3
+        },
+        "minus_gru21_2000_nll": {
+          "mean": -0.08002384503682454,
+          "sd": 0.01362953640083487,
+          "per_seed": [
+            -0.08515596389770508,
+            -0.09034228324890137,
+            -0.06457328796386719
+          ],
+          "wins": 3
+        },
+        "minus_joint_none_nll": {
+          "mean": -0.01358811060587565,
+          "sd": 0.014419033895850813,
+          "per_seed": [
+            -0.0016384124755859375,
+            -0.02960348129272461,
+            -0.009522438049316406
+          ],
+          "wins": 3
+        }
+      },
+      "joint_local": {
+        "minus_gru20_2000_nll": {
+          "mean": -0.07766318321228027,
+          "sd": 0.01086446565502659,
+          "per_seed": [
+            -0.06569719314575195,
+            -0.08690929412841797,
+            -0.0803830623626709
+          ],
+          "wins": 3
+        },
+        "minus_gru21_2000_nll": {
+          "mean": -0.07776705423990886,
+          "sd": 0.01034982058411223,
+          "per_seed": [
+            -0.08371162414550781,
+            -0.08377337455749512,
+            -0.06581616401672363
+          ],
+          "wins": 3
+        }
+      },
+      "frozen_global": {
+        "minus_gru20_2000_nll": {
+          "mean": 0.5986084938049316,
+          "sd": 0.08850352542947221,
+          "per_seed": [
+            0.5027704238891602,
+            0.6772549152374268,
+            0.615800142288208
+          ],
+          "wins": 0
+        },
+        "minus_gru21_2000_nll": {
+          "mean": 0.5985046227773031,
+          "sd": 0.10163492557642856,
+          "per_seed": [
+            0.4847559928894043,
+            0.6803908348083496,
+            0.6303670406341553
+          ],
+          "wins": 0
+        }
+      },
+      "frozen_local": {
+        "minus_gru20_2000_nll": {
+          "mean": 0.6352261702219645,
+          "sd": 0.06152966148850431,
+          "per_seed": [
+            0.5665574073791504,
+            0.6853513717651367,
+            0.6537697315216064
+          ],
+          "wins": 0
+        },
+        "minus_gru21_2000_nll": {
+          "mean": 0.6351222991943359,
+          "sd": 0.07565379464194084,
+          "per_seed": [
+            0.5485429763793945,
+            0.6884872913360596,
+            0.6683366298675537
+          ],
+          "wins": 0
+        }
+      },
+      "ngram_backoff_mix": {
+        "minus_gru20_2000_nll": {
+          "mean": -0.7366344531377157,
+          "sd": 0.004816491522621874,
+          "per_seed": [
+            -0.736691951751709,
+            -0.7414219379425049,
+            -0.7317894697189331
+          ],
+          "wins": 3
+        },
+        "minus_gru21_2000_nll": {
+          "mean": -0.7367383241653442,
+          "sd": 0.018789772400999553,
+          "per_seed": [
+            -0.7547063827514648,
+            -0.738286018371582,
+            -0.7172225713729858
+          ],
+          "wins": 3
+        }
+      }
+    },
+    "primary_gate_passed": true,
+    "generation_diagnostics_first_240_chars": {
+      "gru20_2000": {
+        "replacement_fraction": {
+          "mean": 0.002777777777777778,
+          "sd": 0.004811252243246881
+        },
+        "alphabetic_fraction": {
+          "mean": 0.7819444444444444,
+          "sd": 0.012729376930432844
+        },
+        "whitespace_fraction": {
+          "mean": 0.20416666666666666,
+          "sd": 0.015023130314433293
+        },
+        "distinct_bigram_ratio": {
+          "mean": 0.49232914923291493,
+          "sd": 0.013450001061356964
+        },
+        "repeated_fourgram_fraction": {
+          "mean": 0.07313642756680731,
+          "sd": 0.028094211470377228
+        }
+      },
+      "joint_local": {
+        "replacement_fraction": {
+          "mean": 0.005555555555555556,
+          "sd": 0.0024056261216234406
+        },
+        "alphabetic_fraction": {
+          "mean": 0.7722222222222221,
+          "sd": 0.01683938285136409
+        },
+        "whitespace_fraction": {
+          "mean": 0.2111111111111111,
+          "sd": 0.012729376930432886
+        },
+        "distinct_bigram_ratio": {
+          "mean": 0.47838214783821476,
+          "sd": 0.012078457514427317
+        },
+        "repeated_fourgram_fraction": {
+          "mean": 0.08157524613220817,
+          "sd": 0.0024360770851882645
+        }
+      },
+      "joint_global": {
+        "replacement_fraction": {
+          "mean": 0.002777777777777778,
+          "sd": 0.0024056261216234406
+        },
+        "alphabetic_fraction": {
+          "mean": 0.7777777777777778,
+          "sd": 0.01202813060811716
+        },
+        "whitespace_fraction": {
+          "mean": 0.20972222222222223,
+          "sd": 0.013393959390267994
+        },
+        "distinct_bigram_ratio": {
+          "mean": 0.4797768479776848,
+          "sd": 0.006391318960886793
+        },
+        "repeated_fourgram_fraction": {
+          "mean": 0.08720112517580873,
+          "sd": 0.00878340084162927
+        }
+      },
+      "ngram_backoff_mix": {
+        "replacement_fraction": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "alphabetic_fraction": {
+          "mean": 0.7805555555555556,
+          "sd": 0.012729376930432844
+        },
+        "whitespace_fraction": {
+          "mean": 0.20277777777777778,
+          "sd": 0.008673608331108883
+        },
+        "distinct_bigram_ratio": {
+          "mean": 0.5271966527196652,
+          "sd": 0.03424833795762529
+        },
+        "repeated_fourgram_fraction": {
+          "mean": 0.07454289732770747,
+          "sd": 0.021652326748720998
+        }
+      }
+    },
+    "joint_global_accuracy_difference_vs_gru21": {
+      "mean": 0.03267240524291992,
+      "sd": 0.00821624881542606,
+      "per_seed": [
+        0.023194938898086548,
+        0.03778526186943054,
+        0.037037014961242676
+      ]
+    },
+    "paired_generation_diagnostics_vs_source": {
+      "gru20_2000": {
+        "replacement_fraction": {
+          "mean": -0.0041841004184100415,
+          "sd": 0.011043755401966384,
+          "per_seed": [
+            0.008333333333333333,
+            -0.012552301255230125,
+            -0.008333333333333333
+          ]
+        },
+        "alphabetic_fraction": {
+          "mean": 0.03369944211994421,
+          "sd": 0.016678725512121028,
+          "per_seed": [
+            0.04999999999999993,
+            0.03443165969316597,
+            0.01666666666666672
+          ]
+        },
+        "whitespace_fraction": {
+          "mean": -0.028109019060901907,
+          "sd": 0.0271415371355356,
+          "per_seed": [
+            -0.05416666666666667,
+            -0.030160390516039054,
+            0.0
+          ]
+        },
+        "distinct_bigram_ratio": {
+          "mean": -0.07333309892994859,
+          "sd": 0.044558565225173326,
+          "per_seed": [
+            -0.025104602510460317,
+            -0.08192398298231429,
+            -0.11297071129707115
+          ]
+        },
+        "repeated_fourgram_fraction": {
+          "mean": 0.07032348804500703,
+          "sd": 0.023238694292346457,
+          "per_seed": [
+            0.09704641350210974,
+            0.05907172995780585,
+            0.05485232067510548
+          ]
+        }
+      },
+      "joint_global": {
+        "replacement_fraction": {
+          "mean": -1.1622501162249915e-05,
+          "sd": 0.00418411252516457,
+          "per_seed": [
+            0.004166666666666667,
+            -0.004201534170153416,
+            0.0
+          ]
+        },
+        "alphabetic_fraction": {
+          "mean": 0.012877731287773142,
+          "sd": 0.034592975802926786,
+          "per_seed": [
+            0.02083333333333326,
+            0.04279986052998608,
+            -0.02499999999999991
+          ]
+        },
+        "whitespace_fraction": {
+          "mean": -0.012831241283124128,
+          "sd": 0.03286425901090686,
+          "per_seed": [
+            -0.029166666666666646,
+            -0.034327057182705734,
+            0.024999999999999994
+          ]
+        },
+        "distinct_bigram_ratio": {
+          "mean": -0.03837769417390391,
+          "sd": 0.023522622737165294,
+          "per_seed": [
+            -0.012552301255230158,
+            -0.04400337540874094,
+            -0.05857740585774063
+          ]
+        },
+        "repeated_fourgram_fraction": {
+          "mean": 0.07029964957448331,
+          "sd": 0.013537585954877748,
+          "per_seed": [
+            0.05485232067510548,
+            0.0800972609597369,
+            0.07594936708860756
+          ]
+        }
+      },
+      "ngram_backoff_mix": {
+        "replacement_fraction": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "alphabetic_fraction": {
+          "mean": -0.00734635734635732,
+          "sd": 0.0102433803893577,
+          "per_seed": [
+            -0.01904761904761898,
+            0.0,
+            -0.002991452991452981
+          ]
+        },
+        "whitespace_fraction": {
+          "mean": 0.004805597452656278,
+          "sd": 0.008217472819441102,
+          "per_seed": [
+            0.006617647058823534,
+            -0.00416666666666668,
+            0.011965811965811979
+          ]
+        },
+        "distinct_bigram_ratio": {
+          "mean": -0.013304395218634246,
+          "sd": 0.025870200959390004,
+          "per_seed": [
+            0.012181558180181074,
+            -0.012552301255230103,
+            -0.03954244258085371
+          ]
+        },
+        "repeated_fourgram_fraction": {
+          "mean": 0.0007646003336819381,
+          "sd": 0.03482388334914087,
+          "per_seed": [
+            -0.021707514139509776,
+            -0.016877637130801704,
+            0.040878952271357294
+          ]
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Sampled held-out positions (stride 16), not every byte.",
+    "Only one corpus and one chronological split.",
+    "Learned latent byte associations are not symbolic BRN/EDRN and the retrieval primitive is related to established kNN-LM and memory-augmented LM work.",
+    "Memory bank and model inference add latency and state beyond parameter counts."
+  ]
+}

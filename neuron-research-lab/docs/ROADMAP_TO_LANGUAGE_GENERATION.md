@@ -1,6 +1,12 @@
 # Roadmap to a BRN-backed language-generation model
 
-Updated 2026-12-09. This living plan uses **COMPLETE**, **IN PROGRESS**, and **PENDING** labels. The compact roadmap also appears in every research response in this chat.
+Updated 2026-12-13. This living plan uses **COMPLETE**, **IN PROGRESS**, and **PENDING** labels. The compact roadmap also appears in every research response in this chat.
+
+## Latest research checkpoint — 2026-12-13
+
+V34 completed a three-seed, 2,000-update Frankenstein screen. Joint-global scored 2.14435 ± 0.01046 nats/byte versus matched GRU21 at 2.22437 ± 0.01698, but the four-gram mixture was substantially better at 1.48763 ± 0.00185. The external-bank gain over joint-no-memory was small (0.01359 ± 0.01442); generated samples remained garbled and runtime was higher. This does not change the **41.5% / 58.5%** language-roadmap estimate. See `docs/CONTINUATION_CHECKPOINT.md` for artifacts and the next-session plan. The open sequence remains compositional M13 transfer, then BRN/EDRN context in natural-text prose continuation.
+
+M13 BRN byte-payload V01 then tested a narrow interface hypothesis on five seeds: when a template-specific regex supplies the exact value span, a raw-byte two-confirmation register returns unseen compositional strings at 100% exactness, vs 0% for fixed IDs and 90.8% for payload last-write under isolated noise. This is exact source-span storage/copying with a hand-built parser, not learned composition. No roadmap credit. Next, replace the regex with a learned span parser before prose integration.
 
 ## How far we are
 

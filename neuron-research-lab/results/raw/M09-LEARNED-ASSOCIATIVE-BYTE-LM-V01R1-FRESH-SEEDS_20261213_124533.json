@@ -1,0 +1,2700 @@
+{
+  "experiment_id": "M09-LEARNED-ASSOCIATIVE-BYTE-LM-V01R1-FRESH-SEEDS",
+  "timestamp": "20261213_124533",
+  "config": {
+    "experiment_id": "M09-LEARNED-ASSOCIATIVE-BYTE-LM-V01R1-FRESH-SEEDS",
+    "replication_of": "M09-LEARNED-ASSOCIATIVE-BYTE-LM-V01",
+    "dataset": "datasets/generated/tiny_shakespeare_byte/tiny_shakespeare.txt",
+    "split": "chronological 80/10/10: train, calibration, untouched test",
+    "seeds": [
+      29201,
+      29207,
+      29217,
+      29223,
+      29229
+    ],
+    "context_length": 128,
+    "batch_size": 16,
+    "pretrain_steps": 250,
+    "memory_steps": 250,
+    "matched_gru_steps": 500,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "gradient_clip": 1.0,
+    "base_hidden_size": 20,
+    "matched_gru_hidden_size": 21,
+    "key_dim": 16,
+    "top_k": 16,
+    "logit_scale": 10.0,
+    "gate_width": 16,
+    "memory_write_stride": 64,
+    "evaluation_stride": 16,
+    "inference_batch_size": 128,
+    "ngram_order": 4,
+    "memory_scale_grid": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.25,
+      1.5,
+      2.0
+    ],
+    "ngram_mix_grid": [
+      0.0,
+      0.25,
+      0.5,
+      0.7,
+      0.85,
+      0.93,
+      1.0
+    ],
+    "cpu_threads": 4,
+    "generation": {
+      "prompt": "ROMEO:",
+      "new_bytes": 240,
+      "temperature": 0.8
+    },
+    "primary_hypothesis": "Fresh-seed replication: end-to-end learned query/key addressing for causal relational byte memory lowers untouched-tail next-byte NLL by at least 0.02 nats/byte against both 500-step GRU controls on at least four of five fresh paired seeds, without more than 1 percentage point byte-accuracy loss.",
+    "primary_candidate": "joint_global",
+    "decision_rule": "Require joint_global to improve test NLL by at least 0.02 nats/byte against both GRU20_500 and parameter-matched GRU21_500 on at least four of five fresh paired seeds, with no more than 1 percentage point byte-accuracy loss. Report latency and memory separately; no efficiency claim if either exceeds the matched GRU by more than 2x.",
+    "controls": [
+      "GRU20_250: shared pretrained byte-GRU before memory-objective adaptation",
+      "GRU20_500: same-width GRU trained for the same total number of optimizer steps",
+      "GRU21_500: parameter-matched plain GRU control",
+      "frozen_global: train low-rank query/key/gate on the next-byte objective while freezing the pretrained GRU representation",
+      "joint_global: train the GRU and address/memory path together",
+      "compact 4-to-1-byte training-only n-gram backoff with its mixture weight fit on calibration only"
+    ],
+    "notes": [
+      "This is a fresh-seed reproduction of V01 with identical code, data bytes, split, and hyperparameters; only the five seeds changed.",
+      "The local training memory stores only next bytes from earlier positions in the same window; the causal mask excludes the current and future targets.",
+      "The global key/value bank is built only from the first 80% training split. Calibration uses the middle 10%; the final 10% is untouched test.",
+      "This remains a one-corpus replication, not evidence of broad text generalization or architecture novelty."
+    ],
+    "run_stamp": "20261213_124533"
+  },
+  "dataset": {
+    "path": "datasets/generated/tiny_shakespeare_byte/tiny_shakespeare.txt",
+    "bytes": 1115394,
+    "train_bytes": 892315,
+    "calibration_bytes": 111539,
+    "test_bytes": 111540,
+    "sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed"
+  },
+  "environment": {
+    "python": "3.11.18",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.4.6",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "cpu_threads": 4,
+    "device": "CPU",
+    "cuda_available": false,
+    "process_rss_bytes": 313831424,
+    "peak_rss_observed_bytes": 472686592,
+    "elapsed_seconds": 760.769500800001,
+    "ngram_index_rss_delta_bytes": 11030528
+  },
+  "runs": [
+    {
+      "seed": 29201,
+      "train_bytes": 892315,
+      "calibration_positions": 6964,
+      "test_positions": 6964,
+      "memory_write_entries": 13941,
+      "train_steps": {
+        "pretrain": 250,
+        "memory": 250,
+        "matched_gru": 500
+      },
+      "training_seconds": {
+        "pretrain": 17.6410743999877,
+        "gru20_extra": 15.820034700009273,
+        "gru21_total": 32.54351150000002,
+        "frozen_adapter": 6.884802999993553,
+        "joint_memory": 28.423501600016607
+      },
+      "routes": {
+        "gru20_250": {
+          "calibration": {
+            "nll": 3.2600197792053223,
+            "accuracy": 0.1572372168302536
+          },
+          "test": {
+            "nll": 3.319740056991577,
+            "accuracy": 0.1471855193376541
+          },
+          "parameters": 13056,
+          "train_seconds": 17.6410743999877,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "gru20_500": {
+          "calibration": {
+            "nll": 2.858725070953369,
+            "accuracy": 0.2240091860294342
+          },
+          "test": {
+            "nll": 2.891796827316284,
+            "accuracy": 0.2283170521259308
+          },
+          "parameters": 13056,
+          "train_seconds": 33.461109099996975,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "gru21_500": {
+          "calibration": {
+            "nll": 2.702146291732788,
+            "accuracy": 0.27096495032310486
+          },
+          "test": {
+            "nll": 2.7230353355407715,
+            "accuracy": 0.2725445032119751
+          },
+          "parameters": 13822,
+          "train_seconds": 32.54351150000002,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "frozen_none": {
+          "calibration": {
+            "nll": 3.2600197792053223,
+            "accuracy": 0.1572372168302536
+          },
+          "test": {
+            "nll": 3.319740056991577,
+            "accuracy": 0.1471855193376541
+          },
+          "parameters": 14081,
+          "train_seconds": 24.525877399981255,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "frozen_global": {
+          "calibration": {
+            "nll": 3.1866586208343506
+          },
+          "test": {
+            "nll": 3.2471566200256348,
+            "accuracy": 0.16929925978183746,
+            "mean_gate": 0.18969854712486267,
+            "retrieval_top1_accuracy": 0.09592188149690628
+          },
+          "scale_multiplier": 1.25,
+          "scale_grid": [
+            {
+              "scale": 0.0,
+              "nll": 3.2600197792053223
+            },
+            {
+              "scale": 0.25,
+              "nll": 3.2256553173065186
+            },
+            {
+              "scale": 0.5,
+              "nll": 3.2060468196868896
+            },
+            {
+              "scale": 0.75,
+              "nll": 3.194343328475952
+            },
+            {
+              "scale": 1.0,
+              "nll": 3.188246250152588
+            },
+            {
+              "scale": 1.25,
+              "nll": 3.1866586208343506
+            },
+            {
+              "scale": 1.5,
+              "nll": 3.1890079975128174
+            },
+            {
+              "scale": 2.0,
+              "nll": 3.204660415649414
+            }
+          ],
+          "parameters": 14081,
+          "train_seconds": 24.525877399981255,
+          "index_build_seconds": 3.3657982999866363,
+          "index_entries": 13941,
+          "memory_state_bytes": 1003752,
+          "mean_gate": 0.18969854712486267,
+          "gate_sd": 0.06990404427051544
+        },
+        "frozen_local": {
+          "calibration": {
+            "nll": 3.150717258453369
+          },
+          "test": {
+            "nll": 3.1816952228546143,
+            "accuracy": 0.16657093167304993,
+            "mean_gate": 0.3031429648399353
+          },
+          "scale_multiplier": 2.0,
+          "scale_grid": [
+            {
+              "scale": 0.0,
+              "nll": 3.2600197792053223
+            },
+            {
+              "scale": 0.25,
+              "nll": 3.2239744663238525
+            },
+            {
+              "scale": 0.5,
+              "nll": 3.200016736984253
+            },
+            {
+              "scale": 0.75,
+              "nll": 3.1825063228607178
+            },
+            {
+              "scale": 1.0,
+              "nll": 3.1695897579193115
+            },
+            {
+              "scale": 1.25,
+              "nll": 3.1603519916534424
+            },
+            {
+              "scale": 1.5,
+              "nll": 3.1542856693267822
+            },
+            {
+              "scale": 2.0,
+              "nll": 3.150717258453369
+            }
+          ],
+          "parameters": 14081,
+          "train_seconds": 24.525877399981255,
+          "memory_state_bytes": 9216,
+          "mean_gate": 0.3031429648399353
+        },
+        "joint_none": {
+          "calibration": {
+            "nll": 2.7039763927459717,
+            "accuracy": 0.27211374044418335
+          },
+          "test": {
+            "nll": 2.745062828063965,
+            "accuracy": 0.27211374044418335
+          },
+          "parameters": 14081,
+          "train_seconds": 46.06457600000431,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "joint_global": {
+          "calibration": {
+            "nll": 2.5758094787597656
+          },
+          "test": {
+            "nll": 2.60953426361084,
+            "accuracy": 0.27082136273384094,
+            "mean_gate": 0.24732734262943268,
+            "retrieval_top1_accuracy": 0.1708788126707077
+          },
+          "scale_multiplier": 2.0,
+          "scale_grid": [
+            {
+              "scale": 0.0,
+              "nll": 2.7039763927459717
+            },
+            {
+              "scale": 0.25,
+              "nll": 2.6595280170440674
+            },
+            {
+              "scale": 0.5,
+              "nll": 2.634722948074341
+            },
+            {
+              "scale": 0.75,
+              "nll": 2.616647243499756
+            },
+            {
+              "scale": 1.0,
+              "nll": 2.6028947830200195
+            },
+            {
+              "scale": 1.25,
+              "nll": 2.5924072265625
+            },
+            {
+              "scale": 1.5,
+              "nll": 2.584604501724243
+            },
+            {
+              "scale": 2.0,
+              "nll": 2.5758094787597656
+            }
+          ],
+          "parameters": 14081,
+          "train_seconds": 46.06457600000431,
+          "index_build_seconds": 3.553683900012402,
+          "index_entries": 13941,
+          "memory_state_bytes": 1003752,
+          "mean_gate": 0.24732734262943268,
+          "gate_sd": 0.11895699799060822
+        },
+        "joint_local": {
+          "calibration": {
+            "nll": 2.6240663528442383
+          },
+          "test": {
+            "nll": 2.6253573894500732,
+            "accuracy": 0.27541643381118774,
+            "mean_gate": 0.24318315088748932
+          },
+          "scale_multiplier": 2.0,
+          "scale_grid": [
+            {
+              "scale": 0.0,
+              "nll": 2.7039763927459717
+            },
+            {
+              "scale": 0.25,
+              "nll": 2.6717536449432373
+            },
+            {
+              "scale": 0.5,
+              "nll": 2.654869794845581
+            },
+            {
+              "scale": 0.75,
+              "nll": 2.643172025680542
+            },
+            {
+              "scale": 1.0,
+              "nll": 2.634845018386841
+            },
+            {
+              "scale": 1.25,
+              "nll": 2.629105567932129
+            },
+            {
+              "scale": 1.5,
+              "nll": 2.6255362033843994
+            },
+            {
+              "scale": 2.0,
+              "nll": 2.6240663528442383
+            }
+          ],
+          "parameters": 14081,
+          "train_seconds": 46.06457600000431,
+          "memory_state_bytes": 9216,
+          "mean_gate": 0.24318315088748932
+        },
+        "ngram_backoff_mix": {
+          "calibration": {
+            "nll": 1.6548317670822144,
+            "accuracy": 0.5370476841926575,
+            "alpha": 0.85,
+            "retrieval_top1_accuracy": 0.5356116890907288
+          },
+          "test": {
+            "nll": 1.90352463722229,
+            "accuracy": 0.486214816570282,
+            "alpha": 0.85,
+            "retrieval_top1_accuracy": 0.4853532314300537,
+            "mean_gate": 0.85
+          },
+          "alpha": 0.85,
+          "parameters": 13056,
+          "train_seconds": 33.461109099996975,
+          "index_build_seconds": 4.573762799991528,
+          "index_entries": 892311,
+          "memory_state_bytes": 2743759
+        }
+      },
+      "inference_seconds": {
+        "gru20_250": 1.2368751000030898,
+        "gru20_500": 1.0917943000094965,
+        "gru21_500": 9.263694699999178,
+        "frozen_none": 1.1711009999853559,
+        "frozen_global": 2.242175799998222,
+        "frozen_local": 4.9418449999939185,
+        "joint_none": 1.5607445999921765,
+        "joint_global": 2.2666032999986783,
+        "joint_local": 4.031195600022329,
+        "ngram_backoff_mix": 1.2751953999977559
+      },
+      "memory_banks": {
+        "frozen": {
+          "entries": 13941,
+          "estimated_bytes": 1003752,
+          "build_seconds": 3.3657982999866363
+        },
+        "joint": {
+          "entries": 13941,
+          "estimated_bytes": 1003752,
+          "build_seconds": 3.553683900012402
+        }
+      },
+      "ngram_index": {
+        "entries": 892311,
+        "estimated_bytes": 2743759,
+        "build_seconds": 4.573762799991528
+      },
+      "paired_differences": {
+        "joint_global": {
+          "minus_gru20_500_nll": {
+            "mean": -0.28226256370544434,
+            "sd": 0.0,
+            "per_seed": [
+              -0.28226256370544434
+            ],
+            "wins": 1
+          },
+          "minus_gru21_500_nll": {
+            "mean": -0.11350107192993164,
+            "sd": 0.0,
+            "per_seed": [
+              -0.11350107192993164
+            ],
+            "wins": 1
+          }
+        },
+        "joint_local": {
+          "minus_gru20_500_nll": {
+            "mean": -0.26643943786621094,
+            "sd": 0.0,
+            "per_seed": [
+              -0.26643943786621094
+            ],
+            "wins": 1
+          },
+          "minus_gru21_500_nll": {
+            "mean": -0.09767794609069824,
+            "sd": 0.0,
+            "per_seed": [
+              -0.09767794609069824
+            ],
+            "wins": 1
+          }
+        },
+        "frozen_global": {
+          "minus_gru20_500_nll": {
+            "mean": 0.3553597927093506,
+            "sd": 0.0,
+            "per_seed": [
+              0.3553597927093506
+            ],
+            "wins": 0
+          },
+          "minus_gru21_500_nll": {
+            "mean": 0.5241212844848633,
+            "sd": 0.0,
+            "per_seed": [
+              0.5241212844848633
+            ],
+            "wins": 0
+          }
+        },
+        "frozen_local": {
+          "minus_gru20_500_nll": {
+            "mean": 0.2898983955383301,
+            "sd": 0.0,
+            "per_seed": [
+              0.2898983955383301
+            ],
+            "wins": 0
+          },
+          "minus_gru21_500_nll": {
+            "mean": 0.4586598873138428,
+            "sd": 0.0,
+            "per_seed": [
+              0.4586598873138428
+            ],
+            "wins": 0
+          }
+        },
+        "ngram_backoff_mix": {
+          "minus_gru20_500_nll": {
+            "mean": -0.9882721900939941,
+            "sd": 0.0,
+            "per_seed": [
+              -0.9882721900939941
+            ],
+            "wins": 1
+          },
+          "minus_gru21_500_nll": {
+            "mean": -0.8195106983184814,
+            "sd": 0.0,
+            "per_seed": [
+              -0.8195106983184814
+            ],
+            "wins": 1
+          }
+        }
+      },
+      "samples": {
+        "gru20_500": "\nNl orvrId h th\nMaLner�eee yinaorerte brse nor isacrre \nsismeueiy that, Ivhor.\nsIe nh.\ntouMemi thlinonameicer nol eior uawhd t eeedn eeeeTas re aup\nvpur we thop idesoeos ceeeeoua e thor t hy mt.\n plusit cs et to pt f siue g oin din mot, ou\n",
+        "joint_local": "OEl oOCOIOF oOL\nMOLnEl oOe yinalcer ther theor inalrre psinmeue yoOMae,OIl the soe nh.Odoy emin heinanane her honaeior uvw din weed aeee\nTas re anpe por we thor ides yos nheler aoO th.\nTor-al t.\nXHl,Ol\n\n\n\nTloy lor-a uviue por, wone mot, on\n",
+        "joint_global": "\n\nENoACOId he tho hnere ee yinatrort tord mexr isantre pningeue youre ein,\n\nwK soe nh.\n\nE5NTming tind ame her homeelor tow d tor:\nWeneee\nTay reveup\n\n�EENse baor, des yos chelvr min ther to--let.\n Hlusit is eo so por touu th oin dan mot, ou\n",
+        "ngram_backoff_mix": "\nI'll vow,\nWith of nor weepy day, my were is a fawn that thee his have, I had bore bhorrow my lordinance the honoue, well him of the early shall upon that is oping corrupt afire in the Tower majestly: as she confess thiumph overein my groun"
+      },
+      "peak_rss_bytes": 460238848,
+      "parameters": {
+        "gru20": 13056,
+        "gru21": 13822,
+        "frozen_memory_model": 14081,
+        "joint_memory_model": 14081
+      }
+    },
+    {
+      "seed": 29207,
+      "train_bytes": 892315,
+      "calibration_positions": 6964,
+      "test_positions": 6964,
+      "memory_write_entries": 13941,
+      "train_steps": {
+        "pretrain": 250,
+        "memory": 250,
+        "matched_gru": 500
+      },
+      "training_seconds": {
+        "pretrain": 16.22164380000322,
+        "gru20_extra": 13.518348799989326,
+        "gru21_total": 37.03868169998168,
+        "frozen_adapter": 8.302550099993823,
+        "joint_memory": 22.208732900005998
+      },
+      "routes": {
+        "gru20_250": {
+          "calibration": {
+            "nll": 3.1649529933929443,
+            "accuracy": 0.16614015400409698
+          },
+          "test": {
+            "nll": 3.204634189605713,
+            "accuracy": 0.15982194244861603
+          },
+          "parameters": 13056,
+          "train_seconds": 16.22164380000322,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "gru20_500": {
+          "calibration": {
+            "nll": 2.777421236038208,
+            "accuracy": 0.2655083239078522
+          },
+          "test": {
+            "nll": 2.801279306411743,
+            "accuracy": 0.26981619000434875
+          },
+          "parameters": 13056,
+          "train_seconds": 29.739992599992547,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "gru21_500": {
+          "calibration": {
+            "nll": 2.7357852458953857,
+            "accuracy": 0.2705341875553131
+          },
+          "test": {
+            "nll": 2.760997772216797,
+            "accuracy": 0.2695290148258209
+          },
+          "parameters": 13822,
+          "train_seconds": 37.03868169998168,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "frozen_none": {
+          "calibration": {
+            "nll": 3.1649529933929443,
+            "accuracy": 0.16614015400409698
+          },
+          "test": {
+            "nll": 3.204634189605713,
+            "accuracy": 0.15982194244861603
+          },
+          "parameters": 14081,
+          "train_seconds": 24.524193899997044,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "frozen_global": {
+          "calibration": {
+            "nll": 3.1346585750579834
+          },
+          "test": {
+            "nll": 3.180727958679199,
+            "accuracy": 0.1853819638490677,
+            "mean_gate": 0.11582671850919724,
+            "retrieval_top1_accuracy": 0.06131533533334732
+          },
+          "scale_multiplier": 1.0,
+          "scale_grid": [
+            {
+              "scale": 0.0,
+              "nll": 3.1649529933929443
+            },
+            {
+              "scale": 0.25,
+              "nll": 3.149024248123169
+            },
+            {
+              "scale": 0.5,
+              "nll": 3.140410900115967
+            },
+            {
+              "scale": 0.75,
+              "nll": 3.136004686355591
+            },
+            {
+              "scale": 1.0,
+              "nll": 3.1346585750579834
+            },
+            {
+              "scale": 1.25,
+              "nll": 3.1357719898223877
+            },
+            {
+              "scale": 1.5,
+              "nll": 3.1389901638031006
+            },
+            {
+              "scale": 2.0,
+              "nll": 3.1509275436401367
+            }
+          ],
+          "parameters": 14081,
+          "train_seconds": 24.524193899997044,
+          "index_build_seconds": 2.303621300001396,
+          "index_entries": 13941,
+          "memory_state_bytes": 1003752,
+          "mean_gate": 0.11582671850919724,
+          "gate_sd": 0.0117011284455657
+        },
+        "frozen_local": {
+          "calibration": {
+            "nll": 3.101182699203491
+          },
+          "test": {
+            "nll": 3.110628604888916,
+            "accuracy": 0.19313612580299377,
+            "mean_gate": 0.23067940771579742
+          },
+          "scale_multiplier": 2.0,
+          "scale_grid": [
+            {
+              "scale": 0.0,
+              "nll": 3.1649529933929443
+            },
+            {
+              "scale": 0.25,
+              "nll": 3.1441588401794434
+            },
+            {
+              "scale": 0.5,
+              "nll": 3.1302990913391113
+            },
+            {
+              "scale": 0.75,
+              "nll": 3.120109796524048
+            },
+            {
+              "scale": 1.0,
+              "nll": 3.1125683784484863
+            },
+            {
+              "scale": 1.25,
+              "nll": 3.1071581840515137
+            },
+            {
+              "scale": 1.5,
+              "nll": 3.1035754680633545
+            },
+            {
+              "scale": 2.0,
+              "nll": 3.101182699203491
+            }
+          ],
+          "parameters": 14081,
+          "train_seconds": 24.524193899997044,
+          "memory_state_bytes": 9216,
+          "mean_gate": 0.23067940771579742
+        },
+        "joint_none": {
+          "calibration": {
+            "nll": 2.668238878250122,
+            "accuracy": 0.27441126108169556
+          },
+          "test": {
+            "nll": 2.684753179550171,
+            "accuracy": 0.27527284622192383
+          },
+          "parameters": 14081,
+          "train_seconds": 38.43037670000922,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "joint_global": {
+          "calibration": {
+            "nll": 2.60318922996521
+          },
+          "test": {
+            "nll": 2.6090316772460938,
+            "accuracy": 0.29480183124542236,
+            "mean_gate": 0.17759718000888824,
+            "retrieval_top1_accuracy": 0.152642160654068
+          },
+          "scale_multiplier": 2.0,
+          "scale_grid": [
+            {
+              "scale": 0.0,
+              "nll": 2.668238878250122
+            },
+            {
+              "scale": 0.25,
+              "nll": 2.6522610187530518
+            },
+            {
+              "scale": 0.5,
+              "nll": 2.6398088932037354
+            },
+            {
+              "scale": 0.75,
+              "nll": 2.629793643951416
+            },
+            {
+              "scale": 1.0,
+              "nll": 2.621683359146118
+            },
+            {
+              "scale": 1.25,
+              "nll": 2.615154504776001
+            },
+            {
+              "scale": 1.5,
+              "nll": 2.6099915504455566
+            },
+            {
+              "scale": 2.0,
+              "nll": 2.60318922996521
+            }
+          ],
+          "parameters": 14081,
+          "train_seconds": 38.43037670000922,
+          "index_build_seconds": 2.5756332999735605,
+          "index_entries": 13941,
+          "memory_state_bytes": 1003752,
+          "mean_gate": 0.17759718000888824,
+          "gate_sd": 0.02987988479435444
+        },
+        "joint_local": {
+          "calibration": {
+            "nll": 2.623175859451294
+          },
+          "test": {
+            "nll": 2.6220102310180664,
+            "accuracy": 0.2827398180961609,
+            "mean_gate": 0.176972895860672
+          },
+          "scale_multiplier": 2.0,
+          "scale_grid": [
+            {
+              "scale": 0.0,
+              "nll": 2.668238878250122
+            },
+            {
+              "scale": 0.25,
+              "nll": 2.6549220085144043
+            },
+            {
+              "scale": 0.5,
+              "nll": 2.645667314529419
+            },
+            {
+              "scale": 0.75,
+              "nll": 2.6386477947235107
+            },
+            {
+              "scale": 1.0,
+              "nll": 2.633256673812866
+            },
+            {
+              "scale": 1.25,
+              "nll": 2.629178524017334
+            },
+            {
+              "scale": 1.5,
+              "nll": 2.626218795776367
+            },
+            {
+              "scale": 2.0,
+              "nll": 2.623175859451294
+            }
+          ],
+          "parameters": 14081,
+          "train_seconds": 38.43037670000922,
+          "memory_state_bytes": 9216,
+          "mean_gate": 0.176972895860672
+        },
+        "ngram_backoff_mix": {
+          "calibration": {
+            "nll": 1.651858925819397,
+            "accuracy": 0.5358989238739014,
+            "alpha": 0.85,
+            "retrieval_top1_accuracy": 0.5356116890907288
+          },
+          "test": {
+            "nll": 1.8927369117736816,
+            "accuracy": 0.48578402400016785,
+            "alpha": 0.85,
+            "retrieval_top1_accuracy": 0.4853532314300537,
+            "mean_gate": 0.85
+          },
+          "alpha": 0.85,
+          "parameters": 13056,
+          "train_seconds": 29.739992599992547,
+          "index_build_seconds": 4.573762799991528,
+          "index_entries": 892311,
+          "memory_state_bytes": 2743759
+        }
+      },
+      "inference_seconds": {
+        "gru20_250": 2.0339264000067487,
+        "gru20_500": 1.6287200000078883,
+        "gru21_500": 1.3485786000092048,
+        "frozen_none": 1.2651591999747325,
+        "frozen_global": 1.4943218000116758,
+        "frozen_local": 4.527082299988251,
+        "joint_none": 1.369202400004724,
+        "joint_global": 1.6156933000020217,
+        "joint_local": 4.064433499996085,
+        "ngram_backoff_mix": 1.8621062000165693
+      },
+      "memory_banks": {
+        "frozen": {
+          "entries": 13941,
+          "estimated_bytes": 1003752,
+          "build_seconds": 2.303621300001396
+        },
+        "joint": {
+          "entries": 13941,
+          "estimated_bytes": 1003752,
+          "build_seconds": 2.5756332999735605
+        }
+      },
+      "ngram_index": {
+        "entries": 892311,
+        "estimated_bytes": 2743759,
+        "build_seconds": 4.573762799991528
+      },
+      "paired_differences": {
+        "joint_global": {
+          "minus_gru20_500_nll": {
+            "mean": -0.19224762916564941,
+            "sd": 0.0,
+            "per_seed": [
+              -0.19224762916564941
+            ],
+            "wins": 1
+          },
+          "minus_gru21_500_nll": {
+            "mean": -0.15196609497070312,
+            "sd": 0.0,
+            "per_seed": [
+              -0.15196609497070312
+            ],
+            "wins": 1
+          }
+        },
+        "joint_local": {
+          "minus_gru20_500_nll": {
+            "mean": -0.17926907539367676,
+            "sd": 0.0,
+            "per_seed": [
+              -0.17926907539367676
+            ],
+            "wins": 1
+          },
+          "minus_gru21_500_nll": {
+            "mean": -0.13898754119873047,
+            "sd": 0.0,
+            "per_seed": [
+              -0.13898754119873047
+            ],
+            "wins": 1
+          }
+        },
+        "frozen_global": {
+          "minus_gru20_500_nll": {
+            "mean": 0.37944865226745605,
+            "sd": 0.0,
+            "per_seed": [
+              0.37944865226745605
+            ],
+            "wins": 0
+          },
+          "minus_gru21_500_nll": {
+            "mean": 0.41973018646240234,
+            "sd": 0.0,
+            "per_seed": [
+              0.41973018646240234
+            ],
+            "wins": 0
+          }
+        },
+        "frozen_local": {
+          "minus_gru20_500_nll": {
+            "mean": 0.30934929847717285,
+            "sd": 0.0,
+            "per_seed": [
+              0.30934929847717285
+            ],
+            "wins": 0
+          },
+          "minus_gru21_500_nll": {
+            "mean": 0.34963083267211914,
+            "sd": 0.0,
+            "per_seed": [
+              0.34963083267211914
+            ],
+            "wins": 0
+          }
+        },
+        "ngram_backoff_mix": {
+          "minus_gru20_500_nll": {
+            "mean": -0.9085423946380615,
+            "sd": 0.0,
+            "per_seed": [
+              -0.9085423946380615
+            ],
+            "wins": 1
+          },
+          "minus_gru21_500_nll": {
+            "mean": -0.8682608604431152,
+            "sd": 0.0,
+            "per_seed": [
+              -0.8682608604431152
+            ],
+            "wins": 1
+          }
+        }
+      },
+      "samples": {
+        "gru20_500": "T aso tc tmtdle;' , icane n bovo mdnns faenl wo tht\u0016mut/ase ht atfe s t ,on ber ths a c\n\nEBCinleloert thcon od whe' :e ot fs p\n\n�o hm wyhisdi, lrucsrar e wi ante n l\n ynf\n\nTe as talagAg thor d,er the heo.ernnr inr oubesnsn y titei'guu can, ",
+        "joint_local": "\nACO:\nAEOLULUOKE: , waaaman bovovudnns fainl wo tht mo,nnse ht ats fe th,nn ber the thc\n\nEBC:\nUeloert thcovo dathe' :e oo fit f,\nA hma yh, di, lrucsrar tho, ante tho, ynf\n\nTe as talagA lovor d, I the herisr thdinr I be hon y thate'guu can, ",
+        "joint_global": "\nACO:\n\nEOLUHmle;  , icane jovovo mdbnis aenl wo tht thond hect ats fe th, I ber the thc\n\nEBC:\nUe oert thotou dithe's: tok fit the thm wyh, di, lrucsrer thuroante thou ynf\n\nNe as talagAg\n\nOERMLK�I the hewiss thdinr oubesnsn wetleei'euus be, ",
+        "ngram_backoff_mix": "\nAnd gic powers to, what answer and not a play with muting the people to, you art shall\nHave woes,\nOf the on his so let's figure\nThe swyersday lreadraw new, after to it.\n\nJULIET:\nI amAM:\nWere the time so.\n\nPOLIXENES:\nThese we are heum, and "
+      },
+      "peak_rss_bytes": 458117120,
+      "parameters": {
+        "gru20": 13056,
+        "gru21": 13822,
+        "frozen_memory_model": 14081,
+        "joint_memory_model": 14081
+      }
+    },
+    {
+      "seed": 29217,
+      "train_bytes": 892315,
+      "calibration_positions": 6964,
+      "test_positions": 6964,
+      "memory_write_entries": 13941,
+      "train_steps": {
+        "pretrain": 250,
+        "memory": 250,
+        "matched_gru": 500
+      },
+      "training_seconds": {
+        "pretrain": 20.27838029997656,
+        "gru20_extra": 16.463758400001097,
+        "gru21_total": 32.005111100006616,
+        "frozen_adapter": 6.057838800013997,
+        "joint_memory": 20.01379339999403
+      },
+      "routes": {
+        "gru20_250": {
+          "calibration": {
+            "nll": 3.131988525390625,
+            "accuracy": 0.16542217135429382
+          },
+          "test": {
+            "nll": 3.180511951446533,
+            "accuracy": 0.16240666806697845
+          },
+          "parameters": 13056,
+          "train_seconds": 20.27838029997656,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "gru20_500": {
+          "calibration": {
+            "nll": 2.8442251682281494,
+            "accuracy": 0.22645030915737152
+          },
+          "test": {
+            "nll": 2.873736619949341,
+            "accuracy": 0.2331993132829666
+          },
+          "parameters": 13056,
+          "train_seconds": 36.74213869997766,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "gru21_500": {
+          "calibration": {
+            "nll": 2.78788685798645,
+            "accuracy": 0.2192705273628235
+          },
+          "test": {
+            "nll": 2.8171160221099854,
+            "accuracy": 0.22716829180717468
+          },
+          "parameters": 13822,
+          "train_seconds": 32.005111100006616,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "frozen_none": {
+          "calibration": {
+            "nll": 3.131988525390625,
+            "accuracy": 0.16542217135429382
+          },
+          "test": {
+            "nll": 3.180511951446533,
+            "accuracy": 0.16240666806697845
+          },
+          "parameters": 14081,
+          "train_seconds": 26.336219099990558,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "frozen_global": {
+          "calibration": {
+            "nll": 3.1172032356262207
+          },
+          "test": {
+            "nll": 3.1683096885681152,
+            "accuracy": 0.15651924908161163,
+            "mean_gate": 0.07159042358398438,
+            "retrieval_top1_accuracy": 0.139144167304039
+          },
+          "scale_multiplier": 1.5,
+          "scale_grid": [
+            {
+              "scale": 0.0,
+              "nll": 3.131988525390625
+            },
+            {
+              "scale": 0.25,
+              "nll": 3.126523017883301
+            },
+            {
+              "scale": 0.5,
+              "nll": 3.122791290283203
+            },
+            {
+              "scale": 0.75,
+              "nll": 3.120204210281372
+            },
+            {
+              "scale": 1.0,
+              "nll": 3.118501901626587
+            },
+            {
+              "scale": 1.25,
+              "nll": 3.1175343990325928
+            },
+            {
+              "scale": 1.5,
+              "nll": 3.1172032356262207
+            },
+            {
+              "scale": 2.0,
+              "nll": 3.118196487426758
+            }
+          ],
+          "parameters": 14081,
+          "train_seconds": 26.336219099990558,
+          "index_build_seconds": 2.1549302999919746,
+          "index_entries": 13941,
+          "memory_state_bytes": 1003752,
+          "mean_gate": 0.07159042358398438,
+          "gate_sd": 0.02879900112748146
+        },
+        "frozen_local": {
+          "calibration": {
+            "nll": 3.1141881942749023
+          },
+          "test": {
+            "nll": 3.153007984161377,
+            "accuracy": 0.166427344083786,
+            "mean_gate": 0.09566130489110947
+          },
+          "scale_multiplier": 2.0,
+          "scale_grid": [
+            {
+              "scale": 0.0,
+              "nll": 3.131988525390625
+            },
+            {
+              "scale": 0.25,
+              "nll": 3.1276280879974365
+            },
+            {
+              "scale": 0.5,
+              "nll": 3.124140501022339
+            },
+            {
+              "scale": 0.75,
+              "nll": 3.1213133335113525
+            },
+            {
+              "scale": 1.0,
+              "nll": 3.1190311908721924
+            },
+            {
+              "scale": 1.25,
+              "nll": 3.1172211170196533
+            },
+            {
+              "scale": 1.5,
+              "nll": 3.115833044052124
+            },
+            {
+              "scale": 2.0,
+              "nll": 3.1141881942749023
+            }
+          ],
+          "parameters": 14081,
+          "train_seconds": 26.336219099990558,
+          "memory_state_bytes": 9216,
+          "mean_gate": 0.09566130489110947
+        },
+        "joint_none": {
+          "calibration": {
+            "nll": 2.751814365386963,
+            "accuracy": 0.24727168679237366
+          },
+          "test": {
+            "nll": 2.7819371223449707,
+            "accuracy": 0.25416427850723267
+          },
+          "parameters": 14081,
+          "train_seconds": 40.29217369997059,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "joint_global": {
+          "calibration": {
+            "nll": 2.7385976314544678
+          },
+          "test": {
+            "nll": 2.7790513038635254,
+            "accuracy": 0.25832855701446533,
+            "mean_gate": 0.0605689212679863,
+            "retrieval_top1_accuracy": 0.09175761044025421
+          },
+          "scale_multiplier": 2.0,
+          "scale_grid": [
+            {
+              "scale": 0.0,
+              "nll": 2.751814365386963
+            },
+            {
+              "scale": 0.25,
+              "nll": 2.7486300468444824
+            },
+            {
+              "scale": 0.5,
+              "nll": 2.746073007583618
+            },
+            {
+              "scale": 0.75,
+              "nll": 2.7440009117126465
+            },
+            {
+              "scale": 1.0,
+              "nll": 2.7423245906829834
+            },
+            {
+              "scale": 1.25,
+              "nll": 2.7409839630126953
+            },
+            {
+              "scale": 1.5,
+              "nll": 2.739936351776123
+            },
+            {
+              "scale": 2.0,
+              "nll": 2.7385976314544678
+            }
+          ],
+          "parameters": 14081,
+          "train_seconds": 40.29217369997059,
+          "index_build_seconds": 2.7986975999956485,
+          "index_entries": 13941,
+          "memory_state_bytes": 1003752,
+          "mean_gate": 0.0605689212679863,
+          "gate_sd": 0.02700132131576538
+        },
+        "joint_local": {
+          "calibration": {
+            "nll": 2.7376956939697266
+          },
+          "test": {
+            "nll": 2.7612955570220947,
+            "accuracy": 0.2566053867340088,
+            "mean_gate": 0.061074141412973404
+          },
+          "scale_multiplier": 2.0,
+          "scale_grid": [
+            {
+              "scale": 0.0,
+              "nll": 2.751814365386963
+            },
+            {
+              "scale": 0.25,
+              "nll": 2.748558521270752
+            },
+            {
+              "scale": 0.5,
+              "nll": 2.7460427284240723
+            },
+            {
+              "scale": 0.75,
+              "nll": 2.743976593017578
+            },
+            {
+              "scale": 1.0,
+              "nll": 2.742245674133301
+            },
+            {
+              "scale": 1.25,
+              "nll": 2.740785837173462
+            },
+            {
+              "scale": 1.5,
+              "nll": 2.739558458328247
+            },
+            {
+              "scale": 2.0,
+              "nll": 2.7376956939697266
+            }
+          ],
+          "parameters": 14081,
+          "train_seconds": 40.29217369997059,
+          "memory_state_bytes": 9216,
+          "mean_gate": 0.061074141412973404
+        },
+        "ngram_backoff_mix": {
+          "calibration": {
+            "nll": 1.658341646194458,
+            "accuracy": 0.5374784469604492,
+            "alpha": 0.85,
+            "retrieval_top1_accuracy": 0.5356116890907288
+          },
+          "test": {
+            "nll": 1.904289722442627,
+            "accuracy": 0.4866456091403961,
+            "alpha": 0.85,
+            "retrieval_top1_accuracy": 0.4853532314300537,
+            "mean_gate": 0.85
+          },
+          "alpha": 0.85,
+          "parameters": 13056,
+          "train_seconds": 36.74213869997766,
+          "index_build_seconds": 4.573762799991528,
+          "index_entries": 892311,
+          "memory_state_bytes": 2743759
+        }
+      },
+      "inference_seconds": {
+        "gru20_250": 1.3654693000135012,
+        "gru20_500": 1.1845094000163954,
+        "gru21_500": 1.2683224999927916,
+        "frozen_none": 1.3132173000194598,
+        "frozen_global": 1.6193234999955166,
+        "frozen_local": 4.636813099990832,
+        "joint_none": 1.3708256000245456,
+        "joint_global": 1.6383713999821339,
+        "joint_local": 3.820737999980338,
+        "ngram_backoff_mix": 1.41816810000455
+      },
+      "memory_banks": {
+        "frozen": {
+          "entries": 13941,
+          "estimated_bytes": 1003752,
+          "build_seconds": 2.1549302999919746
+        },
+        "joint": {
+          "entries": 13941,
+          "estimated_bytes": 1003752,
+          "build_seconds": 2.7986975999956485
+        }
+      },
+      "ngram_index": {
+        "entries": 892311,
+        "estimated_bytes": 2743759,
+        "build_seconds": 4.573762799991528
+      },
+      "paired_differences": {
+        "joint_global": {
+          "minus_gru20_500_nll": {
+            "mean": -0.09468531608581543,
+            "sd": 0.0,
+            "per_seed": [
+              -0.09468531608581543
+            ],
+            "wins": 1
+          },
+          "minus_gru21_500_nll": {
+            "mean": -0.03806471824645996,
+            "sd": 0.0,
+            "per_seed": [
+              -0.03806471824645996
+            ],
+            "wins": 1
+          }
+        },
+        "joint_local": {
+          "minus_gru20_500_nll": {
+            "mean": -0.1124410629272461,
+            "sd": 0.0,
+            "per_seed": [
+              -0.1124410629272461
+            ],
+            "wins": 1
+          },
+          "minus_gru21_500_nll": {
+            "mean": -0.055820465087890625,
+            "sd": 0.0,
+            "per_seed": [
+              -0.055820465087890625
+            ],
+            "wins": 1
+          }
+        },
+        "frozen_global": {
+          "minus_gru20_500_nll": {
+            "mean": 0.2945730686187744,
+            "sd": 0.0,
+            "per_seed": [
+              0.2945730686187744
+            ],
+            "wins": 0
+          },
+          "minus_gru21_500_nll": {
+            "mean": 0.3511936664581299,
+            "sd": 0.0,
+            "per_seed": [
+              0.3511936664581299
+            ],
+            "wins": 0
+          }
+        },
+        "frozen_local": {
+          "minus_gru20_500_nll": {
+            "mean": 0.27927136421203613,
+            "sd": 0.0,
+            "per_seed": [
+              0.27927136421203613
+            ],
+            "wins": 0
+          },
+          "minus_gru21_500_nll": {
+            "mean": 0.3358919620513916,
+            "sd": 0.0,
+            "per_seed": [
+              0.3358919620513916
+            ],
+            "wins": 0
+          }
+        },
+        "ngram_backoff_mix": {
+          "minus_gru20_500_nll": {
+            "mean": -0.9694468975067139,
+            "sd": 0.0,
+            "per_seed": [
+              -0.9694468975067139
+            ],
+            "wins": 1
+          },
+          "minus_gru21_500_nll": {
+            "mean": -0.9128262996673584,
+            "sd": 0.0,
+            "per_seed": [
+              -0.9128262996673584
+            ],
+            "wins": 1
+          }
+        }
+      },
+      "samples": {
+        "gru20_500": "e:\nYCGR yourle y wlos cotheary, mhahealomodo,oBhesi, sf a mit\nT\nDeasobk the, ms wa   ther awon bu od ot t\n\nl csin ache an  fe s e urc h arg ere the ancl g tha beey cel auee ucas.\nGO�n,\nL\nreriun s shpar,ae ensoerearUThded, i on nnhordw  sh e",
+        "joint_local": "r:r,\nOm yourle y wlos cot elly mesas alomodo,oBhes y mf a misond easrik the, ms wio  ther awon bu od ot t\n\nl csa  a he an  fe s e urc tharg -fe the ancl g tha beey cel aue hucas.\n\n\nlies breriun s shpar,ae ensoerea tot Vd,\nCHon nnhord t shie",
+        "joint_global": "r:\nYCS. yourle y wlos cot eary mesas alomndo,oBhes y mf a misond easrik the, ms wa t ther awon bu od ot t\n\nl csa  ache an  fe s e urcansarg -fe the ancled tha beey cel aue hucas.\n\nOlies breriun s shpat at ensoerearnot Vd,\nCHon nnhord t shie",
+        "ngram_backoff_mix": "\nI say. your lord to soon part,\nO'er all thou dhood, my death.\n\nDUKE OF YORK:\nWhat the earl of but as this lack, and d and fell make a sail sick straitly at a bedy.\n\nKING RICHARD:\nAll soor with shalpablaments enemy this think in her will he"
+      },
+      "peak_rss_bytes": 472686592,
+      "parameters": {
+        "gru20": 13056,
+        "gru21": 13822,
+        "frozen_memory_model": 14081,
+        "joint_memory_model": 14081
+      }
+    },
+    {
+      "seed": 29223,
+      "train_bytes": 892315,
+      "calibration_positions": 6964,
+      "test_positions": 6964,
+      "memory_write_entries": 13941,
+      "train_steps": {
+        "pretrain": 250,
+        "memory": 250,
+        "matched_gru": 500
+      },
+      "training_seconds": {
+        "pretrain": 18.483703600009903,
+        "gru20_extra": 16.65366380001069,
+        "gru21_total": 32.96383499997319,
+        "frozen_adapter": 6.235092799994163,
+        "joint_memory": 22.00514770002337
+      },
+      "routes": {
+        "gru20_250": {
+          "calibration": {
+            "nll": 3.2094030380249023,
+            "accuracy": 0.16886846721172333
+          },
+          "test": {
+            "nll": 3.265913963317871,
+            "accuracy": 0.1641298085451126
+          },
+          "parameters": 13056,
+          "train_seconds": 18.483703600009903,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "gru20_500": {
+          "calibration": {
+            "nll": 2.93847918510437,
+            "accuracy": 0.20864446461200714
+          },
+          "test": {
+            "nll": 2.949398994445801,
+            "accuracy": 0.20979322493076324
+          },
+          "parameters": 13056,
+          "train_seconds": 35.137367400020594,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "gru21_500": {
+          "calibration": {
+            "nll": 2.711172580718994,
+            "accuracy": 0.28331419825553894
+          },
+          "test": {
+            "nll": 2.7224907875061035,
+            "accuracy": 0.28015509247779846
+          },
+          "parameters": 13822,
+          "train_seconds": 32.96383499997319,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "frozen_none": {
+          "calibration": {
+            "nll": 3.2094030380249023,
+            "accuracy": 0.16886846721172333
+          },
+          "test": {
+            "nll": 3.265913963317871,
+            "accuracy": 0.1641298085451126
+          },
+          "parameters": 14081,
+          "train_seconds": 24.718796400004067,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "frozen_global": {
+          "calibration": {
+            "nll": 3.19657564163208
+          },
+          "test": {
+            "nll": 3.247105121612549,
+            "accuracy": 0.16441699862480164,
+            "mean_gate": 0.05518948286771774,
+            "retrieval_top1_accuracy": 0.08156231790781021
+          },
+          "scale_multiplier": 1.25,
+          "scale_grid": [
+            {
+              "scale": 0.0,
+              "nll": 3.2094030380249023
+            },
+            {
+              "scale": 0.25,
+              "nll": 3.2040252685546875
+            },
+            {
+              "scale": 0.5,
+              "nll": 3.20059871673584
+            },
+            {
+              "scale": 0.75,
+              "nll": 3.1984074115753174
+            },
+            {
+              "scale": 1.0,
+              "nll": 3.1971282958984375
+            },
+            {
+              "scale": 1.25,
+              "nll": 3.19657564163208
+            },
+            {
+              "scale": 1.5,
+              "nll": 3.1966278553009033
+            },
+            {
+              "scale": 2.0,
+              "nll": 3.198230028152466
+            }
+          ],
+          "parameters": 14081,
+          "train_seconds": 24.718796400004067,
+          "index_build_seconds": 2.329231299983803,
+          "index_entries": 13941,
+          "memory_state_bytes": 1003752,
+          "mean_gate": 0.05518948286771774,
+          "gate_sd": 0.013868836686015129
+        },
+        "frozen_local": {
+          "calibration": {
+            "nll": 3.169982671737671
+          },
+          "test": {
+            "nll": 3.2062058448791504,
+            "accuracy": 0.17719700932502747,
+            "mean_gate": 0.0891842469573021
+          },
+          "scale_multiplier": 2.0,
+          "scale_grid": [
+            {
+              "scale": 0.0,
+              "nll": 3.2094030380249023
+            },
+            {
+              "scale": 0.25,
+              "nll": 3.201014995574951
+            },
+            {
+              "scale": 0.5,
+              "nll": 3.1942672729492188
+            },
+            {
+              "scale": 0.75,
+              "nll": 3.188589096069336
+            },
+            {
+              "scale": 1.0,
+              "nll": 3.1837244033813477
+            },
+            {
+              "scale": 1.25,
+              "nll": 3.179518938064575
+            },
+            {
+              "scale": 1.5,
+              "nll": 3.175872325897217
+            },
+            {
+              "scale": 2.0,
+              "nll": 3.169982671737671
+            }
+          ],
+          "parameters": 14081,
+          "train_seconds": 24.718796400004067,
+          "memory_state_bytes": 9216,
+          "mean_gate": 0.0891842469573021
+        },
+        "joint_none": {
+          "calibration": {
+            "nll": 2.7733495235443115,
+            "accuracy": 0.25990810990333557
+          },
+          "test": {
+            "nll": 2.7923567295074463,
+            "accuracy": 0.26636990904808044
+          },
+          "parameters": 14081,
+          "train_seconds": 40.488851300033275,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "joint_global": {
+          "calibration": {
+            "nll": 2.6609270572662354
+          },
+          "test": {
+            "nll": 2.680865526199341,
+            "accuracy": 0.28230902552604675,
+            "mean_gate": 0.20999927818775177,
+            "retrieval_top1_accuracy": 0.15709362924098969
+          },
+          "scale_multiplier": 2.0,
+          "scale_grid": [
+            {
+              "scale": 0.0,
+              "nll": 2.7733495235443115
+            },
+            {
+              "scale": 0.25,
+              "nll": 2.744274616241455
+            },
+            {
+              "scale": 0.5,
+              "nll": 2.7231698036193848
+            },
+            {
+              "scale": 0.75,
+              "nll": 2.706559896469116
+            },
+            {
+              "scale": 1.0,
+              "nll": 2.693142890930176
+            },
+            {
+              "scale": 1.25,
+              "nll": 2.68222713470459
+            },
+            {
+              "scale": 1.5,
+              "nll": 2.6733901500701904
+            },
+            {
+              "scale": 2.0,
+              "nll": 2.6609270572662354
+            }
+          ],
+          "parameters": 14081,
+          "train_seconds": 40.488851300033275,
+          "index_build_seconds": 2.5892791000078432,
+          "index_entries": 13941,
+          "memory_state_bytes": 1003752,
+          "mean_gate": 0.20999927818775177,
+          "gate_sd": 0.07600736618041992
+        },
+        "joint_local": {
+          "calibration": {
+            "nll": 2.6911466121673584
+          },
+          "test": {
+            "nll": 2.691978693008423,
+            "accuracy": 0.27800115942955017,
+            "mean_gate": 0.21216726303100586
+          },
+          "scale_multiplier": 2.0,
+          "scale_grid": [
+            {
+              "scale": 0.0,
+              "nll": 2.7733495235443115
+            },
+            {
+              "scale": 0.25,
+              "nll": 2.7492756843566895
+            },
+            {
+              "scale": 0.5,
+              "nll": 2.7331948280334473
+            },
+            {
+              "scale": 0.75,
+              "nll": 2.7209606170654297
+            },
+            {
+              "scale": 1.0,
+              "nll": 2.711392879486084
+            },
+            {
+              "scale": 1.25,
+              "nll": 2.7039108276367188
+            },
+            {
+              "scale": 1.5,
+              "nll": 2.698174238204956
+            },
+            {
+              "scale": 2.0,
+              "nll": 2.6911466121673584
+            }
+          ],
+          "parameters": 14081,
+          "train_seconds": 40.488851300033275,
+          "memory_state_bytes": 9216,
+          "mean_gate": 0.21216726303100586
+        },
+        "ngram_backoff_mix": {
+          "calibration": {
+            "nll": 1.6614173650741577,
+            "accuracy": 0.536616861820221,
+            "alpha": 0.85,
+            "retrieval_top1_accuracy": 0.5356116890907288
+          },
+          "test": {
+            "nll": 1.9063841104507446,
+            "accuracy": 0.48693278431892395,
+            "alpha": 0.85,
+            "retrieval_top1_accuracy": 0.4853532314300537,
+            "mean_gate": 0.85
+          },
+          "alpha": 0.85,
+          "parameters": 13056,
+          "train_seconds": 35.137367400020594,
+          "index_build_seconds": 4.573762799991528,
+          "index_entries": 892311,
+          "memory_state_bytes": 2743759
+        }
+      },
+      "inference_seconds": {
+        "gru20_250": 3.168539900012547,
+        "gru20_500": 1.2792861000052653,
+        "gru21_500": 1.3869012000213843,
+        "frozen_none": 1.2575819000194315,
+        "frozen_global": 1.6631697999837343,
+        "frozen_local": 4.756518699985463,
+        "joint_none": 1.2611201999825425,
+        "joint_global": 1.8313704000029247,
+        "joint_local": 3.7592288000159897,
+        "ngram_backoff_mix": 1.5090582999982871
+      },
+      "memory_banks": {
+        "frozen": {
+          "entries": 13941,
+          "estimated_bytes": 1003752,
+          "build_seconds": 2.329231299983803
+        },
+        "joint": {
+          "entries": 13941,
+          "estimated_bytes": 1003752,
+          "build_seconds": 2.5892791000078432
+        }
+      },
+      "ngram_index": {
+        "entries": 892311,
+        "estimated_bytes": 2743759,
+        "build_seconds": 4.573762799991528
+      },
+      "paired_differences": {
+        "joint_global": {
+          "minus_gru20_500_nll": {
+            "mean": -0.26853346824645996,
+            "sd": 0.0,
+            "per_seed": [
+              -0.26853346824645996
+            ],
+            "wins": 1
+          },
+          "minus_gru21_500_nll": {
+            "mean": -0.041625261306762695,
+            "sd": 0.0,
+            "per_seed": [
+              -0.041625261306762695
+            ],
+            "wins": 1
+          }
+        },
+        "joint_local": {
+          "minus_gru20_500_nll": {
+            "mean": -0.25742030143737793,
+            "sd": 0.0,
+            "per_seed": [
+              -0.25742030143737793
+            ],
+            "wins": 1
+          },
+          "minus_gru21_500_nll": {
+            "mean": -0.030512094497680664,
+            "sd": 0.0,
+            "per_seed": [
+              -0.030512094497680664
+            ],
+            "wins": 1
+          }
+        },
+        "frozen_global": {
+          "minus_gru20_500_nll": {
+            "mean": 0.29770612716674805,
+            "sd": 0.0,
+            "per_seed": [
+              0.29770612716674805
+            ],
+            "wins": 0
+          },
+          "minus_gru21_500_nll": {
+            "mean": 0.5246143341064453,
+            "sd": 0.0,
+            "per_seed": [
+              0.5246143341064453
+            ],
+            "wins": 0
+          }
+        },
+        "frozen_local": {
+          "minus_gru20_500_nll": {
+            "mean": 0.2568068504333496,
+            "sd": 0.0,
+            "per_seed": [
+              0.2568068504333496
+            ],
+            "wins": 0
+          },
+          "minus_gru21_500_nll": {
+            "mean": 0.4837150573730469,
+            "sd": 0.0,
+            "per_seed": [
+              0.4837150573730469
+            ],
+            "wins": 0
+          }
+        },
+        "ngram_backoff_mix": {
+          "minus_gru20_500_nll": {
+            "mean": -1.0430148839950562,
+            "sd": 0.0,
+            "per_seed": [
+              -1.0430148839950562
+            ],
+            "wins": 1
+          },
+          "minus_gru21_500_nll": {
+            "mean": -0.8161066770553589,
+            "sd": 0.0,
+            "per_seed": [
+              -0.8161066770553589
+            ],
+            "wins": 1
+          }
+        }
+      },
+      "samples": {
+        "gru20_500": "\nng,ois dtya e w s t gius sr,me e Mh e ee ere haw t.\n\n\nfaininB s oung iahach.\nWhe le eo m  ha;naskd sohemod use r e rtag, n teh s so n v tott?\n\n\nk l oitf d ieeus oe\n aomod whm , o siiah slhse se rwir sh r seeif sevige nls t uele  t mkh swtg",
+        "joint_local": "\nROR?is ORyiseee s t gin\nnar,\nnsee t e ee ere har t arafainins s tong iann s.\nQR\nRy t o m Hharnaskd tonemed fee e e stag, n tond nso t v tont?\n\n\nRal oirf d ieeus on  as,o ighag, o shiar slhs s e toir sh t see fase fed nls t C, nd to khs wto",
+        "joint_global": "\nUS:\nis dty aeed sho gin\nnar, fie Mho  ee the haw toat\nfan ins sarung iann s.\nQUE:\nAENENK Hha;\nvekd woremen fee e th\ntagd n tehis so w vinget?\n\n\nUalfourf d ieeus oe\n as,od wom , a sinar sonse ae figr fs t seat whevigen ls tho, to wo kho wto",
+        "ngram_backoff_mix": "\nISABELLA:\nWhere words must me seat's  my que to delay\nWas it is mong in which is let him as your dispose s frequite tag reties of the violent degreeople, you havoc, whaos of t, and iar,\nGo be a battlin the king's for the brother wanks, wig"
+      },
+      "peak_rss_bytes": 416935936,
+      "parameters": {
+        "gru20": 13056,
+        "gru21": 13822,
+        "frozen_memory_model": 14081,
+        "joint_memory_model": 14081
+      }
+    },
+    {
+      "seed": 29229,
+      "train_bytes": 892315,
+      "calibration_positions": 6964,
+      "test_positions": 6964,
+      "memory_write_entries": 13941,
+      "train_steps": {
+        "pretrain": 250,
+        "memory": 250,
+        "matched_gru": 500
+      },
+      "training_seconds": {
+        "pretrain": 20.774392099992838,
+        "gru20_extra": 16.749019100010628,
+        "gru21_total": 32.82201669999631,
+        "frozen_adapter": 6.488472799974261,
+        "joint_memory": 21.684374700009357
+      },
+      "routes": {
+        "gru20_250": {
+          "calibration": {
+            "nll": 3.1870687007904053,
+            "accuracy": 0.16800689697265625
+          },
+          "test": {
+            "nll": 3.22245454788208,
+            "accuracy": 0.1649913787841797
+          },
+          "parameters": 13056,
+          "train_seconds": 20.774392099992838,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "gru20_500": {
+          "calibration": {
+            "nll": 2.854041814804077,
+            "accuracy": 0.2409534752368927
+          },
+          "test": {
+            "nll": 2.8650801181793213,
+            "accuracy": 0.2501435875892639
+          },
+          "parameters": 13056,
+          "train_seconds": 37.523411200003466,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "gru21_500": {
+          "calibration": {
+            "nll": 2.713395357131958,
+            "accuracy": 0.26622632145881653
+          },
+          "test": {
+            "nll": 2.7297399044036865,
+            "accuracy": 0.2656519114971161
+          },
+          "parameters": 13822,
+          "train_seconds": 32.82201669999631,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "frozen_none": {
+          "calibration": {
+            "nll": 3.1870687007904053,
+            "accuracy": 0.16800689697265625
+          },
+          "test": {
+            "nll": 3.22245454788208,
+            "accuracy": 0.1649913787841797
+          },
+          "parameters": 14081,
+          "train_seconds": 27.2628648999671,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "frozen_global": {
+          "calibration": {
+            "nll": 3.1666500568389893
+          },
+          "test": {
+            "nll": 3.200731039047241,
+            "accuracy": 0.16614015400409698,
+            "mean_gate": 0.07721830904483795,
+            "retrieval_top1_accuracy": 0.06734634935855865
+          },
+          "scale_multiplier": 1.25,
+          "scale_grid": [
+            {
+              "scale": 0.0,
+              "nll": 3.1870687007904053
+            },
+            {
+              "scale": 0.25,
+              "nll": 3.1778197288513184
+            },
+            {
+              "scale": 0.5,
+              "nll": 3.1725003719329834
+            },
+            {
+              "scale": 0.75,
+              "nll": 3.1692283153533936
+            },
+            {
+              "scale": 1.0,
+              "nll": 3.1673831939697266
+            },
+            {
+              "scale": 1.25,
+              "nll": 3.1666500568389893
+            },
+            {
+              "scale": 1.5,
+              "nll": 3.1668405532836914
+            },
+            {
+              "scale": 2.0,
+              "nll": 3.169525384902954
+            }
+          ],
+          "parameters": 14081,
+          "train_seconds": 27.2628648999671,
+          "index_build_seconds": 2.558931500010658,
+          "index_entries": 13941,
+          "memory_state_bytes": 1003752,
+          "mean_gate": 0.07721830904483795,
+          "gate_sd": 0.01257779449224472
+        },
+        "frozen_local": {
+          "calibration": {
+            "nll": 3.156900644302368
+          },
+          "test": {
+            "nll": 3.177494525909424,
+            "accuracy": 0.16671453416347504,
+            "mean_gate": 0.12364519387483597
+          },
+          "scale_multiplier": 2.0,
+          "scale_grid": [
+            {
+              "scale": 0.0,
+              "nll": 3.1870687007904053
+            },
+            {
+              "scale": 0.25,
+              "nll": 3.1793038845062256
+            },
+            {
+              "scale": 0.5,
+              "nll": 3.1733744144439697
+            },
+            {
+              "scale": 0.75,
+              "nll": 3.1686625480651855
+            },
+            {
+              "scale": 1.0,
+              "nll": 3.164900779724121
+            },
+            {
+              "scale": 1.25,
+              "nll": 3.161933183670044
+            },
+            {
+              "scale": 1.5,
+              "nll": 3.159656524658203
+            },
+            {
+              "scale": 2.0,
+              "nll": 3.156900644302368
+            }
+          ],
+          "parameters": 14081,
+          "train_seconds": 27.2628648999671,
+          "memory_state_bytes": 9216,
+          "mean_gate": 0.12364519387483597
+        },
+        "joint_none": {
+          "calibration": {
+            "nll": 2.6925415992736816,
+            "accuracy": 0.270103394985199
+          },
+          "test": {
+            "nll": 2.709855318069458,
+            "accuracy": 0.2772831618785858
+          },
+          "parameters": 14081,
+          "train_seconds": 42.458766800002195,
+          "mean_gate": 0.0,
+          "memory_state_bytes": 0
+        },
+        "joint_global": {
+          "calibration": {
+            "nll": 2.642195224761963
+          },
+          "test": {
+            "nll": 2.6644771099090576,
+            "accuracy": 0.28676047921180725,
+            "mean_gate": 0.16465187072753906,
+            "retrieval_top1_accuracy": 0.16341182589530945
+          },
+          "scale_multiplier": 2.0,
+          "scale_grid": [
+            {
+              "scale": 0.0,
+              "nll": 2.6925415992736816
+            },
+            {
+              "scale": 0.25,
+              "nll": 2.679464817047119
+            },
+            {
+              "scale": 0.5,
+              "nll": 2.6694321632385254
+            },
+            {
+              "scale": 0.75,
+              "nll": 2.661499261856079
+            },
+            {
+              "scale": 1.0,
+              "nll": 2.655205488204956
+            },
+            {
+              "scale": 1.25,
+              "nll": 2.650277853012085
+            },
+            {
+              "scale": 1.5,
+              "nll": 2.646540403366089
+            },
+            {
+              "scale": 2.0,
+              "nll": 2.642195224761963
+            }
+          ],
+          "parameters": 14081,
+          "train_seconds": 42.458766800002195,
+          "index_build_seconds": 2.7123935999989044,
+          "index_entries": 13941,
+          "memory_state_bytes": 1003752,
+          "mean_gate": 0.16465187072753906,
+          "gate_sd": 0.07948320358991623
+        },
+        "joint_local": {
+          "calibration": {
+            "nll": 2.647688627243042
+          },
+          "test": {
+            "nll": 2.657975435256958,
+            "accuracy": 0.27771395444869995,
+            "mean_gate": 0.16330872476100922
+          },
+          "scale_multiplier": 2.0,
+          "scale_grid": [
+            {
+              "scale": 0.0,
+              "nll": 2.6925415992736816
+            },
+            {
+              "scale": 0.25,
+              "nll": 2.6809425354003906
+            },
+            {
+              "scale": 0.5,
+              "nll": 2.6722424030303955
+            },
+            {
+              "scale": 0.75,
+              "nll": 2.6653177738189697
+            },
+            {
+              "scale": 1.0,
+              "nll": 2.6597607135772705
+            },
+            {
+              "scale": 1.25,
+              "nll": 2.6553432941436768
+            },
+            {
+              "scale": 1.5,
+              "nll": 2.6519196033477783
+            },
+            {
+              "scale": 2.0,
+              "nll": 2.647688627243042
+            }
+          ],
+          "parameters": 14081,
+          "train_seconds": 42.458766800002195,
+          "memory_state_bytes": 9216,
+          "mean_gate": 0.16330872476100922
+        },
+        "ngram_backoff_mix": {
+          "calibration": {
+            "nll": 1.6563498973846436,
+            "accuracy": 0.5371912717819214,
+            "alpha": 0.85,
+            "retrieval_top1_accuracy": 0.5356116890907288
+          },
+          "test": {
+            "nll": 1.8907570838928223,
+            "accuracy": 0.48578402400016785,
+            "alpha": 0.85,
+            "retrieval_top1_accuracy": 0.4853532314300537,
+            "mean_gate": 0.85
+          },
+          "alpha": 0.85,
+          "parameters": 13056,
+          "train_seconds": 37.523411200003466,
+          "index_build_seconds": 4.573762799991528,
+          "index_entries": 892311,
+          "memory_state_bytes": 2743759
+        }
+      },
+      "inference_seconds": {
+        "gru20_250": 1.5021680999780074,
+        "gru20_500": 1.1712385000137147,
+        "gru21_500": 1.1949389000074007,
+        "frozen_none": 1.21014149999246,
+        "frozen_global": 1.623665399994934,
+        "frozen_local": 4.430039599974407,
+        "joint_none": 1.2248238000029232,
+        "joint_global": 1.7311460000055376,
+        "joint_local": 3.77828969998518,
+        "ngram_backoff_mix": 1.4555883000139147
+      },
+      "memory_banks": {
+        "frozen": {
+          "entries": 13941,
+          "estimated_bytes": 1003752,
+          "build_seconds": 2.558931500010658
+        },
+        "joint": {
+          "entries": 13941,
+          "estimated_bytes": 1003752,
+          "build_seconds": 2.7123935999989044
+        }
+      },
+      "ngram_index": {
+        "entries": 892311,
+        "estimated_bytes": 2743759,
+        "build_seconds": 4.573762799991528
+      },
+      "paired_differences": {
+        "joint_global": {
+          "minus_gru20_500_nll": {
+            "mean": -0.20060300827026367,
+            "sd": 0.0,
+            "per_seed": [
+              -0.20060300827026367
+            ],
+            "wins": 1
+          },
+          "minus_gru21_500_nll": {
+            "mean": -0.0652627944946289,
+            "sd": 0.0,
+            "per_seed": [
+              -0.0652627944946289
+            ],
+            "wins": 1
+          }
+        },
+        "joint_local": {
+          "minus_gru20_500_nll": {
+            "mean": -0.20710468292236328,
+            "sd": 0.0,
+            "per_seed": [
+              -0.20710468292236328
+            ],
+            "wins": 1
+          },
+          "minus_gru21_500_nll": {
+            "mean": -0.07176446914672852,
+            "sd": 0.0,
+            "per_seed": [
+              -0.07176446914672852
+            ],
+            "wins": 1
+          }
+        },
+        "frozen_global": {
+          "minus_gru20_500_nll": {
+            "mean": 0.3356509208679199,
+            "sd": 0.0,
+            "per_seed": [
+              0.3356509208679199
+            ],
+            "wins": 0
+          },
+          "minus_gru21_500_nll": {
+            "mean": 0.4709911346435547,
+            "sd": 0.0,
+            "per_seed": [
+              0.4709911346435547
+            ],
+            "wins": 0
+          }
+        },
+        "frozen_local": {
+          "minus_gru20_500_nll": {
+            "mean": 0.31241440773010254,
+            "sd": 0.0,
+            "per_seed": [
+              0.31241440773010254
+            ],
+            "wins": 0
+          },
+          "minus_gru21_500_nll": {
+            "mean": 0.4477546215057373,
+            "sd": 0.0,
+            "per_seed": [
+              0.4477546215057373
+            ],
+            "wins": 0
+          }
+        },
+        "ngram_backoff_mix": {
+          "minus_gru20_500_nll": {
+            "mean": -0.974323034286499,
+            "sd": 0.0,
+            "per_seed": [
+              -0.974323034286499
+            ],
+            "wins": 1
+          },
+          "minus_gru21_500_nll": {
+            "mean": -0.8389828205108643,
+            "sd": 0.0,
+            "per_seed": [
+              -0.8389828205108643
+            ],
+            "wins": 1
+          }
+        }
+      },
+      "samples": {
+        "gru20_500": "A!d;\ne one f rst d tonos me cehs thd,\nT.�y avwi t nit d d rel t lenio y keoeeut ruto y n adhegat s  moinatots jmsers e an shisl teoio y smyss.\nTheyns ,$ meer ue auW\nnoe thh son aerauriotit hilbth Faw.H�gd hn u firmheou e  adlg yeoA rnef,\nWa",
+        "joint_local": "A!\n;:\nTo!;\n ir! nd to! s md hahs thd\n\nT.�y arer t md a! darel t le! o heu theut fat t bageuhegat su moisatot mhosers malh shasl temoo y smys fe thy si, waeer ue auW\nnas has so, mer ores it he, thor weregh he h firmmet he nadlg ye A banf mla",
+        "joint_global": "A!\n;:\nTofe firot d tonos mord hhe hifapt yor wist thi dor reld wlen onino theut fat th the hegat su moind;'t mhos, I mold shisl thiio yosn ss.\nThey so, woeerdue auW\nnde hah sond arar is it hilbbp Fa the hasn h firmeut he nidlg ye Ah anf,\nWa",
+        "ngram_backoff_mix": "\n!\n\nFirst Se room against the hath dead.\n\nKING RICHMOND:\nWhere I this he seal'd in fly to doubt; so much to seems, I may behind of God's noses?\n\nSTANL, when I do IWhness: h some abourest the word Fitzwath he have men's ey art t more that la"
+      },
+      "peak_rss_bytes": 381894656,
+      "parameters": {
+        "gru20": 13056,
+        "gru21": 13822,
+        "frozen_memory_model": 14081,
+        "joint_memory_model": 14081
+      }
+    }
+  ],
+  "summary": {
+    "routes": {
+      "gru20_250": {
+        "nll": {
+          "mean": 3.238650941848755,
+          "sd": 0.055041624589825755
+        },
+        "accuracy": {
+          "mean": 0.15970706343650817,
+          "sd": 0.0072728053727077625
+        },
+        "parameters_mean": 13056,
+        "memory_state_bytes_mean": 0,
+        "train_seconds_mean": 18.679838839994044,
+        "inference_seconds_mean": 1.8613957600027788
+      },
+      "gru20_500": {
+        "nll": {
+          "mean": 2.876258373260498,
+          "sd": 0.053254500076866676
+        },
+        "accuracy": {
+          "mean": 0.23825387358665467,
+          "sd": 0.022758749082685215
+        },
+        "parameters_mean": 13056,
+        "memory_state_bytes_mean": 0,
+        "train_seconds_mean": 34.52080379999825,
+        "inference_seconds_mean": 1.271109660010552
+      },
+      "gru21_500": {
+        "nll": {
+          "mean": 2.7506759643554686,
+          "sd": 0.04036566657927304
+        },
+        "accuracy": {
+          "mean": 0.26300976276397703,
+          "sd": 0.020730208899861144
+        },
+        "parameters_mean": 13822,
+        "memory_state_bytes_mean": 0,
+        "train_seconds_mean": 33.47463119999156,
+        "inference_seconds_mean": 2.892487180005992
+      },
+      "frozen_none": {
+        "nll": {
+          "mean": 3.238650941848755,
+          "sd": 0.055041624589825755
+        },
+        "accuracy": {
+          "mean": 0.15970706343650817,
+          "sd": 0.0072728053727077625
+        },
+        "parameters_mean": 14081,
+        "memory_state_bytes_mean": 0,
+        "train_seconds_mean": 25.473590339988004,
+        "inference_seconds_mean": 1.243440179998288
+      },
+      "frozen_global": {
+        "nll": {
+          "mean": 3.2088060855865477,
+          "sd": 0.03684808479078721
+        },
+        "accuracy": {
+          "mean": 0.16835152506828308,
+          "sd": 0.010621999123235517
+        },
+        "mean_gate": {
+          "mean": 0.10190469622612,
+          "sd": 0.05388011450685703
+        },
+        "retrieval_top1_accuracy": {
+          "mean": 0.0890580102801323,
+          "sd": 0.03103616233855574
+        },
+        "parameters_mean": 14081,
+        "memory_state_bytes_mean": 1003752,
+        "train_seconds_mean": 25.473590339988004,
+        "inference_seconds_mean": 1.7285312599968166,
+        "calibrated_scale_mean": 1.25,
+        "calibrated_scale_sd": 0.1767766952966369
+      },
+      "frozen_local": {
+        "nll": {
+          "mean": 3.165806436538696,
+          "sd": 0.036157885194020176
+        },
+        "accuracy": {
+          "mean": 0.17400918900966644,
+          "sd": 0.01164072531535148
+        },
+        "mean_gate": {
+          "mean": 0.16846262365579606,
+          "sd": 0.09434433946750873
+        },
+        "parameters_mean": 14081,
+        "memory_state_bytes_mean": 9216,
+        "train_seconds_mean": 25.473590339988004,
+        "inference_seconds_mean": 4.658459739986574,
+        "calibrated_scale_mean": 2.0,
+        "calibrated_scale_sd": 0.0
+      },
+      "joint_none": {
+        "nll": {
+          "mean": 2.7427930355072023,
+          "sd": 0.04595511224304905
+        },
+        "accuracy": {
+          "mean": 0.26904078722000124,
+          "sd": 0.009282543329070097
+        },
+        "parameters_mean": 14081,
+        "memory_state_bytes_mean": 0,
+        "train_seconds_mean": 41.54694890000392,
+        "inference_seconds_mean": 1.3573433200013825
+      },
+      "joint_global": {
+        "nll": {
+          "mean": 2.6685919761657715,
+          "sd": 0.0696492603151664
+        },
+        "accuracy": {
+          "mean": 0.27860425114631654,
+          "sd": 0.014267867176783862
+        },
+        "mean_gate": {
+          "mean": 0.17202891856431962,
+          "sd": 0.0700363445723401
+        },
+        "retrieval_top1_accuracy": {
+          "mean": 0.1471568077802658,
+          "sd": 0.03172089103710884
+        },
+        "parameters_mean": 14081,
+        "memory_state_bytes_mean": 1003752,
+        "train_seconds_mean": 41.54694890000392,
+        "inference_seconds_mean": 1.8166368799982593,
+        "calibrated_scale_mean": 2.0,
+        "calibrated_scale_sd": 0.0
+      },
+      "joint_local": {
+        "nll": {
+          "mean": 2.671723461151123,
+          "sd": 0.05754055275965658
+        },
+        "accuracy": {
+          "mean": 0.27409535050392153,
+          "sd": 0.010133120837179934
+        },
+        "mean_gate": {
+          "mean": 0.17134123519062996,
+          "sd": 0.06907078650937161
+        },
+        "parameters_mean": 14081,
+        "memory_state_bytes_mean": 9216,
+        "train_seconds_mean": 41.54694890000392,
+        "inference_seconds_mean": 3.890777119999984,
+        "calibrated_scale_mean": 2.0,
+        "calibrated_scale_sd": 0.0
+      },
+      "ngram_backoff_mix": {
+        "nll": {
+          "mean": 1.8995384931564332,
+          "sd": 0.007223237818754675
+        },
+        "accuracy": {
+          "mean": 0.4862722516059875,
+          "sd": 0.0005137437315564407
+        },
+        "mean_gate": {
+          "mean": 0.85,
+          "sd": 0.0
+        },
+        "retrieval_top1_accuracy": {
+          "mean": 0.4853532314300537,
+          "sd": 0.0
+        },
+        "parameters_mean": 13056,
+        "memory_state_bytes_mean": 2743759,
+        "train_seconds_mean": 34.52080379999825,
+        "inference_seconds_mean": 1.5040232600062153,
+        "calibrated_scale_mean": 0.85,
+        "calibrated_scale_sd": 0.0
+      }
+    },
+    "paired": {
+      "joint_global": {
+        "minus_gru20_500_nll": {
+          "mean": -0.20766639709472656,
+          "sd": 0.07470231414702386,
+          "per_seed": [
+            -0.28226256370544434,
+            -0.19224762916564941,
+            -0.09468531608581543,
+            -0.26853346824645996,
+            -0.20060300827026367
+          ],
+          "wins": 5
+        },
+        "minus_gru21_500_nll": {
+          "mean": -0.08208398818969727,
+          "sd": 0.049315563627376546,
+          "per_seed": [
+            -0.11350107192993164,
+            -0.15196609497070312,
+            -0.03806471824645996,
+            -0.041625261306762695,
+            -0.0652627944946289
+          ],
+          "wins": 5
+        },
+        "minus_joint_none_nll": {
+          "mean": -0.07420105934143066,
+          "sd": 0.052608340109255566,
+          "per_seed": [
+            -0.135528564453125,
+            -0.07572150230407715,
+            -0.0028858184814453125,
+            -0.11149120330810547,
+            -0.04537820816040039
+          ],
+          "wins": 5
+        }
+      },
+      "joint_local": {
+        "minus_gru20_500_nll": {
+          "mean": -0.204534912109375,
+          "sd": 0.06276001513246617,
+          "per_seed": [
+            -0.26643943786621094,
+            -0.17926907539367676,
+            -0.1124410629272461,
+            -0.25742030143737793,
+            -0.20710468292236328
+          ],
+          "wins": 5
+        },
+        "minus_gru21_500_nll": {
+          "mean": -0.0789525032043457,
+          "sd": 0.04149722947071473,
+          "per_seed": [
+            -0.09767794609069824,
+            -0.13898754119873047,
+            -0.055820465087890625,
+            -0.030512094497680664,
+            -0.07176446914672852
+          ],
+          "wins": 5
+        }
+      },
+      "frozen_global": {
+        "minus_gru20_500_nll": {
+          "mean": 0.3325477123260498,
+          "sd": 0.036693762082823066,
+          "per_seed": [
+            0.3553597927093506,
+            0.37944865226745605,
+            0.2945730686187744,
+            0.29770612716674805,
+            0.3356509208679199
+          ],
+          "wins": 0
+        },
+        "minus_gru21_500_nll": {
+          "mean": 0.4581301212310791,
+          "sd": 0.07390931978594804,
+          "per_seed": [
+            0.5241212844848633,
+            0.41973018646240234,
+            0.3511936664581299,
+            0.5246143341064453,
+            0.4709911346435547
+          ],
+          "wins": 0
+        }
+      },
+      "frozen_local": {
+        "minus_gru20_500_nll": {
+          "mean": 0.28954806327819826,
+          "sd": 0.0228729038325858,
+          "per_seed": [
+            0.2898983955383301,
+            0.30934929847717285,
+            0.27927136421203613,
+            0.2568068504333496,
+            0.31241440773010254
+          ],
+          "wins": 0
+        },
+        "minus_gru21_500_nll": {
+          "mean": 0.4151304721832275,
+          "sd": 0.06751284079767465,
+          "per_seed": [
+            0.4586598873138428,
+            0.34963083267211914,
+            0.3358919620513916,
+            0.4837150573730469,
+            0.4477546215057373
+          ],
+          "wins": 0
+        }
+      },
+      "ngram_backoff_mix": {
+        "minus_gru20_500_nll": {
+          "mean": -0.976719880104065,
+          "sd": 0.04805021872273741,
+          "per_seed": [
+            -0.9882721900939941,
+            -0.9085423946380615,
+            -0.9694468975067139,
+            -1.0430148839950562,
+            -0.974323034286499
+          ],
+          "wins": 5
+        },
+        "minus_gru21_500_nll": {
+          "mean": -0.8511374711990356,
+          "sd": 0.040230171673523496,
+          "per_seed": [
+            -0.8195106983184814,
+            -0.8682608604431152,
+            -0.9128262996673584,
+            -0.8161066770553589,
+            -0.8389828205108643
+          ],
+          "wins": 5
+        }
+      }
+    },
+    "primary_gate_passed": true,
+    "joint_global_accuracy_difference_vs_gru21": {
+      "mean": 0.015594488382339478,
+      "sd": 0.014550921875283215,
+      "per_seed": [
+        -0.0017231404781341553,
+        0.02527281641960144,
+        0.03116026520729065,
+        0.002153933048248291,
+        0.021108567714691162
+      ]
+    }
+  },
+  "limitations": [
+    "Sampled held-out positions (stride 16), not every byte.",
+    "Only one corpus and one chronological split.",
+    "Learned latent byte associations are not symbolic BRN/EDRN and the retrieval primitive is related to established kNN-LM and memory-augmented LM work.",
+    "Memory bank and model inference add latency and state beyond parameter counts."
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "experiment_id": "M09-LEARNED-ASSOCIATIVE-BYTE-LM-V01R1-FRESH-SEEDS",
+  "replication_of": "M09-LEARNED-ASSOCIATIVE-BYTE-LM-V01",
+  "dataset": "datasets/generated/tiny_shakespeare_byte/tiny_shakespeare.txt",
+  "split": "chronological 80/10/10: train, calibration, untouched test",
+  "seeds": [29201, 29207, 29217, 29223, 29229],
+  "context_length": 128,
+  "batch_size": 16,
+  "pretrain_steps": 250,
+  "memory_steps": 250,
+  "matched_gru_steps": 500,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "gradient_clip": 1.0,
+  "base_hidden_size": 20,
+  "matched_gru_hidden_size": 21,
+  "key_dim": 16,
+  "top_k": 16,
+  "logit_scale": 10.0,
+  "gate_width": 16,
+  "memory_write_stride": 64,
+  "evaluation_stride": 16,
+  "inference_batch_size": 128,
+  "ngram_order": 4,
+  "memory_scale_grid": [0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0],
+  "ngram_mix_grid": [0.0, 0.25, 0.5, 0.7, 0.85, 0.93, 1.0],
+  "cpu_threads": 4,
+  "generation": {
+    "prompt": "ROMEO:",
+    "new_bytes": 240,
+    "temperature": 0.8
+  },
+  "primary_hypothesis": "Fresh-seed replication: end-to-end learned query/key addressing for causal relational byte memory lowers untouched-tail next-byte NLL by at least 0.02 nats/byte against both 500-step GRU controls on at least four of five fresh paired seeds, without more than 1 percentage point byte-accuracy loss.",
+  "primary_candidate": "joint_global",
+  "decision_rule": "Require joint_global to improve test NLL by at least 0.02 nats/byte against both GRU20_500 and parameter-matched GRU21_500 on at least four of five fresh paired seeds, with no more than 1 percentage point byte-accuracy loss. Report latency and memory separately; no efficiency claim if either exceeds the matched GRU by more than 2x.",
+  "controls": [
+    "GRU20_250: shared pretrained byte-GRU before memory-objective adaptation",
+    "GRU20_500: same-width GRU trained for the same total number of optimizer steps",
+    "GRU21_500: parameter-matched plain GRU control",
+    "frozen_global: train low-rank query/key/gate on the next-byte objective while freezing the pretrained GRU representation",
+    "joint_global: train the GRU and address/memory path together",
+    "compact 4-to-1-byte training-only n-gram backoff with its mixture weight fit on calibration only"
+  ],
+  "notes": [
+    "This is a fresh-seed reproduction of V01 with identical code, data bytes, split, and hyperparameters; only the five seeds changed.",
+    "The local training memory stores only next bytes from earlier positions in the same window; the causal mask excludes the current and future targets.",
+    "The global key/value bank is built only from the first 80% training split. Calibration uses the middle 10%; the final 10% is untouched test.",
+    "This remains a one-corpus replication, not evidence of broad text generalization or architecture novelty."
+  ]
+}
