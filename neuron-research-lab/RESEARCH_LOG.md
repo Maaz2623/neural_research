@@ -1677,3 +1677,17 @@ Post-run audit found context omission in two relation-specific prompts: the memo
 
 **Artifacts:** `experiments/milestone_08/M10-BRN-CONTINUATION-COPY-INTERFACE-V03_20261214_121631.md`; raw `results/raw/M10-BRN-CONTINUATION-COPY-INTERFACE-V03_20261214_121631.json`; plot `results/plots/M10-BRN-CONTINUATION-COPY-INTERFACE-V03_20261214_121631.svg`; runner `scripts/run_m10_brn_prose_continuation_v03.py`; config `experiment_configs/m10_brn_prose_continuation_v03.json`.
 
+## 2026-12-14 — M10 natural-document memory corpus readiness audit V01
+
+**Question:** Which existing local corpus can support a leakage-controlled source-grounded generation bridge without first depending on an unvalidated open-text fact extractor?
+
+**Method:** Reproducible corpus-format scan over Tiny Shakespeare and Alice. Tiny Shakespeare speaker-tagged rows were counted using chronological 80/20 and 90/10 boundaries. Alice dialogue spans (curly quotes, 8–400 chars) were counted over chronological 80/10/10; a training-derived frequent-capitalized-token list was used only as a rough local-name ambiguity proxy. No model was trained, no labels were generated for scoring, and this is not a benchmark result.
+
+**Results:** Under Tiny Shakespeare's 90/10 split, 872 tagged lines appear in the tail and 555 (63.65%) use a speaker label seen in training; 317 lines are cold-start. Only 11 of the 30 test speaker types overlap with train. Under 80/20, only 407/1,510 (26.95%) test speaker-tagged lines are known-speaker rows because source order groups plays. Alice's test split has 105 quote spans; 46 have exactly one frequent candidate name in a ±110-character window and 44 have multiple candidate names. The latter heuristic has no measured precision and is unsuitable as an answer parser.
+
+**Decision:** Start the first real-source memory bridge with Tiny Shakespeare speaker metadata and the established chronological 90/10 split. Build memory from the training region only; report known-speaker and cold-start sets separately. Compare matched byte-GRU no-memory and memory routes, and keep literal copy as a ceiling. This is still a narrow source-grounded retrieval task, not open-domain language understanding. No roadmap credit.
+
+**Next:** train/evaluate the paired source-grounded byte-GRU query/answer bridge, with five seeds, full held-out language loss, exact utterance recall, free-running generations, and resource costs. Then test learned entity extraction on ordinary prose.
+
+**Artifacts:** `experiments/milestone_08/M10-DOCUMENT-MEMORY-CORPUS-READINESS-AUDIT-V01_20261214.md`; runner `scripts/audit_document_memory_corpora_v01.py`.
+

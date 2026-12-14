@@ -1,6 +1,6 @@
 # Current status
 
-## Active resume point — 2026-12-14, after M10 copy-interface diagnosis
+## Active resume point — 2026-12-14, after document-memory data-readiness audit
 
 **Roadmap: 41.5% complete; 58.5% remains.** The research has real, replicated gains on controlled relational memory and answer generation; those results are preserved below and in `RESEARCH_LOG.md`. The unresolved goal is converting them into a fluent, corpus-trained generator that handles novel spellings and uses document-derived context. Resume details: [CONTINUATION_CHECKPOINT.md](docs/CONTINUATION_CHECKPOINT.md).
 
@@ -39,6 +39,10 @@ Reading the full status history exposed a real drift: the earlier proposed step 
 - **M13 byte-payload V02R1, three seeds:** learned start/end span pointers achieved 100% key extraction on fact and held-out query forms, but value-span extraction was 0% on all seeds when the test template changed its local boundary markers; end-to-end accuracy was 0%. This is a parser generalization failure, not a memory result. [Report](experiments/milestone_08/M13-BRN-BYTE-PAYLOAD-V02R1-SPAN-PARSER_20261214_004141.md); [raw](results/raw/M13-BRN-BYTE-PAYLOAD-V02R1-SPAN-PARSER_20261214_004141.json); [plot](results/plots/M13-BRN-BYTE-PAYLOAD-V02R1-SPAN-PARSER_20261214_004141.svg).
 
 **Decision / active gap:** retain the M03 SGTM and M10 EDRN/BRN results as genuine controlled-task achievements; do not repeat their closed-vocabulary baselines. The current copy-interface result isolates a remaining decoder issue, while retrieval quality varies by benchmark. The actual unclosed gate is document-grounded language generation: use prose documents to form memory, then test whether retrieved context improves held-out continuation and factual consistency against a trained byte-LM baseline. Separate ordinary next-byte loss from fact-conditioned continuation, and assess free-running text. M10 V02/V03 used generated facts and narrative templates, so they are bridge diagnostics, not completion of that gate. No roadmap credit yet.
+
+### Latest continuation work — document-memory data-readiness audit (2026-12-14)
+
+The old [`ROADMAP_TO_LANGUAGE_GENERATION.md`](docs/ROADMAP_TO_LANGUAGE_GENERATION.md) had become stale and still listed closed compositional tests as the next experiment. It is now reconciled with this status and points to the actual document-grounded generation gate. A corpus-format scan found Tiny Shakespeare's chronological 90/10 tail has 872 explicit speaker-tagged lines; 555 (63.65%) belong to speakers seen in training, while 317 are cold-start. At 80/20, known-speaker coverage falls to 26.95% because source order groups plays. Alice has quoted dialogue, but a weak name-window heuristic leaves 44/105 test spans ambiguous and cannot support reliable speaker labels. Decision: start the source-grounded bridge with the explicitly tagged Shakespeare corpus, preserve the 90/10 split, and report known/cold-start speaker results separately. This is a data-readiness analysis, not an architecture experiment; no roadmap credit. Reproduction, limits, and next experiment: [`M10-DOCUMENT-MEMORY-CORPUS-READINESS-AUDIT-V01`](experiments/milestone_08/M10-DOCUMENT-MEMORY-CORPUS-READINESS-AUDIT-V01_20261214.md); script: `scripts/audit_document_memory_corpora_v01.py`.
 
 Related-work boundaries: [fast-weight memory literature](docs/fast_weight_memory_related_work.md), [retrieval fusion literature](docs/retrieval_fusion_related_work.md), and the V31 architecture note. Full cycle history is in [RESEARCH_LOG.md](RESEARCH_LOG.md).
 

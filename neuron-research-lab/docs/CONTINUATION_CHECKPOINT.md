@@ -33,7 +33,9 @@ Three seeds, 48 slots, unseen lexical combinations, nine two-observation revisio
 
 ## Next experiment
 
-Do not repeat the already completed closed-vocabulary SGTM/EDRN/BRN comparisons. The unclosed milestone is document-grounded generation: build memory only from training documents; train a matched byte-LM baseline; feed retrieved context into ordinary held-out prose continuation; compare against no-memory and established retrieval/n-gram controls; separately measure next-byte loss, fact consistency, value copying, free-running quality, runtime and state. Start with the existing Gutenberg/book corpus splits and a narrowly specified recurring-entity fact protocol, then test transfer to another corpus. The latest M10 V02/V03 runs use generated facts/prompts and therefore do not close this gate.
+Do not repeat the already completed closed-vocabulary SGTM/EDRN/BRN comparisons. The unclosed milestone is document-grounded generation. A data-readiness scan now favors Tiny Shakespeare's explicit speaker tags for the first source-grounded bridge: use the existing chronological 90/10 split, build memory from training text only, and report the 555 known-speaker test lines separately from the 317 cold-start lines. Train a matched byte-GRU with no memory and compare retrieved-answer conditioning and a literal-copy upper bound. Score exact utterance recall, ordinary held-out byte loss, free-running text, and runtime/state separately. The Alice speaker-name heuristic was too ambiguous for reliable labels. After this narrow source-grounded test, move to learned extraction on ordinary prose and a second corpus. M10 V02/V03 use generated facts/prompts and therefore do not close this gate.
+
+Data-readiness report and reproducible script: `experiments/milestone_08/M10-DOCUMENT-MEMORY-CORPUS-READINESS-AUDIT-V01_20261214.md`, `scripts/audit_document_memory_corpora_v01.py`.
 
 Keep roadmap at 41.5% until an appropriate language evidence gate passes. Record failures and report synthetic task limits plainly.
 
