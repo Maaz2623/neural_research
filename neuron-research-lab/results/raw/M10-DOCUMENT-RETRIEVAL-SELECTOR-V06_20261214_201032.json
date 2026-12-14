@@ -1,0 +1,146 @@
+{
+  "experiment_id": "M10-DOCUMENT-RETRIEVAL-SELECTOR-V06",
+  "timestamp": "20261214_201032",
+  "config": {
+    "experiment_id": "M10-DOCUMENT-RETRIEVAL-SELECTOR-V06",
+    "dataset": "Tiny Shakespeare UTF-8 text; chronological 90/10 split",
+    "seeds": [
+      82501,
+      82503,
+      82507
+    ],
+    "context_length": 128,
+    "hidden_size": 64,
+    "batch_size": 16,
+    "steps": 180,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "optimizer": "AdamW",
+    "gradient_clip_norm": 1.0,
+    "text_eval_batches": 80,
+    "cpu_threads": 4,
+    "train_question_templates": 4,
+    "test_question_templates": 2,
+    "routes": [
+      "no_memory",
+      "pointer_plus_vocab_auxiliary"
+    ],
+    "vocab_auxiliary_weight": 2.0,
+    "generation_max_bytes": 240,
+    "hypothesis": "A learned query-to-payload selector can choose the correct source utterance among 13 candidate utterances, with held-out query wording and explicit wrong-memory ablation.",
+    "primary_metric": "exact source-utterance reproduction on training-seen test speaker labels",
+    "secondary_metrics": [
+      "teacher-forced answer mixture NLL",
+      "ordinary held-out byte NLL",
+      "training time",
+      "generation latency",
+      "peak RSS",
+      "parameters"
+    ],
+    "retrieval_candidates": 13,
+    "retrieval_auxiliary_weight": 0.2
+  },
+  "dataset": {
+    "path": "datasets\\generated\\tiny_shakespeare_byte\\tiny_shakespeare.txt",
+    "bytes": 1115394,
+    "train_bytes": 1003854,
+    "test_bytes": 111540,
+    "split": "chronological 90/10"
+  },
+  "memory": {
+    "candidates": 274,
+    "known_test_speakers": 13,
+    "cold_start_test_speakers": 26,
+    "payload_bytes": 10482
+  },
+  "qa_rows": 26,
+  "environment": {
+    "python": "3.13.4",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.3.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "threads": 4,
+    "device": "CPU"
+  },
+  "records": [
+    {
+      "route": "no_memory",
+      "seed": 82501,
+      "parameters": 66305,
+      "training_seconds": 20.949088800000027,
+      "peak_rss_bytes": 342765568,
+      "heldout_byte_nll": 2.4325125724077226,
+      "heldout_byte_accuracy": 0.32418799212598426,
+      "qa_exact": 0.0,
+      "retrieval_accuracy": 0.0,
+      "wrong_memory_exact": 0.0,
+      "answer_nll": null
+    },
+    {
+      "route": "learned_selector",
+      "seed": 82501,
+      "parameters": 66305,
+      "training_seconds": 47.17737910000142,
+      "peak_rss_bytes": 354709504,
+      "heldout_byte_nll": 2.473305281996727,
+      "heldout_byte_accuracy": 0.31095595472440946,
+      "qa_exact": 0.0,
+      "retrieval_accuracy": 0.0,
+      "wrong_memory_exact": 0.0,
+      "answer_nll": -0.5863602654292033
+    },
+    {
+      "route": "no_memory",
+      "seed": 82503,
+      "parameters": 66305,
+      "training_seconds": 21.4205761000012,
+      "peak_rss_bytes": 341798912,
+      "heldout_byte_nll": 2.406311717629433,
+      "heldout_byte_accuracy": 0.32349901574803147,
+      "qa_exact": 0.0,
+      "retrieval_accuracy": 0.0,
+      "wrong_memory_exact": 0.0,
+      "answer_nll": null
+    },
+    {
+      "route": "learned_selector",
+      "seed": 82503,
+      "parameters": 66305,
+      "training_seconds": 47.04296059999979,
+      "peak_rss_bytes": 352940032,
+      "heldout_byte_nll": 2.475685065984726,
+      "heldout_byte_accuracy": 0.3097379429133858,
+      "qa_exact": 0.0,
+      "retrieval_accuracy": 0.0,
+      "wrong_memory_exact": 0.0,
+      "answer_nll": -0.5946881175041199
+    },
+    {
+      "route": "no_memory",
+      "seed": 82507,
+      "parameters": 66305,
+      "training_seconds": 21.739659299997584,
+      "peak_rss_bytes": 344907776,
+      "heldout_byte_nll": 2.4427019983530043,
+      "heldout_byte_accuracy": 0.32584891732283466,
+      "qa_exact": 0.0,
+      "retrieval_accuracy": 0.0,
+      "wrong_memory_exact": 0.0,
+      "answer_nll": null
+    },
+    {
+      "route": "learned_selector",
+      "seed": 82507,
+      "parameters": 66305,
+      "training_seconds": 47.12106340000173,
+      "peak_rss_bytes": 353345536,
+      "heldout_byte_nll": 2.515063700079918,
+      "heldout_byte_accuracy": 0.3029281496062992,
+      "qa_exact": 0.0,
+      "retrieval_accuracy": 0.0,
+      "wrong_memory_exact": 0.0,
+      "answer_nll": -0.5971885197437726
+    }
+  ]
+}

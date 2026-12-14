@@ -1,8 +1,31 @@
 # Current status
 
-## Active resume point — 2026-12-14, after document-memory data-readiness audit
+## Active resume point — 2026-12-14, after M10 learned-retrieval screens
 
-**Roadmap: 41.5% complete; 58.5% remains.** The research has real, replicated gains on controlled relational memory and answer generation; those results are preserved below and in `RESEARCH_LOG.md`. The unresolved goal is converting them into a fluent, corpus-trained generator that handles novel spellings and uses document-derived context. Resume details: [CONTINUATION_CHECKPOINT.md](docs/CONTINUATION_CHECKPOINT.md).
+**Roadmap: 42.0% complete; 58.0% remains.** The research has real, replicated gains on controlled relational memory and answer generation; those results are preserved below and in `RESEARCH_LOG.md`. The unresolved goal is converting them into a fluent, corpus-trained generator that handles novel spellings and uses document-derived context. Resume details: [CONTINUATION_CHECKPOINT.md](docs/CONTINUATION_CHECKPOINT.md).
+
+
+### Latest experiment cycle — M10 V02–V05 document pointer decoder
+
+- **V02:** a learned byte pointer, with explicit speaker IDs and training-only stored utterances, reached 26/26 exact free-running source answers on each of five seeds; matched no-memory reached 0/26. However ordinary held-out byte NLL worsened by 0.0757 ± 0.0260 nats/byte.
+- **V03:** local gate-only QA updates preserved 26/26 copying but worsened held-out NLL by 0.2006 ± 0.0069. Reject the simple gradient-isolation hypothesis.
+- **V04:** adding vocabulary loss at weight 1.0 retained 130/130 copied answers, but NLL worsened +0.0158 ± 0.0107 on all five paired seeds; it did not close the tradeoff.
+- **V05:** weight 2.0 retained 130/130 exact answers. Held-out NLL worsened +0.0292 ± 0.0081 on all five paired seeds; accuracy changed −0.0020 ± 0.0032, training cost +2.85 ± 1.82 seconds, and peak RSS +21.7 MB. [V05 raw records](results/raw/M10-DOCUMENT-POINTER-AUX-V05_20261214_183319.json) show the full paired seeds. Higher language-loss weight did not solve the conflict.
+- **Interpretation:** demonstrated a narrow, useful source-copy decoder interface over 13 known speaker keys and repeated answer strings. It is not open-ended prose generation, learned document extraction, noisy retrieval, or an LM quality win. No established LM baseline has been beaten. Partial roadmap evidence credit moved 41.5→42.0% for the real-text exact-copy capability only.
+- **Artifacts:** [V02 report](experiments/milestone_08/M10-DOCUMENT-POINTER-GENERATION-V02_20261214_180301.md), [V03 report](experiments/milestone_08/M10-DOCUMENT-POINTER-LOCAL-V03_20261214_181437.md), [V04 report](experiments/milestone_08/M10-DOCUMENT-POINTER-AUX-V04_20261214_182348.md), [V05 report](experiments/milestone_08/M10-DOCUMENT-POINTER-AUX-V05_20261214_183319.md).
+
+**Next at that stage:** stop tuning the auxiliary-loss scalar and test candidate selection. That screen is now complete; see V06R1/V07 below.
+
+
+### Latest retrieval screens — M10 V06R1/V07
+
+- The initial V06 run had a copy-distribution broadcasting bug that mixed every memory byte position into every output time step. Its raw/report are preserved and marked superseded; do not interpret those metrics.
+- **V06R1 corrected content-addressed selector:** 13 training-only speaker utterances as candidates; mean-pooling query/content matching; three fresh seeds. It retrieved **0/13 correct candidates in every seed**, exact answer 0%, and worsened ordinary held-out byte NLL by **+0.0118 ± 0.0111**. Selector training took 45.32 ± 4.53 sec vs 26.24 ± 2.41 for no memory.
+- **V07 key/value selector:** candidate keys are speaker labels paired with utterance values; held-out templates; three fresh seeds. Retrieval remained **0/13 each seed**, exact answer 0%; wrong-memory exact 3.85% ± 3.85%. Held-out byte NLL worsened **+0.0238 ± 0.0084**, and training was 37.73 ± 0.59 sec vs 21.35 ± 1.05.
+- **Interpretation:** the copy decoder can generate a supplied target, but the current mean-pooled text selector fails to learn the address relation. Neither screen beats the no-memory language route. Do not increase roadmap percentage. This is a retrieval-learning failure, not evidence that associative memory is impossible.
+- Reports: [V06R1](experiments/milestone_08/M10-DOCUMENT-RETRIEVAL-SELECTOR-V06R1_20261214_201508.md), [V07](experiments/milestone_08/M10-DOCUMENT-KEY-VALUE-RETRIEVAL-V07_20261214_201910.md).
+
+**Next:** replace mean-pooled matching with a supervised address objective: encode the question and candidate key with shared token-level encoders plus cross-attention, train candidate ranking directly with strong retrieval loss, and report train/held-out retrieval separately. Include exact-key oracle and shuffled-key controls to validate the task. Only add copy generation after held-out retrieval exceeds chance reliably; keep text-NLL and runtime gates separate.
 
 ### Established achievements to carry forward
 
@@ -42,7 +65,20 @@ Reading the full status history exposed a real drift: the earlier proposed step 
 
 ### Latest continuation work — document-memory data-readiness audit (2026-12-14)
 
-The old [`ROADMAP_TO_LANGUAGE_GENERATION.md`](docs/ROADMAP_TO_LANGUAGE_GENERATION.md) had become stale and still listed closed compositional tests as the next experiment. It is now reconciled with this status and points to the actual document-grounded generation gate. A corpus-format scan found Tiny Shakespeare's chronological 90/10 tail has 872 explicit speaker-tagged lines; 555 (63.65%) belong to speakers seen in training, while 317 are cold-start. At 80/20, known-speaker coverage falls to 26.95% because source order groups plays. Alice has quoted dialogue, but a weak name-window heuristic leaves 44/105 test spans ambiguous and cannot support reliable speaker labels. Decision: start the source-grounded bridge with the explicitly tagged Shakespeare corpus, preserve the 90/10 split, and report known/cold-start speaker results separately. This is a data-readiness analysis, not an architecture experiment; no roadmap credit. Reproduction, limits, and next experiment: [`M10-DOCUMENT-MEMORY-CORPUS-READINESS-AUDIT-V01`](experiments/milestone_08/M10-DOCUMENT-MEMORY-CORPUS-READINESS-AUDIT-V01_20261214.md); script: `scripts/audit_document_memory_corpora_v01.py`.
+The old [`ROADMAP_TO_LANGUAGE_GENERATION.md`](docs/ROADMAP_TO_LANGUAGE_GENERATION.md) had become stale and still listed closed compositional tests as the next experiment. It is now reconciled with this status. The initial corpus scan miscounted speaker tags (first uppercase-only, then too broad); those counts are superseded. The corrected standalone-label scan finds 917 tagged utterances in the chronological 90/10 tail: 552/917 (60.20%) use 13 speakers also seen in training, and 365 are cold-start across 26 speakers. Alice's rough quotation/name scan leaves 44/105 test spans ambiguous and cannot supply reliable labels. See corrected audit [`M10-DOCUMENT-MEMORY-CORPUS-READINESS-AUDIT-V01R1`](experiments/milestone_08/M10-DOCUMENT-MEMORY-CORPUS-READINESS-AUDIT-V01R1_20261214.md); the earlier V01 report is superseded.
+
+### Latest experiment — M10 source-grounded speaker memory V01R1 (2026-12-14)
+
+Five paired seeds `[82001, 82003, 82007, 82009, 82013]`, same 58,049-parameter byte-GRU, 180 updates, chronological Shakespeare 90/10 split, training-only speaker→last-utterance byte memory, four training question phrasings and two held-out phrasings. Only 13 speaker identities overlap train/test, giving 26 repeated held-out-query rows; 365 tagged source lines (26 speaker types) are cold-start and excluded from exact-answer accuracy.
+
+- No-memory free-running exact utterance generation: **0/26 on every seed**. Learned soft memory hint: **0/26 on every seed**. Representative output collapses into repeated “the” fragments.
+- Learned hint improves teacher-forced answer NLL from **2.2707 ± 0.0266** to **1.6883 ± 0.0213 nats/byte**; paired gain **0.58235 ± 0.00552**, 5/5 seeds. This is not a generation gain.
+- Ordinary held-out byte NLL is **2.3969 ± 0.0205** no-memory and **2.3998 ± 0.0204** learned-hint; paired difference is +0.00291 ± 0.00116 nats/byte (slightly worse with hints). Training time is 24.44 s vs 26.52 s/seed; both routes have 58,049 parameters. Payload bytes: 10,482; per-query latency was not separately measured.
+- Literal copying returns the stored source utterance at 100% (26/26), by construction. This is a deterministic ceiling, not a neural model result. **No established LM baseline beaten; no roadmap credit.**
+
+The hypothesis that a soft additive hint would produce exact source-text answers is rejected at this budget. It lowers teacher-forced loss but cannot route to free-running bytes. Two earlier attempts had parser/hint-span bugs and no complete result; V01R1 corrects them. Report/raw/plot: [`V01R1 report`](experiments/milestone_08/M10-DOCUMENT-SPEAKER-MEMORY-V01R1_20261214_130407.md), `results/raw/M10-DOCUMENT-SPEAKER-MEMORY-V01R1_20261214_130407.json`, `results/plots/M10-DOCUMENT-SPEAKER-MEMORY-V01R1_20261214_130407.svg`. Runner/config: `scripts/run_m10_document_speaker_memory_v01.py`, `experiment_configs/m10_document_speaker_memory_v01.json`.
+
+**Next:** replace the additive byte-logit bias with an explicitly trained pointer/copy gate using the training-document payload as a source sequence. Keep no-memory and literal-copy controls; measure exact generation on fresh held-out query forms before expanding to a second corpus. The 13-key test slice is too small for an architecture claim.
 
 Related-work boundaries: [fast-weight memory literature](docs/fast_weight_memory_related_work.md), [retrieval fusion literature](docs/retrieval_fusion_related_work.md), and the V31 architecture note. Full cycle history is in [RESEARCH_LOG.md](RESEARCH_LOG.md).
 

@@ -1,0 +1,739 @@
+{
+  "experiment_id": "M10-DOCUMENT-POINTER-AUX-V05",
+  "timestamp": "20261214_183319",
+  "config": {
+    "experiment_id": "M10-DOCUMENT-POINTER-AUX-V05",
+    "dataset": "Tiny Shakespeare UTF-8 text; chronological 90/10 split",
+    "seeds": [
+      82401,
+      82403,
+      82407,
+      82409,
+      82413
+    ],
+    "context_length": 128,
+    "hidden_size": 64,
+    "batch_size": 16,
+    "steps": 180,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "optimizer": "AdamW",
+    "gradient_clip_norm": 1.0,
+    "text_eval_batches": 80,
+    "cpu_threads": 4,
+    "train_question_templates": 4,
+    "test_question_templates": 2,
+    "routes": [
+      "no_memory",
+      "pointer_plus_vocab_auxiliary"
+    ],
+    "vocab_auxiliary_weight": 2.0,
+    "generation_max_bytes": 240,
+    "hypothesis": "Doubling the raw byte-language auxiliary loss from V04 will recover held-out text NLL while preserving exact source-byte copying.",
+    "primary_metric": "exact source-utterance reproduction on training-seen test speaker labels",
+    "secondary_metrics": [
+      "teacher-forced answer mixture NLL",
+      "ordinary held-out byte NLL",
+      "training time",
+      "generation latency",
+      "peak RSS",
+      "parameters"
+    ]
+  },
+  "dataset": {
+    "path": "datasets\\generated\\tiny_shakespeare_byte\\tiny_shakespeare.txt",
+    "bytes": 1115394,
+    "train_bytes": 1003854,
+    "test_bytes": 111540,
+    "split": "chronological 90/10"
+  },
+  "memory": {
+    "known_test_speakers": 13,
+    "cold_start_test_speakers": 26,
+    "known_tagged_test_lines": 552,
+    "cold_start_tagged_test_lines": 365,
+    "payload_bytes": 10482
+  },
+  "qa_rows": 26,
+  "environment": {
+    "python": "3.13.4",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.3.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "threads": 4,
+    "device": "CPU"
+  },
+  "records": [
+    {
+      "route": "no_memory",
+      "seed": 82401,
+      "parameters": 58113,
+      "training_seconds": 22.495072000001528,
+      "peak_rss_bytes": 342921216,
+      "heldout_byte_nll": 2.40720896422863,
+      "heldout_byte_accuracy": 0.32478469488188977,
+      "mean_copy_gate_on_answer": null,
+      "qa": {
+        "exact": 0.0,
+        "n": 26,
+        "answer_nll_nats_per_byte": 2.2738764515289893,
+        "generation_seconds_total": 37.769248700005846,
+        "generation_seconds_per_query": 1.4526634115386865,
+        "samples": [
+          {
+            "speaker": "BAPTISTA",
+            "template": 0,
+            "target": "Was ever gentleman thus grieved as I?\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "BAPTISTA",
+            "template": 1,
+            "target": "Was ever gentleman thus grieved as I?\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "BIANCA",
+            "template": 0,
+            "target": "Is it for him you do envy me so?\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "BIANCA",
+            "template": 1,
+            "target": "Is it for him you do envy me so?\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "BIONDELLO",
+            "template": 0,
+            "target": "He that has the two fair daughters: is't he you mean?\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "BIONDELLO",
+            "template": 1,
+            "target": "He that has the two fair daughters: is't he you mean?\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "First Servant",
+            "template": 0,
+            "target": "My lord, you nod; you do not mind the play.\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "First Servant",
+            "template": 1,
+            "target": "My lord, you nod; you do not mind the play.\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          }
+        ]
+      }
+    },
+    {
+      "route": "pointer_aux",
+      "seed": 82401,
+      "parameters": 58113,
+      "training_seconds": 24.339704600002733,
+      "peak_rss_bytes": 365387776,
+      "heldout_byte_nll": 2.4434722483158113,
+      "heldout_byte_accuracy": 0.32368971456692913,
+      "mean_copy_gate_on_answer": 0.991344018992003,
+      "qa": {
+        "exact": 1.0,
+        "n": 26,
+        "answer_nll_nats_per_byte": 0.0063006994672692735,
+        "generation_seconds_total": 4.614586599996983,
+        "generation_seconds_per_query": 0.17748409999988396,
+        "samples": [
+          {
+            "speaker": "BAPTISTA",
+            "template": 0,
+            "target": "Was ever gentleman thus grieved as I?\n",
+            "generated": "Was ever gentleman thus grieved as I?\n"
+          },
+          {
+            "speaker": "BAPTISTA",
+            "template": 1,
+            "target": "Was ever gentleman thus grieved as I?\n",
+            "generated": "Was ever gentleman thus grieved as I?\n"
+          },
+          {
+            "speaker": "BIANCA",
+            "template": 0,
+            "target": "Is it for him you do envy me so?\n",
+            "generated": "Is it for him you do envy me so?\n"
+          },
+          {
+            "speaker": "BIANCA",
+            "template": 1,
+            "target": "Is it for him you do envy me so?\n",
+            "generated": "Is it for him you do envy me so?\n"
+          },
+          {
+            "speaker": "BIONDELLO",
+            "template": 0,
+            "target": "He that has the two fair daughters: is't he you mean?\n",
+            "generated": "He that has the two fair daughters: is't he you mean?\n"
+          },
+          {
+            "speaker": "BIONDELLO",
+            "template": 1,
+            "target": "He that has the two fair daughters: is't he you mean?\n",
+            "generated": "He that has the two fair daughters: is't he you mean?\n"
+          },
+          {
+            "speaker": "First Servant",
+            "template": 0,
+            "target": "My lord, you nod; you do not mind the play.\n",
+            "generated": "My lord, you nod; you do not mind the play.\n"
+          },
+          {
+            "speaker": "First Servant",
+            "template": 1,
+            "target": "My lord, you nod; you do not mind the play.\n",
+            "generated": "My lord, you nod; you do not mind the play.\n"
+          }
+        ]
+      }
+    },
+    {
+      "route": "no_memory",
+      "seed": 82403,
+      "parameters": 58113,
+      "training_seconds": 20.582260600000154,
+      "peak_rss_bytes": 337825792,
+      "heldout_byte_nll": 2.424754786491394,
+      "heldout_byte_accuracy": 0.3281373031496063,
+      "mean_copy_gate_on_answer": null,
+      "qa": {
+        "exact": 0.0,
+        "n": 26,
+        "answer_nll_nats_per_byte": 2.3100911378860474,
+        "generation_seconds_total": 33.32131849999132,
+        "generation_seconds_per_query": 1.2815891730765894,
+        "samples": [
+          {
+            "speaker": "BAPTISTA",
+            "template": 0,
+            "target": "Was ever gentleman thus grieved as I?\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "BAPTISTA",
+            "template": 1,
+            "target": "Was ever gentleman thus grieved as I?\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "BIANCA",
+            "template": 0,
+            "target": "Is it for him you do envy me so?\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "BIANCA",
+            "template": 1,
+            "target": "Is it for him you do envy me so?\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "BIONDELLO",
+            "template": 0,
+            "target": "He that has the two fair daughters: is't he you mean?\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "BIONDELLO",
+            "template": 1,
+            "target": "He that has the two fair daughters: is't he you mean?\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "First Servant",
+            "template": 0,
+            "target": "My lord, you nod; you do not mind the play.\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "First Servant",
+            "template": 1,
+            "target": "My lord, you nod; you do not mind the play.\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          }
+        ]
+      }
+    },
+    {
+      "route": "pointer_aux",
+      "seed": 82403,
+      "parameters": 58113,
+      "training_seconds": 24.080850099999225,
+      "peak_rss_bytes": 359583744,
+      "heldout_byte_nll": 2.4450632989406587,
+      "heldout_byte_accuracy": 0.3282603346456693,
+      "mean_copy_gate_on_answer": 0.9897062215719137,
+      "qa": {
+        "exact": 1.0,
+        "n": 26,
+        "answer_nll_nats_per_byte": 0.007815937511622906,
+        "generation_seconds_total": 4.5735055999939505,
+        "generation_seconds_per_query": 0.17590406153822885,
+        "samples": [
+          {
+            "speaker": "BAPTISTA",
+            "template": 0,
+            "target": "Was ever gentleman thus grieved as I?\n",
+            "generated": "Was ever gentleman thus grieved as I?\n"
+          },
+          {
+            "speaker": "BAPTISTA",
+            "template": 1,
+            "target": "Was ever gentleman thus grieved as I?\n",
+            "generated": "Was ever gentleman thus grieved as I?\n"
+          },
+          {
+            "speaker": "BIANCA",
+            "template": 0,
+            "target": "Is it for him you do envy me so?\n",
+            "generated": "Is it for him you do envy me so?\n"
+          },
+          {
+            "speaker": "BIANCA",
+            "template": 1,
+            "target": "Is it for him you do envy me so?\n",
+            "generated": "Is it for him you do envy me so?\n"
+          },
+          {
+            "speaker": "BIONDELLO",
+            "template": 0,
+            "target": "He that has the two fair daughters: is't he you mean?\n",
+            "generated": "He that has the two fair daughters: is't he you mean?\n"
+          },
+          {
+            "speaker": "BIONDELLO",
+            "template": 1,
+            "target": "He that has the two fair daughters: is't he you mean?\n",
+            "generated": "He that has the two fair daughters: is't he you mean?\n"
+          },
+          {
+            "speaker": "First Servant",
+            "template": 0,
+            "target": "My lord, you nod; you do not mind the play.\n",
+            "generated": "My lord, you nod; you do not mind the play.\n"
+          },
+          {
+            "speaker": "First Servant",
+            "template": 1,
+            "target": "My lord, you nod; you do not mind the play.\n",
+            "generated": "My lord, you nod; you do not mind the play.\n"
+          }
+        ]
+      }
+    },
+    {
+      "route": "no_memory",
+      "seed": 82407,
+      "parameters": 58113,
+      "training_seconds": 20.49338390000048,
+      "peak_rss_bytes": 341606400,
+      "heldout_byte_nll": 2.412021833658218,
+      "heldout_byte_accuracy": 0.3268331692913386,
+      "mean_copy_gate_on_answer": null,
+      "qa": {
+        "exact": 0.0,
+        "n": 26,
+        "answer_nll_nats_per_byte": 2.2781829008689294,
+        "generation_seconds_total": 33.317790400000376,
+        "generation_seconds_per_query": 1.2814534769230914,
+        "samples": [
+          {
+            "speaker": "BAPTISTA",
+            "template": 0,
+            "target": "Was ever gentleman thus grieved as I?\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "BAPTISTA",
+            "template": 1,
+            "target": "Was ever gentleman thus grieved as I?\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "BIANCA",
+            "template": 0,
+            "target": "Is it for him you do envy me so?\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "BIANCA",
+            "template": 1,
+            "target": "Is it for him you do envy me so?\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "BIONDELLO",
+            "template": 0,
+            "target": "He that has the two fair daughters: is't he you mean?\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "BIONDELLO",
+            "template": 1,
+            "target": "He that has the two fair daughters: is't he you mean?\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "First Servant",
+            "template": 0,
+            "target": "My lord, you nod; you do not mind the play.\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "First Servant",
+            "template": 1,
+            "target": "My lord, you nod; you do not mind the play.\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          }
+        ]
+      }
+    },
+    {
+      "route": "pointer_aux",
+      "seed": 82407,
+      "parameters": 58113,
+      "training_seconds": 23.5294318999986,
+      "peak_rss_bytes": 365383680,
+      "heldout_byte_nll": 2.44468754529953,
+      "heldout_byte_accuracy": 0.3214874507874016,
+      "mean_copy_gate_on_answer": 0.989712941163295,
+      "qa": {
+        "exact": 1.0,
+        "n": 26,
+        "answer_nll_nats_per_byte": 0.007338863439284838,
+        "generation_seconds_total": 4.710280400013289,
+        "generation_seconds_per_query": 0.1811646307697419,
+        "samples": [
+          {
+            "speaker": "BAPTISTA",
+            "template": 0,
+            "target": "Was ever gentleman thus grieved as I?\n",
+            "generated": "Was ever gentleman thus grieved as I?\n"
+          },
+          {
+            "speaker": "BAPTISTA",
+            "template": 1,
+            "target": "Was ever gentleman thus grieved as I?\n",
+            "generated": "Was ever gentleman thus grieved as I?\n"
+          },
+          {
+            "speaker": "BIANCA",
+            "template": 0,
+            "target": "Is it for him you do envy me so?\n",
+            "generated": "Is it for him you do envy me so?\n"
+          },
+          {
+            "speaker": "BIANCA",
+            "template": 1,
+            "target": "Is it for him you do envy me so?\n",
+            "generated": "Is it for him you do envy me so?\n"
+          },
+          {
+            "speaker": "BIONDELLO",
+            "template": 0,
+            "target": "He that has the two fair daughters: is't he you mean?\n",
+            "generated": "He that has the two fair daughters: is't he you mean?\n"
+          },
+          {
+            "speaker": "BIONDELLO",
+            "template": 1,
+            "target": "He that has the two fair daughters: is't he you mean?\n",
+            "generated": "He that has the two fair daughters: is't he you mean?\n"
+          },
+          {
+            "speaker": "First Servant",
+            "template": 0,
+            "target": "My lord, you nod; you do not mind the play.\n",
+            "generated": "My lord, you nod; you do not mind the play.\n"
+          },
+          {
+            "speaker": "First Servant",
+            "template": 1,
+            "target": "My lord, you nod; you do not mind the play.\n",
+            "generated": "My lord, you nod; you do not mind the play.\n"
+          }
+        ]
+      }
+    },
+    {
+      "route": "no_memory",
+      "seed": 82409,
+      "parameters": 58113,
+      "training_seconds": 20.665775699999358,
+      "peak_rss_bytes": 343678976,
+      "heldout_byte_nll": 2.4342416167259215,
+      "heldout_byte_accuracy": 0.3238250492125984,
+      "mean_copy_gate_on_answer": null,
+      "qa": {
+        "exact": 0.0,
+        "n": 26,
+        "answer_nll_nats_per_byte": 2.315403571495643,
+        "generation_seconds_total": 33.483346799988794,
+        "generation_seconds_per_query": 1.2878210307687998,
+        "samples": [
+          {
+            "speaker": "BAPTISTA",
+            "template": 0,
+            "target": "Was ever gentleman thus grieved as I?\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "BAPTISTA",
+            "template": 1,
+            "target": "Was ever gentleman thus grieved as I?\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "BIANCA",
+            "template": 0,
+            "target": "Is it for him you do envy me so?\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "BIANCA",
+            "template": 1,
+            "target": "Is it for him you do envy me so?\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "BIONDELLO",
+            "template": 0,
+            "target": "He that has the two fair daughters: is't he you mean?\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "BIONDELLO",
+            "template": 1,
+            "target": "He that has the two fair daughters: is't he you mean?\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "First Servant",
+            "template": 0,
+            "target": "My lord, you nod; you do not mind the play.\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "First Servant",
+            "template": 1,
+            "target": "My lord, you nod; you do not mind the play.\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          }
+        ]
+      }
+    },
+    {
+      "route": "pointer_aux",
+      "seed": 82409,
+      "parameters": 58113,
+      "training_seconds": 26.035034799999266,
+      "peak_rss_bytes": 364630016,
+      "heldout_byte_nll": 2.4548113316297533,
+      "heldout_byte_accuracy": 0.3254675196850394,
+      "mean_copy_gate_on_answer": 0.9871239409790383,
+      "qa": {
+        "exact": 1.0,
+        "n": 26,
+        "answer_nll_nats_per_byte": 0.009173035012701383,
+        "generation_seconds_total": 6.023242300012498,
+        "generation_seconds_per_query": 0.23166316538509607,
+        "samples": [
+          {
+            "speaker": "BAPTISTA",
+            "template": 0,
+            "target": "Was ever gentleman thus grieved as I?\n",
+            "generated": "Was ever gentleman thus grieved as I?\n"
+          },
+          {
+            "speaker": "BAPTISTA",
+            "template": 1,
+            "target": "Was ever gentleman thus grieved as I?\n",
+            "generated": "Was ever gentleman thus grieved as I?\n"
+          },
+          {
+            "speaker": "BIANCA",
+            "template": 0,
+            "target": "Is it for him you do envy me so?\n",
+            "generated": "Is it for him you do envy me so?\n"
+          },
+          {
+            "speaker": "BIANCA",
+            "template": 1,
+            "target": "Is it for him you do envy me so?\n",
+            "generated": "Is it for him you do envy me so?\n"
+          },
+          {
+            "speaker": "BIONDELLO",
+            "template": 0,
+            "target": "He that has the two fair daughters: is't he you mean?\n",
+            "generated": "He that has the two fair daughters: is't he you mean?\n"
+          },
+          {
+            "speaker": "BIONDELLO",
+            "template": 1,
+            "target": "He that has the two fair daughters: is't he you mean?\n",
+            "generated": "He that has the two fair daughters: is't he you mean?\n"
+          },
+          {
+            "speaker": "First Servant",
+            "template": 0,
+            "target": "My lord, you nod; you do not mind the play.\n",
+            "generated": "My lord, you nod; you do not mind the play.\n"
+          },
+          {
+            "speaker": "First Servant",
+            "template": 1,
+            "target": "My lord, you nod; you do not mind the play.\n",
+            "generated": "My lord, you nod; you do not mind the play.\n"
+          }
+        ]
+      }
+    },
+    {
+      "route": "no_memory",
+      "seed": 82413,
+      "parameters": 58113,
+      "training_seconds": 24.258478699997795,
+      "peak_rss_bytes": 340525056,
+      "heldout_byte_nll": 2.394757443666458,
+      "heldout_byte_accuracy": 0.32484621062992125,
+      "mean_copy_gate_on_answer": null,
+      "qa": {
+        "exact": 0.0,
+        "n": 26,
+        "answer_nll_nats_per_byte": 2.2513579588669996,
+        "generation_seconds_total": 39.16753669999525,
+        "generation_seconds_per_query": 1.5064437192305866,
+        "samples": [
+          {
+            "speaker": "BAPTISTA",
+            "template": 0,
+            "target": "Was ever gentleman thus grieved as I?\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "BAPTISTA",
+            "template": 1,
+            "target": "Was ever gentleman thus grieved as I?\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "BIANCA",
+            "template": 0,
+            "target": "Is it for him you do envy me so?\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "BIANCA",
+            "template": 1,
+            "target": "Is it for him you do envy me so?\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "BIONDELLO",
+            "template": 0,
+            "target": "He that has the two fair daughters: is't he you mean?\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "BIONDELLO",
+            "template": 1,
+            "target": "He that has the two fair daughters: is't he you mean?\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "First Servant",
+            "template": 0,
+            "target": "My lord, you nod; you do not mind the play.\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          },
+          {
+            "speaker": "First Servant",
+            "template": 1,
+            "target": "My lord, you nod; you do not mind the play.\n",
+            "generated": "I the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the th"
+          }
+        ]
+      }
+    },
+    {
+      "route": "pointer_aux",
+      "seed": 82413,
+      "parameters": 58113,
+      "training_seconds": 24.773664200001804,
+      "peak_rss_bytes": 360263680,
+      "heldout_byte_nll": 2.4308340042829513,
+      "heldout_byte_accuracy": 0.31963582677165353,
+      "mean_copy_gate_on_answer": 0.9897504253430409,
+      "qa": {
+        "exact": 1.0,
+        "n": 26,
+        "answer_nll_nats_per_byte": 0.00745338464800555,
+        "generation_seconds_total": 4.944478899986279,
+        "generation_seconds_per_query": 0.19017226538408766,
+        "samples": [
+          {
+            "speaker": "BAPTISTA",
+            "template": 0,
+            "target": "Was ever gentleman thus grieved as I?\n",
+            "generated": "Was ever gentleman thus grieved as I?\n"
+          },
+          {
+            "speaker": "BAPTISTA",
+            "template": 1,
+            "target": "Was ever gentleman thus grieved as I?\n",
+            "generated": "Was ever gentleman thus grieved as I?\n"
+          },
+          {
+            "speaker": "BIANCA",
+            "template": 0,
+            "target": "Is it for him you do envy me so?\n",
+            "generated": "Is it for him you do envy me so?\n"
+          },
+          {
+            "speaker": "BIANCA",
+            "template": 1,
+            "target": "Is it for him you do envy me so?\n",
+            "generated": "Is it for him you do envy me so?\n"
+          },
+          {
+            "speaker": "BIONDELLO",
+            "template": 0,
+            "target": "He that has the two fair daughters: is't he you mean?\n",
+            "generated": "He that has the two fair daughters: is't he you mean?\n"
+          },
+          {
+            "speaker": "BIONDELLO",
+            "template": 1,
+            "target": "He that has the two fair daughters: is't he you mean?\n",
+            "generated": "He that has the two fair daughters: is't he you mean?\n"
+          },
+          {
+            "speaker": "First Servant",
+            "template": 0,
+            "target": "My lord, you nod; you do not mind the play.\n",
+            "generated": "My lord, you nod; you do not mind the play.\n"
+          },
+          {
+            "speaker": "First Servant",
+            "template": 1,
+            "target": "My lord, you nod; you do not mind the play.\n",
+            "generated": "My lord, you nod; you do not mind the play.\n"
+          }
+        ]
+      }
+    }
+  ]
+}

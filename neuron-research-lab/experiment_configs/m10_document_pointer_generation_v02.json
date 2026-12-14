@@ -1,0 +1,22 @@
+{
+  "experiment_id": "M10-DOCUMENT-POINTER-GENERATION-V02",
+  "dataset": "Tiny Shakespeare UTF-8 text; chronological 90/10 split",
+  "seeds": [82101, 82103, 82107, 82109, 82113],
+  "context_length": 128,
+  "hidden_size": 64,
+  "batch_size": 16,
+  "steps": 180,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "optimizer": "AdamW",
+  "gradient_clip_norm": 1.0,
+  "text_eval_batches": 80,
+  "cpu_threads": 4,
+  "train_question_templates": 4,
+  "test_question_templates": 2,
+  "routes": ["no_memory", "learned_pointer", "literal_copy_ceiling"],
+  "generation_max_bytes": 240,
+  "primary_metric": "exact source-utterance reproduction on test speaker labels also present in training",
+  "copy_gate": "per-output-position sigmoid from GRU hidden state; mixture of byte-softmax and one-byte retrieval distribution",
+  "secondary_metrics": ["teacher-forced answer byte NLL", "ordinary held-out byte NLL", "cold-start speaker coverage", "training time", "generation latency", "peak RSS", "parameters", "payload bytes"]
+}

@@ -15,15 +15,32 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def shakespeare():
     text = (ROOT / "datasets/generated/tiny_shakespeare_byte/tiny_shakespeare.txt").read_text(encoding="utf-8")
-    pattern = re.compile(r"^([A-Z][A-Z0-9 .'-]{1,30}):\s*(.*)$", re.M)
-    rows = pattern.findall(text)
+    # Speaker labels occupy their own line; match that exact source convention
+    # so narrative lines containing colons are not counted as characters.
+    pattern = re.compile(r"^\s*([A-Z][A-Za-z0-9 .'-]{1,30}):\s*$")
+
+    def labels(part):
+        lines = part.splitlines()
+        found = []
+        for i, line in enumerate(lines):
+            match = pattern.match(line)
+            if not match or not all(token[:1].isupper() for token in match.group(1).split()):
+                continue
+            j = i + 1
+            while j < len(lines) and not lines[j].strip():
+                j += 1
+            if j < len(lines) and not pattern.match(lines[j]) and lines[j].strip():
+                found.append(match.group(1))
+        return found
+
+    rows = labels(text)
     out = {"characters": len(text), "tagged_total": len(rows), "splits": {}}
     for fraction in (0.8, 0.9):
         cut = int(len(text) * fraction)
-        train = pattern.findall(text[:cut])
-        test = pattern.findall(text[cut:])
-        train_speakers = {speaker for speaker, _ in train}
-        known_rows = sum(speaker in train_speakers for speaker, _ in test)
+        train = labels(text[:cut])
+        test = labels(text[cut:])
+        train_speakers = set(train)
+        known_rows = sum(speaker in train_speakers for speaker in test)
         out["splits"][str(fraction)] = {
             "train_characters": cut,
             "test_characters": len(text) - cut,
@@ -32,8 +49,8 @@ def shakespeare():
             "test_lines_with_speaker_seen_in_train": known_rows,
             "test_known_speaker_line_fraction": known_rows / max(1, len(test)),
             "train_speaker_types": len(train_speakers),
-            "test_speaker_types": len({s for s, _ in test}),
-            "test_speaker_types_seen_in_train": len({s for s, _ in test} & train_speakers),
+            "test_speaker_types": len(set(test)),
+            "test_speaker_types_seen_in_train": len(set(test) & train_speakers),
         }
     return out
 

@@ -1,0 +1,146 @@
+{
+  "experiment_id": "M10-DOCUMENT-KEY-VALUE-RETRIEVAL-V07",
+  "timestamp": "20261214_201910",
+  "config": {
+    "experiment_id": "M10-DOCUMENT-KEY-VALUE-RETRIEVAL-V07",
+    "dataset": "Tiny Shakespeare UTF-8 text; chronological 90/10 split",
+    "seeds": [
+      82601,
+      82603,
+      82607
+    ],
+    "context_length": 128,
+    "hidden_size": 64,
+    "batch_size": 16,
+    "steps": 180,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "optimizer": "AdamW",
+    "gradient_clip_norm": 1.0,
+    "text_eval_batches": 80,
+    "cpu_threads": 4,
+    "train_question_templates": 4,
+    "test_question_templates": 2,
+    "routes": [
+      "no_memory",
+      "pointer_plus_vocab_auxiliary"
+    ],
+    "vocab_auxiliary_weight": 2.0,
+    "generation_max_bytes": 240,
+    "hypothesis": "Text-addressed key/value retrieval should select the correct utterance by matching a question speaker label to the stored candidate key; test whether this fixes content-only retrieval failure.",
+    "primary_metric": "exact source-utterance reproduction on training-seen test speaker labels",
+    "secondary_metrics": [
+      "teacher-forced answer mixture NLL",
+      "ordinary held-out byte NLL",
+      "training time",
+      "generation latency",
+      "peak RSS",
+      "parameters"
+    ],
+    "retrieval_candidates": 13,
+    "retrieval_auxiliary_weight": 0.2
+  },
+  "dataset": {
+    "path": "datasets\\generated\\tiny_shakespeare_byte\\tiny_shakespeare.txt",
+    "bytes": 1115394,
+    "train_bytes": 1003854,
+    "test_bytes": 111540,
+    "split": "chronological 90/10"
+  },
+  "memory": {
+    "candidates": 274,
+    "known_test_speakers": 13,
+    "cold_start_test_speakers": 26,
+    "payload_bytes": 10482
+  },
+  "qa_rows": 26,
+  "environment": {
+    "python": "3.13.4",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.3.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "threads": 4,
+    "device": "CPU"
+  },
+  "records": [
+    {
+      "route": "no_memory",
+      "seed": 82601,
+      "parameters": 66305,
+      "training_seconds": 20.14059360000101,
+      "peak_rss_bytes": 343642112,
+      "heldout_byte_nll": 2.416775107383728,
+      "heldout_byte_accuracy": 0.32733759842519683,
+      "qa_exact": 0.0,
+      "retrieval_accuracy": 0.0,
+      "wrong_memory_exact": 0.0,
+      "answer_nll": null
+    },
+    {
+      "route": "learned_selector",
+      "seed": 82601,
+      "parameters": 66305,
+      "training_seconds": 37.954771299999265,
+      "peak_rss_bytes": 348467200,
+      "heldout_byte_nll": 2.4347424417734147,
+      "heldout_byte_accuracy": 0.3218503937007874,
+      "qa_exact": 0.0,
+      "retrieval_accuracy": 0.0,
+      "wrong_memory_exact": 0.038461538461538464,
+      "answer_nll": 2.318724192105807
+    },
+    {
+      "route": "no_memory",
+      "seed": 82603,
+      "parameters": 66305,
+      "training_seconds": 21.968440899996494,
+      "peak_rss_bytes": 342011904,
+      "heldout_byte_nll": 2.3834093272686006,
+      "heldout_byte_accuracy": 0.32490157480314963,
+      "qa_exact": 0.0,
+      "retrieval_accuracy": 0.0,
+      "wrong_memory_exact": 0.0,
+      "answer_nll": null
+    },
+    {
+      "route": "learned_selector",
+      "seed": 82603,
+      "parameters": 66305,
+      "training_seconds": 37.064745600000606,
+      "peak_rss_bytes": 348266496,
+      "heldout_byte_nll": 2.416799506545067,
+      "heldout_byte_accuracy": 0.3269685039370079,
+      "qa_exact": 0.0,
+      "retrieval_accuracy": 0.0,
+      "wrong_memory_exact": 0.07692307692307693,
+      "answer_nll": 2.33169438288762
+    },
+    {
+      "route": "no_memory",
+      "seed": 82607,
+      "parameters": 66305,
+      "training_seconds": 21.954027899999346,
+      "peak_rss_bytes": 344260608,
+      "heldout_byte_nll": 2.401848295331001,
+      "heldout_byte_accuracy": 0.3240342027559055,
+      "qa_exact": 0.0,
+      "retrieval_accuracy": 0.0,
+      "wrong_memory_exact": 0.0,
+      "answer_nll": null
+    },
+    {
+      "route": "learned_selector",
+      "seed": 82607,
+      "parameters": 66305,
+      "training_seconds": 38.17056579999917,
+      "peak_rss_bytes": 347947008,
+      "heldout_byte_nll": 2.4218452125787735,
+      "heldout_byte_accuracy": 0.315132874015748,
+      "qa_exact": 0.0,
+      "retrieval_accuracy": 0.0,
+      "wrong_memory_exact": 0.0,
+      "answer_nll": 2.306521099347335
+    }
+  ]
+}

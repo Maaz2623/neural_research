@@ -1,0 +1,23 @@
+{
+  "experiment_id": "M10-DOCUMENT-POINTER-AUX-V04",
+  "dataset": "Tiny Shakespeare UTF-8 text; chronological 90/10 split",
+  "seeds": [82301, 82303, 82307, 82309, 82313],
+  "context_length": 128,
+  "hidden_size": 64,
+  "batch_size": 16,
+  "steps": 180,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "optimizer": "AdamW",
+  "gradient_clip_norm": 1.0,
+  "text_eval_batches": 80,
+  "cpu_threads": 4,
+  "train_question_templates": 4,
+  "test_question_templates": 2,
+  "routes": ["no_memory", "pointer_plus_vocab_auxiliary"],
+  "vocab_auxiliary_weight": 1.0,
+  "generation_max_bytes": 240,
+  "hypothesis": "Auxiliary byte-language loss on answer spans will preserve the LM trunk while the learned pointer gate copies memory bytes exactly",
+  "primary_metric": "exact source-utterance reproduction on training-seen test speaker labels",
+  "secondary_metrics": ["teacher-forced answer mixture NLL", "ordinary held-out byte NLL", "training time", "generation latency", "peak RSS", "parameters"]
+}

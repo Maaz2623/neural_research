@@ -1,0 +1,39 @@
+{
+  "experiment_id": "M10-DOCUMENT-POINTER-AUX-V05",
+  "dataset": "Tiny Shakespeare UTF-8 text; chronological 90/10 split",
+  "seeds": [
+    82401,
+    82403,
+    82407,
+    82409,
+    82413
+  ],
+  "context_length": 128,
+  "hidden_size": 64,
+  "batch_size": 16,
+  "steps": 180,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "optimizer": "AdamW",
+  "gradient_clip_norm": 1.0,
+  "text_eval_batches": 80,
+  "cpu_threads": 4,
+  "train_question_templates": 4,
+  "test_question_templates": 2,
+  "routes": [
+    "no_memory",
+    "pointer_plus_vocab_auxiliary"
+  ],
+  "vocab_auxiliary_weight": 2.0,
+  "generation_max_bytes": 240,
+  "hypothesis": "Doubling the raw byte-language auxiliary loss from V04 will recover held-out text NLL while preserving exact source-byte copying.",
+  "primary_metric": "exact source-utterance reproduction on training-seen test speaker labels",
+  "secondary_metrics": [
+    "teacher-forced answer mixture NLL",
+    "ordinary held-out byte NLL",
+    "training time",
+    "generation latency",
+    "peak RSS",
+    "parameters"
+  ]
+}

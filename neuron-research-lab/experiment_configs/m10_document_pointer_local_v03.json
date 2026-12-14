@@ -1,0 +1,22 @@
+{
+  "experiment_id": "M10-DOCUMENT-POINTER-LOCAL-V03",
+  "dataset": "Tiny Shakespeare UTF-8 text; chronological 90/10 split",
+  "seeds": [82201, 82203, 82207, 82209, 82213],
+  "context_length": 128,
+  "hidden_size": 64,
+  "batch_size": 16,
+  "steps": 180,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "optimizer": "AdamW",
+  "gradient_clip_norm": 1.0,
+  "text_eval_batches": 80,
+  "cpu_threads": 4,
+  "train_question_templates": 4,
+  "test_question_templates": 2,
+  "routes": ["no_memory", "pointer_gate_only_qa_gradient"],
+  "generation_max_bytes": 240,
+  "hypothesis": "Routing QA loss only into the copy gate will preserve next-byte LM parameters while retaining exact memory-byte generation",
+  "primary_metric": "exact source-utterance reproduction on training-seen test speaker labels",
+  "secondary_metrics": ["ordinary held-out byte NLL", "teacher-forced answer NLL", "training time", "generation latency", "peak RSS", "parameters"]
+}

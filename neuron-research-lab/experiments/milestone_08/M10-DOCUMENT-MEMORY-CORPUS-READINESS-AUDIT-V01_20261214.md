@@ -1,5 +1,7 @@
 # M10 document-memory corpus readiness audit V01
 
+> **SUPERSEDED — do not use the Tiny Shakespeare speaker counts in this report.** Its first scan matched the wrong label format and the reported 872-row tail count was invalid. Use [corrected V01R1](M10-DOCUMENT-MEMORY-CORPUS-READINESS-AUDIT-V01R1_20261214.md), which requires standalone speaker-label lines and counts 917 tail utterances (552 known-speaker, 365 cold-start).
+
 - **Date:** 2026-12-14 (Asia/Kolkata)
 - **Type:** corpus/data readiness scan; not a model benchmark and earns no roadmap credit.
 - **Question:** Which existing text corpus supports a leakage-controlled first test of generation from training-document memory?

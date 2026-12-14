@@ -1691,3 +1691,57 @@ Post-run audit found context omission in two relation-specific prompts: the memo
 
 **Artifacts:** `experiments/milestone_08/M10-DOCUMENT-MEMORY-CORPUS-READINESS-AUDIT-V01_20261214.md`; runner `scripts/audit_document_memory_corpora_v01.py`.
 
+**Correction:** V01's speaker scan did not match the actual corpus format. An uppercase-only label expression missed mixed-case tags; broadening it to any colon-containing line admitted ordinary verse. Do not use V01's 872/555/317 counts. The corrected standalone-tag plus next-nonempty-line parser in V01R1 finds 917 tagged utterances in the 90/10 test tail, 552 known-speaker and 365 cold-start rows. Corrected 80/20 known-speaker coverage is 492/1,654 (29.75%). The corrected audit is `experiments/milestone_08/M10-DOCUMENT-MEMORY-CORPUS-READINESS-AUDIT-V01R1_20261214.md`.
+
+## 2026-12-14 — M10 document-grounded speaker-memory byte-GRU V01R1
+
+**Question/hypothesis:** Does a soft memory hint let a byte-GRU reproduce variable-length utterances extracted from real source text under held-out query phrasings? A literal-copy ceiling distinguishes memory correctness from neural readout.
+
+**Protocol:** five paired seeds `[82001, 82003, 82007, 82009, 82013]`; Tiny Shakespeare chronological 90/10 byte split; 58,049-parameter GRUs, 180 optimizer updates, 4 source-query training templates and 2 held-out templates. Speaker keys and payload utterances were built only from standalone speaker labels and the next nonempty line in the first 90%. The test asks about each known speaker's last training-source utterance. Known-speaker test set: 13 identities × 2 paraphrases = 26 rows; 365 tagged source utterances for 26 cold-start roles are not answerable and reported as coverage, not included in exact QA accuracy. No learned parser. No-memory and learned-hint route share architecture/parameter budget; literal copy is a non-neural exact-payload ceiling.
+
+**Results:** no-memory exact free-running answer generation was **0/26 on each of five seeds**. Learned soft-hint exact generation was also **0/26 on each seed**. Its teacher-forced answer NLL was **1.68831 ± 0.02132** vs **2.27066 ± 0.02660 nats/byte** for no-memory; paired improvement **0.58235 ± 0.00552**, 5/5 seeds. Ordinary held-out text NLL was **2.39985 ± 0.02041** with hint vs **2.39693 ± 0.02054** without; paired change **+0.00291 ± 0.00116 nats/byte**, slightly worse 5/5. Literal copy was **26/26** by construction. Both neural routes had 58,049 parameters; mean training time 24.44 s no-memory, 26.52 s learned hint. Stored payload bytes totalled 10,482; peak RSS was logged. Per-query inference latency was not separately instrumented.
+
+**Interpretation/decision:** The additive byte-logit hint improves teacher-forced likelihood but does not yield any exact free-running source answer. Generated samples repeat common fragments (“the”) and fail to terminate. Thus the bridge reproduces the retrieval-to-decoder routing failure on real text. No established language baseline was beaten; no roadmap credit. Literal copy only proves source payload availability. The 26-query, 13-entity set is small and repeated across two templates, so it cannot support an architecture claim.
+
+**Execution failures:** first pass had two implementation flaws before a complete result: parser assumptions missed the mixed-case standalone tags, and the hint tensor was one byte short. A second broader regex also counted colon-ended verse as labels; its complete raw output is retained as `M10-DOCUMENT-SPEAKER-MEMORY-V01_20261214_125118.json` but is superseded and not benchmark evidence. V01R1 requires standalone title/uppercase labels, captures next nonempty line, and completed all 10 route-seed records.
+
+**Next:** test an explicitly trained pointer/copy gate over training-document payload bytes, preserving no-memory and literal-copy controls. Require held-out query-form free-running exactness on fresh seeds before attempting broader document continuation. Keep the corrected cold-start split statistics.
+
+**Artifacts:** report `experiments/milestone_08/M10-DOCUMENT-SPEAKER-MEMORY-V01R1_20261214_130407.md`; raw `results/raw/M10-DOCUMENT-SPEAKER-MEMORY-V01R1_20261214_130407.json`; plot `results/plots/M10-DOCUMENT-SPEAKER-MEMORY-V01R1_20261214_130407.svg`; runner/config `scripts/run_m10_document_speaker_memory_v01.py`, `experiment_configs/m10_document_speaker_memory_v01.json`.
+
+
+
+## 2026-12-14 — M10 learned document pointer and objective follow-ups V02–V05
+
+**Question:** Can an explicitly trained byte pointer turn real document memory into exact source-text generation, and can objective changes avoid harming ordinary text prediction?
+
+**Protocol:** Tiny Shakespeare UTF-8 chronological 90/10 split; 64-unit byte-GRU, 58,113 parameters, CPU PyTorch, four threads. Five paired seeds per variant; training-only source payloads. The evaluation supplies one of 13 known speaker labels and asks for its stored utterance using two held-out query templates (26 rows, repeated across five seeds). No-memory is the parameter-matched control. This is a narrow retrieval/copy diagnostic; the answer payload is explicitly present in memory.
+
+**V02 result:** learned pointer exact 26/26 on each seed vs 0/26 no-memory (paired +100 pp). Answer NLL 0.0047 ± 0.0005 vs 2.2755 ± 0.0184. Ordinary held-out byte NLL was worse by +0.0757 ± 0.0260. Keep as a narrow interface demonstration; it does not beat an established language model. Report `experiments/milestone_08/M10-DOCUMENT-POINTER-GENERATION-V02_20261214_180301.md`.
+
+**V03 result / rejected hypothesis:** limiting QA gradients to the copy gate preserved exact copying, but held-out byte NLL worsened +0.2006 ± 0.0069. The local gate-only gradient-isolation hypothesis failed. Report `experiments/milestone_08/M10-DOCUMENT-POINTER-LOCAL-V03_20261214_181437.md`.
+
+**V04 result:** joint pointer-mixture and raw-vocabulary loss (auxiliary weight 1.0) maintained 130/130 exact answers across five seeds. NLL worsened +0.0158 ± 0.0107 in all five paired seeds; training +3.27 ± 1.25 seconds; peak RSS +20.6 MB. The auxiliary loss reduced but did not remove the language-loss regression. Report `experiments/milestone_08/M10-DOCUMENT-POINTER-AUX-V04_20261214_182348.md`.
+
+**V05 result:** predeclared follow-up doubled the auxiliary weight to 2.0 on five fresh paired seeds `[82401,82403,82407,82409,82413]`. Exact output remained 130/130; mean copy gate 0.9895 ± 0.0015; answer NLL 0.0076 ± 0.0010. Ordinary held-out byte NLL: pointer 2.4438 ± 0.0085 vs no-memory 2.4146 ± 0.0154; paired delta +0.0292 ± 0.0081, worse on 5/5. Byte accuracy delta −0.00198 ± 0.00317. Training cost +2.85 ± 1.82 seconds; peak RSS +21.7 MB. Increasing auxiliary weight did not repair the tradeoff, so stop scalar tuning. Report/raw/config/runner: `experiments/milestone_08/M10-DOCUMENT-POINTER-AUX-V05_20261214_183319.md`, `results/raw/M10-DOCUMENT-POINTER-AUX-V05_20261214_183319.json`, `experiment_configs/m10_document_pointer_aux_v05.json`, `scripts/run_m10_document_pointer_aux_v05.py`.
+
+**Scientific interpretation:** The copy interface is a replicated component-level success for exact retrieval from a supplied, explicit key and a small memory (13 unique keys; 10,482 payload bytes). QA rows are repeated templates and the right target string is directly available in memory. This does not establish document understanding, robust retrieval, novel answer generation, fluency, continual learning, or improved language modeling. No established LM baseline was beaten. Failed V03–V05 tradeoff mitigation is retained.
+
+**Roadmap decision:** award only 0.5 percentage point partial evidence credit for real-text exact copying: 42.0% complete, 58.0% remains. The open natural-text quality gate remains unpassed.
+
+**Next experiment:** stop adjusting the loss weight. Evaluate retrieval-conditioned generation with multiple candidate utterances, wrong/shuffled-memory and abstention controls, and a genuinely held-out document/corpus; report ordinary byte NLL, retrieval accuracy, exact answer generation and free-running samples separately. Require no text-quality regression and generalization before additional roadmap credit.
+
+
+## 2026-12-14 — M10 learned retrieval selection V06R1/V07
+
+**Question:** Can a learned selector choose the correct stored source utterance among 13 candidates from a held-out natural-language query, allowing the copy decoder to use more than a single supplied answer?
+
+**V06 implementation correction:** The initial V06 forward pass broadcast all payload byte positions into every output position. This invalidated the copy mixture and its likelihood; preserve `M10-DOCUMENT-RETRIEVAL-SELECTOR-V06_20261214_201032` as superseded, with no benchmark claims. Corrected V06R1 uses position-aligned candidate bytes and proper gathered token likelihood.
+
+**V06R1 protocol/results:** 3 paired seeds `[82511,82513,82517]`, Tiny Shakespeare chronological 90/10, 13 training-only last utterances as candidate payloads, 66,305 parameters. Mean-pooled query-to-payload retrieval with 0.2 auxiliary retrieval CE. Held-out retrieval was 0/13 in every seed; exact answers 0%. Held-out text NLL was 2.41973 ± 0.01693 vs 2.40795 ± 0.01017 no-memory; paired change +0.01178 ± 0.01107, worse all 3. The route required 45.32 ± 4.53 s vs 26.24 ± 2.41 s. Corrected report/raw/config/runner: `experiments/milestone_08/M10-DOCUMENT-RETRIEVAL-SELECTOR-V06R1_20261214_201508.md`, `results/raw/M10-DOCUMENT-RETRIEVAL-SELECTOR-V06R1_20261214_201508.json`, `experiment_configs/m10_document_retrieval_selector_v06r1.json`, `scripts/run_m10_document_retrieval_selector_v06r1.py`.
+
+**V07 hypothesis:** explicit key/value addressing (speaker-name key paired to utterance payload) would provide an address signal absent from direct question-to-content matching. Three fresh seeds `[82601,82603,82607]`; same corpus, candidate count, compute schedule and parameter count. Held-out retrieval stayed 0/13 in each seed; exact answer remained 0%. Wrong-memory exact was 3.85 ± 3.85% (occasional coincidental matching). Held-out text NLL 2.42446 ± 0.00925 vs 2.40068 ± 0.01671 no-memory; paired delta +0.02379 ± 0.00838, worse all 3. Training 37.73 ± 0.59 s vs 21.35 ± 1.05. Report/raw/config/runner: `experiments/milestone_08/M10-DOCUMENT-KEY-VALUE-RETRIEVAL-V07_20261214_201910.md`, `results/raw/M10-DOCUMENT-KEY-VALUE-RETRIEVAL-V07_20261214_201910.json`, `experiment_configs/m10_document_key_value_retrieval_v07.json`, `scripts/run_m10_document_key_value_retrieval_v07.py`.
+
+**Interpretation:** The interface is not dead, but current mean-pooled addressing is not learning retrieval under this training budget. The V02 result presupposed the correct payload, and neither selector generalizes to held-out templates. No LM baseline is beaten. No roadmap credit is added; remain 42.0% / 58.0% remaining.
+
+**Next experiment:** replace mean pooling with shared token-level question/key encoders plus cross-attention, and train candidate ranking directly with retrieval loss. Add train and held-out retrieval metrics, exact-key oracle, shuffled-key control, and verify chance baseline. Gate: held-out candidate accuracy above chance (1/13) in each of at least 3 seeds before attaching copy generation; evaluate byte NLL and compute separately.

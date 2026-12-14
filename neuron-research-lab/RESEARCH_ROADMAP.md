@@ -4,7 +4,7 @@ Updated 2026-12-14. Status labels are **COMPLETE**, **IN PROGRESS**, and **PENDI
 
 ## Progress toward a useful language model
 
-**Heuristic roadmap completion: 41.5% complete (about 42%); 58.5% remains (about 59%).** This is a weighted count of evidence gates, not a benchmark score, probability of success, or claim that the model is 41% capable. The weights emphasize the work still required to show that relational memory improves natural-text learning.
+**Heuristic roadmap completion: 42.0% complete; 58.0% remains.** This is a weighted count of evidence gates, not a benchmark score, probability of success, or claim that the model is 41% capable. The weights emphasize the work still required to show that relational memory improves natural-text learning.
 
 | Gate | Weight | Earned | Current evidence/status |
 |---|---:|---:|---|
@@ -13,12 +13,12 @@ Updated 2026-12-14. Status labels are **COMPLETE**, **IN PROGRESS**, and **PENDI
 | Controlled synthetic fact-to-byte generation | 10% | 10% | Fresh-seed BRN/EDRN answer-generation results; fixed synthetic vocabulary and task. |
 | Compositional/OOD value and query generalization | 15% | 3% | Exact string storage and some held-out tests exist; neural composition from unseen content is not established. |
 | Standard natural-corpus language baseline | 5% | 5% | Byte-level neural models trained on Tiny Shakespeare; small/weak baselines, but the baseline gate is met. |
-| BRN integrated into natural-text learning/generation | 25% | 2.5% | Controlled factual side-channel prototypes exist; no demonstrated BRN gain to open-ended prose loss or generation. |
+| BRN integrated into natural-text learning/generation | 25% | 3.0% | A five-seed learned pointer reproduces explicit training-memory source strings exactly, but ordinary held-out text loss worsens and no open-ended generation improves. |
 | Multi-document continuous learning and retention | 15% | 1% | Five-seed sequential byte-GRU across three books with full-tail evaluation and replay baseline; no catastrophic forgetting appeared, but likely positive transfer among related books, and replay advantage was inconclusive. |
 | Matched-compute efficiency and fresh independent LM replication | 10% | 0% | Not demonstrated for a BRN-backed natural-text model. |
-| **Total** | **100%** | **41.5% ≈ 42%** | **58.5% ≈ 59% remains.** |
+| **Total** | **100%** | **42.0%** | **58.0% remains.** |
 
-The estimate is intentionally conservative. M03 source-reputation results remain synthetic and do not earn natural-language integration credit. The continual byte-LM experiment earns 1 percentage point for establishing a five-seed, full-tail sequential learning and replay evaluation; it does not establish that replay or relational memory improves retention. Revisit the weights only when a gate's evidence changes, and preserve the previous estimate in the research log.
+The estimate is intentionally conservative. The 0.5-point M10 partial credit records a real-text source-copy decoder capability across five seeds; it does not count as better language modeling. V03–V05 show an unresolved held-out-NLL tradeoff, and the natural-text integration gate remains open. M03 source-reputation results remain synthetic and do not earn natural-language integration credit. The continual byte-LM experiment earns 1 percentage point for establishing a five-seed, full-tail sequential learning and replay evaluation; it does not establish that replay or relational memory improves retention. Revisit the weights only when a gate's evidence changes, and preserve the previous estimate in the research log.
 
 ### Work completed so far
 
@@ -121,7 +121,7 @@ V07 tested two held-out query phrasings on five fresh seeds. Parser subject accu
 
 V10R1 implemented independent per-slot UTF-8 payload copies. Across five fresh seeds, copying exactly reached retrieval accuracy on held-out spellings: SGTM 39.4% ± 2.4%, EDRN 25.1% ± 2.5%. SGTM retrieval matched the prior decoder's OOV ceiling, but payloads increased state from 2.83 KB to 4.82 KB on 40 slots. This closes the decoder spelling gap conditional on retrieval, not the retrieval errors themselves. Report: `experiments/milestone_03/M03-SGTM-BYTE-PAYLOAD-MEMORY-V10R1_20261212_205600.md`; architecture: `architectures/experimental/SOURCE_GATED_BYTE_PAYLOAD_MEMORY_V01.md`.
 
-**Immediate next — advance beyond the completed controlled-task comparisons:** SGTM, EDRN stability-confidence, BRN-supervised generation, and byte-payload copying already have replicated synthetic-task evidence; do not repeat closed-vocabulary baseline screens. The open milestone is document-grounded generation. A data-readiness scan favors Tiny Shakespeare's explicit speaker labels: preserve the chronological 90/10 split, build memory only from training documents, and report known-speaker versus cold-start test rows separately. The next narrow source-grounded bridge should compare a matched byte-GRU without memory, retrieved-answer conditioning, and a literal-copy ceiling, then measure held-out language loss and free-running quality. Transfer to learned extraction in a second corpus only if this interface shows useful signal. M10's generated narrative V02/V03 is only a bridge and does not close this gate. No more tuning of the V31 latent bank. Readiness report: `experiments/milestone_08/M10-DOCUMENT-MEMORY-CORPUS-READINESS-AUDIT-V01_20261214.md`. Roadmap remains **41.5% complete (~42%); 58.5% remains (~59%)**.
+**Immediate next — learn address selection before decoding:** M10 V02 proved exact copying when the right source payload is supplied, but V06R1 content matching and V07 speaker-key/value matching both retrieved 0/13 held-out candidates across three seeds and worsened held-out byte NLL. The first V06 implementation is preserved but invalid due to a position-broadcast bug; corrected V06R1 is the evidence. Next replace mean pooling with token-level query/key encoding and cross-attention, train retrieval directly, and measure train vs held-out retrieval. Include exact-key oracle and shuffled-key controls; require above-chance held-out retrieval in at least 3 seeds before testing copy generation again. Measure ordinary text NLL, runtime and memory separately. Roadmap remains **42.0% complete; 58.0% remains**.
 
 ## What counts as success
 

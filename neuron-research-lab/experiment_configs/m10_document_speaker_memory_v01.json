@@ -1,0 +1,22 @@
+{
+  "experiment_id": "M10-DOCUMENT-SPEAKER-MEMORY-V01R1",
+  "dataset": "Tiny Shakespeare UTF-8 text; chronological 90/10 split",
+  "seeds": [82001, 82003, 82007, 82009, 82013],
+  "context_length": 128,
+  "hidden_size": 64,
+  "batch_size": 16,
+  "steps": 180,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "optimizer": "AdamW",
+  "gradient_clip_norm": 1.0,
+  "text_eval_batches": 80,
+  "cpu_threads": 4,
+  "memory": "training split only; speaker tag -> last tagged utterance bytes",
+  "train_question_templates": 4,
+  "test_question_templates": 2,
+  "routes": ["no_memory", "learned_hint", "literal_copy_ceiling"],
+  "generation_max_bytes": 240,
+  "primary_metric": "exact source-utterance reproduction on test speaker labels also present in training",
+  "secondary_metrics": ["teacher-forced answer byte NLL", "ordinary held-out byte NLL", "cold-start speaker coverage", "training time", "generation latency", "peak RSS", "parameters", "memory bytes"]
+}
