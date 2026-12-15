@@ -1,0 +1,133 @@
+{
+  "experiment_id": "M10-CNN-SELECTED-COPY-GENERATION-V11",
+  "timestamp": "20261214_223200",
+  "config": {
+    "experiment_id": "M10-CNN-SELECTED-COPY-GENERATION-V11",
+    "dataset": "Tiny Shakespeare UTF-8 chronological 90/10; training-only speaker->last-utterance key/value memory",
+    "seeds": [
+      83101,
+      83103,
+      83107
+    ],
+    "steps": 180,
+    "batch_size": 16,
+    "hidden_size": 64,
+    "address_hidden_size": 32,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "gradient_clip_norm": 1.0,
+    "cpu_threads": 4,
+    "train_question_templates": 4,
+    "test_question_templates": 2,
+    "vocab_auxiliary_weight": 0.0,
+    "retrieval_auxiliary_weight": 1.0,
+    "candidate_keys": "all 274 training memory keys",
+    "hypothesis": "A character-CNN address selector combined with a byte-GRU copy/generate mixture can copy stored utterances on held-out query forms; measure the cost to ordinary held-out text NLL against a parameter-matched no-memory route.",
+    "context_length": 128,
+    "text_eval_batches": 80,
+    "generation_max_bytes": 240
+  },
+  "dataset": {
+    "path": "datasets\\generated\\tiny_shakespeare_byte\\tiny_shakespeare.txt",
+    "bytes": 1115394,
+    "train_bytes": 1003854,
+    "test_bytes": 111540,
+    "split": "chronological 90/10"
+  },
+  "memory": {
+    "candidate_keys": 274,
+    "known_test_speakers": 13,
+    "cold_start_speakers": 26,
+    "payload_bytes": 10482
+  },
+  "qa_rows": 26,
+  "environment": {
+    "python": "3.13.4",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.3.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "threads": 4,
+    "device": "CPU"
+  },
+  "records": [
+    {
+      "route": "no_memory",
+      "seed": 83101,
+      "parameters": 118195,
+      "training_seconds": 22.74384629999986,
+      "peak_rss_bytes": 344842240,
+      "heldout_byte_nll": 2.4128751277923586,
+      "heldout_byte_accuracy": 0.3290231299212598,
+      "retrieval_accuracy": null,
+      "exact_answer": 0.0,
+      "answer_nll": null,
+      "wrong_memory_exact": null
+    },
+    {
+      "route": "cnn_pointer",
+      "seed": 83101,
+      "parameters": 118195,
+      "training_seconds": 39.93487560000358,
+      "peak_rss_bytes": 371113984,
+      "heldout_byte_nll": 2.3902493476867677,
+      "heldout_byte_accuracy": 0.3296136811023622,
+      "retrieval_accuracy": 0.38461538461538464,
+      "exact_answer": 0.38461538461538464,
+      "answer_nll": 2.320753262593196,
+      "wrong_memory_exact": 0.0
+    },
+    {
+      "route": "no_memory",
+      "seed": 83103,
+      "parameters": 118195,
+      "training_seconds": 21.99887250000029,
+      "peak_rss_bytes": 371396608,
+      "heldout_byte_nll": 2.3898082435131074,
+      "heldout_byte_accuracy": 0.32768208661417325,
+      "retrieval_accuracy": null,
+      "exact_answer": 0.0,
+      "answer_nll": null,
+      "wrong_memory_exact": null
+    },
+    {
+      "route": "cnn_pointer",
+      "seed": 83103,
+      "parameters": 118195,
+      "training_seconds": 39.66691770000034,
+      "peak_rss_bytes": 371146752,
+      "heldout_byte_nll": 2.3748352617025374,
+      "heldout_byte_accuracy": 0.33483021653543305,
+      "retrieval_accuracy": 0.3076923076923077,
+      "exact_answer": 0.3076923076923077,
+      "answer_nll": 2.341611224871415,
+      "wrong_memory_exact": 0.0
+    },
+    {
+      "route": "no_memory",
+      "seed": 83107,
+      "parameters": 118195,
+      "training_seconds": 22.402419599995483,
+      "peak_rss_bytes": 367976448,
+      "heldout_byte_nll": 2.400973042845726,
+      "heldout_byte_accuracy": 0.32360974409448817,
+      "retrieval_accuracy": null,
+      "exact_answer": 0.0,
+      "answer_nll": null,
+      "wrong_memory_exact": null
+    },
+    {
+      "route": "cnn_pointer",
+      "seed": 83107,
+      "parameters": 118195,
+      "training_seconds": 40.69447470000159,
+      "peak_rss_bytes": 371310592,
+      "heldout_byte_nll": 2.372427925467491,
+      "heldout_byte_accuracy": 0.33250492125984255,
+      "retrieval_accuracy": 0.23076923076923078,
+      "exact_answer": 0.23076923076923078,
+      "answer_nll": 2.3319834103951087,
+      "wrong_memory_exact": 0.0
+    }
+  ]
+}

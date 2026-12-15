@@ -1,134 +1,74 @@
-# Research roadmap: from BRN to language generation
+# BRN-first roadmap: efficient, continuously updated language generation
 
-Updated 2026-12-14. Status labels are **COMPLETE**, **IN PROGRESS**, and **PENDING**. This is the living roadmap; update it after each research cycle and include the current progress estimate in research summaries.
+**Updated:** 2026-12-15  
+**Active research candidate:** sparse Bayesian Relational Neuron (BRN V0.11) with confidence-aware retrieval.  
+**Final goal:** a practical language-generation system that learns new information cheaply, preserves and revises old knowledge, and can run on local hardware. We do not require it to beat Transformers at general language modeling. A Transformer remains a quality reference and may be retained as a frozen or small decoder if that is the cheapest working system.
 
-## Progress toward a useful language model
+## What we are building
 
-**Heuristic roadmap completion: 42.0% complete; 58.0% remains.** This is a weighted count of evidence gates, not a benchmark score, probability of success, or claim that the model is 41% capable. The weights emphasize the work still required to show that relational memory improves natural-text learning.
+The current BRN representation stores a sparse probability distribution over values for each relation key (top two values plus residual mass) and a shared online estimate of observation noise. A reader uses posterior confidence to decide whether and how strongly to expose a recalled value to a causal byte decoder. This is an external, updateable relational-memory primitive, not yet a standalone language model.
 
-| Gate | Weight | Earned | Current evidence/status |
+The intended system has two separable capabilities:
+
+1. **Language generation:** a modest causal byte/subword decoder learns syntax and general prose.
+2. **BRN knowledge memory:** new document-derived facts are written and revised online; uncertainty controls whether the decoder uses or abstains on a retrieved fact.
+
+We will compare that hybrid against equally capable simpler memory, replay-based adaptation, fine-tuning, and small RNN/GRU/Transformer references. A result counts as useful when it reduces total update cost, memory, or local inference burden while preserving acceptable generation and enabling continual knowledge updates. BRN need not win every dimension.
+
+## Progress score
+
+The score measures evidence completed toward the new end goal; it is not a probability of success. This weighting replaces the previous broad language-model score, so its percentage is not directly comparable to the historical 42.0% figure. Earlier scores remain in the log.
+
+| Evidence gate | Weight | Earned | Evidence / remaining work |
 |---|---:|---:|---|
-| Reproducible lab and standard LM baselines | 10% | 10% | CPU research pipeline and RNN/GRU/LSTM/Transformer corpus baselines. |
-| Relational parser/memory and controlled retrieval | 10% | 10% | Synthetic text parsing, relational retrieval, exact memory controls; natural documents remain unproven. |
-| Controlled synthetic fact-to-byte generation | 10% | 10% | Fresh-seed BRN/EDRN answer-generation results; fixed synthetic vocabulary and task. |
-| Compositional/OOD value and query generalization | 15% | 3% | Exact string storage and some held-out tests exist; neural composition from unseen content is not established. |
-| Standard natural-corpus language baseline | 5% | 5% | Byte-level neural models trained on Tiny Shakespeare; small/weak baselines, but the baseline gate is met. |
-| BRN integrated into natural-text learning/generation | 25% | 3.0% | A five-seed learned pointer reproduces explicit training-memory source strings exactly, but ordinary held-out text loss worsens and no open-ended generation improves. |
-| Multi-document continuous learning and retention | 15% | 1% | Five-seed sequential byte-GRU across three books with full-tail evaluation and replay baseline; no catastrophic forgetting appeared, but likely positive transfer among related books, and replay advantage was inconclusive. |
-| Matched-compute efficiency and fresh independent LM replication | 10% | 0% | Not demonstrated for a BRN-backed natural-text model. |
-| **Total** | **100%** | **42.0%** | **58.0% remains.** |
+| BRN core memory capability and controlled replication | 15% | **15%** | Fresh-seed V20/V21/V22 and confidence-routed M08/M09 results. Extend to broader keys, values, and independently generated streams. |
+| Open-vocabulary parsing and factual generation | 15% | **4%** | Parser-mediated closed-set generation works; learned byte-span extraction failed to generalize. Need reliable document parsing without target IDs or regex/oracle spans. |
+| Continual learning, revision, and retention | 20% | **8%** | V02 adds a 12-stage, five-seed stream: BRN preserves never-revised facts better than last-write, but current V0.11 global noise adaptation hurt revision accuracy. Need natural-text streams and robust changes/revisions under distribution shift. |
+| Lower adaptation/training cost | 15% | **2%** | V02 measured ~109× lower BRN update time than the online AdamW MLP on structured events. This is not a language-model or end-to-end training-cost win; compare tuned practical update baselines next. |
+| Lightweight local inference | 15% | **3%** | V02 measured ~3.9 KB BRN state and ~305.6 MB shared process RSS; neural optimizer adds ~790 KB. Route-isolated peak memory and full parser/decoder serving costs remain unknown. |
+| Useful natural-text language quality and grounded generation | 15% | **1%** | Controlled QA and teacher-forced continuation signals only; free-running continuation failed and no open-domain quality win exists. |
+| Reproducibility, baselines, and independent confirmation | 5% | **3%** | Many five-seed and fresh-seed results, raw logs and correction trail; end-to-end natural-text replication and compute-matched evaluation remain. |
+| **Total** | **100%** | **36%** | **64% remains.** BRN has a measured structured update-cost/retention tradeoff; its adaptive estimator and language integration are still unproven. |
 
-The estimate is intentionally conservative. The 0.5-point M10 partial credit records a real-text source-copy decoder capability across five seeds; it does not count as better language modeling. V03–V05 show an unresolved held-out-NLL tradeoff, and the natural-text integration gate remains open. M03 source-reputation results remain synthetic and do not earn natural-language integration credit. The continual byte-LM experiment earns 1 percentage point for establishing a five-seed, full-tail sequential learning and replay evaluation; it does not establish that replay or relational memory improves retention. Revisit the weights only when a gate's evidence changes, and preserve the previous estimate in the research log.
+## End-to-end roadmap
 
-### Work completed so far
-
-- Built reproducible synthetic and corpus benchmark infrastructure with standard neural baselines, raw per-seed records, reports, and plots.
-- Implemented and compared relational/event-driven memory, Bayesian memory, provenance, replay, and neural controls across retrieval, revision, uncertainty, and rate-shift tasks.
-- Reproduced controlled synthetic fact-answer generation results and found important limits in fixed vocabularies, source assumptions, update schedules, and language-task transfer.
-- Tested source reliability turnover, randomized corroboration order, and two-source collusion across fresh seeds; V1.0 retained V0.8-level accuracy across the tested source patterns, with a clear speed/state tradeoff versus simpler EDRN controls.
-- Established byte-level corpus baselines and several BRN-conditioned factual answer prototypes. None yet shows a replicated improvement in open-ended natural-text quality.
-- Completed a five-seed sequential byte-LM study over three book corpora, with rotated task order, complete holdout evaluation after each stage, and a cumulative replay comparison. Current results show positive cross-book transfer and an inconclusive replay effect.
-- Tested out-of-time and cross-corpus reliability prediction for compact n-gram memory: AUC 0.796–0.822 within corpus and 0.789–0.820 across Shakespeare/Frankenstein. Directly using predicted top-1 correctness as LM mixture weight harmed NLL by 0.204 nats/byte vs fixed backoff. This exposes an objective mismatch; it does not advance the learned-architecture gate.
-- V24 trained a context gate directly on next-byte NLL using an 80/10/10 chronological Frankenstein split and five seeds. It improved final-tail NLL by 0.0476 ± 0.0004 vs fixed α=.93 and 0.0462 ± 0.0004 vs a calibration-fitted scalar, 5/5 seeds. Accuracy was unchanged and the memory remains a non-neural n-gram sidecar; a duplicated entropy input and single-corpus evaluation remain limitations. This is a same-corpus fusion result only and earns no architectural milestone credit until reciprocal cross-corpus and fresh-text confirmation.
-- V25 removed the duplicated feature and tested a frozen NLL gate in reciprocal Shakespeare/Frankenstein transfer. Shakespeare→Frankenstein beat fixed/scalar controls by 0.0396/0.0385 nats per byte on 5/5 seeds; Frankenstein→Shakespeare passed only 3/5 seeds and missed the predeclared threshold. Source-domain gates worked in both domains, indicating asymmetric transfer. Adaptive retrieval gating itself is established literature; no architecture credit is earned.
-- V26 recomputed feature scaling from unlabeled target calibration inputs while freezing source gate weights. The target-normalized gate beat fixed/scalar controls 5/5 in both directions and reduced Frankenstein→Shakespeare NLL variability (seed SD 0.0436→0.0064), but it improved over the source-normalized gate by ≥0.005 on only 3/5 seeds in that direction and 1/5 in reverse. The predeclared adaptation criterion failed; this remains retrieval-adaptor evidence, not language-generation architecture progress.
-- V27–V30 returned to the update primitive. The 64-key pilot was capacity-confounded. On a 16-key task, full-covariance delta improved revised-key recall only in the highest-correlation profile on fresh seeds and failed the multi-profile rule; this is the published IA-DeltaNet update, not a new architecture. In natural text, static, residual, and prequential memories over frozen GRU states all chose zero fusion weight on every seed. Final-tail NLL exactly matched the GRU in V28–V30. Stop post-hoc frozen-key fast-weight iterations; the remaining question is whether a jointly trained address representation makes bounded memory useful.
-- V31 jointly trained the latent address and byte-GRU memory path. On Tiny Shakespeare it lowered held-out NLL vs a parameter-matched GRU by 0.14108 ± 0.09226 nats/byte on the five-seed screen and 0.08208 ± 0.04932 on five fresh seeds, with lower loss in 5/5 seeds in both blocks. Frankenstein replicated the GRU loss gain at 0.13305 ± 0.04369, 5/5, but joint-global improved over joint-no-memory by only 0.00517 ± 0.00332 and reduced byte accuracy by 0.51 pp. The established four-gram controls remained much stronger (1.89 vs 2.64–2.67 on Shakespeare; 1.54 vs 2.58 on Frankenstein), and generated samples remained garbled. The latent memory is not BRN/EDRN, not a working generator, and earns no current roadmap credit.
-- V32 varied global-bank stride on the saved V31R2 models. Stride 128 cut bank state and build time about 50% and test query time 42%, with a tiny reused-test NLL gain of 0.00094 ± 0.00099 over stride64; calibration-selected stride gave only 0.00060 average gain and 3/5 seed wins. This is a storage/latency trade-off, not quality progress. Stop tuning this bank.
-- V33 increased training to 2,000 updates on the same three Tiny Shakespeare seeds as V31. Joint-global improved NLL by 0.50293 ± 0.06376 vs the paired 500-update route and reached 2.15257 ± 0.02679, beating the 2,000-update parameter-matched GRU by 0.12780 ± 0.06680 (3/3) and joint-no-memory by 0.06707 ± 0.01177 (3/3). The 4-gram control still led at 1.81855. Samples gained Shakespeare-like line formatting but remain ungrammatical; repeat-4gram rate rose and bigram diversity fell vs 500-update samples. Training and inference costs remain higher. This supports longer-budget prediction, not readable generation.
-- V34 transferred the 2,000-update comparison to Frankenstein on three paired seeds. Joint-global reached 2.14435 ± 0.01046 nats/byte vs matched GRU21 2.22437 ± 0.01698 (gain 0.08002 ± 0.01363, 3/3), but its increment over joint-no-memory was only 0.01359 ± 0.01442. The four-gram mixture remained much stronger at 1.48763 ± 0.00185; generated samples remained garbled and the system was slower than GRU21. This replicates a narrow teacher-forced loss gain, not useful generation, efficiency, BRN/EDRN integration, or a breakthrough.
-- M13 byte-payload V01 showed literal-payload storage can return unseen strings under a regex parser. Factorized span-copy V01R1 achieved 88.3% ± 11.1% exact copying over five fresh seeds on unseen combinations in familiar templates. Integrating this parser with causal payload memory produced 81.9% ± 21.4% exact unseen retrieval with confirmation vs 75.0% ± 19.1% last-write; oracle spans plus confirmation reached 100%. These remain synthetic-template, oracle-key, literal-copy diagnostics. M10 narrative-continuation V01 had a context-key aliasing flaw and is invalid for comparison. Corrected V02 showed a confidence-BRN continuation NLL gain but 0% exact value prefixes/full continuations. V03's hard-copy inference control reached 44.91% ± 1.12% exact value prefixes, precisely matching BRN retrieval accuracy on each of three seeds; soft neural routing remained at zero and suffix generation still failed. This diagnoses a real retrieval ceiling and decoder-routing failure in a controlled generated task, not language progress. **Next:** improve memory retrieval with EDRN and a count/nearest-neighbor reference, then train/evaluate a copy-capable decoder with free-running generations; afterward test actual held-out documents. No roadmap credit.
-- Reproduced the compact index behavior on a second natural corpus (Frankenstein): backoff NLL matched the stored packed reference within 1.5e-9 nats/byte across five seeds. This confirms behavior on a second corpus, not an independent new architecture gain; that reference used a different software environment.
-- Integrated a packed open-address byte-context index into a Tiny Shakespeare byte-GRU retrieval loop. It matched dictionary-index validation NLL exactly across five seeds and reduced index estimate 71.6% / measured RSS delta 53.3%, at higher build, training, and inference time. This is a memory/time tradeoff in a non-neural n-gram sidecar; it does not change the language-model evidence score.
-- Tested online byte interning and compact byte arenas under increasing uniqueness and stale conflicts. V16 packed open addressing matched exact outputs, including forced collisions; at 200 observed spellings SGTM estimated state was 16,995 B vs 31,208 B for interning, with 9.50 vs 6.58 μs/event in a small CPU screen. Collision stress preserved correctness but slowed updates. This remains a storage prototype, not a language-learning result.
-- Tested per-fact evidence aging against fixed global windows; V1.1 preserved delayed revisions across 3,072 unrelated events and transferred source-collusion/turnover behavior on fresh seeds. A paired-world test established an information limit when freshness is absent. A timestamp-aware V1.2 reached 100% on both paired cases when a truthful validity-time cue was supplied. A hand-written parser on four synthetic sentence forms and four date formats yielded 90.6% record coverage and 91.6% fact accuracy (vs 49.1% last-write). The frozen parser had 0% coverage on three held-out phrasings, and a plausible false future date flipped V1.2 to 0% accuracy. A source-gated temporal composite later reached 1.000 vs 0.750 for EDRN V1.1 and timestamp-only V1.2 across five seeds at two scales on mixed synthetic stress streams. This is promising within one benchmark family but depends on structured source/date metadata. A follow-up found trusted-source collusion, missing-time stale updates, and unanchored source churn remain failure modes; paired worlds confirm the source-churn case is unidentifiable without extra evidence. It does not advance natural-language LM gates.
-
-### Remaining before the objective is met
-
-- Learn compositional value/query representations that generalize beyond stored categories and fixed templates.
-- Integrate memory into a corpus-trained language model so it can improve held-out language loss and useful generation, not only answer slots.
-- Demonstrate multi-document retention, revision, contradiction handling, and continuous learning in that same model. Current small-byte-LM results did not produce forgetting and did not isolate a reliable replay benefit; test less-related domains and conflicting knowledge.
-- Compare against matched RNN/GRU/Transformer baselines at equal parameters and compute; independently reproduce on fresh seeds and text.
-
-## How far are we?
-
-A trainable byte-level language-model baseline already exists: M09 trained RNN, GRU, LSTM, and Transformer models on Tiny Shakespeare. The outputs at that small budget were weak. We also have a BRN-conditioned byte-GRU that generates controlled fact answers without answer-byte hints. M13's fresh-seed run reached 52.36% ± 5.85% exact answer generation, compared with 19.14% ± 1.58% for standard BRN training, on five paired seeds.
-
-That is a replicated **synthetic fact-answer generation** result. It is not yet a BRN-backed model that learns broad language from a corpus and generates useful open-ended text. The main unresolved gap is that the decoder maps a fixed set of categorical IDs to known spellings; training used clean synthetic value IDs, and the tested vocabulary/templates did not change during replication.
-
-## Tracked roadmap
-
-| Milestone | Status | Evidence / completion gate |
+| Phase | Status | Deliverable and exit gate |
 |---|---|---|
-| 0. Reproducible research environment and byte-LM baselines | **COMPLETE** | Configured runners, per-seed records, plots, and RNN/GRU/LSTM/Transformer Tiny Shakespeare baselines exist. |
-| 1. Text parser and relational memory | **COMPLETE for controlled synthetic text** | Parser-to-memory pipeline and BRN retrieval work on generated statements and held-out templates. Natural documents remain unproven. |
-| 2. BRN-conditioned answer generation | **COMPLETE for fixed-vocabulary synthetic QA** | M13 clean-value training scored 52.36% ± 5.85% vs 19.14% ± 1.58% standard BRN, +33.22 ± 4.97 pp on five fresh paired seeds. |
-| 3. Compositional value storage/retrieval | **Explored; learned composition unresolved** | Held-out query wording transferred on the tested phrasings; held-out spellings still failed in the neural decoder. Byte-payload/span-copy diagnostics reach the retrieval ceiling, while learned parser-to-payload retrieval varies by seed and template. These are synthetic diagnostics, not open-text composition. |
-| 4. BRN/EDRN-backed unconstrained byte generation | **COMPLETE for controlled synthetic QA; natural-text LM PENDING** | M10 five-seed fresh-domain run: EDRN stability-confidence 24.14% ± 2.80% exact free answer generation vs 0.09% EDRN-global and 15.95% BRN-confidence, paired gain +24.05 ± 2.96 pp vs EDRN-global (5/5). Small controlled factual answers, not open-ended corpus-trained language. |
-| 5. Natural-text byte model with relational memory | **IN PROGRESS — BRN context path still open** | A latent associative byte-LM beats matched GRUs on Shakespeare and Frankenstein across 15 seeds, but not the four-gram controls. Its external bank contributes only 0.0052 nats/byte over joint-no-memory on Frankenstein; free samples remain incoherent. It is not BRN/EDRN and gives no evidence that symbolic relational state helps prose. | Train on natural text with BRN/EDRN memory as an actual component. Report held-out loss and useful free generation separately. Compare matched RNN/GRU/Transformer baselines and established retrieval controls. |
-| 6. Multi-document memory and continuous learning | **IN PROGRESS — language baseline measured** | M03-CONTINUAL-BYTE-LM-V02 established full-tail sequential byte-LM evaluation across three books and a replay control. No forgetting appeared under related prose; replay advantage was inconclusive. Next use less-related domains or controlled conflicting knowledge and add persistent relational memory. |
-| 7. Efficiency and scale | **PENDING** | After a capability win, compare at matched parameter, training-compute, and inference-compute budgets; measure throughput, state, and peak memory. |
+| **0. Audit and research controls** | **COMPLETE / maintained** | Canonical experiment IDs, fresh-seed confirmation, raw results, correction trail, state-size audit and separated metrics. Keep a versioned BRN experiment ledger and never overwrite old runs. |
+| **1. Re-establish BRN as the active candidate** | **COMPLETE** | Sparse BRN V0.11 and confidence read/copy path selected as the main branch. EDRN, SGTM, GRU/Transformer remain controls or comparison tracks, not competing active architectures. See [BRN experiment audit](docs/BRN_EXPERIMENT_AUDIT.md). |
+| **2. Reproduce BRN memory claims beyond the original generator** | **PARTIAL** | V20/V21/V22 support compact BRN on two shifted schedules and noisy update keys. Next: fresh task generator, larger vocabularies/key counts, noisy initial facts and queries, unknown update rate, varying conflict/revision cadence. Require ≥5 seeds, exact paired streams, full/sparse BRN, last-write, and a competent learned memory baseline. |
+| **3. Build an honest BRN continual-learning benchmark** | **PARTIAL; V0.11/V0.12 failed** | V02 tested five seeds, 256 keys, 128 values and 12 stages. Fixed BRN V0.10 had 54.2% late accuracy; it retained never-revised facts better than last-write. V0.11's global noise estimate rose to ~0.68 and revision accuracy fell. V03 tested revision-aware V0.12 on five fresh seeds; its outputs matched V0.10 exactly at every stage, with 44% more state. Keep V0.10; extend to natural documents and held-out facts after calibrating the existing posterior confidence. |
+| **4. Remove the oracle/parser bottleneck** | **NOT PASSED** | Train or select a parser that extracts key/value spans from natural documents. No regex test oracle, fixed value-ID lexicon, or gold tuple may enter deployed BRN updates. Include parser precision/recall, entity/key errors, aliases, unknown values, and exact-vs-semantic answer evaluation. Exit: reliable fact writing and query addressing on unseen entities and surface forms. |
+| **5. Prove BRN helps generation, not only answer selection** | **NOT PASSED** | Couple BRN to a causal byte or subword generator. Train with its own predicted retrieval values and calibrated uncertainty, without clean-target IDs. Evaluate both ordinary held-out next-token loss and free-running grounded answers/continuations. Include stale/wrong/shuffled-memory and abstention controls. Exit: reproducible factual utility with no unacceptable ordinary language-quality regression. |
+| **6. Test continual learning against practical update methods** | **PARTIAL mechanism evidence** | V02 measured BRN updates at ~0.054 s/stream vs ~5.83 s online AdamW, but it used direct symbolic events and a small one-hot MLP. Compare against properly tuned sequential fine-tuning, replay, and parameter-efficient adaptation for decoder updates. Count tokens, trainable parameters, CPU wall-clock and old/new quality. |
+| **7. Demonstrate lightweight local inference** | **PARTIAL state measurement** | V02 measured BRN state at 3,938 B and neural weights at 394,752 B, plus shared process RSS. On the full CPU application, report cold start, isolated peak RSS, tokens/sec, query/update latency, parser/index costs, and quality under FP32 and quantized baselines. |
+| **8. Optimize the full hybrid** | **NOT STARTED** | Only after phases 3–7 show useful behavior: sparse/quantized BRN state, batching, parser amortization, cache/index design, conditional reads, quantized decoder, CPU kernels. Compare latency and memory after each change; no speculative optimization accepted without measured gain. |
+| **9. Language-model feasibility** | **NOT PASSED** | Small held-out corpus then a second corpus; byte/subword validation loss/perplexity, free samples, factual consistency, long-context retention and updates. Compare parameter-, data-, and wall-clock-matched small RNN/GRU/Transformer and retrieval/replay baselines. Transformer need only remain the quality anchor. |
+| **10. Fresh replication and final decision** | **NOT STARTED** | Independent seeds and corpus, frozen protocol, documented software/hardware. Publish a Pareto table for language quality, factual/continual utility, training/update cost, inference latency and memory. Keep BRN only where it demonstrates a useful advantage; narrow or reject it if it does not. |
 
-## Latest language-facing result
+## Training and evaluation principles
 
-M10 V01R1 independently generated answers on held-out queries with no candidate list. Across five seeds, EDRN stability-confidence reached 24.14% ± 2.80% exact free-generation accuracy; EDRN-global 0.09% and BRN-confidence 15.95%. Gain vs EDRN-global was +24.05 ± 2.96 pp (5/5); vs BRN-confidence +8.19 ± 3.73 pp (5/5). Mean parser accuracy 99.65%. This passes the predeclared controlled-task gate and is real unconstrained byte answer generation, but not broad natural-text generation. Report: `experiments/milestone_08/M10-EDRN-FREE-BYTE-GENERATION-V01R1-DOMAIN-D_20261209_115842.md`.
+- **Do not conflate training-time reduction with online memory writes.** Report pretraining, adaptation/update and inference costs separately. Count parser training and corpus preprocessing if the deployed use case requires them.
+- **Select optimizers by matched convergence and measured cost.** AdamW remains the reference; Adafactor is a candidate when optimizer-state memory is material, but its evidence is primarily reduced auxiliary storage, not guaranteed CPU speed or faster convergence. For a small decoder, benchmark actual wall time and validation quality before switching. See [Adafactor](https://proceedings.mlr.press/v80/shazeer18a/shazeer18a.pdf) and [continual-learning survey](https://arxiv.org/abs/2404.16789).
+- **Continual-learning controls:** sequential fine-tuning, replay, and parameter-efficient adaptation are established comparison families; none can be omitted from a claim that BRN lowers update cost. Keep their data, seeds, stream order, hardware, and quality target matched. A replay-based approach is a standard and straightforward continual-learning baseline ([InsCL, NAACL 2024](https://aclanthology.org/2024.naacl-long.37/)).
+- **CPU is the only assumed training hardware.** The user permits longer runtimes but does not want experiments made artificially weak for CPU. Keep the same scientific budget, choose suitable batch sizes, and allow jobs to run longer rather than reducing training epochs or evaluation rigor.
+- **Required measures per experiment:** exact config/seeds, architecture/version, trainable/total parameters, processed examples/tokens, end-to-end and component timings, CPU/RAM/software, peak process RSS, estimated persistent state, quality, mean ± SD, all seed results, and limitations.
+- **No fabricated or implied results.** A task score, teacher-forced NLL, retrieval accuracy, answer exactness, prose perplexity, and free-running generation are distinct metrics.
 
-M08 V03 copy-gate independent confirmation on five seeds: BRN+copy accuracy 48.98% mean; plain BRN 26.57%; paired improvement +22.36 ± 14.25 percentage points, positive 5/5. BRN+copy matches gated last-write on average (paired difference ~0.00 ± 4.75 pp); it beats direct decoder by +45.69 ± 10.39 pp. This is candidate answer classification in a controlled relation task, not free-form text generation. Full record: `experiments/milestone_08/M08-BRN-LANGUAGE-BRIDGE-V03-COPY-GATE-CONFIRM_20261209_114624.md`.
+## Current BRN decision and next experiment
 
-## Natural-text probe V01
+The BRN mechanism is not a dead end: confidence-aware retrieval is reproducible, and V02 measured a structured update-cost/state tradeoff. The new candidate-register variant was redundant; the active reference is fixed sparse BRN V0.10. Next, evaluate whether V0.10's existing posterior confidence is calibrated on held-out keys/forms and improves factual answer routing without harming ordinary prose. The complete audit trail is in [docs/BRN_EXPERIMENT_AUDIT.md](docs/BRN_EXPERIMENT_AUDIT.md).
 
-A 3-seed Tiny Shakespeare screen (same 16,192-parameter GRU, 120 steps) found 4-byte cache augmentation worsened validation NLL from 3.3771 ± 0.0101 to 3.4595 ± 0.0202 nats/byte, paired harm +0.0824 ± 0.0104 on all seeds; byte accuracy fell 4.47 ± 0.16 pp. Simple n-gram bias rejected. This probe is not BRN integration. Report: `experiments/milestone_08/NATURAL-TEXT-MEMORY-PROBE-V01_20261209_123235.md`.
+## Immediate next actions
 
-## Latest compositional-memory result
+1. Freeze V0.10 as the memory reference; use fresh validation keys and query forms to measure confidence calibration (Brier score, NLL, ECE).
+2. Compare raw confidence routing, a calibration map fit on validation only, and global-copy; retain last-write/global-copy and direct-decoder controls.
+3. Train on actual parser-predicted BRN reads only; never inject clean categorical retrieved IDs. Hold out lexical forms and report factual output apart from ordinary prose loss.
+4. Use five paired seeds, record end-to-end parser/memory/decoder cost and process RSS, and keep all seeds/raw data.
+5. If calibrated confidence does not improve held-out fact utility without prose regression, stop gate variants and focus on the parser/value representation limitation.
 
-CBRM V01: exact synthetic recall 91.67% on five seeds (no seed variance because the 4/48 held-out slots are always counted wrong across all 48-slot queries); EDRN 91.67%; last-write 68.83% mean; categorical unknown 91.67%. CBRM spends an estimated 9,496 bytes over this 48-slot setup. This tests transparent string storage and robustness to isolated noisy writes, not neural inference or language generation. Report: `experiments/milestone_04/CBRM-COMPOSITIONAL-TRANSFER-V01_20261209_113653.md`.
+## Roadmap state
 
-## M13 explicit uncertainty follow-up
-
-Three-seed run: low-confidence marking improved 25% corruption from 26.12% to 32.37% exact answers, but remained below clean-only/mixture controls and had higher prose PPL. Weak signal only. Report: `experiments/milestone_08/M13-BRN-EXPLICIT-UNCERTAINTY-V01_20261209_223323.md`.
-
-## M13 target-corruption follow-up
-
-Three-seed screening found clean-only 50.81%, 80/20 44.06%, 10% corrupted inputs 42.01%, 25% 24.61%, and 40% 14.85%. Wrong retrieved IDs paired with correct targets harmed generation. Next test explicit uncertainty signaling. Report: `experiments/milestone_08/M13-BRN-TARGET-PRESERVING-CORRUPTION-V01_20261209_194128.md`.
-
-## M13 training exposure follow-up
-
-80/20 clean/retrieved training reached 48.84% ± 3.35%, above 50/50 (39.38% ± 4.48%) but below clean-only (54.93% ± 3.69%). This suggests a clean-to-noisy compromise; training still uses oracle clean IDs on 80% of examples. Report: `experiments/milestone_08/M13-BRN-CLEAN-TO-NOISY-MIX-V02_20261209_125026.md`.
-
-## Current baseline comparison
-
-| Route in M13 fresh-seed replication | Exact synthetic answer generation |
-|---|---:|
-| BRN + clean-value decoder warmstart | **52.36% ± 5.85%** |
-| BRN + 50/50 clean/retrieved training | 36.23% ± 4.88% |
-| Standard BRN-global | 19.14% ± 1.58% |
-| Last-write | 15.44% ± 3.27% |
-| BRN-confidence | 14.98% ± 1.48% |
-| EDRN stability-confidence | 7.20% ± 1.20% |
-| Direct decoder | 0.00% |
-
-BRN retrieval accuracy was 63.59% ± 3.84%. Clean warmstart took 42.6 s/seed vs 35.3 s for standard BRN in this CPU run. The byte-LM family results from M09 use different model sizes and training setups, so they are not a fair direct comparison to M13's factual-answer metric or prose side metric.
-
-## Latest experiment and immediate next experiment
-
-**Latest language experiment — V34:** on Frankenstein at 2,000 updates, joint-global scored **2.14435 ± 0.01046 nats/byte**, 0.08002 ± 0.01363 better than parameter-matched GRU21 (3/3), and 0.01359 ± 0.01442 better than joint-no-memory (3/3). The four-gram mixture remained substantially better at **1.48763 ± 0.00185**. Free samples remained garbled; training and inference were slower than matched GRU. Full report: `experiments/milestone_08/M09-LEARNED-ASSOCIATIVE-BYTE-LM-V01V34-FRANKENSTEIN-LONG-BUDGET_20261213_135153.md`.
-
-M03-SGTM byte-generation V04 tested a value-embedding initialization derived from answer-byte embeddings against random initialization, across five fresh seeds and matched EDRN/SGTM memory routes. Lexical initialization yielded 0.0% exact free-generation accuracy for both systems; random SGTM averaged 0.5% ± 1.12%, with one seed at 2.5%. It did not reliably improve answer NLL or generation. This rejects the simple lexical-bridge hypothesis. Report/raw: `experiments/milestone_03/M03-SGTM-BYTE-GENERATION-V04_20261212_140749.md` and `results/raw/M03-SGTM-BYTE-GENERATION-V04_20261212_140749.json`.
-
-Two independent 480-update blocks (V05/V06, ten seeds) confirmed a controlled-task breakthrough: direct 6.5%, EDRN 16.8%, SGTM 29.7% exact answer generation. SGTM beat EDRN on 10/10 paired seeds (+12.90 ± 5.82 pp) and improved answer-byte NLL by 0.0183 ± 0.0115 nats/byte. Prose PPL did not improve (SGTM 9.031 vs EDRN 8.998). Combined report: `experiments/milestone_03/M03-SGTM-BYTE-GENERATION-480STEP-COMBINED_V01.md`; plot: `results/plots/M03-SGTM-BYTE-GENERATION-480STEP-COMBINED_V01.svg`.
-
-V07 tested two held-out query phrasings on five fresh seeds. Parser subject accuracy remained 91.7% (familiar) vs 92.0% (held-out); SGTM retrieval was 38.4% vs 39.5%, and exact generation 33.2% vs 32.4%. This supports transfer to those two phrasings only. V08 withheld four value spellings: SGTM retrieval was 38.8% ± 1.8%, but exact generation remained 0% for all conditions. V09's three-seed pointer-copy screen also yielded 0% held-out exact generation despite 40.6% ± 2.3% SGTM retrieval. The V09 report's stale five-seed label was corrected. Reports: `experiments/milestone_03/M03-SGTM-BYTE-GENERATION-V07_20261212_180420.md`, `...V08_20261212_195342.md`, `...V09_20261212_202141.md`.
-
-V10R1 implemented independent per-slot UTF-8 payload copies. Across five fresh seeds, copying exactly reached retrieval accuracy on held-out spellings: SGTM 39.4% ± 2.4%, EDRN 25.1% ± 2.5%. SGTM retrieval matched the prior decoder's OOV ceiling, but payloads increased state from 2.83 KB to 4.82 KB on 40 slots. This closes the decoder spelling gap conditional on retrieval, not the retrieval errors themselves. Report: `experiments/milestone_03/M03-SGTM-BYTE-PAYLOAD-MEMORY-V10R1_20261212_205600.md`; architecture: `architectures/experimental/SOURCE_GATED_BYTE_PAYLOAD_MEMORY_V01.md`.
-
-**Immediate next — learn address selection before decoding:** M10 V02 proved exact copying when the right source payload is supplied, but V06R1 content matching and V07 speaker-key/value matching both retrieved 0/13 held-out candidates across three seeds and worsened held-out byte NLL. The first V06 implementation is preserved but invalid due to a position-broadcast bug; corrected V06R1 is the evidence. Next replace mean pooling with token-level query/key encoding and cross-attention, train retrieval directly, and measure train vs held-out retrieval. Include exact-key oracle and shuffled-key controls; require above-chance held-out retrieval in at least 3 seeds before testing copy generation again. Measure ordinary text NLL, runtime and memory separately. Roadmap remains **42.0% complete; 58.0% remains**.
-
-## What counts as success
-
-- **A trainable language model:** predicts and generates bytes from a corpus. A small traditional baseline exists.
-- **A BRN-backed language-generation prototype:** BRN participates in a real text training/evaluation loop, and held-out language quality and memory-dependent factual generation are reported separately.
-- **A useful BRN language model:** improves a relevant quality or retention measure against matched baselines without hiding added parameter, compute, or memory costs; replicates on fresh seeds and held-out text.
-
-Current state: the first item is **COMPLETE** as a baseline; the second is **PENDING**; the third is a **long-term PENDING** objective.
-
-For the detailed methods and historical evidence, see [`docs/ROADMAP_TO_LANGUAGE_GENERATION.md`](docs/ROADMAP_TO_LANGUAGE_GENERATION.md), [`RESEARCH_LOG.md`](RESEARCH_LOG.md), and [`CURRENT_STATUS.md`](CURRENT_STATUS.md).
+**Completed:** M03 Bayesian/sparse BRN exploration, V20–V22 controlled replications; confidence-routed copy/answer-selection experiments M08–M09; synthetic BRN generation studies M13; BRN audit/roadmap reset; M03-BRN-CONTINUAL-STREAM-V02.  
+**In progress:** evaluate V0.10 posterior confidence on held-out retrievals; V0.11 and V0.12 remain documented negative variants.  
+**Remaining to final goal:** 64% by the new weighted evidence score. Most remaining work lies in natural-text grounding, robust continual learning, language-system update cost, and full local process efficiency.

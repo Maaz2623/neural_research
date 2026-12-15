@@ -1,0 +1,103 @@
+{
+  "experiment_id": "M10-NAME-FREE-QUOTE-ADDRESS-LEXICAL-V17",
+  "timestamp": "20261215_092745",
+  "config": {
+    "experiment_id": "M10-NAME-FREE-QUOTE-ADDRESS-LEXICAL-V17",
+    "source": "Tiny Shakespeare chronological training partition only (first 90%)",
+    "identity_split_seed": 20261215,
+    "heldout_identity_fraction": 0.2,
+    "candidate_memory": "all tagged utterance text for each speaker except every exact copy of the current query quote; target payload is that speaker latest training utterance",
+    "query_population": "every non-final tagged utterance for each speaker with at least two usable utterances",
+    "candidate_speakers": "all 274 speakers with training utterance memory",
+    "char_tfidf_ngrams": [
+      3,
+      5
+    ],
+    "word_tfidf_ngrams": [
+      1,
+      2
+    ],
+    "min_df": 1,
+    "max_features": 50000,
+    "shuffle_seeds": [
+      20261701,
+      20261703,
+      20261707,
+      20261709,
+      20261713
+    ],
+    "cpu_threads": 4,
+    "hypothesis": "Cross-utterance character or word overlap can retrieve the speaker of an earlier name-free quote from a profile with that exact quote removed, across identities withheld from QA training."
+  },
+  "data": {
+    "candidate_speakers": 274,
+    "usable_tagged_utterances": 6115,
+    "query_speakers": 228,
+    "single_utterance_speakers": 46,
+    "query_rows": 5841,
+    "query_rows_seen_identities": 4807,
+    "query_rows_heldout_identities": 1034,
+    "identity_split_seed": 20261215,
+    "identity_train_count": 219,
+    "identity_heldout_count": 55,
+    "uniform_chance": 0.0036496350364963502,
+    "quote_exact_duplicate_removal": "all matching utterance documents removed from every candidate profile per query"
+  },
+  "environment": {
+    "python": "3.13.4",
+    "numpy": "2.3.0",
+    "sklearn": "1.8.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "threads": 4,
+    "device": "CPU"
+  },
+  "metrics": [
+    {
+      "method": "char_3_5",
+      "accuracy": {
+        "micro": 0.06608457455915083,
+        "macro_identity": 0.06548646304077321,
+        "seen_micro": 0.0659454961514458,
+        "heldout_micro": 0.06673114119922631,
+        "seen_macro": 0.06521283173830879,
+        "heldout_macro": 0.06669825880882993
+      },
+      "shuffled_profile_accuracy": [
+        0.0032528676596473207,
+        0.0061633281972265025,
+        0.002739256976545112,
+        0.002396849854476973,
+        0.005820921075158364
+      ],
+      "shuffled_mean": 0.004074644752610854,
+      "shuffled_sd": 0.001780846241937455,
+      "vocabulary_features": 50000,
+      "query_rows_with_exact_utterance_removed": 5841
+    },
+    {
+      "method": "word_1_2",
+      "accuracy": {
+        "micro": 0.05410032528676596,
+        "macro_identity": 0.05569072209483409,
+        "seen_micro": 0.054503848554191804,
+        "heldout_micro": 0.05222437137330754,
+        "seen_macro": 0.060026510578547944,
+        "heldout_macro": 0.036489373095529944
+      },
+      "shuffled_profile_accuracy": [
+        0.0039376819037835985,
+        0.004622496147919877,
+        0.00342407122068139,
+        0.0022256462934429036,
+        0.005136106831022085
+      ],
+      "shuffled_mean": 0.0038692004793699714,
+      "shuffled_sd": 0.0011265662644315767,
+      "vocabulary_features": 25661,
+      "query_rows_with_exact_utterance_removed": 5841
+    }
+  ],
+  "elapsed_seconds": 4.426886500004912,
+  "peak_rss_bytes": 392486912
+}

@@ -1,9 +1,60 @@
 # Current status
 
-## Active resume point — 2026-12-14, after M10 learned-retrieval screens
+## Active direction reset — BRN-first research (2026-12-15)
 
-**Roadmap: 42.0% complete; 58.0% remains.** The research has real, replicated gains on controlled relational memory and answer generation; those results are preserved below and in `RESEARCH_LOG.md`. The unresolved goal is converting them into a fluent, corpus-trained generator that handles novel spellings and uses document-derived context. Resume details: [CONTINUATION_CHECKPOINT.md](docs/CONTINUATION_CHECKPOINT.md).
+User has directed the project back to BRN, focused on cheaper adaptation/training, continual knowledge updates, and lightweight local inference. Transformers remain fair quality references; BRN is not required to beat them at general language modeling. See the revised [BRN-first roadmap](RESEARCH_ROADMAP.md) and complete [BRN experiment audit](docs/BRN_EXPERIMENT_AUDIT.md).
 
+**BRN roadmap: 36% complete; 64% remains** under the newly weighted goals in `RESEARCH_ROADMAP.md`. This score replaces the previous broad-goal weighting and is not directly comparable to the old 42.0% figure. Confidence-routed answer selection has replicated on controlled tasks. M03-BRN-CONTINUAL-STREAM-V02 measured a 109× lower BRN update time than online AdamW on structured facts and stronger never-revised retention than last-write, but the adaptive noise rule hurt revision accuracy. No language-model training-time reduction or open-text generation improvement is demonstrated.
+
+**Latest runs:** [M03-BRN-CONTINUAL-STREAM-V02 report](experiments/milestone_03/M03-BRN-CONTINUAL-STREAM-V02_20261215_113543.md) and [V03 report](experiments/milestone_03/M03-BRN-CONTINUAL-STREAM-V03_20261215_114651.md), with [V03 raw results](results/raw/M03-BRN-CONTINUAL-STREAM-V03_20261215_114651.json), [plot](results/plots/M03-BRN-CONTINUAL-STREAM-V03_20261215_114651.svg), and [leaderboard](results/leaderboard/brn_continual_stream.csv). V02 showed V0.11 overestimates noise; V03 showed V0.12 adds 44% state without changing any stage-end MAP decision vs V0.10. Active memory reference is fixed sparse BRN V0.10.
+
+**Next:** calibrate V0.10's existing posterior confidence on held-out relation keys and query forms. Compare raw confidence routing and a validation-only calibration map against global-copy and last-write controls; use parser-predicted BRN reads with no clean retrieval-ID injection. Score calibration, exact answers, ordinary prose loss, end-to-end runtime, and memory.
+
+## Historical resume snapshot — 2026-12-15, after M10 V18 low-rank content retrieval
+
+Full roadmap, with completion status from Milestone 0 through final acceptance: [RESEARCH_ROADMAP.md](RESEARCH_ROADMAP.md).
+
+**Historical score at that checkpoint: 42.0% complete; 58.0% remained under the former broad-goal weighting.** This is superseded by the active BRN-first weighting at the top of this file. The M10 result below remains part of the research history, not the current active research direction. Resume details: [CONTINUATION_CHECKPOINT.md](docs/CONTINUATION_CHECKPOINT.md).
+
+
+### Latest experiment cycle — M10 V18 learned low-rank content retrieval
+
+- Kept the V17 name-free task and all 5,841 query utterances; expanded to four training and ten unseen prompt forms (58,410 test prompts). Each query quote and all exact duplicates were removed from every candidate profile. Five fresh seeds, 600 updates, 219/55 identity split, 274 candidates, CPU.
+- Learned 16,385-parameter low-rank query/profile metric: **0.141% ± 0.085%** held-out identity accuracy, below **0.365%** chance on all five seeds; seen-ID accuracy **6.30% ± 0.30%**. Train accuracy averaged about 8.5%. Shuffled-profile heldout control averaged 0.52%.
+- Frozen LSA cosine scored **2.04%** held out when given the full prompt and **1.45%** with only the quote; V17 char TF-IDF quote-only scored **6.67%**. Thus the learned metric failed to improve the lexical baseline and lost the weak transfer signal after the rank projection/training objective. Training took **5.70 ± 0.08 sec/seed**; peak RSS about **946 MiB**.
+- **Interpretation:** reject this low-rank metric configuration for name-free retrieval; do not connect it to a decoder. The result is not a language-model comparison, and no baseline LM was beaten. No roadmap credit; remain **42.0% complete / 58.0% remaining**.
+- Report/raw/config/runner: [V18 report](experiments/milestone_08/M10-NAME-FREE-QUOTE-ADDRESS-LOWRANK-V18_20261215_094147.md), [raw results](results/raw/M10-NAME-FREE-QUOTE-ADDRESS-LOWRANK-V18_20261215_094147.json), `experiment_configs/m10_name_free_quote_address_lowrank_v18.json`, `scripts/run_m10_name_free_quote_address_lowrank_v18.py`.
+
+**Next:** test an event-level address representation: score the query against individual utterance memories, exclude exact copies, then aggregate matched utterances by speaker using max and top-k pooling. This tests whether V17/V18 failed because summing each speaker's whole profile diluted local matches. Preserve all 5,841 queries, unseen identities, lexical controls, and shuffled-memory controls; report the extra memory cost and evaluate copy only as a consequence of retrieval.
+
+### Latest experiment cycle — M10 V17 name-free quote-address lexical screen
+
+- Evaluated **5,841 non-final utterances from 228 speakers** as queries, against all 274 speaker profiles. Each profile contains tagged utterance text except every exact occurrence of the current query quote; no speaker name appears in the query. The target is the speaker whose latest training-text utterance is stored separately as the answer payload. Fixed identity partition: 219 seen / 55 held out.
+- Character 3–5-gram TF-IDF retrieval scored **6.61%** overall and **6.67%** on held-out identities; word 1–2-gram TF-IDF scored **5.41%** overall and **5.22%** held out. Uniform chance is 0.365%. Five shuffled-profile controls averaged **0.41% ± 0.18%** (char) and **0.39% ± 0.11%** (word). Runtime was 4.4 sec and peak RSS ~374 MiB.
+- **Interpretation:** content overlap carries a small but repeatable retrieval signal without the exact quote or speaker name, about 18× chance. Accuracy is low, and this is a deterministic lexical baseline, not a neural or LM result. Exact-copy accuracy would equal retrieval because each selected identity maps to a stored last utterance; it is not independent evidence. No baseline language model was beaten; roadmap remains **42.0% complete / 58.0% remaining**.
+- Report/raw/config/runner: [V17 report](experiments/milestone_08/M10-NAME-FREE-QUOTE-ADDRESS-LEXICAL-V17_20261215_092745.md), [raw results](results/raw/M10-NAME-FREE-QUOTE-ADDRESS-LEXICAL-V17_20261215_092745.json), `experiment_configs/m10_name_free_quote_address_lexical_v17.json`, `scripts/run_m10_name_free_quote_address_lexical_v17.py`.
+
+**Next:** learn a compact query-to-profile metric over the same content-addressing task. Use a low-rank projection of character n-gram features, compare with V17's fixed TF-IDF and shuffled-profile controls, keep identity holdout and all query coverage, and report retrieval plus derived copy accuracy separately. Only proceed to an integrated byte decoder if the learned ranker beats lexical retrieval consistently across fresh seeds and the held-out identities.
+
+### Latest experiment cycle — M10 V16 leave-identity-out dual encoder
+
+- Same fixed split, five seeds, 600 updates, 274 candidates, and 2,740 held-out queries as V15. Replaced the cross-attention scorer with a shared character-level BiGRU dual encoder and contrastive candidate ranking.
+- Unseen-identity retrieval: **58.44% ± 7.72%** (vs V15 **18.00% ± 12.60%**); paired improvement **+40.44 ± 12.99 percentage points on all 5 shared seeds**. Seen identities/new prompts: **72.70% ± 2.81%**. Shuffled-key control: **2.29% ± 1.00%**. Training retrieval: **99.13% ± 0.24%**.
+- Training took **59.83 ± 3.45 sec** vs V15 **192.10 ± 4.59 sec** (~3.2× faster); parameters 37,409 vs 33,249. Peak RSS ~319–322 MiB. Deterministic exact lexical key match scored **98.18%** (100 ambiguous rows, fixed earliest-longest tie-break). Dual encoder's unseen scores ranged **49.5–68.4%**; prompt-template unseen means ranged **25.5–82.2%**.
+- **Interpretation:** substantial paired improvement over V15 and better efficiency, replicated across five seeds. Yet it remains below a simple lexical baseline, strongly prompt-sensitive, and uses an explicitly named identity in each query. This is an entity-addressing component result, not a language-model breakthrough. No copy decoder, LM NLL or free-text quality was tested; no established LM baseline was beaten. Keep roadmap at **42.0% complete / 58.0% remaining**.
+- Report/raw: [V16 report](experiments/milestone_08/M10-LEAVE-IDENTITY-OUT-DUAL-ENCODER-V16_20261215_090900.md), [raw records](results/raw/M10-LEAVE-IDENTITY-OUT-DUAL-ENCODER-V16_20261215_090900.json), `experiment_configs/m10_leave_identity_out_dual_encoder_v16.json`, `scripts/run_m10_leave_identity_out_dual_encoder_v16.py`.
+
+**Next:** test content-addressing without the speaker name in the query. Use a held-out earlier quotation as the address and retrieve that speaker's latest training-text utterance from candidate speaker memories. This removes literal key matching and asks whether the representation can link a query to a stored entity by shared document content. Keep identity holdout, shuffled-memory and lexical controls, five seeds, varied query forms, and report retrieval and exact-copy separately. A feasibility scan found 6,115 usable tagged utterances across 274 speakers; 228 speakers have at least two utterances, yielding 5,841 non-final utterance candidates (maximum 209 per speaker).
+
+### Latest experiment cycle — M10 V15 leave-identity-out dynamic retrieval
+
+- Fixed identity split: 219 of 274 speaker keys used for QA training; 55 keys and their training-text memory payloads withheld from QA training. Five seeds, 600 optimizer updates per dynamic matcher and closed-set CNN, four QA training templates, ten held-out query forms per identity. Each query scored against all 274 candidates; uniform chance 0.365%. CPU only, four threads.
+- Dynamic token-level cross-attention matcher: seen identities with held-out prompts **41.68% ± 19.73%**; unseen identities **18.00% ± 12.60%**; shuffled-key unseen control **1.49% ± 0.90%**. Per-seed unseen accuracy: 30.0%, 9.45%, 2.0%, 30.73%, 17.82%; above chance in 5/5 seeds, but high variance and weak absolute accuracy. Training retrieval was 84.04% ± 22.36%, showing optimization/seed instability and a large generalization gap.
+- Closed-set CNN: seen held-out prompt accuracy **93.92% ± 1.46%**, unseen-key accuracy 0% by construction. It is faster (4.85 s vs 192.10 s per seed) but cannot output new identities. Lexical exact-key oracle was 98.18%; 100 queries had ambiguous name matches.
+- **Interpretation:** evidence for a weak transferable key-address signal above random and shuffled controls, not reliable unseen-key retrieval. The candidate matcher also generalizes poorly to new prompt templates for known keys. No copy decoder was reconnected, no language loss was measured, and no LM baseline was beaten. Keep roadmap at **42.0% complete / 58.0% remaining**.
+- Report/raw/config/runner: [V15 report](experiments/milestone_08/M10-LEAVE-IDENTITY-OUT-RETRIEVAL-V15_20261215_014446.md), [raw records](results/raw/M10-LEAVE-IDENTITY-OUT-RETRIEVAL-V15_20261215_014446.json), `experiment_configs/m10_leave_identity_out_retrieval_v15.json`, `scripts/run_m10_leave_identity_out_retrieval_v15.py`.
+
+**Next:** remove the speaker name from the query and use a different quoted utterance from the same source as the address; retrieve that speaker’s latest stored utterance. This tests content-based entity linking rather than literal name matching. Preserve identity holdout, shuffled-memory and lexical controls, five seeds, varied templates, and separate retrieval/exact-copy scores. The design follows zero-shot entity-linking work that matches query context to candidate descriptions ([Read-and-Select](https://aclanthology.org/2023.findings-emnlp.912/)). Stay CPU and retain the full experimental budget.
 
 ### Latest experiment cycle — M10 V02–V05 document pointer decoder
 
@@ -20,12 +71,66 @@
 ### Latest retrieval screens — M10 V06R1/V07
 
 - The initial V06 run had a copy-distribution broadcasting bug that mixed every memory byte position into every output time step. Its raw/report are preserved and marked superseded; do not interpret those metrics.
-- **V06R1 corrected content-addressed selector:** 13 training-only speaker utterances as candidates; mean-pooling query/content matching; three fresh seeds. It retrieved **0/13 correct candidates in every seed**, exact answer 0%, and worsened ordinary held-out byte NLL by **+0.0118 ± 0.0111**. Selector training took 45.32 ± 4.53 sec vs 26.24 ± 2.41 for no memory.
-- **V07 key/value selector:** candidate keys are speaker labels paired with utterance values; held-out templates; three fresh seeds. Retrieval remained **0/13 each seed**, exact answer 0%; wrong-memory exact 3.85% ± 3.85%. Held-out byte NLL worsened **+0.0238 ± 0.0084**, and training was 37.73 ± 0.59 sec vs 21.35 ± 1.05.
-- **Interpretation:** the copy decoder can generate a supplied target, but the current mean-pooled text selector fails to learn the address relation. Neither screen beats the no-memory language route. Do not increase roadmap percentage. This is a retrieval-learning failure, not evidence that associative memory is impossible.
+- **V06R1 corrected content-addressed selector:** 274 training-only speaker utterances as candidates; mean-pooling query/content matching; three fresh seeds. It retrieved **0/26 held-out prompts in every seed**, exact answer 0%, and worsened ordinary held-out byte NLL by **+0.0118 ± 0.0111**. Selector training took 45.32 ± 4.53 sec vs 26.24 ± 2.41 for no memory.
+- **V07 key/value selector:** candidate keys are speaker labels paired with utterance values; held-out templates; three fresh seeds. Retrieval remained **0/26 prompts each seed**, exact answer 0%; wrong-memory exact 3.85% ± 3.85%. Held-out byte NLL worsened **+0.0238 ± 0.0084**, and training was 37.73 ± 0.59 sec vs 21.35 ± 1.05.
+- **Interpretation:** the copy decoder can generate a supplied target, but the current mean-pooled text selectors failed to learn the address relation with 274 candidates. Neither screen beats the no-memory language route. Do not increase roadmap percentage. This is a retrieval-learning failure, not evidence that associative memory is impossible.
 - Reports: [V06R1](experiments/milestone_08/M10-DOCUMENT-RETRIEVAL-SELECTOR-V06R1_20261214_201508.md), [V07](experiments/milestone_08/M10-DOCUMENT-KEY-VALUE-RETRIEVAL-V07_20261214_201910.md).
 
 **Next:** replace mean-pooled matching with a supervised address objective: encode the question and candidate key with shared token-level encoders plus cross-attention, train candidate ranking directly with strong retrieval loss, and report train/held-out retrieval separately. Include exact-key oracle and shuffled-key controls to validate the task. Only add copy generation after held-out retrieval exceeds chance reliably; keep text-NLL and runtime gates separate.
+
+
+### V08 token-level cross-attention retrieval screen
+
+- Three initial seeds `[82701,82703,82707]`, 600 updates, 274 training-memory keys; 13 known speakers / 26 held-out prompt rows; two held-out question templates. Candidate chance is **1/274 = 0.36%**.
+- Train retrieval: **18.1%, 87.3%, 88.2%**. Held-out prompt retrieval: **3/26 (11.5%), 20/26 (76.9%), 16/26 (61.5%)**; mean **50.0% ± 34.2%** across seeds. Shuffled-key control: **1/26, 2/26, 0/26**.
+- This is a promising but high-variance address-learning signal. It predicts supplied speaker labels using utterance-like questions; it does not test cold-start names, learned extraction, copy generation, or language-model loss. Peak RSS varied 431–662 MB; training was about 267–322 seconds/seed.
+- **Decision:** retrieval gate passed (>1/274 in each seed), but do not reconnect the copy decoder yet. Fresh-seed replication is running as V08R1. The first run's candidate count was more broad than intended (274 vs 13); it is recorded honestly and the replication uses that same candidate pool for controlled comparability. No roadmap credit.
+- Report: [V08](experiments/milestone_08/M10-TOKEN-LEVEL-RETRIEVAL-V08_20261214_205923.md); raw [V08 results](results/raw/M10-TOKEN-LEVEL-RETRIEVAL-V08_20261214_205923.json).
+
+**V08R1 replication:** fresh seeds retrieved 2/26, 4/26 and 1/26 held-out prompts (7.7%, 15.4%, 3.8%), mean 9.0% ± 5.9%; shuffled-key control was 2/26, 1/26, 0/26 (mean 3.8% ± 3.8%). This is above uniform chance (1/274) but does not reproduce V08’s 50.0% ± 34.2% mean. No pointer integration or roadmap credit.
+
+**Prompt-key oracle:** case-insensitive whole-token matching recovered the supplied speaker key on **26/26** held-out prompts (274 candidate names, no ambiguities). This is a deterministic diagnostic ceiling, not a learned result. It confirms the prompt contains the key; the neural selector’s low scores reflect learning/optimization, not missing query information. [Oracle report](experiments/milestone_08/M10-QUERY-KEY-LEXICAL-ORACLE-V01.md).
+
+**Next at that stage:** diagnose V08 seed variance and compare a lighter classifier. Those screens are complete; see V10/V11 below.
+
+
+### V10/V11: character-CNN address and copy integration
+
+- **V10 closed-set character-CNN speaker classifier:** 274 keys, 600 updates, three seeds. Training accuracy 95.5–96.8%; held-out question-template accuracy **100%, 84.6%, 84.6%** (mean 90.4% ± 8.9%). Training took 4.3–6.8 seconds/seed. This beats the unstable cross-attention on this narrow known-key task, but predicts a fixed class and is not dynamic memory retrieval.
+- **V11 + fresh V11R1 replication:** byte-GRU with CNN-selected, training-only utterance copy, paired against the same 118,195-parameter model without memory. Across six paired seeds, copied exact answers were **38/156 (24.4%)** vs 0/156 no-memory. Mean held-out byte NLL improved by **0.0215 ± 0.0082 nats/byte**, pointer route lower on **6/6 seeds**. Pointer route training averaged 43.96 ± 6.22 sec vs about 22 sec no-memory (~1.9×); parameters matched, RSS was higher. Wrong-memory exact output was 0/78 in V11 and 1/78 in V11R1.
+- **Interpretation:** first replicated same-corpus result where a learned key selector plus source copying helps exact recall and ordinary held-out byte NLL simultaneously. This is a promising component-level milestone, not open-ended generation: test contains 13 known speakers / 26 repeated prompts, labels are present in queries, and the copied line is stored verbatim. No established LM baseline beaten; no fluent text or second-corpus transfer measured. Partial roadmap credit remains **42.0%** (0.5 point for exact source copying). V12 retracts the additional NLL credit; see below.
+- **Reports:** [V10 classifier](experiments/milestone_08/M10-CHARACTER-CNN-KEY-CLASSIFIER-V10_20261214_222410.md), [V11](experiments/milestone_08/M10-CNN-SELECTED-COPY-GENERATION-V11_20261214_223200.md), [V11R1](experiments/milestone_08/M10-CNN-SELECTED-COPY-GENERATION-V11R1_20261214_223824.md).
+
+**Next at that stage:** compare against a stronger active-parameter-matched GRU. V12 and V13 completed that comparison; see the current next step below.
+
+
+### V12 active-parameter-matched GRU control
+
+A 104-unit byte-GRU with **119,129 fully active parameters** was compared on the same six seeds, data, and 180 QA/text iterations against V11/V11R1's 118,195-parameter CNN-pointer. The larger GRU scored **2.22322 ± 0.00846** held-out byte NLL vs pointer **2.38179 ± 0.00676**, lower loss on **6/6 seeds**. Training averaged **27.14 sec** vs **43.96 sec** for pointer. Exact source answers: GRU **0/156**, pointer **38/156 (24.4%)**. Thus the pointer has a narrow copy advantage but is dominated for ordinary language loss and training time in this comparison. The V11 NLL gain was against a 64-unit GRU with inactive CNN parameters and must not be presented as a language quality improvement. The additional 0.5 roadmap credit is withdrawn; roadmap returns to **42.0%**.
+
+Report: [V12 active GRU](experiments/milestone_08/M10-ACTIVE-PARAMETER-MATCHED-GRU-V12_20261214_225025.md); raw: [six-seed results](results/raw/M10-ACTIVE-PARAMETER-MATCHED-GRU-V12_20261214_225025.json).
+
+**Next at that stage:** test the 104-unit GRU at matched wall time; V13 completed this comparison. See current next step below.
+
+
+### V13 approximate equal-wall-clock comparison
+
+The active 104-unit GRU received 300 QA/text iterations (600 optimizer steps) vs pointer's 180 iterations (360 updates) to match measured training time. Across three paired seeds, GRU wall time was **42.97 ± 1.40 sec** vs pointer **40.10 ± 0.53 sec**. GRU byte NLL was **2.09614 ± 0.00446** vs pointer **2.37917 ± 0.00967**, better all 3 seeds; exact source answers remained **0/78** for GRU vs **24/78** pointer in this block. This confirms a quality/retrieval tradeoff at approximately equal time: the conventional GRU is better for next-byte prediction, the memory pointer answers some exact stored-line queries. It is not a new LM architecture win. Report: [V13](experiments/milestone_08/M10-WALLCLOCK-MATCHED-GRU-V13_20261214_225726.md); raw: [V13 records](results/raw/M10-WALLCLOCK-MATCHED-GRU-V13_20261214_225726.json).
+
+**Next:** test whether longer address training can raise pointer exactness without worsening the general-text Pareto point; compare a budget-matched pointer/GRU tradeoff and then use a second corpus. Retain roadmap at **42.0%**.
+
+
+### V14 full-budget, full-tail copy experiment
+
+Five fresh paired seeds; 600 QA plus 600 corpus-byte optimizer updates per route; ten held-out query phrasings × 13 known speakers (130 rows/seed); full chronological test tail scored byte-by-byte with 128-byte context/64-byte stride. Compared 118,195-param CNN-selected copy against a 119,129-param fully active GRU.
+
+- Pointer exact source copying: **607/650 (93.4% ± 5.1%)**; all five seed accuracies 87.7–99.2%. GRU free-running exact: **0/650**. Wrong-memory control mean: 3.1%.
+- Full-tail NLL: pointer **2.0465 ± 0.0099**, active GRU **1.9583 ± 0.0011**. Paired delta +0.08817 ± 0.00997 nats/byte (pointer worse on 5/5). Byte accuracy was 40.11% pointer vs 42.42% GRU.
+- Training time: **134.9 ± 6.3 sec** pointer vs **91.3 ± 1.6 sec** GRU (~1.48×). Similar peak RSS.
+- **Interpretation:** more integrated training raised exact recall from V11's 24.4% to 93.4% on this known-key task, including ten held-out phrasings; it did not remove the ordinary language-loss or compute trade-off. Addresses are explicit speaker names, target lines are stored verbatim, only 13 test identities and one corpus. No general LM baseline beaten. Roadmap stays **42.0%**.
+- Report/raw: [V14 report](experiments/milestone_08/M10-FULL-BUDGET-COPY-V14_20261215_010737.md), [V14 raw records](results/raw/M10-FULL-BUDGET-COPY-V14_20261215_010737.json). The first model evaluator attempt and a later report-formatting issue are documented; final raw records cover all ten route-seed runs.
+
+**Next:** test dynamic address generalization with a leave-identity-out split. Keep payloads in memory for held-out identities, but exclude those identities' QA pairs from training. Train a candidate matcher over key/value entries and evaluate on unseen speaker keys plus held-out phrasings; include lexical exact-match as an oracle, shuffled keys, and a closed-set classifier ceiling. This directly tests whether the selector learned key matching or memorized 274 fixed classes. Keep full seeds and evaluate all queries on CPU.
 
 ### Established achievements to carry forward
 
@@ -820,4 +925,5 @@ Historical resume point (completed): BRN Text Interface V01 and its answer decod
 ## Resume point — 2026-12-05 — Confidence-aware text answer decoder
 
 M09 BRN text-memory V01 achieved 99.70% held-out template field accuracy and sparse BRN led last-write by +3.93±1.07 pp on all 5 paired seeds; its state estimate was 2,370 B vs17,842 B. Next implement a trainable question-answer decoder that receives parser-derived questions and confidence-routed memory hints. Conditions: same decoder/data with no memory, last-write, BRN global copy, and confidence-aware BRN. This is the immediate next task; do not run another standalone model-family benchmark. See `docs/ROADMAP_TO_LANGUAGE_GENERATION.md` and V01 report for limits (controlled text, no generator, exploratory threshold).
+
 

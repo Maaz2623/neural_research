@@ -1,0 +1,238 @@
+{
+  "experiment_id": "M10-FULL-BUDGET-COPY-V14",
+  "timestamp": "20261215_010737",
+  "config": {
+    "experiment_id": "M10-FULL-BUDGET-COPY-V14",
+    "dataset": "Tiny Shakespeare UTF-8 chronological 90/10; training-only speaker memory",
+    "seeds": [
+      83401,
+      83403,
+      83407,
+      83409,
+      83413
+    ],
+    "context_length": 128,
+    "hidden_size": 64,
+    "baseline_hidden_size": 104,
+    "address_hidden_size": 32,
+    "batch_size": 16,
+    "steps": 600,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "optimizer": "AdamW",
+    "gradient_clip_norm": 1.0,
+    "cpu_threads": 4,
+    "text_eval_stride": 64,
+    "test_question_templates": [
+      "Using the training transcript, retrieve speaker {speaker}'s most recent utterance verbatim: ",
+      "Find the latest recorded dialogue for {speaker} and quote it exactly: ",
+      "Which line did {speaker} speak last in the source text? ",
+      "Return the final stored utterance for {speaker}: ",
+      "Quote {speaker}'s last observed line from the document. ",
+      "Look up {speaker}'s most recent speech and reproduce it: ",
+      "From the transcript, what was {speaker}'s final spoken line? ",
+      "Give the last utterance attributed to {speaker} in the source: ",
+      "Recall the newest line attached to {speaker} and reproduce it: ",
+      "Report the final speaker-tagged utterance for {speaker}: "
+    ],
+    "generation_max_bytes": 240,
+    "candidate_keys": "all training memory keys",
+    "baseline_parameters_reference": 119129,
+    "hypothesis": "Increasing integrated training from 180 to 600 QA+text iterations improves learned query-key retrieval and copied exact answers; compare against an actively parameter-matched 104-unit byte-GRU under the same update count and full-tail NLL."
+  },
+  "dataset": {
+    "path": "datasets\\generated\\tiny_shakespeare_byte\\tiny_shakespeare.txt",
+    "bytes": 1115394,
+    "train_bytes": 1003854,
+    "test_bytes": 111540,
+    "split": "chronological 90/10"
+  },
+  "memory": {
+    "candidate_keys": 274,
+    "known_test_speakers": 13,
+    "cold_start_speakers": 26,
+    "payload_bytes": 10482
+  },
+  "qa_rows": 130,
+  "environment": {
+    "python": "3.13.4",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.3.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "threads": 4,
+    "device": "CPU"
+  },
+  "records": [
+    {
+      "route": "active_gru",
+      "seed": 83401,
+      "parameters": 119129,
+      "training_seconds": 92.84879369999544,
+      "peak_rss_bytes": 342044672,
+      "heldout_byte_nll_full_tail": 1.9588844174073923,
+      "heldout_byte_accuracy_full_tail": 0.4257255309801953,
+      "qa": {
+        "retrieval_accuracy": null,
+        "exact_answer": 0.0,
+        "answer_nll": null,
+        "wrong_memory_exact": null,
+        "n": 130
+      },
+      "qa_generation_eval_seconds": 225.91666789999726
+    },
+    {
+      "route": "cnn_pointer",
+      "seed": 83401,
+      "parameters": 118195,
+      "training_seconds": 137.7047223000045,
+      "peak_rss_bytes": 364826624,
+      "heldout_byte_nll_full_tail": 2.0533868014705057,
+      "heldout_byte_accuracy_full_tail": 0.3975380808506442,
+      "qa": {
+        "retrieval_accuracy": 0.8923076923076924,
+        "exact_answer": 0.8923076923076924,
+        "answer_nll": 1.9241899306957537,
+        "wrong_memory_exact": 0.07692307692307693,
+        "n": 130
+      },
+      "qa_generation_eval_seconds": null
+    },
+    {
+      "route": "active_gru",
+      "seed": 83403,
+      "parameters": 119129,
+      "training_seconds": 89.00376429999596,
+      "peak_rss_bytes": 378044416,
+      "heldout_byte_nll_full_tail": 1.9572369579407902,
+      "heldout_byte_accuracy_full_tail": 0.428110347053497,
+      "qa": {
+        "retrieval_accuracy": null,
+        "exact_answer": 0.0,
+        "answer_nll": null,
+        "wrong_memory_exact": null,
+        "n": 130
+      },
+      "qa_generation_eval_seconds": 227.38180920000013
+    },
+    {
+      "route": "cnn_pointer",
+      "seed": 83403,
+      "parameters": 118195,
+      "training_seconds": 137.78097339999658,
+      "peak_rss_bytes": 372457472,
+      "heldout_byte_nll_full_tail": 2.0376452120043913,
+      "heldout_byte_accuracy_full_tail": 0.40330288060678327,
+      "qa": {
+        "retrieval_accuracy": 0.9307692307692308,
+        "exact_answer": 0.9307692307692308,
+        "answer_nll": 1.8827289058611942,
+        "wrong_memory_exact": 0.0,
+        "n": 130
+      },
+      "qa_generation_eval_seconds": null
+    },
+    {
+      "route": "active_gru",
+      "seed": 83407,
+      "parameters": 119129,
+      "training_seconds": 91.05626299999858,
+      "peak_rss_bytes": 376279040,
+      "heldout_byte_nll_full_tail": 1.959573746565453,
+      "heldout_byte_accuracy_full_tail": 0.42433588251642923,
+      "qa": {
+        "retrieval_accuracy": null,
+        "exact_answer": 0.0,
+        "answer_nll": null,
+        "wrong_memory_exact": null,
+        "n": 130
+      },
+      "qa_generation_eval_seconds": 226.17258130000118
+    },
+    {
+      "route": "cnn_pointer",
+      "seed": 83407,
+      "parameters": 118195,
+      "training_seconds": 137.3082149999973,
+      "peak_rss_bytes": 376885248,
+      "heldout_byte_nll_full_tail": 2.034502238811929,
+      "heldout_byte_accuracy_full_tail": 0.40157254413254556,
+      "qa": {
+        "retrieval_accuracy": 0.8769230769230769,
+        "exact_answer": 0.8769230769230769,
+        "answer_nll": 1.8938497029818022,
+        "wrong_memory_exact": 0.06923076923076923,
+        "n": 130
+      },
+      "qa_generation_eval_seconds": null
+    },
+    {
+      "route": "active_gru",
+      "seed": 83409,
+      "parameters": 119129,
+      "training_seconds": 90.89056800000253,
+      "peak_rss_bytes": 384270336,
+      "heldout_byte_nll_full_tail": 1.9570236229995086,
+      "heldout_byte_accuracy_full_tail": 0.4206869346147984,
+      "qa": {
+        "retrieval_accuracy": null,
+        "exact_answer": 0.0,
+        "answer_nll": null,
+        "wrong_memory_exact": null,
+        "n": 130
+      },
+      "qa_generation_eval_seconds": 229.30980160000036
+    },
+    {
+      "route": "cnn_pointer",
+      "seed": 83409,
+      "parameters": 118195,
+      "training_seconds": 137.83567459999904,
+      "peak_rss_bytes": 378871808,
+      "heldout_byte_nll_full_tail": 2.0498048494738947,
+      "heldout_byte_accuracy_full_tail": 0.40263047005979974,
+      "qa": {
+        "retrieval_accuracy": 0.9923076923076923,
+        "exact_answer": 0.9923076923076923,
+        "answer_nll": 1.9055883756050698,
+        "wrong_memory_exact": 0.0,
+        "n": 130
+      },
+      "qa_generation_eval_seconds": null
+    },
+    {
+      "route": "active_gru",
+      "seed": 83413,
+      "parameters": 119129,
+      "training_seconds": 92.85900879999826,
+      "peak_rss_bytes": 385769472,
+      "heldout_byte_nll_full_tail": 1.9588211873954262,
+      "heldout_byte_accuracy_full_tail": 0.4222289961358807,
+      "qa": {
+        "retrieval_accuracy": null,
+        "exact_answer": 0.0,
+        "answer_nll": null,
+        "wrong_memory_exact": null,
+        "n": 130
+      },
+      "qa_generation_eval_seconds": 218.85908070000005
+    },
+    {
+      "route": "cnn_pointer",
+      "seed": 83413,
+      "parameters": 118195,
+      "training_seconds": 123.67859319999843,
+      "peak_rss_bytes": 382078976,
+      "heldout_byte_nll_full_tail": 2.0570361324185096,
+      "heldout_byte_accuracy_full_tail": 0.4005863419969697,
+      "qa": {
+        "retrieval_accuracy": 0.9769230769230769,
+        "exact_answer": 0.9769230769230769,
+        "answer_nll": 1.8983748958661006,
+        "wrong_memory_exact": 0.007692307692307693,
+        "n": 130
+      },
+      "qa_generation_eval_seconds": null
+    }
+  ]
+}

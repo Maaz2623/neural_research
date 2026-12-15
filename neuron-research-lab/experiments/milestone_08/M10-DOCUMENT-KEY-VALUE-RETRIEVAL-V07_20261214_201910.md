@@ -1,3 +1,5 @@
+> **Protocol correction:** implementation used all 274 keys in the training-memory map, not the intended 13 known-test-speaker subset. The reported test accuracy denominator is 26 prompts (13 speakers × 2 templates); uniform candidate chance is 1/274 = 0.36%. Raw runs are preserved.
+
 # M10-DOCUMENT-KEY-VALUE-RETRIEVAL-V07
 
 Three-seed screen; candidates are 13 training-only speaker-key / last-utterance value pairs. Query speaker labels are embedded as keys; test wording is held out. Chronological Tiny Shakespeare 90/10. Identical 64-unit architecture (66,305 parameters), optimizer, 180 QA+text steps. Key/value selector trained by token mixture NLL plus 0.2 retrieval cross-entropy.

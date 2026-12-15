@@ -1,0 +1,36 @@
+{
+  "experiment_id": "M10-LEAVE-IDENTITY-OUT-RETRIEVAL-V15",
+  "dataset": "Tiny Shakespeare UTF-8; 90/10 chronological split; all 274 candidate keys/payloads from training text only",
+  "seeds": [
+    83501,
+    83503,
+    83507,
+    83509,
+    83513
+  ],
+  "identity_split_seed": 20261215,
+  "heldout_identity_fraction": 0.2,
+  "steps": 600,
+  "batch_size": 16,
+  "hidden_size": 32,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "gradient_clip_norm": 1.0,
+  "cpu_threads": 4,
+  "train_question_templates": 4,
+  "test_question_templates": [
+    "Using the training transcript, retrieve speaker {speaker} newest utterance verbatim: ",
+    "Find the latest dialogue for {speaker} and quote exactly: ",
+    "What line did {speaker} speak last in the source text? ",
+    "Return {speaker} final stored utterance: ",
+    "Quote {speaker} last observed line from the document: ",
+    "Look up {speaker} most recent speech and reproduce it: ",
+    "From the transcript, what was {speaker} final spoken line? ",
+    "Give the last utterance attributed to {speaker} in the source: ",
+    "Recall the newest line attached to {speaker} and reproduce it: ",
+    "Report the final speaker-tagged utterance for {speaker}: "
+  ],
+  "candidate_keys": "all training memory keys",
+  "chance_dynamic": 0.0036496350364963502,
+  "hypothesis": "A token-level query/key candidate matcher trained on only 80% of identities will retrieve the paired payload for unseen identities, since identity key text is directly available in the query and candidate memory."
+}

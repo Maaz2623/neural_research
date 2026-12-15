@@ -1,0 +1,510 @@
+{
+  "experiment_id": "M10-NAME-FREE-QUOTE-ADDRESS-LOWRANK-V18",
+  "timestamp": "20261215_094147",
+  "config": {
+    "experiment_id": "M10-NAME-FREE-QUOTE-ADDRESS-LOWRANK-V18",
+    "source": "Tiny Shakespeare chronological training partition only (first 90%)",
+    "identity_split_seed": 20261215,
+    "heldout_identity_fraction": 0.2,
+    "seeds": [
+      83701,
+      83703,
+      83707,
+      83709,
+      83713
+    ],
+    "steps": 600,
+    "batch_size": 16,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "gradient_clip_norm": 1.0,
+    "cpu_threads": 4,
+    "char_tfidf_ngram_range": [
+      3,
+      5
+    ],
+    "char_tfidf_max_features": 50000,
+    "svd_dimensions": 128,
+    "svd_iterations": 7,
+    "metric_rank": 64,
+    "svd_seed": 20261715,
+    "shuffle_seeds": [
+      20261801,
+      20261803,
+      20261807,
+      20261809,
+      20261813
+    ],
+    "train_question_templates": [
+      "Who spoke this line in the training transcript: \"{quote}\" Return that speaker latest line: ",
+      "Identify the character associated with the quote \"{quote}\" and retrieve their final stored utterance: ",
+      "Find which speaker said \"{quote}\". Then provide that speaker most recent tagged line: ",
+      "From the source, match this dialogue to its speaker: \"{quote}\" What did they say last? "
+    ],
+    "test_question_templates": [
+      "Which character in the source said: \"{quote}\"? Give their newest line. ",
+      "Match this quotation to a speaker and return that speaker final utterance: \"{quote}\" ",
+      "Who is associated with the dialogue \"{quote}\"? Retrieve their most recent line: ",
+      "Identify who spoke the following line: \"{quote}\" Then quote their last known utterance: ",
+      "Search the transcript for the speaker of \"{quote}\" and return their latest speech: ",
+      "The source contains this line: \"{quote}\" Which speaker said it, and what was their final line? ",
+      "Find the character who said \"{quote}\"; report the last utterance attached to them: ",
+      "Use the dialogue \"{quote}\" to identify its speaker and retrieve their final stored line: ",
+      "To whom is the line \"{quote}\" attributed? Return that person most recent speech: ",
+      "Retrieve the latest line for the speaker matched to this quote: \"{quote}\" "
+    ],
+    "memory_definition": "All training-text utterances grouped by speaker, with all exact copies of the current query utterance removed from every speaker profile. Each speaker latest utterance is the copy payload.",
+    "hypothesis": "A low-rank learned metric over character n-gram latent vectors can improve name-free cross-utterance profile retrieval over fixed TF-IDF on held-out identities and prompt forms."
+  },
+  "data": {
+    "candidate_speakers": 274,
+    "usable_tagged_utterances": 6115,
+    "query_speakers": 228,
+    "query_rows": 5841,
+    "query_rows_seen_identities": 4807,
+    "query_rows_heldout_identities": 1034,
+    "identity_split_seed": 20261215,
+    "identity_train_count": 219,
+    "identity_heldout_count": 55,
+    "train_query_template_rows": 19228,
+    "test_query_template_rows": 58410,
+    "uniform_chance": 0.0036496350364963502,
+    "exact_query_removed_from_profiles": true,
+    "svd_explained_variance_ratio_sum": 0.19732245802879333,
+    "frozen_lsa_quote_only_baseline": {
+      "all_accuracy": 0.019688409518917992,
+      "seen_accuracy": 0.02080299563137092,
+      "heldout_accuracy": 0.014506769825918761,
+      "identity_macro": 0.04171804633103094
+    },
+    "frozen_lsa_prompt_baseline": {
+      "all_accuracy": 0.035011128231467216,
+      "seen_accuracy": 0.038152693987934264,
+      "heldout_accuracy": 0.020406189555125725,
+      "by_template": [
+        0.030816640986132512,
+        0.03475432288991611,
+        0.03098784454716658,
+        0.03458311932888204,
+        0.026365348399246705,
+        0.042116076014381096,
+        0.035781544256120526,
+        0.0381783941105975,
+        0.044855332990926214,
+        0.031672658791302856
+      ]
+    }
+  },
+  "environment": {
+    "python": "3.13.4",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.3.0",
+    "sklearn": "1.8.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "threads": 4,
+    "device": "cpu"
+  },
+  "records": [
+    {
+      "seed": 83701,
+      "train_accuracy": 0.08087164551695444,
+      "test_all_accuracy": 0.05238828967642527,
+      "test_seen_accuracy": 0.0633035157062617,
+      "test_heldout_accuracy": 0.0016441005802707931,
+      "test_heldout_identity_macro": 0.0034716810362279164,
+      "shuffled_heldout_accuracy": [
+        0.0008704061895551257,
+        0.004352030947775629,
+        0.013733075435203095,
+        0.0031914893617021275,
+        0.0033849129593810446
+      ],
+      "by_template": [
+        {
+          "template": 0,
+          "all_accuracy": 0.05358671460366376,
+          "seen_accuracy": 0.06324110671936758,
+          "heldout_accuracy": 0.008704061895551257
+        },
+        {
+          "template": 1,
+          "all_accuracy": 0.04845060777264167,
+          "seen_accuracy": 0.058664447680465984,
+          "heldout_accuracy": 0.0009671179883945841
+        },
+        {
+          "template": 2,
+          "all_accuracy": 0.06642698168121897,
+          "seen_accuracy": 0.07988350322446432,
+          "heldout_accuracy": 0.0038684719535783366
+        },
+        {
+          "template": 3,
+          "all_accuracy": 0.04091765108714261,
+          "seen_accuracy": 0.049719159558976496,
+          "heldout_accuracy": 0.0
+        },
+        {
+          "template": 4,
+          "all_accuracy": 0.0522170861153912,
+          "seen_accuracy": 0.06344913667568129,
+          "heldout_accuracy": 0.0
+        },
+        {
+          "template": 5,
+          "all_accuracy": 0.04331450094161959,
+          "seen_accuracy": 0.05242354899105471,
+          "heldout_accuracy": 0.0009671179883945841
+        },
+        {
+          "template": 6,
+          "all_accuracy": 0.05495634309193631,
+          "seen_accuracy": 0.06677761597670065,
+          "heldout_accuracy": 0.0
+        },
+        {
+          "template": 7,
+          "all_accuracy": 0.05410032528676596,
+          "seen_accuracy": 0.0657374661951321,
+          "heldout_accuracy": 0.0
+        },
+        {
+          "template": 8,
+          "all_accuracy": 0.06180448553329909,
+          "seen_accuracy": 0.0746827543166216,
+          "heldout_accuracy": 0.0019342359767891683
+        },
+        {
+          "template": 9,
+          "all_accuracy": 0.04810820065057353,
+          "seen_accuracy": 0.058456417724152276,
+          "heldout_accuracy": 0.0
+        }
+      ],
+      "training_seconds": 5.686819700000342,
+      "parameters": 16385,
+      "peak_rss_bytes": 878854144
+    },
+    {
+      "seed": 83703,
+      "train_accuracy": 0.08706053671728729,
+      "test_all_accuracy": 0.05288478000342407,
+      "test_seen_accuracy": 0.06365716663199501,
+      "test_heldout_accuracy": 0.002804642166344294,
+      "test_heldout_identity_macro": 0.0014796314903796866,
+      "shuffled_heldout_accuracy": [
+        0.0014506769825918763,
+        0.0031914893617021275,
+        0.016731141199226307,
+        0.0024177949709864605,
+        0.0022243713733075435
+      ],
+      "by_template": [
+        {
+          "template": 0,
+          "all_accuracy": 0.05940763567882212,
+          "seen_accuracy": 0.07197836488454337,
+          "heldout_accuracy": 0.0009671179883945841
+        },
+        {
+          "template": 1,
+          "all_accuracy": 0.04862181133367574,
+          "seen_accuracy": 0.0588724776367797,
+          "heldout_accuracy": 0.0009671179883945841
+        },
+        {
+          "template": 2,
+          "all_accuracy": 0.0583804143126177,
+          "seen_accuracy": 0.07073018514666111,
+          "heldout_accuracy": 0.0009671179883945841
+        },
+        {
+          "template": 3,
+          "all_accuracy": 0.043485704502653655,
+          "seen_accuracy": 0.05138339920948617,
+          "heldout_accuracy": 0.006769825918762089
+        },
+        {
+          "template": 4,
+          "all_accuracy": 0.05016264338298237,
+          "seen_accuracy": 0.06012065737466195,
+          "heldout_accuracy": 0.0038684719535783366
+        },
+        {
+          "template": 5,
+          "all_accuracy": 0.044341722307824,
+          "seen_accuracy": 0.05242354899105471,
+          "heldout_accuracy": 0.006769825918762089
+        },
+        {
+          "template": 6,
+          "all_accuracy": 0.061633281972265024,
+          "seen_accuracy": 0.07405866444768047,
+          "heldout_accuracy": 0.0038684719535783366
+        },
+        {
+          "template": 7,
+          "all_accuracy": 0.06129087485019689,
+          "seen_accuracy": 0.07385063449136675,
+          "heldout_accuracy": 0.0029013539651837525
+        },
+        {
+          "template": 8,
+          "all_accuracy": 0.056839582263311074,
+          "seen_accuracy": 0.06885791553983774,
+          "heldout_accuracy": 0.0009671179883945841
+        },
+        {
+          "template": 9,
+          "all_accuracy": 0.04468412942989214,
+          "seen_accuracy": 0.0542958185978781,
+          "heldout_accuracy": 0.0
+        }
+      ],
+      "training_seconds": 5.696280799995293,
+      "parameters": 16385,
+      "peak_rss_bytes": 991514624
+    },
+    {
+      "seed": 83707,
+      "train_accuracy": 0.08394008737258166,
+      "test_all_accuracy": 0.05475089881869543,
+      "test_seen_accuracy": 0.0663823590597046,
+      "test_heldout_accuracy": 0.0006769825918762089,
+      "test_heldout_identity_macro": 0.0005328678073631816,
+      "shuffled_heldout_accuracy": [
+        0.0015473887814313346,
+        0.0033849129593810446,
+        0.017601547388781433,
+        0.002514506769825919,
+        0.002998065764023211
+      ],
+      "by_template": [
+        {
+          "template": 0,
+          "all_accuracy": 0.049820236260914225,
+          "seen_accuracy": 0.06032868733097566,
+          "heldout_accuracy": 0.0009671179883945841
+        },
+        {
+          "template": 1,
+          "all_accuracy": 0.053929121725731895,
+          "seen_accuracy": 0.06511337632619098,
+          "heldout_accuracy": 0.0019342359767891683
+        },
+        {
+          "template": 2,
+          "all_accuracy": 0.05495634309193631,
+          "seen_accuracy": 0.06656958602038694,
+          "heldout_accuracy": 0.0009671179883945841
+        },
+        {
+          "template": 3,
+          "all_accuracy": 0.04913542201677795,
+          "seen_accuracy": 0.05928853754940711,
+          "heldout_accuracy": 0.0019342359767891683
+        },
+        {
+          "template": 4,
+          "all_accuracy": 0.045540147235062486,
+          "seen_accuracy": 0.05533596837944664,
+          "heldout_accuracy": 0.0
+        },
+        {
+          "template": 5,
+          "all_accuracy": 0.05649717514124294,
+          "seen_accuracy": 0.06844185562721032,
+          "heldout_accuracy": 0.0009671179883945841
+        },
+        {
+          "template": 6,
+          "all_accuracy": 0.06831022085259374,
+          "seen_accuracy": 0.08300395256916997,
+          "heldout_accuracy": 0.0
+        },
+        {
+          "template": 7,
+          "all_accuracy": 0.06180448553329909,
+          "seen_accuracy": 0.07509881422924901,
+          "heldout_accuracy": 0.0
+        },
+        {
+          "template": 8,
+          "all_accuracy": 0.05975004280089026,
+          "seen_accuracy": 0.07260245475348451,
+          "heldout_accuracy": 0.0
+        },
+        {
+          "template": 9,
+          "all_accuracy": 0.04776579352850539,
+          "seen_accuracy": 0.05804035781152486,
+          "heldout_accuracy": 0.0
+        }
+      ],
+      "training_seconds": 5.794754600006854,
+      "parameters": 16385,
+      "peak_rss_bytes": 992231424
+    },
+    {
+      "seed": 83709,
+      "train_accuracy": 0.08435614728520907,
+      "test_all_accuracy": 0.0480225988700565,
+      "test_seen_accuracy": 0.058185978780944454,
+      "test_heldout_accuracy": 0.0007736943907156673,
+      "test_heldout_identity_macro": 0.0007100655076845554,
+      "shuffled_heldout_accuracy": [
+        0.0007736943907156673,
+        0.0013539651837524177,
+        0.016924564796905222,
+        0.004932301740812379,
+        0.0024177949709864605
+      ],
+      "by_template": [
+        {
+          "template": 0,
+          "all_accuracy": 0.039890429720938196,
+          "seen_accuracy": 0.04847097982109424,
+          "heldout_accuracy": 0.0
+        },
+        {
+          "template": 1,
+          "all_accuracy": 0.0499914398219483,
+          "seen_accuracy": 0.06074474724360308,
+          "heldout_accuracy": 0.0
+        },
+        {
+          "template": 2,
+          "all_accuracy": 0.056668378702277006,
+          "seen_accuracy": 0.06844185562721032,
+          "heldout_accuracy": 0.0019342359767891683
+        },
+        {
+          "template": 3,
+          "all_accuracy": 0.04245848313644924,
+          "seen_accuracy": 0.051591429165799875,
+          "heldout_accuracy": 0.0
+        },
+        {
+          "template": 4,
+          "all_accuracy": 0.04108885464817668,
+          "seen_accuracy": 0.049719159558976496,
+          "heldout_accuracy": 0.0009671179883945841
+        },
+        {
+          "template": 5,
+          "all_accuracy": 0.04245848313644924,
+          "seen_accuracy": 0.050967339296858746,
+          "heldout_accuracy": 0.0029013539651837525
+        },
+        {
+          "template": 6,
+          "all_accuracy": 0.05752439650744735,
+          "seen_accuracy": 0.06989806532140629,
+          "heldout_accuracy": 0.0
+        },
+        {
+          "template": 7,
+          "all_accuracy": 0.05752439650744735,
+          "seen_accuracy": 0.06989806532140629,
+          "heldout_accuracy": 0.0
+        },
+        {
+          "template": 8,
+          "all_accuracy": 0.05923643211778805,
+          "seen_accuracy": 0.07177033492822966,
+          "heldout_accuracy": 0.0009671179883945841
+        },
+        {
+          "template": 9,
+          "all_accuracy": 0.03338469440164355,
+          "seen_accuracy": 0.04035781152485958,
+          "heldout_accuracy": 0.0009671179883945841
+        }
+      ],
+      "training_seconds": 5.733872699987842,
+      "parameters": 16385,
+      "peak_rss_bytes": 992231424
+    },
+    {
+      "seed": 83713,
+      "train_accuracy": 0.09090909090909091,
+      "test_all_accuracy": 0.05228556753980483,
+      "test_seen_accuracy": 0.06328271271063034,
+      "test_heldout_accuracy": 0.0011605415860735009,
+      "test_heldout_identity_macro": 0.003401145602365115,
+      "shuffled_heldout_accuracy": [
+        0.002998065764023211,
+        0.002804642166344294,
+        0.010444874274661509,
+        0.0024177949709864605,
+        0.004545454545454545
+      ],
+      "by_template": [
+        {
+          "template": 0,
+          "all_accuracy": 0.04451292586885807,
+          "seen_accuracy": 0.05408778864156438,
+          "heldout_accuracy": 0.0
+        },
+        {
+          "template": 1,
+          "all_accuracy": 0.05512754665297038,
+          "seen_accuracy": 0.06677761597670065,
+          "heldout_accuracy": 0.0009671179883945841
+        },
+        {
+          "template": 2,
+          "all_accuracy": 0.05769560006848142,
+          "seen_accuracy": 0.06927397545246515,
+          "heldout_accuracy": 0.0038684719535783366
+        },
+        {
+          "template": 3,
+          "all_accuracy": 0.047594589967471325,
+          "seen_accuracy": 0.05762429789889744,
+          "heldout_accuracy": 0.0009671179883945841
+        },
+        {
+          "template": 4,
+          "all_accuracy": 0.05067625406608457,
+          "seen_accuracy": 0.06157686706885791,
+          "heldout_accuracy": 0.0
+        },
+        {
+          "template": 5,
+          "all_accuracy": 0.035096730011984247,
+          "seen_accuracy": 0.04243811108799667,
+          "heldout_accuracy": 0.0009671179883945841
+        },
+        {
+          "template": 6,
+          "all_accuracy": 0.05495634309193631,
+          "seen_accuracy": 0.06656958602038694,
+          "heldout_accuracy": 0.0009671179883945841
+        },
+        {
+          "template": 7,
+          "all_accuracy": 0.06180448553329909,
+          "seen_accuracy": 0.0748907842729353,
+          "heldout_accuracy": 0.0009671179883945841
+        },
+        {
+          "template": 8,
+          "all_accuracy": 0.06505735319294641,
+          "seen_accuracy": 0.07863532348658207,
+          "heldout_accuracy": 0.0019342359767891683
+        },
+        {
+          "template": 9,
+          "all_accuracy": 0.050333846944016436,
+          "seen_accuracy": 0.06095277719991679,
+          "heldout_accuracy": 0.0009671179883945841
+        }
+      ],
+      "training_seconds": 5.565294700005325,
+      "parameters": 16385,
+      "peak_rss_bytes": 992231424
+    }
+  ]
+}

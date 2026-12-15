@@ -1,0 +1,39 @@
+{
+  "experiment_id": "M10-FULL-BUDGET-COPY-V14",
+  "dataset": "Tiny Shakespeare UTF-8 chronological 90/10; training-only speaker memory",
+  "seeds": [
+    83401,
+    83403,
+    83407,
+    83409,
+    83413
+  ],
+  "context_length": 128,
+  "hidden_size": 64,
+  "baseline_hidden_size": 104,
+  "address_hidden_size": 32,
+  "batch_size": 16,
+  "steps": 600,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "optimizer": "AdamW",
+  "gradient_clip_norm": 1.0,
+  "cpu_threads": 4,
+  "text_eval_stride": 64,
+  "test_question_templates": [
+    "Using the training transcript, retrieve speaker {speaker}'s most recent utterance verbatim: ",
+    "Find the latest recorded dialogue for {speaker} and quote it exactly: ",
+    "Which line did {speaker} speak last in the source text? ",
+    "Return the final stored utterance for {speaker}: ",
+    "Quote {speaker}'s last observed line from the document. ",
+    "Look up {speaker}'s most recent speech and reproduce it: ",
+    "From the transcript, what was {speaker}'s final spoken line? ",
+    "Give the last utterance attributed to {speaker} in the source: ",
+    "Recall the newest line attached to {speaker} and reproduce it: ",
+    "Report the final speaker-tagged utterance for {speaker}: "
+  ],
+  "generation_max_bytes": 240,
+  "candidate_keys": "all training memory keys",
+  "baseline_parameters_reference": 119129,
+  "hypothesis": "Increasing integrated training from 180 to 600 QA+text iterations improves learned query-key retrieval and copied exact answers; compare against an actively parameter-matched 104-unit byte-GRU under the same update count and full-tail NLL."
+}

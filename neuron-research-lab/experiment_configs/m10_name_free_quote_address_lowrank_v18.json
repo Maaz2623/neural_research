@@ -1,0 +1,55 @@
+{
+  "experiment_id": "M10-NAME-FREE-QUOTE-ADDRESS-LOWRANK-V18",
+  "source": "Tiny Shakespeare chronological training partition only (first 90%)",
+  "identity_split_seed": 20261215,
+  "heldout_identity_fraction": 0.2,
+  "seeds": [
+    83701,
+    83703,
+    83707,
+    83709,
+    83713
+  ],
+  "steps": 600,
+  "batch_size": 16,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "gradient_clip_norm": 1.0,
+  "cpu_threads": 4,
+  "char_tfidf_ngram_range": [
+    3,
+    5
+  ],
+  "char_tfidf_max_features": 50000,
+  "svd_dimensions": 128,
+  "svd_iterations": 7,
+  "metric_rank": 64,
+  "svd_seed": 20261715,
+  "shuffle_seeds": [
+    20261801,
+    20261803,
+    20261807,
+    20261809,
+    20261813
+  ],
+  "train_question_templates": [
+    "Who spoke this line in the training transcript: \"{quote}\" Return that speaker latest line: ",
+    "Identify the character associated with the quote \"{quote}\" and retrieve their final stored utterance: ",
+    "Find which speaker said \"{quote}\". Then provide that speaker most recent tagged line: ",
+    "From the source, match this dialogue to its speaker: \"{quote}\" What did they say last? "
+  ],
+  "test_question_templates": [
+    "Which character in the source said: \"{quote}\"? Give their newest line. ",
+    "Match this quotation to a speaker and return that speaker final utterance: \"{quote}\" ",
+    "Who is associated with the dialogue \"{quote}\"? Retrieve their most recent line: ",
+    "Identify who spoke the following line: \"{quote}\" Then quote their last known utterance: ",
+    "Search the transcript for the speaker of \"{quote}\" and return their latest speech: ",
+    "The source contains this line: \"{quote}\" Which speaker said it, and what was their final line? ",
+    "Find the character who said \"{quote}\"; report the last utterance attached to them: ",
+    "Use the dialogue \"{quote}\" to identify its speaker and retrieve their final stored line: ",
+    "To whom is the line \"{quote}\" attributed? Return that person most recent speech: ",
+    "Retrieve the latest line for the speaker matched to this quote: \"{quote}\" "
+  ],
+  "memory_definition": "All training-text utterances grouped by speaker, with all exact copies of the current query utterance removed from every speaker profile. Each speaker latest utterance is the copy payload.",
+  "hypothesis": "A low-rank learned metric over character n-gram latent vectors can improve name-free cross-utterance profile retrieval over fixed TF-IDF on held-out identities and prompt forms."
+}
